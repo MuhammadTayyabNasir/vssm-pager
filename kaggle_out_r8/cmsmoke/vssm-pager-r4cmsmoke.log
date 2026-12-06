@@ -1,0 +1,110 @@
+[{"stream_name":"stdout","time":2.524848331,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":2.525236958,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":2.525759142,"data":"big_pager_rwkv7.py bfbcb860f9eee67a\n"}
+,{"stream_name":"stdout","time":2.526024123,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":2.526228178,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":2.526319833,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":2.5264836859999997,"data":"notes_fla.py 0d90fa48d6aaf865\n"}
+,{"stream_name":"stdout","time":10.527066367,"data":"GPU 0: Tesla T4 (UUID: GPU-52e5e141-b7c0-37bb-a607-d4527050fbe2)\n"}
+,{"stream_name":"stdout","time":10.527102973,"data":"GPU 1: Tesla T4 (UUID: GPU-b05e12d3-4139-a6bd-05c7-5c1b4e5846ad)\n"}
+,{"stream_name":"stdout","time":56.799275552,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":59.144215964,"data":"\n"}
+,{"stream_name":"stdout","time":128.500107696,"data":"Fetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":128.503806465,"data":"Fetching 3 files:  33%|███▎      | 1/3 [01:09\u003c02:18, 69.36s/it]\n"}
+,{"stream_name":"stdout","time":128.503824701,"data":"Fetching 3 files: 100%|██████████| 3/3 [01:09\u003c00:00, 23.12s/it]\n"}
+,{"stream_name":"stdout","time":129.838466742,"data":"\n"}
+,{"stream_name":"stdout","time":131.324096141,"data":"Loading weights:   0%|          | 0/579 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":131.714145942,"data":"Loading weights:   0%|          | 1/579 [00:01\u003c14:18,  1.49s/it]\n"}
+,{"stream_name":"stdout","time":131.816575435,"data":"Loading weights:   9%|▉         | 52/579 [00:01\u003c00:14, 36.18it/s]\n"}
+,{"stream_name":"stdout","time":132.005748064,"data":"Loading weights:  12%|█▏        | 70/579 [00:01\u003c00:10, 49.10it/s]\n"}
+,{"stream_name":"stdout","time":132.464818479,"data":"Loading weights:  14%|█▍        | 83/579 [00:02\u003c00:09, 52.96it/s]\n"}
+,{"stream_name":"stdout","time":132.699232116,"data":"Loading weights:  17%|█▋        | 97/579 [00:02\u003c00:10, 43.86it/s]\n"}
+,{"stream_name":"stdout","time":132.892160434,"data":"Loading weights:  20%|█▉        | 115/579 [00:02\u003c00:09, 51.37it/s]\n"}
+,{"stream_name":"stdout","time":133.042967929,"data":"Loading weights:  21%|██▏       | 124/579 [00:03\u003c00:09, 50.43it/s]\n"}
+,{"stream_name":"stdout","time":133.17716444,"data":"Loading weights:  25%|██▍       | 142/579 [00:03\u003c00:06, 63.54it/s]\n"}
+,{"stream_name":"stdout","time":133.358114619,"data":"Loading weights:  26%|██▌       | 151/579 [00:03\u003c00:06, 64.43it/s]\n"}
+,{"stream_name":"stdout","time":133.662851791,"data":"Loading weights:  28%|██▊       | 160/579 [00:03\u003c00:06, 60.69it/s]\n"}
+,{"stream_name":"stdout","time":135.431569059,"data":"Loading weights:  31%|███       | 178/579 [00:03\u003c00:06, 59.63it/s]\n"}
+,{"stream_name":"stdout","time":135.672888408,"data":"Loading weights:  34%|███▍      | 196/579 [00:05\u003c00:17, 21.73it/s]\n"}
+,{"stream_name":"stdout","time":135.951351226,"data":"Loading weights:  35%|███▌      | 205/579 [00:05\u003c00:15, 23.77it/s]\n"}
+,{"stream_name":"stdout","time":136.11486319,"data":"Loading weights:  37%|███▋      | 214/579 [00:06\u003c00:14, 25.28it/s]\n"}
+,{"stream_name":"stdout","time":136.340760752,"data":"Loading weights:  39%|███▊      | 223/579 [00:06\u003c00:12, 29.08it/s]\n"}
+,{"stream_name":"stdout","time":136.586500873,"data":"Loading weights:  42%|████▏     | 241/579 [00:06\u003c00:08, 39.34it/s]\n"}
+,{"stream_name":"stdout","time":136.881014044,"data":"Loading weights:  43%|████▎     | 250/579 [00:06\u003c00:08, 38.79it/s]\n"}
+,{"stream_name":"stdout","time":137.329104685,"data":"Loading weights:  45%|████▍     | 259/579 [00:07\u003c00:08, 36.34it/s]\n"}
+,{"stream_name":"stdout","time":137.46665159,"data":"Loading weights:  49%|████▉     | 286/579 [00:07\u003c00:06, 45.63it/s]\n"}
+,{"stream_name":"stdout","time":137.621115107,"data":"Loading weights:  54%|█████▍    | 313/579 [00:07\u003c00:03, 67.38it/s]\n"}
+,{"stream_name":"stdout","time":137.739998939,"data":"Loading weights:  56%|█████▌    | 323/579 [00:07\u003c00:03, 66.89it/s]\n"}
+,{"stream_name":"stdout","time":137.910219489,"data":"Loading weights:  57%|█████▋    | 332/579 [00:07\u003c00:03, 68.51it/s]\n"}
+,{"stream_name":"stdout","time":138.012689631,"data":"Loading weights:  59%|█████▉    | 341/579 [00:08\u003c00:03, 64.46it/s]\n"}
+,{"stream_name":"stdout","time":138.288980984,"data":"Loading weights:  62%|██████▏   | 358/579 [00:08\u003c00:02, 82.83it/s]\n"}
+,{"stream_name":"stdout","time":138.406050162,"data":"Loading weights:  64%|██████▎   | 369/579 [00:08\u003c00:03, 65.18it/s]\n"}
+,{"stream_name":"stdout","time":139.298303593,"data":"Loading weights:  67%|██████▋   | 387/579 [00:08\u003c00:02, 82.76it/s]\n"}
+,{"stream_name":"stdout","time":140.690727911,"data":"Loading weights:  69%|██████▊   | 398/579 [00:09\u003c00:05, 34.50it/s]\n"}
+,{"stream_name":"stdout","time":140.875906647,"data":"Loading weights:  70%|███████   | 406/579 [00:10\u003c00:10, 17.12it/s]\n"}
+,{"stream_name":"stdout","time":141.835067425,"data":"Loading weights:  71%|███████   | 412/579 [00:11\u003c00:08, 18.70it/s]\n"}
+,{"stream_name":"stdout","time":143.09578417,"data":"Loading weights:  73%|███████▎  | 421/579 [00:11\u003c00:10, 14.67it/s]\n"}
+,{"stream_name":"stdout","time":143.830775047,"data":"Loading weights:  74%|███████▍  | 430/579 [00:13\u003c00:13, 11.29it/s]\n"}
+,{"stream_name":"stdout","time":144.171767211,"data":"Loading weights:  76%|███████▌  | 439/579 [00:13\u003c00:12, 11.55it/s]\n"}
+,{"stream_name":"stdout","time":144.675993983,"data":"Loading weights:  77%|███████▋  | 448/579 [00:14\u003c00:09, 13.82it/s]\n"}
+,{"stream_name":"stdout","time":144.883219195,"data":"Loading weights:  79%|███████▉  | 457/579 [00:14\u003c00:08, 14.80it/s]\n"}
+,{"stream_name":"stdout","time":145.02075073,"data":"Loading weights:  80%|████████  | 466/579 [00:15\u003c00:06, 18.42it/s]\n"}
+,{"stream_name":"stdout","time":145.347810437,"data":"Loading weights:  82%|████████▏ | 475/579 [00:15\u003c00:04, 23.38it/s]\n"}
+,{"stream_name":"stdout","time":145.766705071,"data":"Loading weights:  85%|████████▌ | 493/579 [00:15\u003c00:02, 31.73it/s]\n"}
+,{"stream_name":"stdout","time":145.877034813,"data":"Loading weights:  90%|████████▉ | 520/579 [00:15\u003c00:01, 42.41it/s]\n"}
+,{"stream_name":"stdout","time":146.111341191,"data":"Loading weights:  93%|█████████▎| 538/579 [00:16\u003c00:00, 55.61it/s]\n"}
+,{"stream_name":"stdout","time":146.343023561,"data":"Loading weights:  94%|█████████▍| 547/579 [00:16\u003c00:00, 51.33it/s]\n"}
+,{"stream_name":"stdout","time":146.501297785,"data":"Loading weights:  99%|█████████▉| 574/579 [00:16\u003c00:00, 68.30it/s]\n"}
+,{"stream_name":"stdout","time":146.501398919,"data":"Loading weights: 100%|██████████| 579/579 [00:16\u003c00:00, 34.75it/s]\n"}
+,{"stream_name":"stdout","time":149.072106939,"data":"[load] mistralai/Mamba-Codestral-7B-v0.1 on Tesla T4 x2 (64 layers, 125s)\n"}
+,{"stream_name":"stdout","time":154.954438797,"data":"\n"}
+,{"stream_name":"stdout","time":155.044743577,"data":"Generating qa1 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.044762822,"data":"Generating qa1 split: 100 examples [00:00, 1107.77 examples/s]\n"}
+,{"stream_name":"stdout","time":155.045032524,"data":"\n"}
+,{"stream_name":"stdout","time":155.056586875,"data":"Generating qa2 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.056601138,"data":"Generating qa2 split: 100 examples [00:00, 8693.76 examples/s]\n"}
+,{"stream_name":"stdout","time":155.056835545,"data":"\n"}
+,{"stream_name":"stdout","time":155.067382654,"data":"Generating qa3 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.06739569,"data":"Generating qa3 split: 100 examples [00:00, 9581.07 examples/s]\n"}
+,{"stream_name":"stdout","time":155.067618315,"data":"\n"}
+,{"stream_name":"stdout","time":155.078494344,"data":"Generating qa4 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.078507992,"data":"Generating qa4 split: 100 examples [00:00, 9282.51 examples/s]\n"}
+,{"stream_name":"stdout","time":155.078765157,"data":"\n"}
+,{"stream_name":"stdout","time":155.089334543,"data":"Generating qa5 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.08934932,"data":"Generating qa5 split: 100 examples [00:00, 9532.29 examples/s]\n"}
+,{"stream_name":"stdout","time":155.089595119,"data":"\n"}
+,{"stream_name":"stdout","time":155.100372536,"data":"Generating qa6 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.100387214,"data":"Generating qa6 split: 100 examples [00:00, 9382.39 examples/s]\n"}
+,{"stream_name":"stdout","time":155.100644696,"data":"\n"}
+,{"stream_name":"stdout","time":155.111539246,"data":"Generating qa7 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.111553688,"data":"Generating qa7 split: 100 examples [00:00, 9268.36 examples/s]\n"}
+,{"stream_name":"stdout","time":155.111803185,"data":"\n"}
+,{"stream_name":"stdout","time":155.122451284,"data":"Generating qa8 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.122465684,"data":"Generating qa8 split: 100 examples [00:00, 9510.46 examples/s]\n"}
+,{"stream_name":"stdout","time":155.122726552,"data":"\n"}
+,{"stream_name":"stdout","time":155.132869838,"data":"Generating qa9 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.132889127,"data":"Generating qa9 split: 100 examples [00:00, 9938.87 examples/s]\n"}
+,{"stream_name":"stdout","time":155.133144485,"data":"\n"}
+,{"stream_name":"stdout","time":155.143338028,"data":"Generating qa10 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.143352644,"data":"Generating qa10 split: 100 examples [00:00, 9906.01 examples/s]\n"}
+,{"stream_name":"stdout","time":155.797719097,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":164.017982057,"data":"[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":175.120128681,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":175.136684416,"data":"[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":194.701664927,"data":"    [qa2 4k 1] #0 want 'kitchen' (39s) notes=14 base=1 nb_R4=1 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":223.133435812,"data":"    [qa2 4k 2] #1 want 'garden' (28s) notes=12 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":223.133462339,"data":"[fla] qa2 4k n=2 (68s): base:0.50  nb_R4:0.50  nbclean_R4:0.00  graph:0.00  graph_auto:0.00  bm25_prf:0.00  oprm8k:0.50\n"}
+,{"stream_name":"stdout","time":223.133467603,"data":"  graph_auto vs: base +0/-1 p=1.0000; nb_R4 +0/-1 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-1 p=1.0000\n"}
+,{"stream_name":"stdout","time":258.39746766,"data":"    [qa3 4k 1] #0 want 'kitchen' (35s) notes=14 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":294.351261104,"data":"    [qa3 4k 2] #1 want 'bathroom' (36s) notes=14 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":294.351307239,"data":"[fla] qa3 4k n=2 (71s): base:0.00  nb_R4:0.00  nbclean_R4:0.00  graph:0.00  graph_auto:0.00  bm25_prf:0.00  oprm8k:0.00\n"}
+,{"stream_name":"stdout","time":294.351312778,"data":"  graph_auto vs: base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000\n"}
+,{"stream_name":"stdout","time":294.352458989,"data":"[main] done. failed stages: none\n"}
+,{"stream_name":"stdout","time":306.494190979,"data":"exit code 0 296s\n"}
+,{"stream_name":"stderr","time":308.946765634,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":308.946795697,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":309.321925638,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":309.321952265,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":310.142868972,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":311.541769501,"data":"[NbConvertApp] Writing 348170 bytes to __results__.html\n"}
+]

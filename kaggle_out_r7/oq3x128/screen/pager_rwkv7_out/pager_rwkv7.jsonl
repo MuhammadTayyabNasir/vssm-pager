@@ -1,0 +1,1 @@
+{"event": "stage_failed", "model": "fla-hub/RWKV7-G1j-7.2B-20260831", "time": 1795379775.1333315, "stage": "teamup", "error": "ValueError: Pointer argument (at 7) cannot be accessed from Triton (cpu tensor?)"}

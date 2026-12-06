@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pt
+*.bin
+*.safetensors
+graphify-out/cache/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.blg
+paper/build.log
+.venv*/

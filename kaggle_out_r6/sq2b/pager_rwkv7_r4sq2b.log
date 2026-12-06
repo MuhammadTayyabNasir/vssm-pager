@@ -1,0 +1,113 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:05<1:44:01,  5.90s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:27, 33.60it/s]
+Loading weights:  20%|██        | 215/1059 [00:06<00:17, 49.05it/s]
+Loading weights:  25%|██▍       | 260/1059 [00:06<00:13, 60.56it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:07<00:11, 64.00it/s]
+Loading weights:  30%|███       | 319/1059 [00:07<00:10, 73.86it/s]
+Loading weights:  32%|███▏      | 343/1059 [00:07<00:09, 72.70it/s]
+Loading weights:  34%|███▍      | 361/1059 [00:08<00:14, 49.49it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:08<00:10, 63.02it/s]
+Loading weights:  40%|████      | 426/1059 [00:09<00:09, 67.60it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:09<00:08, 71.11it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:09<00:06, 84.18it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:10<00:06, 84.43it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:10<00:05, 90.84it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:10<00:05, 90.24it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:11<00:04, 94.15it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:11<00:04, 90.74it/s]
+Loading weights:  66%|██████▋   | 704/1059 [00:11<00:02, 126.53it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:12<00:02, 112.26it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:12<00:02, 116.18it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:12<00:02, 119.36it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:12<00:02, 111.52it/s]
+Loading weights:  81%|████████  | 855/1059 [00:13<00:01, 117.10it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:13<00:01, 111.81it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:13<00:01, 125.85it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:13<00:00, 131.55it/s]
+Loading weights:  91%|█████████▏| 968/1059 [00:13<00:00, 132.71it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:14<00:00, 140.38it/s]
+Loading weights:  95%|█████████▍| 1002/1059 [00:14<00:00, 116.80it/s]
+Loading weights:  96%|█████████▋| 1021/1059 [00:14<00:00, 125.22it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:14<00:00, 132.30it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:14<00:00, 72.34it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 175s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: split =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 365.41 examples/s]
+Generating qa1 split: 100 examples [00:00, 364.73 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 929.63 examples/s]
+Generating qa2 split: 100 examples [00:00, 926.45 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 934.37 examples/s]
+Generating qa3 split: 100 examples [00:00, 931.23 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 929.00 examples/s]
+Generating qa4 split: 100 examples [00:00, 925.91 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 900.60 examples/s]
+Generating qa5 split: 100 examples [00:00, 897.21 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 886.12 examples/s]
+Generating qa6 split: 100 examples [00:00, 882.01 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 828.84 examples/s]
+Generating qa7 split: 100 examples [00:00, 825.92 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 887.60 examples/s]
+Generating qa8 split: 100 examples [00:00, 883.95 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 899.37 examples/s]
+Generating qa9 split: 100 examples [00:00, 896.37 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 809.98 examples/s]
+Generating qa10 split: 100 examples [00:00, 807.39 examples/s]
+    [1] qa2 #25 want 'garden' (386s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [2] qa2 #26 want 'garden' (43s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='The Boers, having the confidence in the rifles that the early Americans had in the rifle, have been able to defeat the British forces in almost every encounter, even when the English forces were super'
+    [3] qa2 #27 want 'bedroom' (35s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [4] qa2 #28 want 'hallway' (40s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='```The apple was a gift from Aunt Katy, and Suza was determined to keep it.'
+    [5] qa2 #29 want 'hallway' (39s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='<context>\nThe apple is a fruit that is widely consumed around the world. It is a popular snack and is often used in cooking and baking. The apple is a good source of fiber,'
+    [6] qa2 #30 want 'hallway' (33s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='The context does not mention the apple.'
+    [7] qa2 #31 want 'garden' (31s): oprm=1 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [8] qa2 #32 want 'hallway' (34s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [9] qa2 #33 want 'kitchen' (34s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [10] qa2 #34 want 'hallway' (53s): oprm=0 gather=0 chain=0 has_target=0 holders=['Sandra'] copied='Sandra took the milk.\nSandra took the milk. Sandra put down the milk. Sandra took the milk. Sandra put down the milk. Sandra took the milk. Sandra put down the milk. Sandra took the milk. Sandra put\nS'
+    [11] qa2 #35 want 'kitchen' (44s): oprm=1 gather=1 chain=1 has_target=1 holders=['Sandra'] copied='Sandra took the apple there.\nSandra took to the kitchen. Sandra went to the bedroom. Sandra went to the kitchen. Sandra went to the bedroom. Sandra went to the kitchen. Sandra went to the bedroom. San'
+    [12] qa2 #36 want 'office' (33s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [13] qa2 #37 want 'hallway' (35s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='<context>\n, he went on, “and he moved it to the place where Miguel hid the\ntunnel. Perhaps we can find it.”'
+    [14] qa2 #38 want 'bathroom' (36s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='<context>\nThe Shire Horse Society was formed in 1878, and the first show was held in 1879. The first show was held in 1879. The first show was held\nThe milk is mentioned in the following sentences:'
+    [15] qa2 #39 want 'bathroom' (41s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied="The milk was in the large jar.\nThe milk was\nThe milk was a symbol of the Union's victory and the end of the war.\nThe milk was a"
+    [16] qa2 #40 want 'bathroom' (39s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='<context>\nThe Wollaston disaster, however, was looked upon as the worst of all\nthe railroad accidents which occurred on the Massachusetts roads\nduring the year 1878. During that'
+    [17] qa2 #41 want 'hallway' (31s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [18] qa2 #42 want 'garden' (36s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='"The apple cost nothing." "The apple cost nothing." "The apple cost nothing." "The apple cost nothing." "The apple cost nothing." "The apple cost nothing." "The apple cost'
+    [19] qa2 #43 want 'bedroom' (51s): oprm=0 gather=0 chain=0 has_target=0 holders=['Sandra'] copied="Sandra moved to the kitchen. Sandra went to her mother's information. Sandra went to her mother's information. Sandra went to her mother's information. Sandra went to her mother's information. Sandra "
+    [20] qa2 #44 want 'kitchen' (45s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='The milk there. It was during this engagement that\nGeneral George D. Bayard was mortally wounded by a shot which had struck the\nknapsack of a soldier who was in a sto\nThe milk is a very important part'
+    [21] qa2 #45 want 'bedroom' (30s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [22] qa2 #46 want 'hallway' (35s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='<context>\nPage 30.--Having briefly enumerated the principall contents of some\nfoure hundred pages, that are taken by me out of the different places in\nthe _Herefordshire'
+    [23] qa2 #47 want 'garden' (30s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [24] qa2 #48 want 'kitchen' (30s): oprm=1 gather=0 chain=0 has_target=0 holders=[] copied='Nothing was found.'
+    [25] qa2 #49 want 'bathroom' (36s): oprm=0 gather=0 chain=0 has_target=0 holders=[] copied='The reader will enjoy this story, and share in our visit to this old-fashioned country home, which we shall make a part of their yard; we shall take some drives and exc'
+[split] qa2 32k n=25 (1281s): oprm8k:0.12  gather:0.04  chain:0.04
+  diag: oprm_any:0.16  copied_has_target:0.04  with_holder:0.12
+  vs oprm: gather +0/-2 p=0.5000; chain +0/-2 p=0.5000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

@@ -1,0 +1,49 @@
+Downloading oracle_rwkv7g1j_1.5b.log to kaggle_mirror/kernels/vssm-pager-oracle2/output
+  0%|          | 0.00/2.78k [00:00<?, ?B/s]100%|██████████| 2.78k/2.78k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_1.5b.log
+Downloading smoke_oracle.jsonl to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_1.5b
+  0%|          | 0.00/54.0k [00:00<?, ?B/s]100%|██████████| 54.0k/54.0k [00:00<00:00, 184kB/s]100%|██████████| 54.0k/54.0k [00:00<00:00, 184kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_1.5b/smoke_oracle.jsonl
+Downloading oracle_rwkv7g1j_2.9b.log to kaggle_mirror/kernels/vssm-pager-oracle2/output
+  0%|          | 0.00/3.65k [00:00<?, ?B/s]100%|██████████| 3.65k/3.65k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_2.9b.log
+Downloading smoke_oracle.jsonl to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_2.9b
+  0%|          | 0.00/56.7k [00:00<?, ?B/s]100%|██████████| 56.7k/56.7k [00:00<00:00, 264kB/s]100%|██████████| 56.7k/56.7k [00:00<00:00, 264kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\oracle_rwkv7g1j_2.9b/smoke_oracle.jsonl
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 235kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 235kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 242kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 233kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 718kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 208kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 208kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 281kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 281kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 153kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 153kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/big_probe.py
+Downloading big_rwkv7.py to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen
+  0%|          | 0.00/28.9k [00:00<?, ?B/s]100%|██████████| 28.9k/28.9k [00:00<00:00, 117kB/s]100%|██████████| 28.9k/28.9k [00:00<00:00, 117kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/big_rwkv7.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 232kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\screen/logger.py
+Kernel log downloaded to kaggle_mirror/kernels/vssm-pager-oracle2/output\vssm-pager-oracle2.log 

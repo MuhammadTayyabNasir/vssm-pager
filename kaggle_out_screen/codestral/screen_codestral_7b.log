@@ -1,0 +1,72 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [01:07<02:15, 67.52s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:11<00:00, 19.04s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:11<00:00, 23.89s/it]
+
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/579 [00:01<18:28,  1.92s/it]
+Loading weights:   9%|▉         | 52/579 [00:02<00:15, 34.32it/s]
+Loading weights:  12%|█▏        | 71/579 [00:02<00:12, 42.17it/s]
+Loading weights:  15%|█▌        | 88/579 [00:02<00:10, 45.07it/s]
+Loading weights:  17%|█▋        | 99/579 [00:02<00:10, 46.57it/s]
+Loading weights:  19%|█▊        | 108/579 [00:03<00:09, 48.35it/s]
+Loading weights:  20%|██        | 116/579 [00:03<00:09, 50.60it/s]
+Loading weights:  23%|██▎       | 133/579 [00:03<00:08, 50.04it/s]
+Loading weights:  26%|██▌       | 151/579 [00:03<00:07, 58.69it/s]
+Loading weights:  29%|██▉       | 169/579 [00:03<00:05, 74.17it/s]
+Loading weights:  31%|███       | 179/579 [00:04<00:05, 70.11it/s]
+Loading weights:  34%|███▍      | 196/579 [00:06<00:21, 17.44it/s]
+Loading weights:  37%|███▋      | 214/579 [00:06<00:17, 20.38it/s]
+Loading weights:  39%|███▊      | 223/579 [00:07<00:16, 20.98it/s]
+Loading weights:  42%|████▏     | 241/579 [00:07<00:11, 29.76it/s]
+Loading weights:  43%|████▎     | 248/579 [00:07<00:10, 32.73it/s]
+Loading weights:  44%|████▍     | 255/579 [00:07<00:10, 31.13it/s]
+Loading weights:  47%|████▋     | 270/579 [00:08<00:07, 42.13it/s]
+Loading weights:  48%|████▊     | 277/579 [00:08<00:08, 36.34it/s]
+Loading weights:  51%|█████     | 295/579 [00:08<00:06, 46.71it/s]
+Loading weights:  54%|█████▍    | 313/579 [00:08<00:04, 63.76it/s]
+Loading weights:  56%|█████▌    | 323/579 [00:08<00:04, 61.14it/s]
+Loading weights:  57%|█████▋    | 332/579 [00:08<00:03, 62.78it/s]
+Loading weights:  60%|██████    | 349/579 [00:09<00:03, 73.56it/s]
+Loading weights:  62%|██████▏   | 358/579 [00:09<00:03, 59.57it/s]
+Loading weights:  66%|██████▋   | 385/579 [00:09<00:03, 64.24it/s]
+Loading weights:  70%|██████▉   | 403/579 [00:11<00:08, 21.60it/s]
+Loading weights:  71%|███████   | 412/579 [00:12<00:07, 21.81it/s]
+Loading weights:  73%|███████▎  | 421/579 [00:13<00:09, 15.94it/s]
+Loading weights:  74%|███████▍  | 430/579 [00:14<00:10, 14.13it/s]
+Loading weights:  76%|███████▌  | 439/579 [00:14<00:09, 15.34it/s]
+Loading weights:  77%|███████▋  | 448/579 [00:15<00:10, 12.98it/s]
+Loading weights:  79%|███████▉  | 457/579 [00:16<00:08, 14.13it/s]
+Loading weights:  80%|████████  | 466/579 [00:16<00:06, 16.46it/s]
+Loading weights:  82%|████████▏ | 475/579 [00:16<00:05, 20.25it/s]
+Loading weights:  85%|████████▌ | 493/579 [00:16<00:02, 32.15it/s]
+Loading weights:  87%|████████▋ | 502/579 [00:17<00:02, 33.08it/s]
+Loading weights:  91%|█████████▏| 529/579 [00:17<00:01, 42.67it/s]
+Loading weights:  96%|█████████▌| 556/579 [00:17<00:00, 51.92it/s]
+Loading weights: 100%|██████████| 579/579 [00:18<00:00, 58.23it/s]
+Loading weights: 100%|██████████| 579/579 [00:18<00:00, 31.86it/s]
+[load] mistralai/Mamba-Codestral-7B-v0.1: 7.29B params fp16, 118s, GB per GPU [6.8, 6.8]; prefix [1]
+
+===== codestral_7b: split =====
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[split] last hidden rel err 4.39e-04, same 16 greedy tokens True
+
+===== codestral_7b: ppl =====
+[ppl] PG19 2 x 131072: ppl 10.46, non-finite chunks 0; 0K-4K:13.02 4K-8K:11.32 8K-12K:10.66 12K-16K:12.60 16K-20K:10.82 20K-24K:9.15 24K-28K:11.37 28K-32K:11.96 32K-36K:7.86 36K-40K:10.88 40K-44K:9.85 44K-48K:11.31 48K-52K:9.66 52K-56K:7.83 56K-60K:12.07 60K-64K:13.06 64K-68K:10.63 68K-72K:10.01 72K-76K:8.58 76K-80K:11.52 80K-84K:11.29 84K-88K:9.94 88K-92K:12.46 92K-96K:15.43 96K-100K:9.74 100K-104K:5.15 104K-108K:9.10 108K-112K:13.00 112K-116K:14.81 116K-120K:11.66 120K-124K:8.05 124K-128K:7.43  (383 tok/s)
+
+===== codestral_7b: recall =====
+[recall] multikey8 L=16384 (16375 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (394s)
+[recall] multikey16 L=16384 (16368 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (395s)
+[recall] multikey8 L=32768 (32753 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (748s)
+[recall] multikey16 L=32768 (32767 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (747s)
+[recall] passkey L=65536 (65520 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (1468s)
+[recall] multikey L=65536 (65521 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (1463s)
+[recall] passkey L=131072 (131070 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (2895s)
+
+[main] mistralai/Mamba-Codestral-7B-v0.1: failed stages: none. log: /kaggle/working/screen_out/screen_codestral_7b.jsonl

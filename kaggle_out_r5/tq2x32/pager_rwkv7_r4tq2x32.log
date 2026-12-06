@@ -1,0 +1,140 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:51:33,  6.33s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:29, 31.50it/s]
+Loading weights:  21%|██▏       | 226/1059 [00:06<00:16, 49.16it/s]
+Loading weights:  26%|██▋       | 278/1059 [00:07<00:13, 55.81it/s]
+Loading weights:  30%|██▉       | 313/1059 [00:07<00:11, 65.95it/s]
+Loading weights:  32%|███▏      | 342/1059 [00:08<00:10, 67.09it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:10<00:20, 34.51it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:23, 28.44it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:25, 25.15it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:25, 23.52it/s]
+Loading weights:  46%|████▌     | 488/1059 [00:15<00:18, 31.29it/s]
+Loading weights:  47%|████▋     | 502/1059 [00:16<00:25, 21.73it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:27, 19.55it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:20<00:25, 19.41it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:20<00:18, 25.06it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:20<00:12, 33.59it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:21<00:09, 40.40it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:21<00:07, 52.44it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:22<00:05, 57.13it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:22<00:04, 73.42it/s]
+Loading weights:  73%|███████▎  | 777/1059 [00:22<00:03, 83.57it/s]
+Loading weights:  75%|███████▍  | 791/1059 [00:22<00:03, 72.14it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:22<00:02, 86.17it/s]
+Loading weights:  79%|███████▉  | 834/1059 [00:23<00:02, 89.27it/s]
+Loading weights:  81%|████████  | 855/1059 [00:23<00:02, 83.48it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:23<00:01, 103.28it/s]
+Loading weights:  85%|████████▌ | 901/1059 [00:23<00:01, 101.58it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:23<00:01, 93.31it/s] 
+Loading weights:  90%|█████████ | 954/1059 [00:24<00:01, 99.84it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:24<00:00, 103.38it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:24<00:00, 106.81it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:24<00:00, 128.29it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:24<00:00, 42.46it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 165s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: teamup =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 469.85 examples/s]
+Generating qa1 split: 100 examples [00:00, 468.64 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 905.80 examples/s]
+Generating qa2 split: 100 examples [00:00, 901.74 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 941.11 examples/s]
+Generating qa3 split: 100 examples [00:00, 937.97 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 871.91 examples/s]
+Generating qa4 split: 100 examples [00:00, 869.44 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 931.83 examples/s]
+Generating qa5 split: 100 examples [00:00, 928.69 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 961.03 examples/s]
+Generating qa6 split: 100 examples [00:00, 957.65 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 881.90 examples/s]
+Generating qa7 split: 100 examples [00:00, 878.70 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 950.90 examples/s]
+Generating qa8 split: 100 examples [00:00, 946.58 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 968.46 examples/s]
+Generating qa9 split: 100 examples [00:00, 964.77 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 948.99 examples/s]
+Generating qa10 split: 100 examples [00:00, 945.28 examples/s]
+    [1] qa2 #0 len 31848 want 'kitchen' (413s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [2] qa2 #1 len 31997 want 'garden' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [3] qa2 #2 len 31714 want 'bedroom' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [4] qa2 #3 len 32148 want 'bedroom' (87s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [5] qa2 #4 len 31142 want 'kitchen' (85s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=0 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [6] qa2 #5 len 31409 want 'hallway' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [7] qa2 #6 len 29576 want 'kitchen' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=1 rewind_head90_top3=1
+    [8] qa2 #7 len 30544 want 'garden' (84s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [9] qa2 #8 len 30596 want 'bedroom' (81s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [10] qa2 #9 len 29315 want 'bathroom' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [11] qa2 #10 len 31646 want 'bathroom' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [12] qa2 #11 len 31766 want 'bedroom' (84s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [13] qa2 #12 len 31276 want 'bathroom' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [14] qa2 #13 len 31614 want 'kitchen' (82s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [15] qa2 #14 len 32019 want 'bedroom' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [16] qa2 #15 len 30613 want 'garden' (81s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [17] qa2 #16 len 31146 want 'bedroom' (82s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [18] qa2 #17 len 29321 want 'bedroom' (79s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [19] qa2 #18 len 31942 want 'garden' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [20] qa2 #19 len 31581 want 'garden' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [21] qa2 #20 len 29901 want 'office' (80s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [22] qa2 #21 len 31492 want 'bedroom' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [23] qa2 #22 len 31491 want 'garden' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [24] qa2 #23 len 31803 want 'bathroom' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [25] qa2 #24 len 31995 want 'office' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [26] qa2 #25 len 27169 want 'garden' (75s): base=1 head90=1 head90_top3=1 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [27] qa2 #26 len 31170 want 'garden' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [28] qa2 #27 len 32115 want 'bedroom' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [29] qa2 #28 len 31353 want 'hallway' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [30] qa2 #29 len 31322 want 'hallway' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [31] qa2 #30 len 28893 want 'hallway' (81s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [32] qa2 #31 len 31854 want 'garden' (83s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [33] qa2 #32 len 32056 want 'hallway' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [34] qa2 #33 len 31430 want 'kitchen' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [35] qa2 #34 len 31455 want 'hallway' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [36] qa2 #35 len 30903 want 'kitchen' (81s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [37] qa2 #36 len 31013 want 'office' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [38] qa2 #37 len 28041 want 'hallway' (76s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [39] qa2 #38 len 29713 want 'bathroom' (79s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [40] qa2 #39 len 30873 want 'bathroom' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [41] qa2 #40 len 31292 want 'bathroom' (85s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [42] qa2 #41 len 31864 want 'hallway' (86s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [43] qa2 #42 len 31859 want 'garden' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [44] qa2 #43 len 31958 want 'bedroom' (83s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [45] qa2 #44 len 31489 want 'kitchen' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [46] qa2 #45 len 30813 want 'bedroom' (81s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [47] qa2 #46 len 30997 want 'hallway' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [48] qa2 #47 len 31437 want 'garden' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [49] qa2 #48 len 31274 want 'kitchen' (82s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [50] qa2 #49 len 31330 want 'bathroom' (82s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+[teamup] qa2 32k n=50 (4491s): base:0.02  head90:0.02  head90_top3:0.02  oprm8k:0.12  team_head90:0.12  team_head90_top3:0.14  rewind8k:0.00  rewind_head90:0.02  rewind_head90_top3:0.02
+  any chunk/snapshot right: oprm8k:0.16  team_head90:0.20  team_head90_top3:0.20  rewind8k:0.02  rewind_head90:0.02  rewind_head90_top3:0.02
+  vs base: head90 +0/-0 p=1.0000; head90_top3 +0/-0 p=1.0000; oprm8k +6/-1 p=0.1250; team_head90 +6/-1 p=0.1250; team_head90_top3 +7/-1 p=0.0703; rewind8k +0/-1 p=1.0000; rewind_head90 +1/-1 p=1.0000; rewind_head90_top3 +1/-1 p=1.0000
+  vs oprm: base +1/-6 p=0.1250; head90 +1/-6 p=0.1250; head90_top3 +1/-6 p=0.1250; team_head90 +1/-1 p=1.0000; team_head90_top3 +1/-0 p=1.0000; rewind8k +0/-6 p=0.0312; rewind_head90 +1/-6 p=0.1250; rewind_head90_top3 +1/-6 p=0.1250
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

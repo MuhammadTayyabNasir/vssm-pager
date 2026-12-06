@@ -1,0 +1,57 @@
+Downloading pager_rwkv7.jsonl to kaggle_mirror/kernels/vssm-pager-port2bb/output\pager_rwkv7_out
+  0%|          | 0.00/91.5k [00:00<?, ?B/s]100%|██████████| 91.5k/91.5k [00:00<00:00, 286kB/s]100%|██████████| 91.5k/91.5k [00:00<00:00, 276kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\pager_rwkv7_out/pager_rwkv7.jsonl
+Downloading pager_rwkv7_step2b.log to kaggle_mirror/kernels/vssm-pager-port2bb/output
+  0%|          | 0.00/19.8k [00:00<?, ?B/s]100%|██████████| 19.8k/19.8k [00:00<00:00, 99.9kB/s]100%|██████████| 19.8k/19.8k [00:00<00:00, 99.9kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\pager_rwkv7_step2b.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 158kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 157kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_pager.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__
+  0%|          | 0.00/138k [00:00<?, ?B/s]100%|██████████| 138k/138k [00:00<00:00, 155kB/s]100%|██████████| 138k/138k [00:00<00:00, 155kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__/big_pager.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 177kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 177kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__/big_probe.cpython-313.pyc
+Downloading big_rwkv7.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__
+  0%|          | 0.00/52.3k [00:00<?, ?B/s]100%|██████████| 52.3k/52.3k [00:00<00:00, 177kB/s]100%|██████████| 52.3k/52.3k [00:00<00:00, 174kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__/big_rwkv7.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 581kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 179kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 177kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 181kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 181kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/big_pager.py
+Downloading big_pager_rwkv7.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/32.6k [00:00<?, ?B/s]100%|██████████| 32.6k/32.6k [00:00<00:00, 149kB/s]100%|██████████| 32.6k/32.6k [00:00<00:00, 149kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/big_pager_rwkv7.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 147kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 146kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/big_probe.py
+Downloading big_rwkv7.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/30.0k [00:00<?, ?B/s]100%|██████████| 30.0k/30.0k [00:00<00:00, 106kB/s]100%|██████████| 30.0k/30.0k [00:00<00:00, 106kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/big_rwkv7.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 303kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/logger.py
+Downloading thresholds_step2.json to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen
+  0%|          | 0.00/3.41k [00:00<?, ?B/s]100%|██████████| 3.41k/3.41k [00:00<00:00, 330kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\screen/thresholds_step2.json
+Kernel log downloaded to kaggle_mirror/kernels/vssm-pager-port2bb/output\vssm-pager-port2bb.log 

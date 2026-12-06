@@ -1,0 +1,308 @@
+[{"stream_name":"stdout","time":2.033791123,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":2.034168291,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":2.034423149,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":2.034709863,"data":"big_rwkv7.py a43fa1e64ae3bba8\n"}
+,{"stream_name":"stdout","time":2.034819404,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":2.034931352,"data":"screen_models.py 9829a6dad6185264\n"}
+,{"stream_name":"stdout","time":8.64981355,"data":"GPU 0: Tesla T4 (UUID: GPU-83444fb3-cb2a-b908-11d7-227f7068d225)\n"}
+,{"stream_name":"stdout","time":8.64984961,"data":"GPU 1: Tesla T4 (UUID: GPU-894c87f8-1fbf-2be5-730e-e244389ec367)\n"}
+,{"stream_name":"stdout","time":41.808177634,"data":"[mamba2_1.3b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":41.815136919,"data":"[mamba2_2.7b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":84.62532966,"data":"[mamba2_1.3b] \n"}
+,{"stream_name":"stdout","time":84.63924728,"data":"[mamba2_2.7b] \n"}
+,{"stream_name":"stdout","time":84.730379937,"data":"[mamba2_1.3b] Loading weights:   0%|          | 0/434 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":84.756801182,"data":"[mamba2_2.7b] Loading weights:   0%|          | 0/578 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":84.830376265,"data":"[mamba2_1.3b] Loading weights:   8%|▊         | 34/434 [00:00\u003c00:01, 325.44it/s]\n"}
+,{"stream_name":"stdout","time":84.85619926,"data":"[mamba2_2.7b] Loading weights:   4%|▍         | 25/578 [00:00\u003c00:02, 214.61it/s]\n"}
+,{"stream_name":"stdout","time":84.934778697,"data":"[mamba2_1.3b] Loading weights:  20%|█▉        | 85/434 [00:00\u003c00:00, 431.13it/s]\n"}
+,{"stream_name":"stdout","time":84.958727771,"data":"[mamba2_2.7b] Loading weights:  11%|█         | 61/578 [00:00\u003c00:01, 294.27it/s]\n"}
+,{"stream_name":"stdout","time":85.037869853,"data":"[mamba2_1.3b] Loading weights:  33%|███▎      | 142/434 [00:00\u003c00:00, 486.24it/s]\n"}
+,{"stream_name":"stdout","time":85.063708661,"data":"[mamba2_2.7b] Loading weights:  17%|█▋        | 97/578 [00:00\u003c00:01, 321.91it/s]\n"}
+,{"stream_name":"stdout","time":85.144662033,"data":"[mamba2_1.3b] Loading weights:  45%|████▌     | 196/434 [00:00\u003c00:00, 499.42it/s]\n"}
+,{"stream_name":"stdout","time":85.175589312,"data":"[mamba2_2.7b] Loading weights:  22%|██▏       | 130/578 [00:00\u003c00:01, 317.87it/s]\n"}
+,{"stream_name":"stdout","time":85.251114424,"data":"[mamba2_1.3b] Loading weights:  57%|█████▋    | 247/434 [00:00\u003c00:00, 491.19it/s]\n"}
+,{"stream_name":"stdout","time":85.290437689,"data":"[mamba2_2.7b] Loading weights:  29%|██▉       | 168/578 [00:00\u003c00:01, 325.23it/s]\n"}
+,{"stream_name":"stdout","time":85.361312298,"data":"[mamba2_1.3b] Loading weights:  68%|██████▊   | 297/434 [00:00\u003c00:00, 483.79it/s]\n"}
+,{"stream_name":"stdout","time":85.390781645,"data":"[mamba2_2.7b] Loading weights:  35%|███▌      | 205/578 [00:00\u003c00:01, 324.16it/s]\n"}
+,{"stream_name":"stdout","time":85.468400231,"data":"[mamba2_1.3b] Loading weights:  80%|████████  | 349/434 [00:00\u003c00:00, 479.83it/s]\n"}
+,{"stream_name":"stdout","time":85.499722637,"data":"[mamba2_2.7b] Loading weights:  42%|████▏     | 242/578 [00:00\u003c00:00, 337.87it/s]\n"}
+,{"stream_name":"stdout","time":85.530251038,"data":"[mamba2_1.3b] Loading weights:  92%|█████████▏| 401/434 [00:00\u003c00:00, 482.14it/s]\n"}
+,{"stream_name":"stdout","time":85.530326306,"data":"[mamba2_1.3b] Loading weights: 100%|██████████| 434/434 [00:00\u003c00:00, 479.71it/s]\n"}
+,{"stream_name":"stdout","time":85.603758083,"data":"[mamba2_2.7b] Loading weights:  48%|████▊     | 277/578 [00:00\u003c00:00, 332.58it/s]\n"}
+,{"stream_name":"stdout","time":85.713521151,"data":"[mamba2_2.7b] Loading weights:  54%|█████▍    | 312/578 [00:00\u003c00:00, 333.70it/s]\n"}
+,{"stream_name":"stdout","time":85.814020274,"data":"[mamba2_2.7b] Loading weights:  61%|██████    | 350/578 [00:01\u003c00:00, 337.63it/s]\n"}
+,{"stream_name":"stdout","time":85.92073336199999,"data":"[mamba2_2.7b] Loading weights:  68%|██████▊   | 392/578 [00:01\u003c00:00, 361.17it/s]\n"}
+,{"stream_name":"stdout","time":86.032095863,"data":"[mamba2_2.7b] Loading weights:  74%|███████▍  | 430/578 [00:01\u003c00:00, 360.19it/s]\n"}
+,{"stream_name":"stdout","time":86.132223683,"data":"[mamba2_2.7b] Loading weights:  82%|████████▏ | 474/578 [00:01\u003c00:00, 370.48it/s]\n"}
+,{"stream_name":"stdout","time":86.235337066,"data":"[mamba2_2.7b] Loading weights:  89%|████████▉ | 513/578 [00:01\u003c00:00, 375.90it/s]\n"}
+,{"stream_name":"stdout","time":86.28823505,"data":"[mamba2_2.7b] Loading weights:  96%|█████████▌| 556/578 [00:01\u003c00:00, 388.19it/s]\n"}
+,{"stream_name":"stdout","time":86.288254676,"data":"[mamba2_2.7b] Loading weights: 100%|██████████| 578/578 [00:01\u003c00:00, 350.56it/s]\n"}
+,{"stream_name":"stdout","time":87.784517083,"data":"[mamba2_1.3b] [load] AntonV/mamba2-1.3b-hf: 1.34B params fp16, 71s, GB per GPU [2.5]; prefix []\n"}
+,{"stream_name":"stdout","time":87.785076047,"data":"[mamba2_1.3b] \n"}
+,{"stream_name":"stdout","time":87.785094694,"data":"[mamba2_1.3b] ===== mamba2_1.3b: split =====\n"}
+,{"stream_name":"stdout","time":88.333154757,"data":"[mamba2_2.7b] [load] AntonV/mamba2-2.7b-hf: 2.70B params fp16, 71s, GB per GPU [5.0]; prefix []\n"}
+,{"stream_name":"stdout","time":88.333648203,"data":"[mamba2_2.7b] \n"}
+,{"stream_name":"stdout","time":88.333666617,"data":"[mamba2_2.7b] ===== mamba2_2.7b: split =====\n"}
+,{"stream_name":"stdout","time":92.38214518,"data":"[mamba2_2.7b] [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":92.38217473,"data":"[mamba2_1.3b] [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":96.791323703,"data":"[mamba2_1.3b] [transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":96.791535071,"data":"[mamba2_2.7b] [transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":99.190850245,"data":"[mamba2_1.3b] [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":99.553875752,"data":"[mamba2_1.3b] [transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":100.872331985,"data":"[mamba2_2.7b] [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":100.967032794,"data":"[mamba2_2.7b] [transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":103.972821721,"data":"[mamba2_1.3b] [split] last hidden rel err 6.34e-04, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":103.973366874,"data":"[mamba2_1.3b] \n"}
+,{"stream_name":"stdout","time":103.973379626,"data":"[mamba2_1.3b] ===== mamba2_1.3b: ppl =====\n"}
+,{"stream_name":"stdout","time":107.818654305,"data":"[mamba2_2.7b] [split] last hidden rel err 2.30e-04, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":107.819224168,"data":"[mamba2_2.7b] \n"}
+,{"stream_name":"stdout","time":107.819250049,"data":"[mamba2_2.7b] ===== mamba2_2.7b: ppl =====\n"}
+,{"stream_name":"stdout","time":183.068978484,"data":"[mamba2_1.3b] [ppl] PG19 2 x 49152: ppl 1768.31, non-finite chunks 0; 0K-4K:14.20 4K-8K:98.56 8K-12K:848.69 12K-16K:1785.76 16K-20K:6326.36 20K-24K:8016.96 24K-28K:10253.53 28K-32K:11485.35 32K-36K:5127.69 36K-40K:2410.66 40K-44K:2633.70 44K-48K:2266.26  (1243 tok/s)\n"}
+,{"stream_name":"stdout","time":183.070572401,"data":"[mamba2_1.3b] \n"}
+,{"stream_name":"stdout","time":183.070803133,"data":"[mamba2_1.3b] ===== mamba2_1.3b: recall =====\n"}
+,{"stream_name":"stdout","time":187.390665411,"data":"[mamba2_1.3b] [transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":225.572409438,"data":"[mamba2_1.3b] [recall] passkey L=4096 (4084 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (43s)\n"}
+,{"stream_name":"stdout","time":255.008540637,"data":"[mamba2_2.7b] [ppl] PG19 2 x 49152: ppl 36650.87, non-finite chunks 0; 0K-4K:16.15 4K-8K:10829.81 8K-12K:22015.36 12K-16K:38384.99 16K-20K:63578.58 20K-24K:115140.65 24K-28K:84205.12 28K-32K:103726.69 32K-36K:111911.16 36K-40K:157570.38 40K-44K:152857.97 44K-48K:230611.28  (668 tok/s)\n"}
+,{"stream_name":"stdout","time":255.010183032,"data":"[mamba2_2.7b] \n"}
+,{"stream_name":"stdout","time":255.010417462,"data":"[mamba2_2.7b] ===== mamba2_2.7b: recall =====\n"}
+,{"stream_name":"stdout","time":262.353958757,"data":"[mamba2_2.7b] [transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n"}
+,{"stream_name":"stdout","time":301.714656117,"data":"[mamba2_1.3b] [recall] passkey L=8192 (8184 tokens): ok 8/10, wrong number 0, distractor 0, no number 2; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.0  (76s)\n"}
+,{"stream_name":"stdout","time":301.714715226,"data":"[mamba2_1.3b]     d=0.9 no_number: ' the key to the secret room.\\n\\nA:\\n' (want 55013)\n"}
+,{"stream_name":"stdout","time":301.7147332,"data":"[mamba2_1.3b]     d=0.9 no_number: ' the key to the secret room.\\n\\nA:\\n' (want 10053)\n"}
+,{"stream_name":"stdout","time":329.494369526,"data":"[mamba2_2.7b] [recall] passkey L=4096 (4084 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)\n"}
+,{"stream_name":"stdout","time":378.177274777,"data":"[mamba2_1.3b] [recall] multikey L=8192 (8170 tokens): ok 2/10, wrong number 1, distractor 5, no number 2; by depth 0.1:0.5 0.3:0.0 0.5:0.5 0.7:0.0 0.9:0.0  (76s)\n"}
+,{"stream_name":"stdout","time":378.177306397,"data":"[mamba2_1.3b]     d=0.1 distractor: ': 9805228. \\nThe grass is green.' (want 7683083)\n"}
+,{"stream_name":"stdout","time":378.177311763,"data":"[mamba2_1.3b]     d=0.3 distractor: ': 7652618. \\nThe grass is green' (want 6332338)\n"}
+,{"stream_name":"stdout","time":378.177427901,"data":"[mamba2_1.3b]     d=0.3 distractor: ': 8876202. \\nThe grass is green.' (want 5555008)\n"}
+,{"stream_name":"stdout","time":378.177588329,"data":"[mamba2_1.3b]     d=0.5 no_number: ': 74437. \\nThe grass is green.' (want 3817392)\n"}
+,{"stream_name":"stdout","time":378.177612406,"data":"[mamba2_1.3b]     d=0.7 distractor: ': 8199661. \\nThe grass is green.' (want 8101318)\n"}
+,{"stream_name":"stdout","time":378.177629214,"data":"[mamba2_1.3b]     d=0.7 wrong_number: ': 8971139. \\nThe grass is green' (want 8697006)\n"}
+,{"stream_name":"stdout","time":378.177742322,"data":"[mamba2_1.3b]     d=0.9 no_number: ': 71885. \\nThe grass is green.' (want 6936520)\n"}
+,{"stream_name":"stdout","time":378.177824757,"data":"[mamba2_1.3b]     d=0.9 distractor: ': 8400848. \\nThe grass is green' (want 8859804)\n"}
+,{"stream_name":"stdout","time":466.818596332,"data":"[mamba2_2.7b] [recall] passkey L=8192 (8184 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (137s)\n"}
+,{"stream_name":"stdout","time":466.818668072,"data":"[mamba2_2.7b]     d=0.1 no_number: ' is\\n\\nHow do you know the pass key is the' (want 72643)\n"}
+,{"stream_name":"stdout","time":466.818675483,"data":"[mamba2_2.7b]     d=0.1 no_number: ' is\\n\\nHow many times do you have to say the' (want 34710)\n"}
+,{"stream_name":"stdout","time":466.818681629,"data":"[mamba2_2.7b]     d=0.3 no_number: ' is\\n\\nHow many times do you have to say the' (want 68435)\n"}
+,{"stream_name":"stdout","time":466.818711511,"data":"[mamba2_2.7b]     d=0.3 no_number: '\\n\\nHow many times do you have to say the same' (want 91602)\n"}
+,{"stream_name":"stdout","time":466.818718126,"data":"[mamba2_2.7b]     d=0.5 no_number: ' the\\nWhat the pass key is the\\nWhat the pass' (want 58355)\n"}
+,{"stream_name":"stdout","time":466.818724486,"data":"[mamba2_2.7b]     d=0.5 no_number: ' the\\nWhat the pass key is. The pass key is' (want 85817)\n"}
+,{"stream_name":"stdout","time":466.818730175,"data":"[mamba2_2.7b]     d=0.7 no_number: ' the pass key is the\\nWhat is the pass key?' (want 10050)\n"}
+,{"stream_name":"stdout","time":466.818735838,"data":"[mamba2_2.7b]     d=0.7 no_number: ' the pass key is the the key is the key the key' (want 10582)\n"}
+,{"stream_name":"stdout","time":466.818741439,"data":"[mamba2_2.7b]     d=0.9 no_number: ' the pass key is the pass key is the pass key is' (want 55013)\n"}
+,{"stream_name":"stdout","time":466.818747011,"data":"[mamba2_2.7b]     d=0.9 no_number: ' the pass key is The the pass key is the the key' (want 10053)\n"}
+,{"stream_name":"stdout","time":521.363434538,"data":"[mamba2_1.3b] [recall] passkey L=16384 (16384 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (143s)\n"}
+,{"stream_name":"stdout","time":521.363477198,"data":"[mamba2_1.3b]     d=0.1 no_number: ' in the_ M, _of the_ i- _' (want 76146)\n"}
+,{"stream_name":"stdout","time":521.363482109,"data":"[mamba2_1.3b]     d=0.1 no_number: ' in the_ M, _of the [i]r' (want 31445)\n"}
+,{"stream_name":"stdout","time":521.363624936,"data":"[mamba2_1.3b]     d=0.3 no_number: ' in the_ M, C, N,N-k' (want 25160)\n"}
+,{"stream_name":"stdout","time":521.363647366,"data":"[mamba2_1.3b]     d=0.3 no_number: ' in the_ M, M, B, U,o' (want 41617)\n"}
+,{"stream_name":"stdout","time":521.363651428,"data":"[mamba2_1.3b]     d=0.5 no_number: ' in the_ M, C,L,:,o' (want 94706)\n"}
+,{"stream_name":"stdout","time":521.363654776,"data":"[mamba2_1.3b]     d=0.5 no_number: ' in their country, of the_m-hei-' (want 53934)\n"}
+,{"stream_name":"stdout","time":521.363658192,"data":"[mamba2_1.3b]     d=0.7 no_number: ' in the west, of the nail_mow_brids' (want 99133)\n"}
+,{"stream_name":"stdout","time":521.363661702,"data":"[mamba2_1.3b]     d=0.7 no_number: ' in the west, of the nail_mow_b' (want 13337)\n"}
+,{"stream_name":"stdout","time":521.363664868,"data":"[mamba2_1.3b]     d=0.9 no_number: ' in the west, of the and, of the and,' (want 43754)\n"}
+,{"stream_name":"stdout","time":521.363668081,"data":"[mamba2_1.3b]     d=0.9 no_number: ' in the world channel of thebanmlie,m T' (want 31739)\n"}
+,{"stream_name":"stdout","time":603.734902525,"data":"[mamba2_2.7b] [recall] multikey L=8192 (8170 tokens): ok 4/10, wrong number 0, distractor 6, no number 0; by depth 0.1:0.5 0.3:0.0 0.5:0.5 0.7:1.0 0.9:0.0  (137s)\n"}
+,{"stream_name":"stdout","time":603.734935153,"data":"[mamba2_2.7b]     d=0.1 distractor: ': 9805228.\\n\\nA:\\n\\nThe' (want 7683083)\n"}
+,{"stream_name":"stdout","time":603.734941049,"data":"[mamba2_2.7b]     d=0.3 distractor: ': 7652618.\\n\\nA:\\n\\n' (want 6332338)\n"}
+,{"stream_name":"stdout","time":603.734946336,"data":"[mamba2_2.7b]     d=0.3 distractor: ': 8876202. The grass is green. The sky' (want 5555008)\n"}
+,{"stream_name":"stdout","time":603.734951978,"data":"[mamba2_2.7b]     d=0.5 distractor: ': 5570210.\\n\\nA:\\n\\nThe' (want 6679478)\n"}
+,{"stream_name":"stdout","time":603.734956791,"data":"[mamba2_2.7b]     d=0.9 distractor: ': 7886148. The grass is green. The sky' (want 6936520)\n"}
+,{"stream_name":"stdout","time":603.734961347,"data":"[mamba2_2.7b]     d=0.9 distractor: ': 1438520. \\nThe grass is green.' (want 8859804)\n"}
+,{"stream_name":"stdout","time":666.283129402,"data":"[mamba2_1.3b] [recall] multikey L=16384 (16369 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (145s)\n"}
+,{"stream_name":"stdout","time":666.283192335,"data":"[mamba2_1.3b]     d=0.1 no_number: ' the subject to the most is the subject of the [C' (want 9801410)\n"}
+,{"stream_name":"stdout","time":666.283200011,"data":"[mamba2_1.3b]     d=0.1 no_number: ' the\\n\\n1 and, of the moment, the same' (want 2532697)\n"}
+,{"stream_name":"stdout","time":666.283206726,"data":"[mamba2_1.3b]     d=0.3 no_number: ' the number-in- the- middle_of_the' (want 1499930)\n"}
+,{"stream_name":"stdout","time":666.283212621,"data":"[mamba2_1.3b]     d=0.3 no_number: ' the same: and, of the. The Y and of' (want 2634510)\n"}
+,{"stream_name":"stdout","time":666.283218556,"data":"[mamba2_1.3b]     d=0.5 no_number: ' the one [] m. of the [] C}' (want 3060953)\n"}
+,{"stream_name":"stdout","time":666.283224417,"data":"[mamba2_1.3b]     d=0.5 no_number: ' the one, that is in the last-to-no' (want 9498780)\n"}
+,{"stream_name":"stdout","time":666.283230273,"data":"[mamba2_1.3b]     d=0.7 no_number: ' the one, the $2. O in the $2' (want 6163552)\n"}
+,{"stream_name":"stdout","time":666.283236131,"data":"[mamba2_1.3b]     d=0.7 no_number: ' the one, the 2.\\n\\n-Pren-' (want 2436298)\n"}
+,{"stream_name":"stdout","time":666.283256493,"data":"[mamba2_1.3b]     d=0.9 no_number: ' the one, the one who the two of_the_' (want 7013763)\n"}
+,{"stream_name":"stdout","time":666.283261596,"data":"[mamba2_1.3b]     d=0.9 no_number: ' the one, the michael_t__riding' (want 9100203)\n"}
+,{"stream_name":"stdout","time":860.267082622,"data":"[mamba2_2.7b] [recall] passkey L=16384 (16384 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (257s)\n"}
+,{"stream_name":"stdout","time":860.267133442,"data":"[mamba2_2.7b]     d=0.1 no_number: '\\n\u003c|endoftext|\u003ethe house is is is is is is is is' (want 76146)\n"}
+,{"stream_name":"stdout","time":860.267142046,"data":"[mamba2_2.7b]     d=0.1 no_number: '\\n\u003c|endoftext|\u003e\\n\\n-\\n\\nThere\\n\\n-\\n' (want 31445)\n"}
+,{"stream_name":"stdout","time":860.267148828,"data":"[mamba2_2.7b]     d=0.3 no_number: ' is\\n\u003c|endoftext|\u003e both there -, General Test.,\\n' (want 25160)\n"}
+,{"stream_name":"stdout","time":860.267154916,"data":"[mamba2_2.7b]     d=0.3 no_number: ' Now\\n\\nThere\\n\\nThere\\n\\nThere\\n\\n' (want 41617)\n"}
+,{"stream_name":"stdout","time":860.267161346,"data":"[mamba2_2.7b]     d=0.5 no_number: ' Now Now is\u003c|endoftext|\u003e Now is Now is\u003c|endoftext|\u003e One, however' (want 94706)\n"}
+,{"stream_name":"stdout","time":860.267166774,"data":"[mamba2_2.7b]     d=0.5 no_number: ' is\u003c|endoftext|\u003e One there is\u003c|endoftext|\u003e Now is there t Now is' (want 53934)\n"}
+,{"stream_name":"stdout","time":860.267171475,"data":"[mamba2_2.7b]     d=0.7 no_number: ' is\\nyr-\\n Key-one. There There-' (want 99133)\n"}
+,{"stream_name":"stdout","time":860.267175678,"data":"[mamba2_2.7b]     d=0.7 no_number: ' is\\n\u003c|endoftext|\u003eY.\\n\\nConceded.\\n' (want 13337)\n"}
+,{"stream_name":"stdout","time":860.267180224,"data":"[mamba2_2.7b]     d=0.9 no_number: ' is\\nKey, Key, Key Key,\\n\\nThere' (want 43754)\n"}
+,{"stream_name":"stdout","time":860.267184329,"data":"[mamba2_2.7b]     d=0.9 no_number: ' Key-one. Key- one one-\\n Key-' (want 31739)\n"}
+,{"stream_name":"stdout","time":947.09579406,"data":"[mamba2_1.3b] [recall] passkey L=32768 (32759 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (281s)\n"}
+,{"stream_name":"stdout","time":947.095830753,"data":"[mamba2_1.3b]     d=0.1 no_number: ' -...mmsm_youms  ...m...' (want 24726)\n"}
+,{"stream_name":"stdout","time":947.095836476,"data":"[mamba2_1.3b]     d=0.1 no_number: ' -...mmsX Smith andm_rbi...' (want 27132)\n"}
+,{"stream_name":"stdout","time":947.095841178,"data":"[mamba2_1.3b]     d=0.3 no_number: ' -...mmM here_...i...i...e' (want 69210)\n"}
+,{"stream_name":"stdout","time":947.095845672,"data":"[mamba2_1.3b]     d=0.3 no_number: ' -minii -thetaileng_the...' (want 83730)\n"}
+,{"stream_name":"stdout","time":947.095883536,"data":"[mamba2_1.3b]     d=0.5 no_number: '... Intail:iinki\\nandiinkarm' (want 58398)\n"}
+,{"stream_name":"stdout","time":947.095888563,"data":"[mamba2_1.3b]     d=0.5 no_number: '... Intail:iinki...them...and' (want 98488)\n"}
+,{"stream_name":"stdout","time":947.095893105,"data":"[mamba2_1.3b]     d=0.7 no_number: '...mms Re -...i...themi Tun' (want 91475)\n"}
+,{"stream_name":"stdout","time":947.095897504,"data":"[mamba2_1.3b]     d=0.7 no_number: '...mms Re -...inlyn Heiped Double' (want 72722)\n"}
+,{"stream_name":"stdout","time":947.095902074,"data":"[mamba2_1.3b]     d=0.9 no_number: ' -mMB -thetail=sei_youms' (want 81233)\n"}
+,{"stream_name":"stdout","time":947.095906722,"data":"[mamba2_1.3b]     d=0.9 no_number: ' -mMis -mM_the_the_K re' (want 51761)\n"}
+,{"stream_name":"stdout","time":1119.665277212,"data":"[mamba2_2.7b] [recall] multikey L=16384 (16369 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (259s)\n"}
+,{"stream_name":"stdout","time":1119.665387411,"data":"[mamba2_2.7b]     d=0.1 no_number: '\\n\\n...\\n\\n\"The first time I saw the' (want 9801410)\n"}
+,{"stream_name":"stdout","time":1119.665395266,"data":"[mamba2_2.7b]     d=0.1 no_number: '\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e? There' (want 2532697)\n"}
+,{"stream_name":"stdout","time":1119.665403883,"data":"[mamba2_2.7b]     d=0.3 no_number: '\\n\\n...\\n\\n\"The grass\"\\n\\n\"' (want 1499930)\n"}
+,{"stream_name":"stdout","time":1119.665409365,"data":"[mamba2_2.7b]     d=0.3 no_number: '\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003e' (want 2634510)\n"}
+,{"stream_name":"stdout","time":1119.665699214,"data":"[mamba2_2.7b]     d=0.5 no_number: '\\n\\n1.\\n\\n2.\\n\\n3.' (want 3060953)\n"}
+,{"stream_name":"stdout","time":1119.665717678,"data":"[mamba2_2.7b]     d=0.5 no_number: ' mentioned mentioned mentioned mentioned number number mentioned mentioned mentioned number number mentioned' (want 9498780)\n"}
+,{"stream_name":"stdout","time":1119.665723189,"data":"[mamba2_2.7b]     d=0.7 no_number: ' mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned name mentioned' (want 6163552)\n"}
+,{"stream_name":"stdout","time":1119.66572826,"data":"[mamba2_2.7b]     d=0.7 no_number: '\\n\\n1.\\n\\nThere\\n\\n1.\\n' (want 2436298)\n"}
+,{"stream_name":"stdout","time":1119.665733512,"data":"[mamba2_2.7b]     d=0.9 no_number: ' mentioned mentioned mentioned mentioned number number number number number number number number' (want 7013763)\n"}
+,{"stream_name":"stdout","time":1119.665738638,"data":"[mamba2_2.7b]     d=0.9 no_number: '\\n\\n...\\n\\n\"The first thing I learned was' (want 9100203)\n"}
+,{"stream_name":"stdout","time":1227.827558582,"data":"[mamba2_1.3b] [recall] multikey L=32768 (32746 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (281s)\n"}
+,{"stream_name":"stdout","time":1227.827671052,"data":"[mamba2_1.3b]     d=0.1 no_number: '_mubmsx here-you_tu...' (want 4171811)\n"}
+,{"stream_name":"stdout","time":1227.827682528,"data":"[mamba2_1.3b]     d=0.1 no_number: '.\\n\\n[best_j b -... -_' (want 2366803)\n"}
+,{"stream_name":"stdout","time":1227.82768938,"data":"[mamba2_1.3b]     d=0.3 no_number: ' you_in the that you_that}thebmatrixch' (want 9084022)\n"}
+,{"stream_name":"stdout","time":1227.827695436,"data":"[mamba2_1.3b]     d=0.3 no_number: '_mubmm_..._the_chubi' (want 1142681)\n"}
+,{"stream_name":"stdout","time":1227.827701288,"data":"[mamba2_1.3b]     d=0.5 no_number: ' you_mm_msensor me andthegestorg' (want 8528810)\n"}
+,{"stream_name":"stdout","time":1227.827707624,"data":"[mamba2_1.3b]     d=0.5 no_number: ' you_mms - [the_..._chance' (want 5306537)\n"}
+,{"stream_name":"stdout","time":1227.82771385,"data":"[mamba2_1.3b]     d=0.7 no_number: ' tailsti3;ms...theu3tch' (want 9438695)\n"}
+,{"stream_name":"stdout","time":1227.827988777,"data":"[mamba2_1.3b]     d=0.7 no_number: 'i_the_tailstone.the_chub_' (want 4912584)\n"}
+,{"stream_name":"stdout","time":1227.828008352,"data":"[mamba2_1.3b]     d=0.9 no_number: ' you the_in the_the_dalium -the' (want 2003287)\n"}
+,{"stream_name":"stdout","time":1227.828014506,"data":"[mamba2_1.3b]     d=0.9 no_number: ' you_mond,theimsi -thebadthe' (want 6306529)\n"}
+,{"stream_name":"stdout","time":1624.25337303,"data":"[mamba2_2.7b] [recall] passkey L=32768 (32759 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (505s)\n"}
+,{"stream_name":"stdout","time":1624.253424791,"data":"[mamba2_2.7b]     d=0.1 no_number: ' of the\\n\\n  \"\\n\" \" \", and' (want 24726)\n"}
+,{"stream_name":"stdout","time":1624.253430968,"data":"[mamba2_2.7b]     d=0.1 no_number: ' of the) ofad. the\\n                        \\n\\n,' (want 27132)\n"}
+,{"stream_name":"stdout","time":1624.253435838,"data":"[mamba2_2.7b]     d=0.3 no_number: ',, of of of the, non, E. to' (want 69210)\n"}
+,{"stream_name":"stdout","time":1624.253440376,"data":"[mamba2_2.7b]     d=0.3 no_number: ',, there, so so p.fraphic-....\"' (want 83730)\n"}
+,{"stream_name":"stdout","time":1624.253444936,"data":"[mamba2_2.7b]     d=0.5 no_number: \" and \u003c/the of daß.\\r\\n[--'…’\" (want 58398)\n"}
+,{"stream_name":"stdout","time":1624.25345102,"data":"[mamba2_2.7b]     d=0.5 no_number: ' A and CS ofnee,Qip., this of' (want 98488)\n"}
+,{"stream_name":"stdout","time":1624.253455511,"data":"[mamba2_2.7b]     d=0.7 no_number: ' in in \"\\n\\n[J:\\n ( ofrès' (want 91475)\n"}
+,{"stream_name":"stdout","time":1624.253460446,"data":"[mamba2_2.7b]     d=0.7 no_number: \" of the's- the the\\n\\n- \u003c E for\" (want 72722)\n"}
+,{"stream_name":"stdout","time":1624.25346529,"data":"[mamba2_2.7b]     d=0.9 no_number: ' with the “, the the final to wasIn aen' (want 81233)\n"}
+,{"stream_name":"stdout","time":1624.253469993,"data":"[mamba2_2.7b]     d=0.9 no_number: '\\n\\n\\ns, is the\\n\\nWe\\n\\n' (want 51761)\n"}
+,{"stream_name":"stdout","time":1645.385873446,"data":"[mamba2_1.3b] [recall] passkey L=49152 (49136 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (418s)\n"}
+,{"stream_name":"stdout","time":1645.385969227,"data":"[mamba2_1.3b]     d=0.1 no_number: 'k thisandth...thebridgek......theand' (want 94090)\n"}
+,{"stream_name":"stdout","time":1645.385978786,"data":"[mamba2_1.3b]     d=0.1 no_number: 'k thisandth...andandk ....and...' (want 42561)\n"}
+,{"stream_name":"stdout","time":1645.385983573,"data":"[mamba2_1.3b]     d=0.3 no_number: 'k this.andand...and.........thebridge' (want 27826)\n"}
+,{"stream_name":"stdout","time":1645.385987885,"data":"[mamba2_1.3b]     d=0.3 no_number: 'k this.andand...and.........thebridge' (want 81154)\n"}
+,{"stream_name":"stdout","time":1645.386214969,"data":"[mamba2_1.3b]     d=0.5 no_number: 'k thisandth...thebridgek......theand' (want 50189)\n"}
+,{"stream_name":"stdout","time":1645.386223366,"data":"[mamba2_1.3b]     d=0.5 no_number: 'k this.andand...and.........thel' (want 72107)\n"}
+,{"stream_name":"stdout","time":1645.386228292,"data":"[mamba2_1.3b]     d=0.7 no_number: 'k this.andand...and.........thebridge' (want 21450)\n"}
+,{"stream_name":"stdout","time":1645.386232734,"data":"[mamba2_1.3b]     d=0.7 no_number: 'k this.andand...and.........thel' (want 71283)\n"}
+,{"stream_name":"stdout","time":1645.386237424,"data":"[mamba2_1.3b]     d=0.9 no_number: 'khi thischense...theand\u0026kj=' (want 29617)\n"}
+,{"stream_name":"stdout","time":1645.386242344,"data":"[mamba2_1.3b]     d=0.9 no_number: 'khi:...theand......theandkf' (want 31213)\n"}
+,{"stream_name":"stdout","time":1645.386742735,"data":"[mamba2_1.3b] \n"}
+,{"stream_name":"stdout","time":1645.386760508,"data":"[mamba2_1.3b] [main] AntonV/mamba2-1.3b-hf: failed stages: none. log: /kaggle/working/screen_out/screen_mamba2_1.3b.jsonl\n"}
+,{"stream_name":"stdout","time":2158.102069352,"data":"[mamba2_2.7b] [recall] multikey L=32768 (32746 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (534s)\n"}
+,{"stream_name":"stdout","time":2158.102138817,"data":"[mamba2_2.7b]     d=0.1 no_number: '\u003c|endoftext|\u003e\u003c|endoftext|\u003e\u003c|endoftext|\u003eMlew.c. (M.E' (want 4171811)\n"}
+,{"stream_name":"stdout","time":2158.102146545,"data":"[mamba2_2.7b]     d=0.1 no_number: '.E inconsig,\\n\\nM:e’(' (want 2366803)\n"}
+,{"stream_name":"stdout","time":2158.102151558,"data":"[mamba2_2.7b]     d=0.3 no_number: 'the of the? p\\\\/? I the!y the' (want 9084022)\n"}
+,{"stream_name":"stdout","time":2158.102155345,"data":"[mamba2_2.7b]     d=0.3 no_number: 'a. AndWen 300\\n [Mr]de,' (want 1142681)\n"}
+,{"stream_name":"stdout","time":2158.102158853,"data":"[mamba2_2.7b]     d=0.5 no_number: \" of\\r\\n[]'pero daß'[tib CH\" (want 8528810)\n"}
+,{"stream_name":"stdout","time":2158.102162736,"data":"[mamba2_2.7b]     d=0.5 no_number: '\u003c|endoftext|\u003e)\\n\\nidpellxt′od was.' (want 5306537)\n"}
+,{"stream_name":"stdout","time":2158.102166612,"data":"[mamba2_2.7b]     d=0.7 no_number: ' of inmxaurus.\\n\\n\\n                         Vaticsvresis' (want 9438695)\n"}
+,{"stream_name":"stdout","time":2158.102170392,"data":"[mamba2_2.7b]     d=0.7 no_number: '\\n\\nI I, the, the, the data,' (want 4912584)\n"}
+,{"stream_name":"stdout","time":2158.102174048,"data":"[mamba2_2.7b]     d=0.9 no_number: \" isE. the r/4? is thethe '\" (want 2003287)\n"}
+,{"stream_name":"stdout","time":2158.102182735,"data":"[mamba2_2.7b]     d=0.9 no_number: ' thethem. Ason is notin the-in' (want 6306529)\n"}
+,{"stream_name":"stdout","time":2952.18325538,"data":"[mamba2_2.7b] [recall] passkey L=49152 (49136 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (794s)\n"}
+,{"stream_name":"stdout","time":2952.183293312,"data":"[mamba2_2.7b]     d=0.1 no_number: ',c14,p, to p. \".:' (want 94090)\n"}
+,{"stream_name":"stdout","time":2952.18329722,"data":"[mamba2_2.7b]     d=0.1 no_number: ',tw-- to-::Sp:22:' (want 42561)\n"}
+,{"stream_name":"stdout","time":2952.183301161,"data":"[mamba2_2.7b]     d=0.3 no_number: ' theofpasting.ofp.\\nN.\\n' (want 27826)\n"}
+,{"stream_name":"stdout","time":2952.183319047,"data":"[mamba2_2.7b]     d=0.3 no_number: ' thea(Nox:Nd]\u003c|endoftext|\u003eanp' (want 81154)\n"}
+,{"stream_name":"stdout","time":2952.183324801,"data":"[mamba2_2.7b]     d=0.5 no_number: ' theof the \" \"::IG:,Knowing' (want 50189)\n"}
+,{"stream_name":"stdout","time":2952.183329374,"data":"[mamba2_2.7b]     d=0.5 no_number: ' un In the?:(in:\\n$26S' (want 72107)\n"}
+,{"stream_name":"stdout","time":2952.183334422,"data":"[mamba2_2.7b]     d=0.7 no_number: '\\nthe.\\nThes.T: An:=' (want 21450)\n"}
+,{"stream_name":"stdout","time":2952.183338953,"data":"[mamba2_2.7b]     d=0.7 no_number: '\\nthe\\n\\n\"o\" \"\\n\"\\n\\n' (want 71283)\n"}
+,{"stream_name":"stdout","time":2952.183344211,"data":"[mamba2_2.7b]     d=0.9 no_number: 'on and(of theaerapoptound.of14' (want 29617)\n"}
+,{"stream_name":"stdout","time":2952.183348598,"data":"[mamba2_2.7b]     d=0.9 no_number: '\\n-\\n\\nL.\\n.\\n\\nL,' (want 31213)\n"}
+,{"stream_name":"stdout","time":2952.183871161,"data":"[mamba2_2.7b] \n"}
+,{"stream_name":"stdout","time":2952.183885999,"data":"[mamba2_2.7b] [main] AntonV/mamba2-2.7b-hf: failed stages: none. log: /kaggle/working/screen_out/screen_mamba2_2.7b.jsonl\n"}
+,{"stream_name":"stdout","time":2961.458936704,"data":"[codestral_7b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":2962.179072341,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":3034.440907941,"data":"[codestral_7b] Fetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":3034.4441282,"data":"[codestral_7b] Fetching 3 files:  33%|███▎      | 1/3 [01:12\u003c02:24, 72.26s/it]\n"}
+,{"stream_name":"stdout","time":3034.444158561,"data":"[codestral_7b] Fetching 3 files: 100%|██████████| 3/3 [01:12\u003c00:00, 24.09s/it]\n"}
+,{"stream_name":"stdout","time":3035.687099255,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":3038.664080099,"data":"[codestral_7b] Loading weights:   0%|          | 0/579 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":3038.947870912,"data":"[codestral_7b] Loading weights:   0%|          | 1/579 [00:02\u003c28:40,  2.98s/it]\n"}
+,{"stream_name":"stdout","time":3039.161896232,"data":"[codestral_7b] Loading weights:   9%|▉         | 52/579 [00:03\u003c00:24, 21.86it/s]\n"}
+,{"stream_name":"stdout","time":3039.283847026,"data":"[codestral_7b] Loading weights:  12%|█▏        | 70/579 [00:03\u003c00:17, 28.95it/s]\n"}
+,{"stream_name":"stdout","time":3039.397060059,"data":"[codestral_7b] Loading weights:  14%|█▍        | 80/579 [00:03\u003c00:14, 33.47it/s]\n"}
+,{"stream_name":"stdout","time":3041.087036519,"data":"[codestral_7b] Loading weights:  16%|█▌        | 90/579 [00:03\u003c00:12, 39.03it/s]\n"}
+,{"stream_name":"stdout","time":3041.609683619,"data":"[codestral_7b] Loading weights:  17%|█▋        | 99/579 [00:05\u003c00:30, 15.98it/s]\n"}
+,{"stream_name":"stdout","time":3042.515343334,"data":"[codestral_7b] Loading weights:  18%|█▊        | 106/579 [00:05\u003c00:30, 15.38it/s]\n"}
+,{"stream_name":"stdout","time":3043.317670614,"data":"[codestral_7b] Loading weights:  20%|█▉        | 115/579 [00:06\u003c00:34, 13.39it/s]\n"}
+,{"stream_name":"stdout","time":3043.84622915,"data":"[codestral_7b] Loading weights:  21%|██▏       | 124/579 [00:07\u003c00:35, 12.71it/s]\n"}
+,{"stream_name":"stdout","time":3044.768293873,"data":"[codestral_7b] Loading weights:  23%|██▎       | 133/579 [00:08\u003c00:32, 13.70it/s]\n"}
+,{"stream_name":"stdout","time":3045.784379958,"data":"[codestral_7b] Loading weights:  25%|██▍       | 142/579 [00:09\u003c00:35, 12.27it/s]\n"}
+,{"stream_name":"stdout","time":3046.644458804,"data":"[codestral_7b] Loading weights:  26%|██▌       | 151/579 [00:10\u003c00:38, 11.03it/s]\n"}
+,{"stream_name":"stdout","time":3047.094317621,"data":"[codestral_7b] Loading weights:  28%|██▊       | 160/579 [00:10\u003c00:38, 10.85it/s]\n"}
+,{"stream_name":"stdout","time":3047.802512581,"data":"[codestral_7b] Loading weights:  29%|██▉       | 169/579 [00:11\u003c00:32, 12.56it/s]\n"}
+,{"stream_name":"stdout","time":3048.318215966,"data":"[codestral_7b] Loading weights:  31%|███       | 178/579 [00:12\u003c00:31, 12.60it/s]\n"}
+,{"stream_name":"stdout","time":3048.947582233,"data":"[codestral_7b] Loading weights:  32%|███▏      | 187/579 [00:12\u003c00:28, 13.74it/s]\n"}
+,{"stream_name":"stdout","time":3049.989278249,"data":"[codestral_7b] Loading weights:  34%|███▍      | 196/579 [00:13\u003c00:27, 13.90it/s]\n"}
+,{"stream_name":"stdout","time":3050.704372578,"data":"[codestral_7b] Loading weights:  35%|███▌      | 205/579 [00:14\u003c00:31, 11.76it/s]\n"}
+,{"stream_name":"stdout","time":3051.547032055,"data":"[codestral_7b] Loading weights:  37%|███▋      | 214/579 [00:15\u003c00:30, 11.99it/s]\n"}
+,{"stream_name":"stdout","time":3052.354755634,"data":"[codestral_7b] Loading weights:  39%|███▊      | 223/579 [00:15\u003c00:30, 11.57it/s]\n"}
+,{"stream_name":"stdout","time":3053.41906347,"data":"[codestral_7b] Loading weights:  40%|████      | 232/579 [00:16\u003c00:30, 11.44it/s]\n"}
+,{"stream_name":"stdout","time":3054.030199855,"data":"[codestral_7b] Loading weights:  42%|████▏     | 241/579 [00:17\u003c00:32, 10.34it/s]\n"}
+,{"stream_name":"stdout","time":3054.858136071,"data":"[codestral_7b] Loading weights:  43%|████▎     | 250/579 [00:18\u003c00:28, 11.36it/s]\n"}
+,{"stream_name":"stdout","time":3055.700528601,"data":"[codestral_7b] Loading weights:  45%|████▍     | 259/579 [00:19\u003c00:28, 11.21it/s]\n"}
+,{"stream_name":"stdout","time":3056.764630714,"data":"[codestral_7b] Loading weights:  46%|████▋     | 268/579 [00:20\u003c00:28, 11.04it/s]\n"}
+,{"stream_name":"stdout","time":3057.41091678,"data":"[codestral_7b] Loading weights:  48%|████▊     | 277/579 [00:21\u003c00:29, 10.12it/s]\n"}
+,{"stream_name":"stdout","time":3058.228370797,"data":"[codestral_7b] Loading weights:  49%|████▉     | 286/579 [00:21\u003c00:26, 11.02it/s]\n"}
+,{"stream_name":"stdout","time":3058.803526996,"data":"[codestral_7b] Loading weights:  51%|█████     | 295/579 [00:22\u003c00:25, 11.02it/s]\n"}
+,{"stream_name":"stdout","time":3059.13182727,"data":"[codestral_7b] Loading weights:  53%|█████▎    | 304/579 [00:23\u003c00:22, 12.09it/s]\n"}
+,{"stream_name":"stdout","time":3059.357815222,"data":"[codestral_7b] Loading weights:  54%|█████▍    | 313/579 [00:23\u003c00:18, 14.53it/s]\n"}
+,{"stream_name":"stdout","time":3059.616412711,"data":"[codestral_7b] Loading weights:  57%|█████▋    | 331/579 [00:23\u003c00:10, 23.33it/s]\n"}
+,{"stream_name":"stdout","time":3059.871776233,"data":"[codestral_7b] Loading weights:  59%|█████▊    | 340/579 [00:23\u003c00:09, 25.45it/s]\n"}
+,{"stream_name":"stdout","time":3060.186502054,"data":"[codestral_7b] Loading weights:  60%|██████    | 349/579 [00:24\u003c00:08, 27.39it/s]\n"}
+,{"stream_name":"stdout","time":3060.304906125,"data":"[codestral_7b] Loading weights:  63%|██████▎   | 367/579 [00:24\u003c00:06, 35.24it/s]\n"}
+,{"stream_name":"stdout","time":3061.28889956,"data":"[codestral_7b] Loading weights:  66%|██████▋   | 385/579 [00:24\u003c00:03, 49.73it/s]\n"}
+,{"stream_name":"stdout","time":3062.66148771,"data":"[codestral_7b] Loading weights:  68%|██████▊   | 396/579 [00:25\u003c00:06, 26.77it/s]\n"}
+,{"stream_name":"stdout","time":3063.719437006,"data":"[codestral_7b] Loading weights:  70%|██████▉   | 403/579 [00:26\u003c00:11, 15.01it/s]\n"}
+,{"stream_name":"stdout","time":3065.092873174,"data":"[codestral_7b] Loading weights:  73%|███████▎  | 421/579 [00:28\u003c00:10, 15.76it/s]\n"}
+,{"stream_name":"stdout","time":3065.766521643,"data":"[codestral_7b] Loading weights:  74%|███████▍  | 430/579 [00:29\u003c00:12, 11.99it/s]\n"}
+,{"stream_name":"stdout","time":3066.21739259,"data":"[codestral_7b] Loading weights:  76%|███████▌  | 439/579 [00:30\u003c00:11, 12.29it/s]\n"}
+,{"stream_name":"stdout","time":3067.459585363,"data":"[codestral_7b] Loading weights:  77%|███████▋  | 448/579 [00:30\u003c00:09, 13.64it/s]\n"}
+,{"stream_name":"stdout","time":3068.244892276,"data":"[codestral_7b] Loading weights:  79%|███████▉  | 457/579 [00:31\u003c00:11, 11.03it/s]\n"}
+,{"stream_name":"stdout","time":3069.135644271,"data":"[codestral_7b] Loading weights:  80%|████████  | 466/579 [00:32\u003c00:10, 11.14it/s]\n"}
+,{"stream_name":"stdout","time":3069.842878095,"data":"[codestral_7b] Loading weights:  82%|████████▏ | 475/579 [00:33\u003c00:09, 10.83it/s]\n"}
+,{"stream_name":"stdout","time":3070.710991661,"data":"[codestral_7b] Loading weights:  84%|████████▎ | 484/579 [00:34\u003c00:08, 11.31it/s]\n"}
+,{"stream_name":"stdout","time":3071.783114171,"data":"[codestral_7b] Loading weights:  85%|████████▌ | 493/579 [00:35\u003c00:07, 11.02it/s]\n"}
+,{"stream_name":"stdout","time":3072.617730265,"data":"[codestral_7b] Loading weights:  87%|████████▋ | 502/579 [00:36\u003c00:07, 10.09it/s]\n"}
+,{"stream_name":"stdout","time":3073.295628618,"data":"[codestral_7b] Loading weights:  88%|████████▊ | 511/579 [00:36\u003c00:06, 10.29it/s]\n"}
+,{"stream_name":"stdout","time":3074.19429029,"data":"[codestral_7b] Loading weights:  90%|████████▉ | 520/579 [00:37\u003c00:05, 11.02it/s]\n"}
+,{"stream_name":"stdout","time":3075.270293663,"data":"[codestral_7b] Loading weights:  91%|█████████▏| 529/579 [00:38\u003c00:04, 10.70it/s]\n"}
+,{"stream_name":"stdout","time":3076.030426788,"data":"[codestral_7b] Loading weights:  93%|█████████▎| 538/579 [00:39\u003c00:04,  9.88it/s]\n"}
+,{"stream_name":"stdout","time":3076.753977323,"data":"[codestral_7b] Loading weights:  94%|█████████▍| 547/579 [00:40\u003c00:03, 10.39it/s]\n"}
+,{"stream_name":"stdout","time":3077.67686325,"data":"[codestral_7b] Loading weights:  96%|█████████▌| 556/579 [00:41\u003c00:02, 10.93it/s]\n"}
+,{"stream_name":"stdout","time":3078.276711399,"data":"[codestral_7b] Loading weights:  98%|█████████▊| 565/579 [00:41\u003c00:01, 10.55it/s]\n"}
+,{"stream_name":"stdout","time":3078.94619555,"data":"[codestral_7b] Loading weights:  99%|█████████▉| 574/579 [00:42\u003c00:00, 11.58it/s]\n"}
+,{"stream_name":"stdout","time":3078.946335346,"data":"[codestral_7b] Loading weights: 100%|██████████| 579/579 [00:43\u003c00:00, 10.47it/s]\n"}
+,{"stream_name":"stdout","time":3078.946345996,"data":"[codestral_7b] Loading weights: 100%|██████████| 579/579 [00:43\u003c00:00, 13.38it/s]\n"}
+,{"stream_name":"stdout","time":3085.14281497,"data":"[codestral_7b] [load] mistralai/Mamba-Codestral-7B-v0.1: 7.29B params fp16, 130s, GB per GPU [6.8, 6.8]; prefix [1]\n"}
+,{"stream_name":"stdout","time":3085.144554663,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":3085.144572705,"data":"[codestral_7b] ===== codestral_7b: split =====\n"}
+,{"stream_name":"stdout","time":3088.30044168,"data":"[codestral_7b] [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":3088.797778757,"data":"[codestral_7b] [transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":3096.477820708,"data":"[codestral_7b] [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":3096.576395419,"data":"[codestral_7b] [transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":3107.387097386,"data":"[codestral_7b] [split] last hidden rel err 4.39e-04, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":3107.387593494,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":3107.387626821,"data":"[codestral_7b] ===== codestral_7b: ppl =====\n"}
+,{"stream_name":"stdout","time":3374.183841593,"data":"[codestral_7b] [ppl] PG19 2 x 49152: ppl 12.60, non-finite chunks 0; 0K-4K:13.46 4K-8K:13.47 8K-12K:13.02 12K-16K:12.64 16K-20K:12.74 20K-24K:13.14 24K-28K:12.19 28K-32K:12.54 32K-36K:12.62 36K-40K:12.77 40K-44K:10.42 44K-48K:12.55  (368 tok/s)\n"}
+,{"stream_name":"stdout","time":3374.185746385,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":3374.185774273,"data":"[codestral_7b] ===== codestral_7b: recall =====\n"}
+,{"stream_name":"stdout","time":3500.584112429,"data":"[codestral_7b] [recall] passkey L=4096 (4095 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (126s)\n"}
+,{"stream_name":"stdout","time":3730.271410078,"data":"[codestral_7b] [recall] passkey L=8192 (8170 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (230s)\n"}
+,{"stream_name":"stdout","time":3954.886953879,"data":"[codestral_7b] [recall] multikey L=8192 (8192 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (225s)\n"}
+,{"stream_name":"stdout","time":4373.620838943,"data":"[codestral_7b] [recall] passkey L=16384 (16370 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (419s)\n"}
+,{"stream_name":"stdout","time":4792.476072819,"data":"[codestral_7b] [recall] multikey L=16384 (16366 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (419s)\n"}
+,{"stream_name":"stdout","time":5592.31105872,"data":"[codestral_7b] [recall] passkey L=32768 (32745 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (800s)\n"}
+,{"stream_name":"stdout","time":6391.926711588,"data":"[codestral_7b] [recall] multikey L=32768 (32744 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (800s)\n"}
+,{"stream_name":"stdout","time":7573.209907526,"data":"[codestral_7b] [recall] passkey L=49152 (49145 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (1181s)\n"}
+,{"stream_name":"stdout","time":7573.210317598,"data":"[codestral_7b] \n"}
+,{"stream_name":"stdout","time":7573.210329236,"data":"[codestral_7b] [main] mistralai/Mamba-Codestral-7B-v0.1: failed stages: none. log: /kaggle/working/screen_out/screen_codestral_7b.jsonl\n"}
+,{"stream_name":"stdout","time":7574.845138417,"data":"results (rc, seconds): {'mamba2_1.3b': (0, 1643), 'mamba2_2.7b': (0, 2945), 'codestral_7b': (0, 4621)}\n"}
+,{"stream_name":"stderr","time":7577.674448783,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7577.674479111,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7578.05473368,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7578.054762915,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7578.934955322,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7580.034035621,"data":"[NbConvertApp] Writing 305295 bytes to __results__.html\n"}
+]

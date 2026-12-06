@@ -1,0 +1,16 @@
+14:10:44 gsmoke finished: justtayyab/vssm-pager-r4gsmoke has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 4k n=2 (345s): graph:0.00  graph_auto:0.00
+  diag: notes:11.00  coverage:0.25  graph_has:0.50  graph_auto_has:0.50  auto_agent_prec:0.17
+  vs base: 
+  vs nb_R4: graph_auto_vs_graph +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4ga3x32
+14:53:54 ga2x32 finished: justtayyab/vssm-pager-r4ga2x32 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 32k n=50 (2951s): graph:0.20  graph_auto:0.22
+  diag: notes:120.20  coverage:0.46  graph_has:0.44  graph_auto_has:0.46  auto_agent_prec:0.20
+  vs base: 
+  vs nb_R4: graph_auto_vs_graph +2/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+17:01:07 ga3x32 finished: justtayyab/vssm-pager-r4ga3x32 has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+grep: kaggle_out_r7/ga3x32/pager_rwkv7_r4ga3x32.log: No such file or directory
+ALLDONE

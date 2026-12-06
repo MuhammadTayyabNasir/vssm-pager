@@ -1,0 +1,224 @@
+[{"stream_name":"stdout","time":1.56961309,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.570056252,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.570285212,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.5705431669999999,"data":"big_rwkv7.py a43fa1e64ae3bba8\n"}
+,{"stream_name":"stdout","time":1.570630053,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.570771343,"data":"screen_models.py a0178b5efecfa67c\n"}
+,{"stream_name":"stdout","time":7.380168717,"data":"GPU 0: Tesla T4 (UUID: GPU-dfdf8bd4-86e6-03e8-048b-1f714f51d884)\n"}
+,{"stream_name":"stdout","time":7.380206933,"data":"GPU 1: Tesla T4 (UUID: GPU-8a1a5ce3-fc5b-48d5-99de-754c8df602db)\n"}
+,{"stream_name":"stdout","time":45.755254881,"data":"[gpu1 deltanet_2.7b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":45.770748797,"data":"[gpu0 rwkv7g1j_2.9b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":45.876146881,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":53.751300784,"data":"[gpu1 deltanet_2.7b] Fetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":99.90452445,"data":"[gpu1 deltanet_2.7b] Fetching 2 files:  50%|█████     | 1/2 [00:07\u003c00:07,  7.87s/it]\n"}
+,{"stream_name":"stdout","time":99.904986743,"data":"[gpu1 deltanet_2.7b] Fetching 2 files: 100%|██████████| 2/2 [00:54\u003c00:00, 30.39s/it]\n"}
+,{"stream_name":"stdout","time":99.90500668,"data":"[gpu1 deltanet_2.7b] Fetching 2 files: 100%|██████████| 2/2 [00:54\u003c00:00, 27.01s/it]\n"}
+,{"stream_name":"stdout","time":100.618944655,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":100.894443609,"data":"[gpu1 deltanet_2.7b] Loading weights:   0%|          | 0/451 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":100.999978625,"data":"[gpu1 deltanet_2.7b] Loading weights:   0%|          | 1/451 [00:00\u003c02:06,  3.55it/s]\n"}
+,{"stream_name":"stdout","time":101.147473641,"data":"[gpu1 deltanet_2.7b] Loading weights:   6%|▋         | 29/451 [00:00\u003c00:04, 94.80it/s]\n"}
+,{"stream_name":"stdout","time":101.302796668,"data":"[gpu1 deltanet_2.7b] Loading weights:  12%|█▏        | 55/451 [00:00\u003c00:03, 128.52it/s]\n"}
+,{"stream_name":"stdout","time":101.382361844,"data":"[gpu0 rwkv7g1j_2.9b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.408663626,"data":"[gpu1 deltanet_2.7b] Loading weights:  16%|█▌        | 72/451 [00:00\u003c00:03, 121.50it/s]\n"}
+,{"stream_name":"stdout","time":101.517584197,"data":"[gpu1 deltanet_2.7b] Loading weights:  19%|█▉        | 87/451 [00:00\u003c00:02, 126.43it/s]\n"}
+,{"stream_name":"stdout","time":101.702963002,"data":"[gpu1 deltanet_2.7b] Loading weights:  23%|██▎       | 102/451 [00:00\u003c00:02, 129.66it/s]\n"}
+,{"stream_name":"stdout","time":101.804976819,"data":"[gpu1 deltanet_2.7b] Loading weights:  28%|██▊       | 125/451 [00:01\u003c00:02, 128.01it/s]\n"}
+,{"stream_name":"stdout","time":101.998557427,"data":"[gpu1 deltanet_2.7b] Loading weights:  31%|███▏      | 141/451 [00:01\u003c00:02, 135.08it/s]\n"}
+,{"stream_name":"stdout","time":102.107692106,"data":"[gpu1 deltanet_2.7b] Loading weights:  37%|███▋      | 167/451 [00:01\u003c00:02, 134.13it/s]\n"}
+,{"stream_name":"stdout","time":102.279408562,"data":"[gpu1 deltanet_2.7b] Loading weights:  40%|████      | 182/451 [00:01\u003c00:01, 134.92it/s]\n"}
+,{"stream_name":"stdout","time":102.381609488,"data":"[gpu1 deltanet_2.7b] Loading weights:  46%|████▋     | 209/451 [00:01\u003c00:01, 142.79it/s]\n"}
+,{"stream_name":"stdout","time":102.539395689,"data":"[gpu1 deltanet_2.7b] Loading weights:  50%|████▉     | 224/451 [00:01\u003c00:01, 143.73it/s]\n"}
+,{"stream_name":"stdout","time":102.682817631,"data":"[gpu1 deltanet_2.7b] Loading weights:  56%|█████▌    | 251/451 [00:01\u003c00:01, 152.94it/s]\n"}
+,{"stream_name":"stdout","time":102.867387896,"data":"[gpu1 deltanet_2.7b] Loading weights:  59%|█████▉    | 267/451 [00:02\u003c00:01, 140.36it/s]\n"}
+,{"stream_name":"stdout","time":102.994325977,"data":"[gpu1 deltanet_2.7b] Loading weights:  65%|██████▍   | 293/451 [00:02\u003c00:01, 140.52it/s]\n"}
+,{"stream_name":"stdout","time":103.155645596,"data":"[gpu1 deltanet_2.7b] Loading weights:  69%|██████▊   | 309/451 [00:02\u003c00:01, 136.76it/s]\n"}
+,{"stream_name":"stdout","time":103.269447245,"data":"[gpu1 deltanet_2.7b] Loading weights:  74%|███████▍  | 335/451 [00:02\u003c00:00, 144.61it/s]\n"}
+,{"stream_name":"stdout","time":103.383038778,"data":"[gpu1 deltanet_2.7b] Loading weights:  78%|███████▊  | 351/451 [00:02\u003c00:00, 143.95it/s]\n"}
+,{"stream_name":"stdout","time":103.567057812,"data":"[gpu1 deltanet_2.7b] Loading weights:  81%|████████  | 366/451 [00:02\u003c00:00, 140.55it/s]\n"}
+,{"stream_name":"stdout","time":103.68094978,"data":"[gpu1 deltanet_2.7b] Loading weights:  87%|████████▋ | 391/451 [00:02\u003c00:00, 138.77it/s]\n"}
+,{"stream_name":"stdout","time":103.834027589,"data":"[gpu1 deltanet_2.7b] Loading weights:  90%|█████████ | 407/451 [00:03\u003c00:00, 139.21it/s]\n"}
+,{"stream_name":"stdout","time":103.939497864,"data":"[gpu1 deltanet_2.7b] Loading weights:  96%|█████████▌| 433/451 [00:03\u003c00:00, 149.64it/s]\n"}
+,{"stream_name":"stdout","time":103.940770216,"data":"[gpu1 deltanet_2.7b] Loading weights:  99%|█████████▉| 448/451 [00:03\u003c00:00, 147.26it/s]\n"}
+,{"stream_name":"stdout","time":103.940793128,"data":"[gpu1 deltanet_2.7b] Loading weights: 100%|██████████| 451/451 [00:03\u003c00:00, 135.54it/s]\n"}
+,{"stream_name":"stdout","time":105.068866353,"data":"[gpu1 deltanet_2.7b] [load] fla-hub/delta_net-2.7B-100B: 2.70B params fp16, 90s, 5.0 GB; prefix [1]\n"}
+,{"stream_name":"stdout","time":105.069365058,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":105.069384374,"data":"[gpu1 deltanet_2.7b] ===== deltanet_2.7b: split =====\n"}
+,{"stream_name":"stdout","time":131.132055681,"data":"[gpu0 rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":131.464331835,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":131.565065558,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:   0%|          | 1/1059 [00:00\u003c05:51,  3.01it/s]\n"}
+,{"stream_name":"stdout","time":131.703951963,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:   9%|▉         | 96/1059 [00:00\u003c00:03, 287.05it/s]\n"}
+,{"stream_name":"stdout","time":131.884990116,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  14%|█▍        | 152/1059 [00:00\u003c00:02, 331.48it/s]\n"}
+,{"stream_name":"stdout","time":132.062855489,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  19%|█▉        | 201/1059 [00:00\u003c00:02, 306.20it/s]\n"}
+,{"stream_name":"stdout","time":132.231479192,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  23%|██▎       | 242/1059 [00:00\u003c00:02, 278.02it/s]\n"}
+,{"stream_name":"stdout","time":132.340341702,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  28%|██▊       | 294/1059 [00:01\u003c00:02, 288.08it/s]\n"}
+,{"stream_name":"stdout","time":132.586267648,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  33%|███▎      | 348/1059 [00:01\u003c00:02, 336.70it/s]\n"}
+,{"stream_name":"stdout","time":132.807087518,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  37%|███▋      | 393/1059 [00:01\u003c00:02, 270.62it/s]\n"}
+,{"stream_name":"stdout","time":133.072609134,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  43%|████▎     | 459/1059 [00:01\u003c00:02, 280.67it/s]\n"}
+,{"stream_name":"stdout","time":133.222341622,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  50%|████▉     | 525/1059 [00:01\u003c00:01, 268.49it/s]\n"}
+,{"stream_name":"stdout","time":133.382280298,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  56%|█████▌    | 591/1059 [00:02\u003c00:01, 308.77it/s]\n"}
+,{"stream_name":"stdout","time":133.609426749,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  59%|█████▉    | 625/1059 [00:02\u003c00:01, 283.47it/s]\n"}
+,{"stream_name":"stdout","time":133.794012857,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  65%|██████▌   | 690/1059 [00:02\u003c00:01, 284.43it/s]\n"}
+,{"stream_name":"stdout","time":134.031180706,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  71%|███████▏  | 756/1059 [00:02\u003c00:00, 306.19it/s]\n"}
+,{"stream_name":"stdout","time":134.232894931,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  78%|███████▊  | 822/1059 [00:02\u003c00:00, 295.86it/s]\n"}
+,{"stream_name":"stdout","time":134.439492144,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  84%|████████▍ | 888/1059 [00:03\u003c00:00, 305.17it/s]\n"}
+,{"stream_name":"stdout","time":134.640211619,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  90%|█████████ | 954/1059 [00:03\u003c00:00, 309.46it/s]\n"}
+,{"stream_name":"stdout","time":134.677422565,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights:  96%|█████████▋| 1020/1059 [00:03\u003c00:00, 315.17it/s]\n"}
+,{"stream_name":"stdout","time":134.67745005,"data":"[gpu0 rwkv7g1j_2.9b] Loading weights: 100%|██████████| 1059/1059 [00:03\u003c00:00, 298.67it/s]\n"}
+,{"stream_name":"stdout","time":134.983783293,"data":"[gpu0 rwkv7g1j_2.9b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-2.9B-20260831:\n"}
+,{"stream_name":"stdout","time":134.983805293,"data":"[gpu0 rwkv7g1j_2.9b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":134.983810355,"data":"[gpu0 rwkv7g1j_2.9b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":136.077371932,"data":"[gpu0 rwkv7g1j_2.9b] [load] fla-hub/RWKV7-G1j-2.9B-20260831: 2.95B params fp16, 121s, 5.5 GB; prefix []\n"}
+,{"stream_name":"stdout","time":136.07818589,"data":"[gpu0 rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":136.07824567,"data":"[gpu0 rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: split =====\n"}
+,{"stream_name":"stdout","time":362.428313537,"data":"[gpu1 deltanet_2.7b] [split] last hidden rel err 4.61e-04, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":362.428873926,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":362.428900173,"data":"[gpu1 deltanet_2.7b] ===== deltanet_2.7b: ppl =====\n"}
+,{"stream_name":"stdout","time":436.650592295,"data":"[gpu1 deltanet_2.7b] [ppl] PG19 2 x 49152: ppl 177.36, non-finite chunks 0; 0K-4K:13.49 4K-8K:23.77 8K-12K:66.73 12K-16K:164.52 16K-20K:286.00 20K-24K:349.71 24K-28K:344.15 28K-32K:368.56 32K-36K:378.23 36K-40K:348.80 40K-44K:364.45 44K-48K:451.32  (1324 tok/s)\n"}
+,{"stream_name":"stdout","time":436.652134117,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":436.652148284,"data":"[gpu1 deltanet_2.7b] ===== deltanet_2.7b: recall =====\n"}
+,{"stream_name":"stdout","time":467.518007737,"data":"[gpu0 rwkv7g1j_2.9b] [split] last hidden rel err 1.46e-03, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":467.518657494,"data":"[gpu0 rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":467.518670081,"data":"[gpu0 rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: ppl =====\n"}
+,{"stream_name":"stdout","time":469.993496838,"data":"[gpu1 deltanet_2.7b] [recall] passkey L=4096 (4095 tokens): ok 9/10, wrong number 0, distractor 0, no number 1; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (33s)\n"}
+,{"stream_name":"stdout","time":469.993532599,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 53893)\n"}
+,{"stream_name":"stdout","time":526.087988237,"data":"[gpu1 deltanet_2.7b] [recall] passkey L=8192 (8170 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (56s)\n"}
+,{"stream_name":"stdout","time":526.088021868,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'the pass key is the pass key is the pass key is' (want 72643)\n"}
+,{"stream_name":"stdout","time":526.088027794,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'the pass key is the pass key is the pass key is' (want 34710)\n"}
+,{"stream_name":"stdout","time":526.088032284,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'the pass key is the pass key is the pass key is' (want 68435)\n"}
+,{"stream_name":"stdout","time":526.088037084,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'the pass key is the pass key is the pass key is' (want 91602)\n"}
+,{"stream_name":"stdout","time":526.088041552,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the pass key is the pass key is the pass key is' (want 58355)\n"}
+,{"stream_name":"stdout","time":526.088045793,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the pass key is the pass key is the pass key is' (want 85817)\n"}
+,{"stream_name":"stdout","time":526.088050617,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the pass key is the pass key is the pass key is' (want 10050)\n"}
+,{"stream_name":"stdout","time":526.088054948,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the pass key. The pass key is the pass key.' (want 10582)\n"}
+,{"stream_name":"stdout","time":526.088059324,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 55013)\n"}
+,{"stream_name":"stdout","time":526.088063692,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 10053)\n"}
+,{"stream_name":"stdout","time":559.459968418,"data":"[gpu0 rwkv7g1j_2.9b] [ppl] PG19 2 x 49152: ppl 11.32, non-finite chunks 0; 0K-4K:11.83 4K-8K:11.83 8K-12K:11.86 12K-16K:10.92 16K-20K:10.90 20K-24K:11.85 24K-28K:10.96 28K-32K:10.89 32K-36K:11.69 36K-40K:10.53 40K-44K:11.18 44K-48K:11.46  (1069 tok/s)\n"}
+,{"stream_name":"stdout","time":559.460013647,"data":"[gpu0 rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":559.460019919,"data":"[gpu0 rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: recall =====\n"}
+,{"stream_name":"stdout","time":582.343260979,"data":"[gpu1 deltanet_2.7b] [recall] multikey L=8192 (8192 tokens): ok 2/10, wrong number 1, distractor 7, no number 0; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.5  (56s)\n"}
+,{"stream_name":"stdout","time":582.343292009,"data":"[gpu1 deltanet_2.7b]     d=0.1 distractor: ': 1480613.  The' (want 3030891)\n"}
+,{"stream_name":"stdout","time":582.343298119,"data":"[gpu1 deltanet_2.7b]     d=0.1 distractor: ': 5753020.  The' (want 7683083)\n"}
+,{"stream_name":"stdout","time":582.34330301,"data":"[gpu1 deltanet_2.7b]     d=0.3 distractor: ': 2766487.  The' (want 6332338)\n"}
+,{"stream_name":"stdout","time":582.343307911,"data":"[gpu1 deltanet_2.7b]     d=0.3 distractor: ': 2594597.  The' (want 5555008)\n"}
+,{"stream_name":"stdout","time":582.343328848,"data":"[gpu1 deltanet_2.7b]     d=0.5 wrong_number: ': 5565450.  The' (want 6679478)\n"}
+,{"stream_name":"stdout","time":582.343332833,"data":"[gpu1 deltanet_2.7b]     d=0.5 distractor: ': 7442850.  The' (want 3817392)\n"}
+,{"stream_name":"stdout","time":582.343337064,"data":"[gpu1 deltanet_2.7b]     d=0.7 distractor: ': 5771139.  The' (want 8697006)\n"}
+,{"stream_name":"stdout","time":582.343341245,"data":"[gpu1 deltanet_2.7b]     d=0.9 distractor: ': 3421753.  The' (want 6936520)\n"}
+,{"stream_name":"stdout","time":602.224518543,"data":"[gpu0 rwkv7g1j_2.9b] [recall] passkey L=4096 (4086 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (43s)\n"}
+,{"stream_name":"stdout","time":676.165789896,"data":"[gpu0 rwkv7g1j_2.9b] [recall] passkey L=8192 (8186 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)\n"}
+,{"stream_name":"stdout","time":683.989847521,"data":"[gpu1 deltanet_2.7b] [recall] passkey L=16384 (16370 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (102s)\n"}
+,{"stream_name":"stdout","time":683.989897713,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 76146)\n"}
+,{"stream_name":"stdout","time":683.989903783,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 31445)\n"}
+,{"stream_name":"stdout","time":683.989908521,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 25160)\n"}
+,{"stream_name":"stdout","time":683.989913488,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 41617)\n"}
+,{"stream_name":"stdout","time":683.989918169,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 94706)\n"}
+,{"stream_name":"stdout","time":683.989922403,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the passkeyisthepasskeyisthepasskeyis' (want 53934)\n"}
+,{"stream_name":"stdout","time":683.989927038,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 99133)\n"}
+,{"stream_name":"stdout","time":683.989931451,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 13337)\n"}
+,{"stream_name":"stdout","time":683.989936466,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 43754)\n"}
+,{"stream_name":"stdout","time":683.989941305,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 31739)\n"}
+,{"stream_name":"stdout","time":750.514695382,"data":"[gpu0 rwkv7g1j_2.9b] [recall] multikey L=8192 (8173 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)\n"}
+,{"stream_name":"stdout","time":785.797685299,"data":"[gpu1 deltanet_2.7b] [recall] multikey L=16384 (16366 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (102s)\n"}
+,{"stream_name":"stdout","time":785.797727768,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'the special magic number for copper mentioned in the provided text is' (want 9801410)\n"}
+,{"stream_name":"stdout","time":785.797734121,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'the special magic numberfor the in the provided text.\\n' (want 2532697)\n"}
+,{"stream_name":"stdout","time":785.797755229,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'the special magic number for quartz is the special magic number' (want 1499930)\n"}
+,{"stream_name":"stdout","time":785.79775944,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'the special magic number for the given text? The special magic' (want 2634510)\n"}
+,{"stream_name":"stdout","time":785.797771813,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the special magic number for the given text is the special magic' (want 3060953)\n"}
+,{"stream_name":"stdout","time":785.797813072,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'the special magic numberfor ember is the special magic number' (want 9498780)\n"}
+,{"stream_name":"stdout","time":785.797818122,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the special magic number for apple the apple is the special magic' (want 6163552)\n"}
+,{"stream_name":"stdout","time":785.797821698,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'the special magic numberfor meadowaint in the special magic' (want 2436298)\n"}
+,{"stream_name":"stdout","time":785.79782502,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the special magic number for marble mentioned in the provided text is' (want 7013763)\n"}
+,{"stream_name":"stdout","time":785.797828723,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'the special magic number for the copper is the special magic number' (want 9100203)\n"}
+,{"stream_name":"stdout","time":887.399793482,"data":"[gpu0 rwkv7g1j_2.9b] [recall] passkey L=16384 (16361 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (137s)\n"}
+,{"stream_name":"stdout","time":979.111401702,"data":"[gpu1 deltanet_2.7b] [recall] passkey L=32768 (32745 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (193s)\n"}
+,{"stream_name":"stdout","time":979.11143584,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: \"\\nl'\\n)\\n\\n.onetet\\n\" (want 24726)\n"}
+,{"stream_name":"stdout","time":979.111441779,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: '\\n ()\\n\\n))..\\n)\\n' (want 27132)\n"}
+,{"stream_name":"stdout","time":979.111446591,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'to of...es.-\\n.-s' (want 69210)\n"}
+,{"stream_name":"stdout","time":979.111451103,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: 'to\\n...\\n.. and...' (want 83730)\n"}
+,{"stream_name":"stdout","time":979.111455848,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: '.,. of.-...\\n..' (want 58398)\n"}
+,{"stream_name":"stdout","time":979.111460403,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: '..-man.-1- of.-1' (want 98488)\n"}
+,{"stream_name":"stdout","time":979.111465241,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'of of...s......' (want 91475)\n"}
+,{"stream_name":"stdout","time":979.111953827,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: '. of-er--theor.-ing-' (want 72722)\n"}
+,{"stream_name":"stdout","time":979.112012686,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'to ofes..\\n of... in\\n' (want 81233)\n"}
+,{"stream_name":"stdout","time":979.112019504,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: '\\nes\\ner\\n\\n\\nos. the\\nec' (want 51761)\n"}
+,{"stream_name":"stdout","time":1024.67391448,"data":"[gpu0 rwkv7g1j_2.9b] [recall] multikey L=16384 (16371 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (137s)\n"}
+,{"stream_name":"stdout","time":1172.381506145,"data":"[gpu1 deltanet_2.7b] [recall] multikey L=32768 (32744 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (193s)\n"}
+,{"stream_name":"stdout","time":1172.381554639,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'for\\n\\n of the\\n to\\n\\n\\n\\n\\n' (want 4171811)\n"}
+,{"stream_name":"stdout","time":1172.381730334,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: '..\\n\\nis,\\n\\nThe, as,' (want 2366803)\n"}
+,{"stream_name":"stdout","time":1172.381761053,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: '\\n\\n.\\ni,\\n and.,cited' (want 9084022)\n"}
+,{"stream_name":"stdout","time":1172.38176749,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: ',.\\n, a\\n,,,d..' (want 1142681)\n"}
+,{"stream_name":"stdout","time":1172.381771492,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 'tys..y.,,\\n.\\n,' (want 8528810)\n"}
+,{"stream_name":"stdout","time":1172.381775288,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: 's...., me....' (want 5306537)\n"}
+,{"stream_name":"stdout","time":1172.381778942,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: '...m....ig..\\n' (want 9438695)\n"}
+,{"stream_name":"stdout","time":1172.381799446,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'umber.ing.le..is,..' (want 4912584)\n"}
+,{"stream_name":"stdout","time":1172.381803599,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 't.......man...' (want 2003287)\n"}
+,{"stream_name":"stdout","time":1172.381807572,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: 'umem\\nleed tobe\\n\\n\\ney\\n' (want 6306529)\n"}
+,{"stream_name":"stdout","time":1287.15899726,"data":"[gpu0 rwkv7g1j_2.9b] [recall] passkey L=32768 (32761 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (262s)\n"}
+,{"stream_name":"stdout","time":1457.015326685,"data":"[gpu1 deltanet_2.7b] [recall] passkey L=49152 (49145 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (285s)\n"}
+,{"stream_name":"stdout","time":1457.015380466,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: 'ofor\\n,edeos,.,,ur' (want 94090)\n"}
+,{"stream_name":"stdout","time":1457.015388382,"data":"[gpu1 deltanet_2.7b]     d=0.1 no_number: ',...or.......' (want 42561)\n"}
+,{"stream_name":"stdout","time":1457.015394639,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: ',...-0...,-.' (want 27826)\n"}
+,{"stream_name":"stdout","time":1457.01540081,"data":"[gpu1 deltanet_2.7b]     d=0.3 no_number: '............' (want 81154)\n"}
+,{"stream_name":"stdout","time":1457.015406756,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: '............' (want 50189)\n"}
+,{"stream_name":"stdout","time":1457.01541276,"data":"[gpu1 deltanet_2.7b]     d=0.5 no_number: '... of- of- de-.--' (want 72107)\n"}
+,{"stream_name":"stdout","time":1457.015418936,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: 'of...........' (want 21450)\n"}
+,{"stream_name":"stdout","time":1457.015424883,"data":"[gpu1 deltanet_2.7b]     d=0.7 no_number: '...........ec' (want 71283)\n"}
+,{"stream_name":"stdout","time":1457.015430856,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: '-d.. to...me.ire.' (want 29617)\n"}
+,{"stream_name":"stdout","time":1457.015436571,"data":"[gpu1 deltanet_2.7b]     d=0.9 no_number: '-\\ned...\\n...-.' (want 31213)\n"}
+,{"stream_name":"stdout","time":1457.015984987,"data":"[gpu1 deltanet_2.7b] \n"}
+,{"stream_name":"stdout","time":1457.016008988,"data":"[gpu1 deltanet_2.7b] [main] fla-hub/delta_net-2.7B-100B: failed stages: none. log: /kaggle/working/screen_out/screen_deltanet_2.7b.jsonl\n"}
+,{"stream_name":"stdout","time":1551.959377941,"data":"[gpu0 rwkv7g1j_2.9b] [recall] multikey L=32768 (32750 tokens): ok 8/10, wrong number 0, distractor 2, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:0.0 0.7:1.0 0.9:1.0  (265s)\n"}
+,{"stream_name":"stdout","time":1551.959419409,"data":"[gpu0 rwkv7g1j_2.9b]     d=0.5 distractor: ' 6761644.\u003c|endoftext|\u003eThe problem involves finding the number' (want 8528810)\n"}
+,{"stream_name":"stdout","time":1551.959425459,"data":"[gpu0 rwkv7g1j_2.9b]     d=0.5 distractor: ': 9088459.\u003c|endoftext|\u003eThe problem involves finding the' (want 5306537)\n"}
+,{"stream_name":"stdout","time":1952.951170091,"data":"[gpu0 rwkv7g1j_2.9b] [recall] passkey L=49152 (49136 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (401s)\n"}
+,{"stream_name":"stdout","time":1952.951755222,"data":"[gpu0 rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":1952.951771872,"data":"[gpu0 rwkv7g1j_2.9b] [main] fla-hub/RWKV7-G1j-2.9B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_2.9b.jsonl\n"}
+,{"stream_name":"stdout","time":1967.932856338,"data":"[gpu0 rwkv7g1j_1.5b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":1989.664850863,"data":"[gpu0 rwkv7g1j_1.5b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":2005.319439665,"data":"[gpu0 rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":2005.591994495,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:   0%|          | 0/795 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":2005.747908241,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:   0%|          | 1/795 [00:00\u003c03:33,  3.71it/s]\n"}
+,{"stream_name":"stdout","time":2005.854317936,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  12%|█▏        | 96/795 [00:00\u003c00:02, 275.89it/s]\n"}
+,{"stream_name":"stdout","time":2005.959500644,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  20%|██        | 162/795 [00:00\u003c00:01, 380.14it/s]\n"}
+,{"stream_name":"stdout","time":2006.074449332,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  29%|██▊       | 228/795 [00:00\u003c00:01, 454.48it/s]\n"}
+,{"stream_name":"stdout","time":2006.204994109,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  37%|███▋      | 294/795 [00:00\u003c00:01, 492.69it/s]\n"}
+,{"stream_name":"stdout","time":2006.336398274,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  45%|████▌     | 360/795 [00:00\u003c00:00, 500.35it/s]\n"}
+,{"stream_name":"stdout","time":2006.51059249,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  54%|█████▎    | 426/795 [00:01\u003c00:00, 497.81it/s]\n"}
+,{"stream_name":"stdout","time":2006.685095844,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  66%|██████▌   | 525/795 [00:01\u003c00:00, 524.89it/s]\n"}
+,{"stream_name":"stdout","time":2006.803189153,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  78%|███████▊  | 624/795 [00:01\u003c00:00, 539.95it/s]\n"}
+,{"stream_name":"stdout","time":2006.92587732,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  87%|████████▋ | 690/795 [00:01\u003c00:00, 544.87it/s]\n"}
+,{"stream_name":"stdout","time":2006.950670127,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights:  95%|█████████▌| 757/795 [00:01\u003c00:00, 548.05it/s]\n"}
+,{"stream_name":"stdout","time":2006.950902789,"data":"[gpu0 rwkv7g1j_1.5b] Loading weights: 100%|██████████| 795/795 [00:01\u003c00:00, 487.37it/s]\n"}
+,{"stream_name":"stdout","time":2007.299282712,"data":"[gpu0 rwkv7g1j_1.5b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-1.5B-20260831:\n"}
+,{"stream_name":"stdout","time":2007.299312752,"data":"[gpu0 rwkv7g1j_1.5b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":2007.29931803,"data":"[gpu0 rwkv7g1j_1.5b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":2008.390264366,"data":"[gpu0 rwkv7g1j_1.5b] [load] fla-hub/RWKV7-G1j-1.5B-20260831: 1.53B params fp16, 51s, 2.8 GB; prefix []\n"}
+,{"stream_name":"stdout","time":2008.390870018,"data":"[gpu0 rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":2008.390887161,"data":"[gpu0 rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: split =====\n"}
+,{"stream_name":"stdout","time":2139.932547188,"data":"[gpu0 rwkv7g1j_1.5b] [split] last hidden rel err 1.22e-03, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":2139.933043454,"data":"[gpu0 rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":2139.933056264,"data":"[gpu0 rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: ppl =====\n"}
+,{"stream_name":"stdout","time":2193.097991056,"data":"[gpu0 rwkv7g1j_1.5b] [ppl] PG19 2 x 49152: ppl 13.04, non-finite chunks 0; 0K-4K:13.68 4K-8K:13.83 8K-12K:13.59 12K-16K:12.73 16K-20K:12.71 20K-24K:13.74 24K-28K:12.62 28K-32K:12.51 32K-36K:13.40 36K-40K:11.94 40K-44K:12.73 44K-48K:13.14  (1849 tok/s)\n"}
+,{"stream_name":"stdout","time":2193.099276149,"data":"[gpu0 rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":2193.099296067,"data":"[gpu0 rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: recall =====\n"}
+,{"stream_name":"stdout","time":2220.472434868,"data":"[gpu0 rwkv7g1j_1.5b] [recall] passkey L=4096 (4086 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (27s)\n"}
+,{"stream_name":"stdout","time":2266.155608035,"data":"[gpu0 rwkv7g1j_1.5b] [recall] passkey L=8192 (8186 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (46s)\n"}
+,{"stream_name":"stdout","time":2312.093636353,"data":"[gpu0 rwkv7g1j_1.5b] [recall] multikey L=8192 (8173 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (46s)\n"}
+,{"stream_name":"stdout","time":2394.806883151,"data":"[gpu0 rwkv7g1j_1.5b] [recall] passkey L=16384 (16361 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (83s)\n"}
+,{"stream_name":"stdout","time":2477.844305383,"data":"[gpu0 rwkv7g1j_1.5b] [recall] multikey L=16384 (16371 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (83s)\n"}
+,{"stream_name":"stdout","time":2634.329351049,"data":"[gpu0 rwkv7g1j_1.5b] [recall] passkey L=32768 (32761 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (156s)\n"}
+,{"stream_name":"stdout","time":2790.872095841,"data":"[gpu0 rwkv7g1j_1.5b] [recall] multikey L=32768 (32750 tokens): ok 7/10, wrong number 0, distractor 3, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:0.0 0.7:0.5 0.9:1.0  (157s)\n"}
+,{"stream_name":"stdout","time":2790.872140956,"data":"[gpu0 rwkv7g1j_1.5b]     d=0.5 distractor: ': 6761644. \u003c|endoftext|\u003eQ:\\nWhat' (want 8528810)\n"}
+,{"stream_name":"stdout","time":2790.872192257,"data":"[gpu0 rwkv7g1j_1.5b]     d=0.5 distractor: ': 9088459. 🌶️\\n' (want 5306537)\n"}
+,{"stream_name":"stdout","time":2790.872202481,"data":"[gpu0 rwkv7g1j_1.5b]     d=0.7 distractor: ': 8502496. \u003c|endoftext|\u003eQ:\\nWhat' (want 4912584)\n"}
+,{"stream_name":"stdout","time":3020.877168832,"data":"[gpu0 rwkv7g1j_1.5b] [recall] passkey L=49152 (49136 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (230s)\n"}
+,{"stream_name":"stdout","time":3020.877693399,"data":"[gpu0 rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":3020.877707755,"data":"[gpu0 rwkv7g1j_1.5b] [main] fla-hub/RWKV7-G1j-1.5B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_1.5b.jsonl\n"}
+,{"stream_name":"stdout","time":3023.664307985,"data":"results (rc, load_failed, seconds): {'deltanet_2.7b': (0, False, 1455), 'rwkv7g1j_2.9b': (0, False, 1948), 'rwkv7g1j_1.5b': (0, False, 1068)}\n"}
+,{"stream_name":"stderr","time":3025.878374729,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3025.878428201,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3026.166600029,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3026.166629529,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3027.006620766,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3028.069592593,"data":"[NbConvertApp] Writing 306294 bytes to __results__.html\n"}
+]

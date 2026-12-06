@@ -1,0 +1,30 @@
+[logger] Drive disabled; logging to /kaggle/working/vssm_pager/vssm_pager_big_out (not durable on Colab)
+
+===== stage: calibrate =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}
+[calibrate] it 0: tau=1.0000 -> 1.00 anchors/layer; lam=100 -> 6.29 (target 4)
+[calibrate] it 1: tau=0.5000 -> 8.53 anchors/layer; lam=1e+04 -> 0.00 (target 4)
+[calibrate] it 2: tau=0.7500 -> 3.53 anchors/layer; lam=1e+03 -> 0.65 (target 4)
+[calibrate] it 3: tau=0.6250 -> 5.82 anchors/layer; lam=316 -> 2.35 (target 4)
+[calibrate] it 4: tau=0.6875 -> 4.24 anchors/layer; lam=178 -> 4.47 (target 4)
+[calibrate] it 5: tau=0.7188 -> 3.94 anchors/layer; lam=237 -> 3.12 (target 4)
+[calibrate] drift tau=0.7188 (3.94), forget lam=178 (4.47), target 4
+
+===== stage: gate2_calib =====
+[gate] thresholds (mean over layers): q0.9: 0.068; share of passkey-question token-heads above them: q0.9: 0.53
+
+===== stage: budget_calib =====
+[budget_calib] it 0: b4: 1.00/6.29 (target 4)  b8: 1.00/6.29 (target 2)
+[budget_calib] it 1: b4: 8.53/0.00 (target 4)  b8: 8.53/0.00 (target 2)
+[budget_calib] it 2: b4: 3.53/0.65 (target 4)  b8: 3.53/0.65 (target 2)
+[budget_calib] b4: tau=0.7500 (3.53), lam=100 (6.29), target 4  b8: tau=1.0000 (1.00), lam=1e+03 (0.65), target 2
+
+===== stage: budget =====
+[budget] passkey L=4096 depth 0.1 done (19s)
+[budget] passkey L=4096 depth 0.9 done (38s)
+[budget] passkey L=4096: base:1.00  fixed4:1.00  fixed4_ctrl:1.00  drift4:1.00  drift4_ctrl:1.00  forget4:1.00  forget4_ctrl:1.00  fixed8:1.00  fixed8_ctrl:1.00  drift8:1.00  drift8_ctrl:1.00  forget8:1.00  forget8_ctrl:1.00  | distractor answers:   | anchors/layer, gap, hit: fixed4:4.0,484,0.50  drift4:3.6,776,1.00  forget4:6.4,225,0.68  fixed8:2.0,996,0.50  drift8:1.1,1595,1.00  forget8:0.6,1213,0.86  (38s)
+
+[main] done. failed stages: none. log: ./vssm_pager_big_out/pager_quick/pager_metrics.jsonl

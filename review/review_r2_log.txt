@@ -1,0 +1,627 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\dell\Downloads\research_paper\vssm_pager
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a230fc-e914-7a32-b65f-50700f2b7649
+--------
+user
+You are the same strict Reviewer 2. Your round-1 review is review/review_r1.md; the authors' response is review/rebuttal_r1.md. Read both.
+You may spot-check specific claims in results_port_rwkv7.md or big_pager_rwkv7.py with rg (search for the exact numbers or function names); do not reread whole files. Keep tool use small.
+Write your round-2 response:
+1. For each of M1-M8 and m1-m5: RESOLVED / PARTLY / NOT RESOLVED, one or two sentences why, and (if not resolved) the one thing that would resolve it. Check every factual claim the authors make that you can verify; call out any that are wrong.
+2. Which of the promised experiments (Round 16 qa1/qa4; Round 17 ga_noseed, ga_direct, mf_graph, sent_bm25prf; Round 18 perturbations and gold-chain recall) are necessary for acceptance, and what result in each would make you keep or drop the claim.
+3. Updated recommendation and confidence, conditional on those results.
+Be concise (under 900 words).
+codex
+I’ll read the review and rebuttal, then spot-check the numbers and code paths that affect the round-2 verdicts.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding utf8 review/review_r1.md' in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding utf8 review/rebuttal_r1.md' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 793ms:
+## 1. Summary of the claimed contributions
+
+The paper asks whether a frozen recurrent language model can answer questions about distant facts by storing selected passages and rereading them together. On BABILong, the writer uses native model features to select up to two text spans per 512-token chunk. At query time, `graph_auto` combines up to four natively routed notes with notes found by matching object and person words. It favors recent mentions, keeps at most 16 notes, sorts them into source order, and answers from a fresh recurrent state. The paper also compares this procedure with an earlier system that retrieves and fuses state snapshots.
+
+The strongest result is **RWKV-7 7.2B on BABILong qa3 at 128K**. On 100 paired questions, `graph_auto` answers 27 correctly, against 15 for BM25 with pseudo-relevance feedback, 14 for OPRM 8K, and 2 for the authors’ NoteBank R4 implementation. The comparison with BM25 matters most because both methods read from the same note bank with the same per-question note count. A second informative result is the controlled change of reader state on RULER multi-value retrieval. Rereading the same four routed notes from a fresh state raises the share of values recovered from 0.10 to 0.71. These are distinct findings about retrieval and reading, respectively. (`results_port_rwkv7.md`, Rounds 9 and 14.)
+
+## 2. Recommendation and confidence
+
+**Reject. Confidence 4/5.** The experiments establish that short, jointly reread passages can help a frozen RWKV reader considerably. The evidence for the proposed multi-hop mechanism rests heavily on one synthetic task, and the experiments leave open whether the model-dependent memory writer earns its cost. The existing results would support a narrower empirical paper on when recurrent readers benefit from external text replay. My assessment uses the supplied experimental record and the five requested functions. Prior-work comparisons below use the authors’ own literature audit.
+
+## 3. Major issues
+
+**M1. The proposed novelty depends on a component whose contribution is unmeasured.** The authors’ own audit credits NoteBank with native-feature notes and replay, and credits CMC with question-entity traversal, latest-write resolution, and source-order evidence assembly, including a grammar-based variant. Entity-Memory already links verbatim records by entity and chronology, and TIGRAG already builds a lexical graph without an LLM. The credible distinction is the integration with a recurrent reader using raw mentions and native note selection. Yet BM25 is tested *after* the native writer has selected its corpus, and `graph_auto` searches all notes for lexical hits regardless of whether native routing found them. Round 10 shows that native-feature **links** lose to name matching. It says little about the value of native **writing** or the top-four seed. Compare native writing with a model-free sentence or IDF selector at equal stored bytes, cross both writers with the same lexical retrieval, and remove the native seed. Add a same-reader CMC-style comparator or narrow the novelty claim to the measured integration. (`PLAN_round7.md`, novelty checks 2–6; `REFERENCES.md`, A1, F8, F11; `big_pager_rwkv7.py`, lines 1393–1406 and 1474–1491; `results_port_rwkv7.md`, Round 10.)
+
+**M2. “Latest fact wins” misdescribes the algorithm, and the graph interpretation predicts more than the ablations establish.** `graph_auto` takes the first `the (\w+)` in the question, scans the bank for matches, gathers capitalized words from qualifying notes, keeps six recent initial hits and up to three recent notes per person, then truncates the union by recency. A late incidental mention can displace a relevant event. There is no subject–relation key, conflict test, or update of a fact value. The procedure is a legitimate bounded expansion over shared words, but `qa3` accuracy does not establish that it traversed three supporting facts. The existing recency control changes several choices at once and gives 0.22 versus 0.18 on qa2 and 0.26 versus 0.24 on qa3 at 32K. The question-aware time cut actually lowers qa3 accuracy from 0.30 to 0.18. Describe the algorithm as implemented. Compare direct hits alone, one name expansion, and further expansion at fixed replay tokens, crossing these with recent, random, and relevance-ranked selection. Report which gold supporting fact each expansion adds. (`big_pager_rwkv7.py`, lines 1339–1341, 1474–1491 and 1560–1578; `results_port_rwkv7.md`, Rounds 7d and 8d.)
+
+**M3. Removing the bAbI word list leaves substantial knowledge of the task grammar.** The `graph` arm explicitly uses `NAMES` and `BABI_OBJECTS`. The automatic arm removes that whitelist from selection, an important improvement, but `auto_ents` treats `[A-Z][a-z]{2,}` words as candidate agents and the first lowercase word following “the” as a candidate thing. Thus “the red apple” yields “red,” and “Jo” fails the name rule. `babi_prompt` also supplies task-dependent instructions and a location completion for questions beginning with “Where.” These are structural priors, with no indication that gold answers enter selection. Shared prompts make the within-task method comparison meaningful, but do not establish portability. Freeze the method and run paired, meaning-preserving perturbations of case, articles, adjective placement, names, and question wording. Include distractor sentences using the same names and syntax as the facts. A question-only prompt and a reader given gold evidence would show how much degradation comes from the reader itself. (`big_pager_rwkv7.py`, lines 658–682, 1241–1245 and 1381–1391; `results_port_rwkv7.md`, Round 7b, where found-agent precision is roughly 0.20–0.26.)
+
+**M4. The headline baselines answer different questions about the source of the gain.** NoteBank R4 replays up to four notes into the end state. `graph_auto` can read sixteen from a fresh state. RULER multi-value demonstrates how large the state effect alone can be. OPRM selects one independently decoded chunk by first-token entropy, a structural disadvantage when evidence must be combined across chunks. It is a legitimate published-style baseline, and the authors did test 32K chunks on earlier tasks. But neither comparison identifies a benefit from entity expansion. The matched-note BM25-PRF arm is the strongest control already present. At 128K it loses on qa3 (0.15 versus 0.27, nominal \(p=0.023\)), trails on qa2 (0.10 versus 0.18, \(p=0.13\)), and leads numerically on qa5 (0.58 versus 0.53, \(p=0.46\)). Run native routing, BM25-PRF, and entity expansion under identical replay-token limits, from both reader states. Sweep OPRM chunk size on development data and include a lexical baseline that retrieves directly from the original sentences and jointly rereads them. Identify the NoteBank port and its fidelity checks in every headline comparison. (`big_pager_rwkv7.py`, lines 1408–1437 and 1558–1590; `results_port_rwkv7.md`, Rounds 4, 9, 11, 14 and 15.)
+
+**M5. The cross-benchmark story combines different algorithms and different capabilities.** On FactConsolidation, the first writer retained too few facts. The revised system stored every fact, changed traversal to depth three, and raised the cap to 32. Even then multi-hop accuracy was 0.09 versus 0.03 for OPRM at 6K (\(p=0.15\)), and both scored 0.04 at 32K. This is the most consequential negative transfer result. On RULER, `gather` ranks notes by the number of rare *question words* they share, with recency breaking ties. It never discovers a bridge word from a retrieved note. BM25 matches its multi-value score exactly, misses one more all-found question on multi-query, and gets one more multikey question right. Likewise, qa5 often requires reading a single transfer event despite its three arguments. Report these as separate tests of evidence composition, multi-item retrieval, and relation lookup. Apply one frozen pipeline to a second task that requires a bridge absent from the question, and report task-adapted variants separately. (`results_port_rwkv7.md`, Rounds 8/8b, 14 and 15; `big_pager_rwkv7.py`, lines 2121–2136.)
+
+**M6. The reported tests are paired, but the study repeatedly looked at the outcomes before deciding what to extend.** Exact McNemar tests and discordant counts are strengths. The nominal values nevertheless follow multiple methods, tasks, lengths, and interim analyses. Codestral qa3 was extended after \(n=50\), when `graph_auto` versus OPRM was +9/−3. The pooled \(n=100\) result was +15/−5 (\(p=0.041\)), so the added half contributed only +6/−2. That is encouraging directional replication, but the pooled test includes the observations that motivated the extension. On RWKV qa3, reruns also changed `graph_auto` from 0.30 to 0.26 on the same 50 questions. Freeze one primary contrast, sample size, and pooling rule before an untouched evaluation. Give paired effect-size intervals, identify shared stories across lengths before pooling, and distinguish exploratory nominal tests from multiplicity-controlled confirmatory ones. (`results_port_rwkv7.md`, Rounds 7b/7d, 8–11 and 12–13.)
+
+**M7. The diagnostics cannot distinguish retrieving the answer word from retrieving its proof.** In `clean_read`, `has` is true when the target occurs as a case-insensitive substring in *any* selected note. A room name in an unrelated sentence passes. The coverage diagnostic counts overlap with any sentence naming a bAbI person. Neither measures recovery of the necessary chain. This matters when Round 12 concludes that Codestral reaches the chain but cannot compose it because it often answers with a holder. That behavior is also consistent with retrieving only the holder fact. On MAB 32K, the answer occurs somewhere in memory for 96% of questions and in the selection for only 4%, already implicating retrieval. Measure recall of **all** gold supports, including order where required, and run the same frozen reader on gold supports, retrieved supports, and gold supports with one necessary fact removed. Report these by model. The second-architecture result currently supports a limited claim on Codestral qa3 at 32K. It offers weak evidence against BM25-PRF (0.20 versus 0.15, \(p=0.33\)), qa2 stays near floor, and the 2.9B RWKV automatic arm ties BM25-PRF on qa3. (`big_pager_rwkv7.py`, lines 1408–1415 and 1592–1604; `results_port_rwkv7.md`, Rounds 8b/8c and 12–13.)
+
+**M8. The title and speed claim need explicit operating conditions.** State snapshots raise passkey accuracy from 19/120 to 82/120 on unseen prompts, with +63/−0 discordances. Their failure on BABILong is informative, but snapshot fusion, boundary rewind, and text replay differ in retrieval granularity, available evidence, and readout. Even `graph_auto` uses the end state to route the question. The measured cost table is refreshingly concrete. For \(Q\) questions on one book it gives \(204.5+2.7Q\) seconds for `graph_auto` and \(135.1Q\) for the tested uncached OPRM. The first question therefore costs **207.2 versus 135.1 seconds**. The 50-fold advantage describes warm queries, and the measured crossover is two questions. Five timed books at one length cannot establish memory scaling. The 113 KB text estimate also excludes 15.8 MB of routing addresses and the 34.1 MB live state. Compare text and snapshots on the same questions at matched persistent bytes or latency. For serving claims, measure cold and repeated queries, include cached independent OPRM chunk states with their storage cost, and report host as well as device memory across lengths. (`results_port_rwkv7.md`, Round 4 “final pooled unseen-seed total,” Round 5 and Round 15 “Cost table”; `big_pager_rwkv7.py`, lines 1393–1406.)
+
+## 4. Minor issues
+
+**m1.** Correct the qa3 prompt documentation. A question beginning “Where was …?” passes the `Where` test but fails `re.match(r"Where is (.+?)\?", q)`, yielding the fallback prefix “It is in the”. Publish one exact prompt per task, especially for historical-location questions. (`big_pager_rwkv7.py`, lines 658–682.)
+
+**m2.** Replace “oracle upper bound” with “reader given every name-containing sentence.” Irrelevant sentences can hurt this reader, and a selector that discards them can outperform it. The 0.42 score cannot justify saying 0.38 is near the achievable ceiling. (`results_port_rwkv7.md`, Round 7; `big_pager_rwkv7.py`, lines 1592–1601.)
+
+**m3.** Describe the RULER generator and metric precisely. `stage_ruler` constructs samples using PG19 and a local generator. It reports mean value recovery but runs McNemar on the binary all-found indicator. Establish equivalence to the published configuration before calling this a direct head-to-head with published NoteBank results. (`big_pager_rwkv7.py`, lines 1982–1999 and 2153–2157; `results_port_rwkv7.md`, Round 14.)
+
+**m4.** Preserve exact terminology for null results. On RULER multi-value, gather and BM25 have identical reported scores. On multi-query and multikey their scores differ. On qa5 the paired comparison is inconclusive. “Tie” obscures those distinctions. (`HANDOFF.md`, §3; `results_port_rwkv7.md`, Rounds 14–15.)
+
+**m5.** State that the writer skips an incomplete final chunk. At shorter lengths or for questions about the end of a document, this creates a systematic blind spot. Report the fraction of supporting facts lost there. (`big_pager_rwkv7.py`, lines 1360–1365 and 2017–2022.)
+
+## 5. Questions for the authors
+
+**Q1.** Of the 18 qa3 128K questions won by `graph_auto` and lost by BM25-PRF, how many have a complete gold chain only in the graph selection? What explains the six reverse discordances?
+
+**Q2.** If you remove the four natively routed notes and their contribution to agent discovery, how much accuracy remains? How often do routed notes survive the final global recency cap?
+
+**Q3.** On examples where the latest mention concerns a different relation, or the requested state is historical, how often does the recency rule evict a required fact?
+
+**Q4.** Which samples, prompts, stopwords, caps, and rerun-selection rules were fixed before observing outcomes? How many independent underlying stories or fact pools contribute to each nominal \(n=100\)?
+
+**Q5.** Is the published-cost use case one question per document or many questions against a persistent book? Can a system with a prebuilt lexical index deliver comparable accuracy and latency without the 204.5-second native write pass?
+
+ succeeded in 721ms:
+# Author response to Reviewer 2 (round 1, Codex gpt-6.2-astra, medium) — 2026-12-01
+
+We thank the reviewer for a careful, code-level review. Summary of our response:
+- **Conceded and fixed in the text:** M2 (the "latest fact wins" wording), M6 (exploratory vs. confirmatory), M7 (the `has` diagnostic is too weak; the Codestral "reader stops at hop 1" claim is softened), M8 (cold vs. warm cost), m1–m5.
+- **Answered with new experiments (Round 17, code 400fde97, queued on Kaggle; Round 16 running):** M1 (native writer and seed measured separately), M2 (expansion vs. direct hits), M4 (a writer-free sentence-level BM25+PRF at the same token budget), plus qa1/qa4 at 128K (Round 16) for M5's breadth point.
+- **Defended:** the core claim, narrowed: with a frozen recurrent reader, re-reading a small linked set of verbatim notes from a fresh state beats the published training-free recurrent baseline (OPRM) and the published note method (NoteBank) at 128K on three BABILong tasks (qa2, qa3, qa5, n=100 each), at 0.5% of OPRM's per-question tokens once the book is written.
+- **Not done, with reasons:** M3 perturbation suite (planned as Round 18, design below), a same-reader CMC comparator (CMC's extractor needs an LLM or a task grammar; we will state the difference instead of re-implementing it), cached-OPRM serving variants (M8, discussed).
+
+---
+
+## M1. Novelty depends on an unmeasured component (native writing, the seed)
+**Partly agree.** The reviewer is right that BM25 was only ever run *after* the native writer chose the corpus, so the value of native writing and of the 4-note native seed was never isolated. Our novelty audit (PLAN_round7, checks 1–6) already concedes that every single ingredient has prior art (NoteBank: native notes + replay; CMC: question-entity traversal + latest-write + source order; Entity-Memory / TIGRAG: lexical entity graphs). Our claim is the combination inside a frozen recurrent reader with no LLM extractor, and the measured finding that this beats OPRM and NoteBank at 128K.
+**New experiments (Round 17, qa2 and qa3 128K, n=100 each, paired with all earlier rows by sample):**
+- `ga_noseed`: the graph_auto rule with the 4 natively routed notes removed (answers Q2).
+- `mf_graph`: a **model-free writer** (per 512-token chunk, the 2 highest mean-IDF sentences, cut to 64 tokens: the same count and size limits as the native writer) followed by the same graph rule, no seed. graph_auto vs. ga_noseed isolates the seed; ga_noseed vs. mf_graph isolates the native writer.
+- `sent_bm25prf`: **no writer at all**: BM25+PRF over every sentence of the book, picking sentences up to graph_auto's own token count for that question, read jointly from a fresh state (also M4's request).
+**Text change, whatever the result:** if mf_graph ≈ graph_auto, we drop "native note selection" from the contribution and present the method as "a lexical link rule + fresh-state re-read for recurrent readers". If it is lower, we report the writer's measured contribution.
+
+## M2. "Latest fact wins" misdescribes the algorithm
+**Agree on wording.** The rule has no subject-relation key and no conflict test; it is a bounded expansion over shared words with a recency cap. We now describe it exactly as implemented: *direct hits (≤6 most recent notes sharing the question's object or names) + the native seed, expanded by the ≤3 most recent notes per linked capitalised word, capped at 16 by recency, read in book order.* "Latest fact wins" is removed from the title-level claims.
+We also agree that qa3 accuracy alone does not show a three-fact traversal. **New experiment:** `ga_direct` (direct hits + seed, no name expansion) at the same cap. The expansion is credited only by graph_auto − ga_direct. The existing recency-vs-random control (graph_rand) is reported as what it is: a small, non-significant difference. graph_qt stays a negative ablation.
+**Gold-support recall (also M7):** BABILong does not ship supporting-fact ids, but its facts are generated from bAbI templates, so the gold chain can be reconstructed by a deterministic parser (holder of the object, then the holder's last move). We will report, per method, the share of questions whose selected notes contain the *complete* chain (Round 18 analysis; it needs only the logged selections, which Round 17 adds).
+
+## M3. Removing the word list still leaves task-grammar priors
+**Agree that portability is not shown by bAbI alone; disagree that the priors leak answers.** The priors (capitalised words as agents, "the <noun>" as things) are generic English heuristics, not bAbI vocabulary: they are what made graph_auto work on RULER keys (badly, mk 0.40) and on FactConsolidation (weakly). We state them explicitly as the method's assumptions and as a limitation. Gold answers never enter selection (selection uses only the question and the notes).
+**Planned (Round 18):** the frozen pipeline on meaning-preserving perturbations (lower-cased names, adjectives before objects, paraphrased questions, same-name distractor sentences), with a gold-evidence reader as the upper reference. Cost: one more 4-job batch.
+
+## M4. Baselines answer different questions
+**Partly agree.** NoteBank R4 (in-state, 4 notes) and graph_auto (fresh state, ≤16 notes) differ in two ways; our NB-clean arm (the same 4 notes from a fresh state) already separates the state effect where it was run: graph_auto beats NB-clean on qa5 128K (+21/−8, p=0.024) and on Codestral qa3 32K (+12/−1 at n=50). NB-clean was not run on qa2/qa3 at 128K; Round 17's controls do not include it either, so we state this gap. The new `sent_bm25prf` adds the lexical baseline the reviewer asks for (sentence level, no writer, same tokens). On OPRM: we use the published configuration (8K chunks, min-entropy) and also ran 32K chunks on BABILong 128K (Round 4: 8K chunks 0.46 vs 32K chunks 0.28 averaged over the tasks run there), so 8K is OPRM's better setting in our hands; a dev-set sweep of smaller chunks is cheap and will be added. We will state its structural weakness on cross-chunk evidence: that weakness *is* the problem multi-hop memory must solve.
+**On BM25-PRF (same notes, same budget):** we agree it is the strongest control and we report it as such: graph_auto beats it on qa3 128K (0.27 vs 0.15, p=0.023), is ahead but not significant on qa2 (p=0.13), and is not significantly different on qa5 (p=0.46). The paper will say the graph's advantage over keyword search holds on the two tasks that need a bridge entity, not on single-fact qa5.
+
+## M5. The cross-benchmark story mixes algorithms and capabilities
+**Agree.** We will report three separate claims, each with its own pipeline: (1) multi-hop evidence composition on BABILong qa2/qa3 (graph_auto, frozen); (2) multi-item retrieval on RULER (gather; and we state it is not better than BM25); (3) relation lookup on qa5 (and qa1/qa4 from Round 16). The FactConsolidation variant (all facts stored, depth 3, cap 32) is reported as a separate, task-adapted negative result, not as support. RULER is not called "a head-to-head with published NoteBank numbers" (m3).
+
+## M6. Outcome-dependent extensions and multiplicity
+**Agree.** We will mark everything up to Round 15 as exploratory, report paired effect sizes with exact 95% intervals on the discordance rate, and apply Holm correction within each table. The Codestral extension is reported as a two-stage result, with the second half on its own (+6/−2) as the replication. Rounds 16–17 are **confirmatory**: the contrasts, sample sizes and pooling were fixed before launch and are written in DATA.md with the push time (qa1/qa4 n=50: graph_auto vs OPRM; Round 17: graph_auto vs each control, n=100, pooled a+b). On the 0.30→0.26 change on the same 50 questions: the code was the same; 48/50 answers agree and the difference comes from GPU numerics between kernel runs (results Round 8). We will report this run-to-run variation explicitly (±2 questions per 50) as a noise floor next to every paired test.
+**Independence (Q4):** BABILong samples draw from bAbI stories over PG19 haystacks; the 128K and 32K splits share stories, so we do not pool across lengths.
+
+## M7. Diagnostics cannot tell the answer word from its proof
+**Agree.** `has` is a loose substring test. We rename it "answer word in selection" and stop using it as evidence of chain retrieval. We withdraw the claim that Codestral "reaches the chain but cannot compose it"; we now say only that Codestral often answers qa2 with the holder, which is consistent with either a reading or a retrieval failure. The gold-chain recall analysis (M2) and a gold-support reader replace it.
+
+## M8. Title and speed claim need operating conditions
+**Agree on cold vs. warm and on storage.** The paper will give the measured formula (graph_auto 204.5 + 2.7Q s vs. OPRM 135.1Q s), say plainly that one question costs 1.5× OPRM and that the method pays off from the 2nd question on the same book, and count the routing addresses (15.8 MB; fp16 halves it) next to the 113 KB of text and the 34.1 MB state. We drop "memory scaling" wording: one length was timed. A cached-OPRM variant (storing 16 chunk states, about 16 × 34 MB) is discussed as an alternative with its storage cost.
+**On the title:** "remember the words, not the state" is supported by a direct contrast on the same tasks (state snapshots: passkey yes, BABILong no; text notes: BABILong yes). We agree they also differ in granularity, so we will phrase it as a finding under our setup, not a law.
+
+## Minor
+- **m1** Correct: qa3 "Where was …?" falls back to "It is in the". It is identical for every method (paired comparisons are unaffected); the paper will print the exact prompt per task.
+- **m2** Renamed to "reader given every name-containing sentence"; no ceiling claim.
+- **m3** The RULER generator (PG19 haystack, our needle templates) and the metric (mean values found; McNemar on all-found) are described exactly; no direct comparison with NoteBank's published RULER numbers.
+- **m4** "Tie" replaced by the exact numbers and "no significant difference".
+- **m5** Stated; we will report the share of supporting facts in the final incomplete chunk (it is under 512 of ~125K tokens, so we expect it to be small, but we will measure it).
+
+## Questions
+- **Q1** Needs the per-question selections, which Round 17 logs; answered with the gold-chain analysis.
+- **Q2** Round 17 `ga_noseed` answers it directly.
+- **Q3** Answered by the gold-chain analysis (questions where the required fact is evicted by the recency cap).
+- **Q4** See M6: prompts, stopwords and caps were fixed in Round 7b–8; Rounds 16–17 are pre-specified.
+- **Q5** Both use cases are reported. A prebuilt lexical index is exactly `sent_bm25prf` (Round 17): if it matches graph_auto, we say so.
+
+
+2026-12-01T09:48:09.205876Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'ga_noseed|ga_direct|mf_graph|sent_bm25prf|def auto_ents|sel_log|selection_log' big_pager_rwkv7.py" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'confirmatory|pre.?reg|pre.?spec|round 1[678]|ga_noseed|pooling' DATA.md
+ git log -1 --oneline 400fde97" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '0\\.024|0\\.023|0\\.46|48/50|12/−1|12/-1|204\\.5|0\\.40|0\\.5%|0\\.28' results_port_rwkv7.md | Select-Object -Last 80" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ exited 1 in 6601ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n '0\.024|0\.023|0\.46|48/50|12/−1|12/-1|204\.5|0\.40|0\.5%|0\.28 ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ exited 1 in 6689ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n 'ga_noseed|ga_direct|mf_graph|sent_bm25prf|def auto_ents|sel_lo ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ exited 1 in 6715ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n -i 'confirmatory|pre.?reg|pre.?spec|round 1[678]|ga_noseed|pool ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+fatal: not a git repository (or any of the parent directories): .git
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path big_pager_rwkv7.py -Pattern 'ga_noseed|ga_direct|mf_graph|sent_bm25prf|def auto_ents|selection_log' | ForEach-Object { \""'$($_.LineNumber) $($_.Line)" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 894ms:
+1241 def auto_ents(text):
+1381                                                                                                 "ga_noseed", "ga_direct",
+1382                                                                                                 "mf_graph",
+1383                                                                                                 "sent_bm25prf"]
+1657             if "ga_noseed" in conds:                         # graph_auto rule without the 4 natively routed notes
+1659                 row["ga_noseed"], row["ga_noseed_out"], row["ga_noseed_has"] = span_read([(notes[i]["s"], notes[i]["e"]) for i in k_])
+1660                 row["ga_noseed_n"] = len(k_)
+1661             if "ga_direct" in conds:                         # direct hits + routed seed, no name expansion
+1663                 row["ga_direct"], row["ga_direct_out"], row["ga_direct_has"] = span_read([(notes[i]["s"], notes[i]["e"]) for i in k_])
+1664                 row["ga_direct_n"] = len(k_)
+1665             if "mf_graph" in conds:                          # model-free writer (max-IDF sentences) + the same rule
+1668                 row["mf_graph"], row["mf_graph_out"], row["mf_graph_has"] = span_read([(mfn[i]["s"], mfn[i]["e"]) for i in k_])
+1669                 row["mf_graph_n"], row["mf_notes"] = len(k_), len(mfn)
+1670             if "sent_bm25prf" in conds:                      # no writer: bm25+PRF over every book sentence, same tokens
+1686                 row["sent_bm25prf"], row["sent_bm25prf_out"], row["sent_bm25prf_has"] = span_read(pick)
+1687                 row["sent_bm25prf_tokens"], row["ga_tokens"] = used, budget
+1723             for c in ("graph_qt", "graph_rand", "bm25", "bm25_prf", "graph_nf", "graph_nf_top", "ga_noseed",
+1724                       "ga_direct", "mf_graph", "sent_bm25prf"):
+1731                              "graph_nf", "graph_nf_top", "ga_noseed", "ga_direct", "mf_graph", "sent_bm25prf"]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path results_port_rwkv7.md -Pattern '0\\.024|48/50|12/−1|12/-1|204\\.5|0\\.5%|8K chunks|21/|0\\.023|mk 0\\.40' | ForEach-Object { \""'$($_.LineNumber) $($_.Line)" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 793ms:
+166 - head90 0.70 against base 0.175 (+21/-0);
+246 | head90 | 0.65 | 0.75 | **0.70** | +21/-0, p=1e-6 | | 0.43 |
+325 | **turn-aware, head q0.9** | **0.75** | **0.65** | **0.70** | **+21/-0, p=1e-6** | **+21/-0** |
+334 - Accuracy is **1.00 at 8K chunks and 1.00 at 32K chunks**. It always picks the chunk that holds the needle.
+346 | **OPRM 8K chunks** | **0.52** | **0.40** | **0.46** | **+21/-0, p=1e-6** |
+433 | qa1 128k (Round 5b) | 0.04 | 0.04 (+1/-1) | 0.04 | **0.46** (+21/-0) | 0.36 (vs OPRM +2/-7, p=0.18) | 0.36 (vs OPRM +2/-7) | 0.08 | 0.18 |
+451 Stage `split` (big_pager_rwkv7 035eeb6f1f78b66a, `tools/code_history/big_pager_rwkv7.round6_035eeb6f1f78b66a.py`), kernels `justtayyab/vssm-pager-r4sq2a` (samples 0-24) and `muhammadmobeennasir/vssm-pager-r4sq2b` (25-49), raw `kaggle_out_r6/<job>/`, watcher `tools/kaggle/watch_r6.sh`. BABILong qa2 32k, 8K chunks each read once from an empty state. Per chunk: "copy every sentence that mentions the <object>" (40 tokens, greedy) -> holders = bAbI names in those lines; then "copy every sentence that mentions <holder>" for the last 2 holders. **gather** = copied lines in book order re-read from an empty state + the original question; **chain** = "Where is <latest holder>?" per chunk, latest chunk within 1 nat of the lowest entropy; **OPRM** on the same chunks. Two earlier tries crashed on bugs (moving full states to the CPU; empty string to the tokenizer), ~19 min of the 2nd account.
+472 - graph vs NoteBank R4: qa2 +10/-1, p=0.012; qa3 +12/-1, p=0.003; qa1 +5/-5.
+538 - **graph_auto is unstable across runs:** 0.26 here vs 0.30 in Round 7b (48/50 answers agree; GPU numerics differ between kernels).
+652   - qa3 graph vs NoteBank: +11/-2, p=0.023.
+700 - graph_auto vs OPRM **+21/-8 (p=0.024)**; graph vs OPRM +22/-9 (p=0.029). **Now significant** (was p=0.12 at n=50).
+701 - graph_auto vs bm25_prf +18/-6 (p=0.023); vs NoteBank +26/-1 (p<1e-6).
+743 - **qa3:** graph_auto vs OPRM +9/-3 (p=0.15), vs base +10/-5 (p=0.30), vs NoteBank +8/-7 (p=1), vs bm25_prf +5/-2 (p=0.45); graph vs OPRM +10/-3 (p=0.092). Only vs NB-clean is significant (+12/-1, p=0.003). Same ordering as RWKV-7 (graph ≥ graph_auto > bm25_prf > OPRM ≈ base), but **not significant at n=50**.
+792 - **graph_auto is weaker on RULER than on BABILong** (mk 0.40): its capitalised-name links have no names to work with, so it falls back to template words. Expected; gather is the RULER-side rule.
+822 | NoteBank R4 (in-state) | 204.5 (read + note write) | 1.2 (route 0.2 + read 1.0) | 255 | 6.9 |
+823 | NB clean R4 | 204.5 | 1.4 | 314 | 6.9 |
+824 | **graph_auto** | 204.5 | **2.7** (route 0.2 + select <0.1 + read 2.5) | **651** | 7.1 |
+825 | bm25_prf | 204.5 | 4.8 (bm25 ranking on CPU + read) | 658 | 7.1 |
+830 - **Writing notes costs 1.9x a plain read** (204.5 vs 108.7 s), paid once per book.
+831 - **Per question, graph_auto costs 2.7 s vs 135 s for OPRM (50x less) and reads 0.5% of OPRM's tokens.** Total for Q questions on one book: graph_auto 204.5 + 2.7Q, OPRM 135.1Q. **graph_auto is cheaper from the 2nd question on**; one question costs 1.5x OPRM.
+844 - **graph_auto vs OPRM +35/-12 (p=0.001); vs NoteBank +43/-1 (p<1e-11); vs NB clean +21/-8 (p=0.024).** vs bm25_prf +12/-17 (p=0.46, tie).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path DATA.md -Pattern 'confirmatory|pre.?reg|pre.?spec|round 1[678]|ga_noseed|pooling' | ForEach-Object { \""'$($_.LineNumber) $($_.Line)" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 676ms:
+117 | Round 16 (running; smoke passed 14:13, 4 jobs pushed 14:13) | RWKV-7 G1j 7.2B, BABILong qa1 + qa4 at 128K (completes qa1-qa5), n=50 each: nq1x128 / nq4x128 (base / NB R4 / NB clean R4 / graph_auto / bm25_prf, samples 0-49) + oq1x128 / oq4x128 (OPRM 8K). qa4 gets its own instruction ("rooms are placed relative to each other", bare "Answer:"); qa1 uses the existing "Where is X?" prompt; qa2/qa3/qa5 prompts byte-identical. Smoke r16smoke = notes + OPRM on qa1 and qa4 4k x2 | big_pager_rwkv7 46d5104fbec32952 (`tools/code_history/big_pager_rwkv7.round16_46d5104fbec32952.py`); local check `tools/check_r14_local.py` extended (qa1/qa4/qa5 prompts, 0 failures) | `kaggle_out_r8/<job>/` | Watcher `kaggle_out_r16_queue.log`; the 4 jobs are gated on r16smoke (2 per account). Pool with `tools/pool_r14_qa5.py nq1x128 oq1x128` (and nq4x128 oq4x128) |
+119 | Round 17 (queued 2026-12-01, behind Round 16) | Reviewer controls (answers Codex Reviewer 2 M1/M2/M4), RWKV-7 G1j 7.2B, BABILong qa2 + qa3 128K, n=100 each, paired by sample with earlier rows: graph_auto, ga_noseed (no native seed), ga_direct (no name expansion), mf_graph (model-free max-IDF writer + same rule), sent_bm25prf (no writer: BM25+PRF over every sentence at graph_auto's token budget). Pre-specified contrasts: graph_auto vs each control, exact McNemar, pooled a+b. Jobs rc3x128a/b, rc2x128a/b; smoke r17smoke (qa3 4k x2) | big_pager_rwkv7 400fde978bbcea50 (`tools/code_history/big_pager_rwkv7.round17_400fde978bbcea50.py`; new functions ga_rule, mf_notes; graph_auto inline code unchanged); local check `tools/check_r14_local.py` (0 failures) | `kaggle_out_r8/<job>/` | Combined watcher `kaggle_out_r17_queue.log` (tracks Round 16 too; the r16 watcher was stopped) |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path results_port_rwkv7.md -Pattern '\\| \\*\\*OPRM 8K chunks|\\| niv|mk 0.40|15.8 MB|qa2 graph_auto vs OPRM|graph_auto vs bm25_prf|0.13\\)|\\+6/-2' -Context 2,2 | Out-String -Width 500" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path big_pager_rwkv7.py -Pattern '"'^def ga_rule|''^def mf_notes|def span_read|if .sent_bm25prf. in conds|if .graph_auto. in conds|def babi_prompt'"' -Context 0,21 | Out-String -Width 500" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 884ms:
+
+  results_port_rwkv7.md:344:| turn-aware head q0.9 | 0.04 | 0.00 | 0.02 | +0/-1 |
+  results_port_rwkv7.md:345:| turn-aware head q0.97 | 0.08 | 0.04 | 0.06 | +1/-0 |
+> results_port_rwkv7.md:346:| **OPRM 8K chunks** | **0.52** | **0.40** | **0.46** | **+21/-0, p=1e-6** |
+  results_port_rwkv7.md:347:| OPRM 32K chunks | 0.36 | 0.20 | 0.28 | +13/-1 |
+  results_port_rwkv7.md:348:
+  results_port_rwkv7.md:567:| bm25_prf | 0.16 | — |
+  results_port_rwkv7.md:568:
+> results_port_rwkv7.md:569:- graph_auto vs bm25_prf: +4/-2.
+  results_port_rwkv7.md:570:- About 489 notes per book.
+  results_port_rwkv7.md:571:- On qa3 the graph keeps its 32K level at 128K, while base and NoteBank drop to 0.
+  results_port_rwkv7.md:652:  - qa3 graph vs NoteBank: +11/-2, p=0.023.
+  results_port_rwkv7.md:653:  - qa3 graph vs OPRM: +12/-4, p=0.077.
+> results_port_rwkv7.md:654:  - qa2 graph_auto vs OPRM: +5/-1.
+  results_port_rwkv7.md:655:- The ordering seen at 7.2B (graph > NoteBank, OPRM, keywords) holds at 2.9B. Absolute scores are lower, and 2.9B OPRM is much weaker (0.08 / 0.10 vs 0.14 / 0.26 at 7.2B).
+  results_port_rwkv7.md:656:
+  results_port_rwkv7.md:699:
+  results_port_rwkv7.md:700:- graph_auto vs OPRM **+21/-8 (p=0.024)**; graph vs OPRM +22/-9 (p=0.029). **Now significant** (was p=0.12 at n=50).
+> results_port_rwkv7.md:701:- graph_auto vs bm25_prf +18/-6 (p=0.023); vs NoteBank +26/-1 (p<1e-6).
+  results_port_rwkv7.md:702:
+  results_port_rwkv7.md:703:## Round 10 (2026-11-24/25): links from the model's own features (graph_nf), code bfbcb860f9eee67a
+  results_port_rwkv7.md:728:| 0.05 | 0.04 | 0.05 | 0.10 | 0.20 | **0.18** |
+  results_port_rwkv7.md:729:
+> results_port_rwkv7.md:730:- graph_auto vs OPRM **+17/-4 (p=0.007)**; vs NoteBank **+17/-3 (p=0.003)**; vs base +16/-3 (p=0.004); vs bm25_prf +15/-7 (p=0.13).
+  results_port_rwkv7.md:731:- graph vs OPRM **+18/-3 (p=0.0015)**; vs NoteBank +18/-2 (p=0.0004); vs bm25_prf +16/-6 (p=0.053).
+  results_port_rwkv7.md:732:- **With qa3 128K (Round 9), both multi-hop tasks at 128K now have n=100 and the graph beats OPRM and NoteBank significantly on both.** Keyword search with expansion is the closest rival (n.s. at 128K).
+  results_port_rwkv7.md:790:- **mq (4 keys, the multi-item case):** gather all-found vs OPRM / base / NB R4 / NB R8 **+8/-0 (p=0.008)**; vs NB clean +6/-0 (p=0.031); vs graph_auto +4/-0 (p=0.125); vs bm25 +1/-0 (p=1). gather and bm25 have all 4 needles in their notes equally often (0.32 each); gather scores 0.77 vs 0.72 and all-found 0.32 vs 0.28, a gap of one question.
+  results_port_rwkv7.md:791:- **mk (1 key, 1 value, 3 distractor keys):** gather vs base +17/-0, vs NB R4 +12/-0, vs NB R8 +14/-0 (all p<0.001); vs graph_auto +8/-1 (p=0.039); **vs OPRM +5/-4 (p=1), vs bm25 +0/-1, vs NB clean +1/-1.** With one needle to find, OPRM's chunked prefill works (0.64) and nothing separates.
+> results_port_rwkv7.md:792:- **graph_auto is weaker on RULER than on BABILong** (mk 0.40): its capitalised-name links have no names to work with, so it falls back to template words. Expected; gather is the RULER-side rule.
+  results_port_rwkv7.md:793:- **Summary for the paper:** on NoteBank's own benchmark at 128K, re-reading routed notes from an empty state lifts NoteBank from ~0.1 to 0.6-0.7, and the rare-word gather rule reaches the note-writer ceiling (coverage 0.75-0.80). It beats OPRM significantly on the multi-item tasks (mv, mq: +10/-0, +8/-0) and ties it on single-needle mk. **gather is not distinguishable from plain bm25 at the same budget** (+0/-0, +1/-0, -1); report it as "a lexical link rule at the 
+same budget as bm25", not as a better retriever. The remaining errors come from the note writer (coverage), not the router or reader.
+  results_port_rwkv7.md:794:
+  results_port_rwkv7.md:826:| OPRM 8K | 0 | **135.1** (15-16 chunks) | **124,695** | 7.1 |
+  results_port_rwkv7.md:827:
+> results_port_rwkv7.md:828:Stored per book: RWKV state 34.1 MB (fixed); notes 28.3K tokens = 113 KB of text (23% of the book); note addresses 15.8 MB (fp32 routing keys, 8 layers x heads x 16 dims per note; only needed for routing).
+  results_port_rwkv7.md:829:
+  results_port_rwkv7.md:830:- **Writing notes costs 1.9x a plain read** (204.5 vs 108.7 s), paid once per book.
+
+
+
+
+ succeeded in 896ms:
+
+> big_pager_rwkv7.py:658:def babi_prompt(tok, row):
+  big_pager_rwkv7.py:659:    """BABILong (qa1 / qa2: "Where is X?") as pre (instruction), context, question ids. The question ends with
+  big_pager_rwkv7.py:660:    the answer's own prefix ("Mary is in the"), so the next word is the location.
+  big_pager_rwkv7.py:661:    qa5 (2026-11-30, Round 14): questions are "Who gave the X to Y?" / "What did X give to Y?" / "Who received the
+  big_pager_rwkv7.py:662:    X?", answers are a name or an object, so qa5 gets its own instruction and a bare "Answer:" prefix. qa1-qa3
+  big_pager_rwkv7.py:663:    questions all start with "Where", so their prompts are byte-identical to before.
+  big_pager_rwkv7.py:664:    qa4 (2026-12-01, Round 16): "What is the kitchen east of?" / "What is north of the bedroom?", answer a room: own
+  big_pager_rwkv7.py:665:    instruction and a bare "Answer:" prefix. qa5 questions never name a compass direction, so qa5 is unchanged."""
+  big_pager_rwkv7.py:666:    import re
+  big_pager_rwkv7.py:667:    q = row["question"].strip()
+  big_pager_rwkv7.py:668:    if not q.startswith("Where") and any(d in q.lower() for d in QA4_DIRS):
+  big_pager_rwkv7.py:669:        pre = R.prefix(tok) + R.enc(tok, BABI_INSTR_QA4)
+  big_pager_rwkv7.py:670:        body = R.enc(tok, row["input"].strip())
+  big_pager_rwkv7.py:671:        return pre, body, R.enc(tok, f"\n</context>\n\nQuestion: {q}\nAnswer:")
+  big_pager_rwkv7.py:672:    if not q.startswith("Where"):
+  big_pager_rwkv7.py:673:        pre = R.prefix(tok) + R.enc(tok, BABI_INSTR_QA5)
+  big_pager_rwkv7.py:674:        body = R.enc(tok, row["input"].strip())
+  big_pager_rwkv7.py:675:        return pre, body, R.enc(tok, f"\n</context>\n\nQuestion: {q}\nAnswer:")
+  big_pager_rwkv7.py:676:    m = re.match(r"Where is (.+?)\?", q)
+  big_pager_rwkv7.py:677:    subj = m.group(1) if m else "it"
+  big_pager_rwkv7.py:678:    lead = subj[0].upper() + subj[1:]
+  big_pager_rwkv7.py:679:    pre = R.prefix(tok) + R.enc(tok, BABI_INSTR)
+> big_pager_rwkv7.py:1284:def ga_rule(notes, qs, obj, seed, per_person, cap, expand=True):
+  big_pager_rwkv7.py:1285:    """graph_auto's selection rule as a function (Round 17, 2026-12-01; the original inline code in stage_notes is
+  big_pager_rwkv7.py:1286:    unchanged and still produces graph_auto). seed = natively routed notes (may be empty); expand=False keeps only
+  big_pager_rwkv7.py:1287:    the direct hits (notes sharing the question's thing or capitalised words) + seed, no name expansion."""
+  big_pager_rwkv7.py:1288:    qcaps, qthings = auto_ents(qs)
+  big_pager_rwkv7.py:1289:    qthings = {obj} if obj else qthings
+  big_pager_rwkv7.py:1290:    hit = lambda n: bool(n["things"] & qthings) or bool(n["caps"] & qcaps)
+  big_pager_rwkv7.py:1291:    objn = sorted([i for i, n in enumerate(notes) if hit(n)], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:1292:    keep = set(objn[-6:]) | set(seed)
+  big_pager_rwkv7.py:1293:    if expand:
+  big_pager_rwkv7.py:1294:        agents = set(qcaps)
+  big_pager_rwkv7.py:1295:        for i in set(objn) | set(seed):
+  big_pager_rwkv7.py:1296:            if hit(notes[i]) or not qthings:
+  big_pager_rwkv7.py:1297:                agents |= notes[i]["caps"]
+  big_pager_rwkv7.py:1298:        for p_ in agents:
+  big_pager_rwkv7.py:1299:            mine = sorted([i for i, n in enumerate(notes) if p_ in n["caps"]], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:1300:            keep |= set(mine[-per_person:])
+  big_pager_rwkv7.py:1301:    return sorted(keep, key=lambda i: notes[i]["s"])[-cap:]
+  big_pager_rwkv7.py:1302:
+  big_pager_rwkv7.py:1303:
+> big_pager_rwkv7.py:1304:def mf_notes(tok, body, starts, ends, chunk, per_chunk, B, df_max):
+  big_pager_rwkv7.py:1305:    """Model-free note writer (Round 17 control for the native writer): per complete `chunk` tokens, the per_chunk
+  big_pager_rwkv7.py:1306:    sentences with the highest mean IDF (IDF over all sentences of the book), cut to B tokens. Same count and size
+  big_pager_rwkv7.py:1307:    limits as the native writer; no model features."""
+  big_pager_rwkv7.py:1308:    import math
+  big_pager_rwkv7.py:1309:    sents = [(starts[k], ends[k]) for k in range(len(ends))]
+  big_pager_rwkv7.py:1310:    words = [set(bm25_terms(tok.decode(body[s:e]))) for s, e in sents]
+  big_pager_rwkv7.py:1311:    df = {}
+  big_pager_rwkv7.py:1312:    for w_ in words:
+  big_pager_rwkv7.py:1313:        for w in w_:
+  big_pager_rwkv7.py:1314:            df[w] = df.get(w, 0) + 1
+  big_pager_rwkv7.py:1315:    N = max(1, len(sents))
+  big_pager_rwkv7.py:1316:    score = [sum(math.log(N / df[w]) for w in w_) / len(w_) if w_ else 0.0 for w_ in words]
+  big_pager_rwkv7.py:1317:    notes = []
+  big_pager_rwkv7.py:1318:    for a in range(0, len(body) - chunk + 1, chunk):
+  big_pager_rwkv7.py:1319:        cand = [k for k, (s, e) in enumerate(sents) if s >= a and s < a + chunk]
+  big_pager_rwkv7.py:1320:        for k in sorted(cand, key=lambda k: -score[k])[:per_chunk]:
+  big_pager_rwkv7.py:1321:            s, e = sents[k][0], min(sents[k][1], sents[k][0] + B)
+  big_pager_rwkv7.py:1322:            notes.append({"s": s, "e": e, "text": tok.decode(body[s:e])})
+  big_pager_rwkv7.py:1323:    notes.sort(key=lambda n: n["s"])
+  big_pager_rwkv7.py:1324:    for n in notes:
+  big_pager_rwkv7.py:1325:        n["caps"], n["things"] = auto_ents(n["text"])
+> big_pager_rwkv7.py:1530:            if "graph_auto" in conds:
+  big_pager_rwkv7.py:1531:                qcaps, qthings = auto_ents(qs)
+  big_pager_rwkv7.py:1532:                qthings = {obj} if obj else qthings              # the question's first "the <noun>", as in graph
+  big_pager_rwkv7.py:1533:                hit = lambda n: bool(n["things"] & qthings) or bool(n["caps"] & qcaps)
+  big_pager_rwkv7.py:1534:                objn = sorted([i for i, n in enumerate(notes) if hit(n)], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:1535:                agents = set(qcaps)
+  big_pager_rwkv7.py:1536:                for i in set(objn) | set(top[4]):
+  big_pager_rwkv7.py:1537:                    if hit(notes[i]) or not qthings:
+  big_pager_rwkv7.py:1538:                        agents |= notes[i]["caps"]
+  big_pager_rwkv7.py:1539:                keep2 = set(objn[-6:]) | set(top[4])
+  big_pager_rwkv7.py:1540:                for p_ in agents:
+  big_pager_rwkv7.py:1541:                    mine = sorted([i for i, n in enumerate(notes) if p_ in n["caps"]], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:1542:                    keep2 |= set(mine[-T["per_person"]:])
+  big_pager_rwkv7.py:1543:                keep2 = sorted(keep2, key=lambda i: notes[i]["s"])[-T["graph_cap"]:]
+  big_pager_rwkv7.py:1544:                row["_ga_keep"] = keep2
+  big_pager_rwkv7.py:1545:                row["_ga_keep_ids"] = keep2
+  big_pager_rwkv7.py:1546:                out, has = clean_read(keep2)
+  big_pager_rwkv7.py:1547:                row["graph_auto"], row["graph_auto_out"], row["graph_auto_has"] = ok(out), out, has
+  big_pager_rwkv7.py:1548:                row["graph_auto_n"], row["auto_agents"] = len(keep2), sorted(agents)[:30]
+  big_pager_rwkv7.py:1549:                row["auto_agent_prec"] = len(agents & set(NAMES)) / max(1, len(agents))
+  big_pager_rwkv7.py:1550:            # ---- ours, question-aware time (2026-11-23): if the question names a second thing ("... before the
+  big_pager_rwkv7.py:1551:            # bathroom?"), read the graph as it was at the latest note that mentions it, i.e. keep only notes up to
+> big_pager_rwkv7.py:1648:            def span_read(spans):
+  big_pager_rwkv7.py:1649:                ids = []
+  big_pager_rwkv7.py:1650:                for s, e in sorted(spans):
+  big_pager_rwkv7.py:1651:                    ids += body[s:e] + nl
+  big_pager_rwkv7.py:1652:                _, _, cs = R.run_segment(model, pre + (ids or R.enc(tok, "Nothing.")), {})
+  big_pager_rwkv7.py:1653:                _, t = qa_ent(model, q, cs, mx)
+  big_pager_rwkv7.py:1654:                out = tok.decode(t)
+  big_pager_rwkv7.py:1655:                return ok(out), out, any(r0["target"].lower() in tok.decode(body[s:e]).lower() for s, e in spans)
+  big_pager_rwkv7.py:1656:
+  big_pager_rwkv7.py:1657:            if "ga_noseed" in conds:                         # graph_auto rule without the 4 natively routed notes
+  big_pager_rwkv7.py:1658:                k_ = ga_rule(notes, qs, obj, [], T["per_person"], T["graph_cap"])
+  big_pager_rwkv7.py:1659:                row["ga_noseed"], row["ga_noseed_out"], row["ga_noseed_has"] = span_read([(notes[i]["s"], notes[i]["e"]) for i in k_])
+  big_pager_rwkv7.py:1660:                row["ga_noseed_n"] = len(k_)
+  big_pager_rwkv7.py:1661:            if "ga_direct" in conds:                         # direct hits + routed seed, no name expansion
+  big_pager_rwkv7.py:1662:                k_ = ga_rule(notes, qs, obj, top[4], T["per_person"], T["graph_cap"], expand=False)
+  big_pager_rwkv7.py:1663:                row["ga_direct"], row["ga_direct_out"], row["ga_direct_has"] = span_read([(notes[i]["s"], notes[i]["e"]) for i in k_])
+  big_pager_rwkv7.py:1664:                row["ga_direct_n"] = len(k_)
+  big_pager_rwkv7.py:1665:            if "mf_graph" in conds:                          # model-free writer (max-IDF sentences) + the same rule
+  big_pager_rwkv7.py:1666:                mfn = mf_notes(tok, body, starts, ends, C, T["notes_per_chunk"], T["B"], T["df_max"])
+  big_pager_rwkv7.py:1667:                k_ = ga_rule(mfn, qs, obj, [], T["per_person"], T["graph_cap"])
+  big_pager_rwkv7.py:1668:                row["mf_graph"], row["mf_graph_out"], row["mf_graph_has"] = span_read([(mfn[i]["s"], mfn[i]["e"]) for i in k_])
+  big_pager_rwkv7.py:1669:                row["mf_graph_n"], row["mf_notes"] = len(k_), len(mfn)
+> big_pager_rwkv7.py:1670:            if "sent_bm25prf" in conds:                      # no writer: bm25+PRF over every book sentence, same tokens
+  big_pager_rwkv7.py:1671:                budget = sum(notes[i]["e"] - notes[i]["s"] for i in row.get("_ga_keep_ids", [])) or 64 * Kb
+  big_pager_rwkv7.py:1672:                sp = [(starts[k], ends[k]) for k in range(len(ends))]
+  big_pager_rwkv7.py:1673:                sdocs = [bm25_terms(tok.decode(body[s:e])) for s, e in sp]
+  big_pager_rwkv7.py:1674:                qt_ = bm25_terms(qs)
+  big_pager_rwkv7.py:1675:                o1 = bm25_rank(qt_, sdocs)
+  big_pager_rwkv7.py:1676:                o2 = bm25_rank(qt_ + [w for i in o1[:3] for w in sdocs[i]], sdocs)
+  big_pager_rwkv7.py:1677:                pick, used = [], 0
+  big_pager_rwkv7.py:1678:                for i in o2:
+  big_pager_rwkv7.py:1679:                    ln = sp[i][1] - sp[i][0]
+  big_pager_rwkv7.py:1680:                    if used + ln > budget:
+  big_pager_rwkv7.py:1681:                        continue
+  big_pager_rwkv7.py:1682:                    pick.append(sp[i])
+  big_pager_rwkv7.py:1683:                    used += ln
+  big_pager_rwkv7.py:1684:                    if used >= budget - 4:
+  big_pager_rwkv7.py:1685:                        break
+  big_pager_rwkv7.py:1686:                row["sent_bm25prf"], row["sent_bm25prf_out"], row["sent_bm25prf_has"] = span_read(pick)
+  big_pager_rwkv7.py:1687:                row["sent_bm25prf_tokens"], row["ga_tokens"] = used, budget
+  big_pager_rwkv7.py:1688:            row.pop("_ga_keep_ids", None)
+  big_pager_rwkv7.py:1689:            row["K_budget"] = Kb
+  big_pager_rwkv7.py:1690:            # ---- oracle_lex: every name sentence of the book
+  big_pager_rwkv7.py:1691:            ns = [k for k in range(len(starts)) if names_re.search(tok.decode(body[starts[k]:ends[k]]))]
+> big_pager_rwkv7.py:1722:        if "graph_auto" in conds:
+  big_pager_rwkv7.py:1723:            for c in ("graph_qt", "graph_rand", "bm25", "bm25_prf", "graph_nf", "graph_nf_top", "ga_noseed",
+  big_pager_rwkv7.py:1724:                      "ga_direct", "mf_graph", "sent_bm25prf"):
+  big_pager_rwkv7.py:1725:                if c in conds:
+  big_pager_rwkv7.py:1726:                    vs_nb[f"graph_auto_vs_{c}"] = mcnemar([r["graph_auto"] for r in rows], [r[c] for r in rows])
+  big_pager_rwkv7.py:1727:        diag = {"notes": sum(r["n_notes"] for r in rows) / len(rows),
+  big_pager_rwkv7.py:1728:                "coverage": sum(r["coverage"] for r in rows) / len(rows),
+  big_pager_rwkv7.py:1729:                **{f"{c}_has": sum(r[f"{c}_has"] for r in rows) / len(rows)
+  big_pager_rwkv7.py:1730:                   for c in ["nbclean_R4", "hops", "graph", "graph_auto", "graph_qt", "graph_rand", "bm25", "bm25_prf",
+  big_pager_rwkv7.py:1731:                             "graph_nf", "graph_nf_top", "ga_noseed", "ga_direct", "mf_graph", "sent_bm25prf"]
+  big_pager_rwkv7.py:1732:                   if f"{c}_has" in rows[0]},
+  big_pager_rwkv7.py:1733:                **({"auto_agent_prec": sum(r["auto_agent_prec"] for r in rows) / len(rows)}
+> big_pager_rwkv7.py:1734:                   if "graph_auto" in conds else {})}
+  big_pager_rwkv7.py:1735:        print(f"[notes] {task} {T['config']} n={len(rows)} ({time.perf_counter() - t0:.0f}s): "
+  big_pager_rwkv7.py:1736:              + "  ".join(f"{c}:{a:.2f}" for c, a in acc.items()), flush=True)
+  big_pager_rwkv7.py:1737:        print("  diag: " + "  ".join(f"{k}:{v:.2f}" for k, v in diag.items()), flush=True)
+  big_pager_rwkv7.py:1738:        print("  vs base: " + "; ".join(f"{c} +{w}/-{lo} p={p:.4f}" for c, (w, lo, p) in vs.items()), flush=True)
+  big_pager_rwkv7.py:1739:        print("  vs nb_R4: " + "; ".join(f"{c} +{w}/-{lo} p={p:.4f}" for c, (w, lo, p) in vs_nb.items()), flush=True)
+  big_pager_rwkv7.py:1740:        log(ctx, "notes", task=task, config=T["config"], acc=acc, diag=diag, vs_base=vs, vs_nb=vs_nb, n=len(rows),
+  big_pager_rwkv7.py:1741:            settings=T, wall_s=time.perf_counter() - t0)
+  big_pager_rwkv7.py:1742:
+  big_pager_rwkv7.py:1743:
+  big_pager_rwkv7.py:1744:# ---------------------------------------------------------------- cost measurement (Round 15, 2026-11-30)
+  big_pager_rwkv7.py:1745:CO_DEFAULT = {"config": "128k", "tasks": ["qa2"], "samples": [0, 6], "chunk": 512, "notes_per_chunk": 2, "B": 64,
+  big_pager_rwkv7.py:1746:              "tail": 32, "layers": [3, 7, 11, 15, 19, 23, 27, 31], "max_new": 5, "graph_cap": 16, "per_person": 3,
+  big_pager_rwkv7.py:1747:              "df_max": 0.3, "oprm_chunk": 8192, "budget_s": 30000}
+  big_pager_rwkv7.py:1748:
+  big_pager_rwkv7.py:1749:
+  big_pager_rwkv7.py:1750:def _bytes(x):
+  big_pager_rwkv7.py:1751:    if torch.is_tensor(x):
+  big_pager_rwkv7.py:1752:        return x.numel() * x.element_size()
+  big_pager_rwkv7.py:1753:    if isinstance(x, dict):
+  big_pager_rwkv7.py:1754:        return sum(_bytes(v) for v in x.values())
+  big_pager_rwkv7.py:1755:    if isinstance(x, (list, tuple)):
+> big_pager_rwkv7.py:2202:            if "graph_auto" in conds:                    # identical rule to stage_notes' graph_auto
+  big_pager_rwkv7.py:2203:                mo = re.search(r"the (\w+)", qs)
+  big_pager_rwkv7.py:2204:                obj = mo.group(1).lower() if mo else ""
+  big_pager_rwkv7.py:2205:                qcaps, qthings = auto_ents(qs)
+  big_pager_rwkv7.py:2206:                qthings = {obj} if obj else qthings
+  big_pager_rwkv7.py:2207:                hit = lambda n: bool(n["things"] & qthings) or bool(n["caps"] & qcaps)
+  big_pager_rwkv7.py:2208:                objn = sorted([i for i, n in enumerate(notes) if hit(n)], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:2209:                agents = set(qcaps)
+  big_pager_rwkv7.py:2210:                for i in set(objn) | set(top[4]):
+  big_pager_rwkv7.py:2211:                    if hit(notes[i]) or not qthings:
+  big_pager_rwkv7.py:2212:                        agents |= notes[i]["caps"]
+  big_pager_rwkv7.py:2213:                keep2 = set(objn[-6:]) | set(top[4])
+  big_pager_rwkv7.py:2214:                for p_ in agents:
+  big_pager_rwkv7.py:2215:                    mine = sorted([i for i, n in enumerate(notes) if p_ in n["caps"]], key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:2216:                    keep2 |= set(mine[-T["per_person"]:])
+  big_pager_rwkv7.py:2217:                keep2 = sorted(keep2, key=lambda i: notes[i]["s"])[-T["graph_cap"]:]
+  big_pager_rwkv7.py:2218:                out, has = clean_read(keep2)
+  big_pager_rwkv7.py:2219:                put("graph_auto", out, has, len(keep2))
+  big_pager_rwkv7.py:2220:            dfw = {}
+  big_pager_rwkv7.py:2221:            for n in notes:
+  big_pager_rwkv7.py:2222:                for w in n["words"]:
+  big_pager_rwkv7.py:2223:                    dfw[w] = dfw.get(w, 0) + 1
+> big_pager_rwkv7.py:2658:            if "graph_auto" in conds:
+  big_pager_rwkv7.py:2659:                out, has = clean_read(keep, q, answers)
+  big_pager_rwkv7.py:2660:                row["graph_auto"], row["graph_auto_out"], row["graph_auto_has"] = ok(out), out, has
+  big_pager_rwkv7.py:2661:                row["graph_auto_n"], row["auto_agents"] = len(keep), sorted(agents)[:30]
+  big_pager_rwkv7.py:2662:            if "bm25" in conds or "bm25_prf" in conds:
+  big_pager_rwkv7.py:2663:                qt = bm25_terms(qtext)
+  big_pager_rwkv7.py:2664:                order = bm25_rank(qt, docs)
+  big_pager_rwkv7.py:2665:                if "bm25" in conds:
+  big_pager_rwkv7.py:2666:                    out, has = clean_read(order[:Kb], q, answers)
+  big_pager_rwkv7.py:2667:                    row["bm25"], row["bm25_out"], row["bm25_has"] = ok(out), out, has
+  big_pager_rwkv7.py:2668:                if "bm25_prf" in conds:
+  big_pager_rwkv7.py:2669:                    order2 = bm25_rank(qt + [w for i in order[:3] for w in docs[i]], docs)
+  big_pager_rwkv7.py:2670:                    out, has = clean_read(order2[:Kb], q, answers)
+  big_pager_rwkv7.py:2671:                    row["bm25_prf"], row["bm25_prf_out"], row["bm25_prf_has"] = ok(out), out, has
+  big_pager_rwkv7.py:2672:            if "oprm8k" in conds:
+  big_pager_rwkv7.py:2673:                cand = []
+  big_pager_rwkv7.py:2674:                for cs in ostates:
+  big_pager_rwkv7.py:2675:                    e, t = qa_ent(model, q, cs, mx)
+  big_pager_rwkv7.py:2676:                    cand.append((e, tok.decode(t)))
+  big_pager_rwkv7.py:2677:                best = min(range(len(cand)), key=lambda k: cand[k][0])
+  big_pager_rwkv7.py:2678:                row["oprm8k"], row["oprm8k_out"] = ok(cand[best][1]), cand[best][1]
+  big_pager_rwkv7.py:2679:                row["oprm8k_any"] = any(ok(c[1]) for c in cand)
+> big_pager_rwkv7.py:2693:            if "graph_auto" in conds else {})
+  big_pager_rwkv7.py:2694:    diag = {"notes": sum(r["n_notes"] for r in allq) / len(allq),
+  big_pager_rwkv7.py:2695:            "any_note_has": sum(r["any_note_has"] for r in allq) / len(allq),
+  big_pager_rwkv7.py:2696:            **{f"{c}_has": sum(r[f"{c}_has"] for r in allq) / len(allq)
+  big_pager_rwkv7.py:2697:               for c in ["nbclean_R4", "graph_auto", "bm25", "bm25_prf"] if f"{c}_has" in allq[0]},
+  big_pager_rwkv7.py:2698:            **({"oprm8k_any": sum(r["oprm8k_any"] for r in allq) / len(allq)} if "oprm8k" in conds else {})}
+  big_pager_rwkv7.py:2699:    print(f"[mab] {T['source_has']} n={len(allq)} ({time.perf_counter() - t_start:.0f}s): "
+  big_pager_rwkv7.py:2700:          + "  ".join(f"{c}:{a:.3f}" for c, a in acc.items()), flush=True)
+  big_pager_rwkv7.py:2701:    print("  diag: " + "  ".join(f"{k}:{v:.3f}" for k, v in diag.items()), flush=True)
+  big_pager_rwkv7.py:2702:    print("  vs base: " + "; ".join(f"{c} +{w}/-{lo} p={p:.4f}" for c, (w, lo, p) in vs_base.items()), flush=True)
+  big_pager_rwkv7.py:2703:    print("  vs graph_auto (graph wins/loses): " + "; ".join(f"{c} +{w}/-{lo} p={p:.4f}"
+  big_pager_rwkv7.py:2704:                                                            for c, (w, lo, p) in vs_g.items()), flush=True)
+  big_pager_rwkv7.py:2705:    log(ctx, "mab", acc=acc, diag=diag, vs_base=vs_base, vs_graph=vs_g, n=len(allq), settings=T,
+  big_pager_rwkv7.py:2706:        wall_s=time.perf_counter() - t_start)
+  big_pager_rwkv7.py:2707:
+  big_pager_rwkv7.py:2708:
+  big_pager_rwkv7.py:2709:STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
+  big_pager_rwkv7.py:2710:          "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
+  big_pager_rwkv7.py:2711:          "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost}
+  big_pager_rwkv7.py:2712:
+  big_pager_rwkv7.py:2713:
+  big_pager_rwkv7.py:2714:def main(argv=None):
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path big_pager_rwkv7.py -Pattern 'def clean_read\\(keep|row.pop\\(\"_ga_keep\"|def mf_notes|before.*df_max' -Context 0,7 | Select-Object -First 6 | Out-String -Width 230" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path results_port_rwkv7.md -Pattern '\\| method \\| qa1|\\| Method \\|.*qa|32K chunks,|Round 4 .*128|\\+15/-5' | Select-Object -First 20 | ForEach-Object Line" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 907ms:
+
+> big_pager_rwkv7.py:1304:def mf_notes(tok, body, starts, ends, chunk, per_chunk, B, df_max):
+  big_pager_rwkv7.py:1305:    """Model-free note writer (Round 17 control for the native writer): per complete `chunk` tokens, the per_chunk
+  big_pager_rwkv7.py:1306:    sentences with the highest mean IDF (IDF over all sentences of the book), cut to B tokens. Same count and size
+  big_pager_rwkv7.py:1307:    limits as the native writer; no model features."""
+  big_pager_rwkv7.py:1308:    import math
+  big_pager_rwkv7.py:1309:    sents = [(starts[k], ends[k]) for k in range(len(ends))]
+  big_pager_rwkv7.py:1310:    words = [set(bm25_terms(tok.decode(body[s:e]))) for s, e in sents]
+  big_pager_rwkv7.py:1311:    df = {}
+> big_pager_rwkv7.py:1585:            row.pop("_ga_keep", None)
+  big_pager_rwkv7.py:1586:            # ---- ours, native-feature links (2026-11-24, Round 10): no words at all. Edges come from the model's own
+  big_pager_rwkv7.py:1587:            # query/key features: a kept note's text is run as a query from the end state and routed like the
+  big_pager_rwkv7.py:1588:            # question (layer/head votes over note addresses). Start = NoteBank top-4 (routed by the question).
+  big_pager_rwkv7.py:1589:            # Each kept note adds nf_keep of its nf_R routed neighbours: graph_nf keeps the LATEST ones (latest fact
+  big_pager_rwkv7.py:1590:            # wins, by book position), graph_nf_top keeps the best-voted ones (ablation: no time rule).
+  big_pager_rwkv7.py:1591:            # nf_depth expansion rounds; cap graph_cap by book position; book order; empty state.
+  big_pager_rwkv7.py:1592:            for cnf in [c for c in ("graph_nf", "graph_nf_top") if c in conds]:
+
+
+
+
+ succeeded in 743ms:
+- **graph_auto vs OPRM +15/-5 (p=0.041); graph vs OPRM +16/-5 (p=0.027); graph vs base +16/-5 (p=0.027).** graph_auto vs base +16/-6 (p=0.053).
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Encoding utf8 -Path results_port_rwkv7.md -SimpleMatch '| **OPRM 8K chunks**' -Context 8,0 | Out-String -Width 250
+Select-String -Path big_pager_rwkv7.py -Pattern 'def clean_read\\(' -Context 0,6 | Select-Object -First 1 | Out-String -Width 230" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 768ms:
+
+  results_port_rwkv7.md:338:### BABILong qa1, 128k config (n=50, samples 0-49; babia + babib)
+  results_port_rwkv7.md:339:| condition | 0-24 | 25-49 | pooled n=50 | vs base |
+  results_port_rwkv7.md:340:|---|---|---|---|---|
+  results_port_rwkv7.md:341:| base | 0.08 | 0.00 | 0.04 | |
+  results_port_rwkv7.md:342:| pager head90 (no prefill fusion) | 0.08 | 0.04 | 0.06 | +1/-0 |
+  results_port_rwkv7.md:343:| prefill-fused base | 0.08 | 0.08 | 0.08 | +3/-1 |
+  results_port_rwkv7.md:344:| turn-aware head q0.9 | 0.04 | 0.00 | 0.02 | +0/-1 |
+  results_port_rwkv7.md:345:| turn-aware head q0.97 | 0.08 | 0.04 | 0.06 | +1/-0 |
+> results_port_rwkv7.md:346:| **OPRM 8K chunks** | **0.52** | **0.40** | **0.46** | **+21/-0, p=1e-6** |
+
+
+
+
+> big_pager_rwkv7.py:1463:            def clean_read(idx):
+  big_pager_rwkv7.py:1464:                idx = sorted(set(idx), key=lambda i: notes[i]["s"])
+  big_pager_rwkv7.py:1465:                ids = []
+  big_pager_rwkv7.py:1466:                for i in idx:
+  big_pager_rwkv7.py:1467:                    ids += body[notes[i]["s"]:notes[i]["e"]] + nl
+  big_pager_rwkv7.py:1468:                _, _, cs = R.run_segment(model, pre + (ids or R.enc(tok, "Nothing.")), {})
+  big_pager_rwkv7.py:1469:                _, t = qa_ent(model, q, cs, mx)
+
+
+
+
+2026-12-01T09:52:44.236337Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+**Recommendation: Reject. Confidence 4/5.** At 128K, `graph_auto` beats the tested OPRM configuration and the authors’ NoteBank port on qa2, qa3, and qa5. The strongest evidence for entity expansion is narrower: on qa3 it beats same-bank BM25-PRF by 12 answers in 100, with 18 wins and six losses. Which evidence changed those answers remains open.
+
+| Issue | Verdict and what would resolve it |
+|---|---|
+| M1 | **PARTLY.** The integration claim is defensible. Round 17 must compare `graph_auto` with `ga_noseed` for the seed and **`ga_noseed` with `mf_graph`** for the writer. `DATA.md` specifies only full-system contrasts, and equal note limits do not guarantee equal stored bytes. |
+| M2 | **PARTLY.** The revised description still misses that *all* qualifying direct hits supply names, including hits outside the six retained. `ga_direct` can read at most ten notes versus sixteen after expansion. Credit expansion only for a gain at matched replay tokens accompanied by additional gold supports. [Selection rule](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1288>) |
+| M3 | **NOT RESOLVED.** Round 1 alleged grammar dependence, not answer leakage. RULER multikey accuracy of 0.40 does not validate the name heuristic, and FactConsolidation changed the pipeline. Run paired perturbations with question-only and gold-evidence reader controls. |
+| M4 | **PARTLY.** The NB-clean discordances check out, but qa2/qa3 lack that control at 128K. Round 4’s 0.46 versus 0.28 is **qa1 alone**, pooled over sample halves, and qa2 versus BM25-PRF (\(p=0.13\)) does not establish a keyword advantage. Run a matched-token fresh-state comparison including native routing and sentence BM25-PRF. [Round 4 table](</C:/Users/dell/Downloads/research_paper/vssm_pager/results_port_rwkv7.md:338>) |
+| M5 | **PARTLY.** Separating RULER gathering, qa5 lookup, and adapted FactConsolidation corrects the interpretation. A transfer claim still requires one frozen pipeline on a second task with a necessary bridge absent from the question. |
+| M6 | **PARTLY.** Codestral’s added half is +6/−2, but reused samples, table-wise Holm correction, and a single 48/50 rerun cannot establish independent confirmation or a universal GPU noise floor. Use untouched stories with one prespecified contrast and an interval for the paired **accuracy difference**. |
+| M7 | **PARTLY.** Withdrawing the Codestral diagnosis is warranted. Round 17 discards selection IDs and logs counts rather than control spans. Log selections, seed survival, and pre-cap candidates, then audit the 18/6 discordances against validated, temporally ordered qa3 chains with gold and one-support-removed reads by model. [Round 17 logging](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1657>) |
+| M8 | **PARTLY.** Cold latency is 207.2 versus 135.1 seconds, crossover is two queries, and the 0.5% token figure is warm. Restrict the title and serving claim to those measured configurations: cached OPRM is unmeasured, and `sent_bm25prf` rebuilds sentence terms per question and borrows the native system’s budget. [Sentence baseline](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1670>) |
+| m1 | **PARTLY.** The qa3 fallback “It is in the” is correct. Print the promised exact prompts. |
+| m2 | **RESOLVED.** The replacement label describes the evidence supplied and removes the ceiling inference. |
+| m3 | **RESOLVED.** The local generator, mean value recovery, and binary all-found test are distinguished. |
+| m4 | **RESOLVED.** Identical reported multi-value scores, differing multi-query/multikey scores, and inconclusive qa5 discordances warrant the proposed wording. |
+| m5 | **PARTLY.** Measure gold supports lost in the skipped tail. Its token fraction cannot establish its support fraction. |
+
+**Acceptance conditions**
+
+- **Round 16, qa1/qa4:** Optional for the narrow qa3 claim. Report both outcomes. Extend the OPRM advantage only to tasks showing a credible paired gain. The qa1 sample IDs already appeared in Round 4.
+- **Round 17:** All four controls are necessary for component attribution. Keep seed or writer credit only if its own paired contrast shows a meaningful gain. Keep expansion credit only if it beats `ga_direct` under the M2 control. Keep superiority over sentence retrieval only if `graph_auto` beats `sent_bm25prf` at comparable actual reader tokens, including separators. An inconclusive contrast leaves the corresponding advantage unestablished.
+- **Round 18:** Complete-chain recall is necessary for the multi-hop claim. The graph should uniquely recover more complete chains on its wins than BM25-PRF does on the reverse losses, and removing a necessary support should impair the gold reader. Perturbations are necessary for portability: retain that claim only if the retrieval advantage survives wording changes and same-name distractors where the gold reader remains accurate.
+
+I would move to **weak accept, confidence 4/5**, for a scoped BABILong paper if matched lexical controls and chain evidence substantiate the qa3 gain. Null seed or writer effects would narrow the contribution. If direct hits or sentence retrieval explain the gain and chain recovery does not improve, I would retain **reject**.
+tokens used
+26,465
+**Recommendation: Reject. Confidence 4/5.** At 128K, `graph_auto` beats the tested OPRM configuration and the authors’ NoteBank port on qa2, qa3, and qa5. The strongest evidence for entity expansion is narrower: on qa3 it beats same-bank BM25-PRF by 12 answers in 100, with 18 wins and six losses. Which evidence changed those answers remains open.
+
+| Issue | Verdict and what would resolve it |
+|---|---|
+| M1 | **PARTLY.** The integration claim is defensible. Round 17 must compare `graph_auto` with `ga_noseed` for the seed and **`ga_noseed` with `mf_graph`** for the writer. `DATA.md` specifies only full-system contrasts, and equal note limits do not guarantee equal stored bytes. |
+| M2 | **PARTLY.** The revised description still misses that *all* qualifying direct hits supply names, including hits outside the six retained. `ga_direct` can read at most ten notes versus sixteen after expansion. Credit expansion only for a gain at matched replay tokens accompanied by additional gold supports. [Selection rule](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1288>) |
+| M3 | **NOT RESOLVED.** Round 1 alleged grammar dependence, not answer leakage. RULER multikey accuracy of 0.40 does not validate the name heuristic, and FactConsolidation changed the pipeline. Run paired perturbations with question-only and gold-evidence reader controls. |
+| M4 | **PARTLY.** The NB-clean discordances check out, but qa2/qa3 lack that control at 128K. Round 4’s 0.46 versus 0.28 is **qa1 alone**, pooled over sample halves, and qa2 versus BM25-PRF (\(p=0.13\)) does not establish a keyword advantage. Run a matched-token fresh-state comparison including native routing and sentence BM25-PRF. [Round 4 table](</C:/Users/dell/Downloads/research_paper/vssm_pager/results_port_rwkv7.md:338>) |
+| M5 | **PARTLY.** Separating RULER gathering, qa5 lookup, and adapted FactConsolidation corrects the interpretation. A transfer claim still requires one frozen pipeline on a second task with a necessary bridge absent from the question. |
+| M6 | **PARTLY.** Codestral’s added half is +6/−2, but reused samples, table-wise Holm correction, and a single 48/50 rerun cannot establish independent confirmation or a universal GPU noise floor. Use untouched stories with one prespecified contrast and an interval for the paired **accuracy difference**. |
+| M7 | **PARTLY.** Withdrawing the Codestral diagnosis is warranted. Round 17 discards selection IDs and logs counts rather than control spans. Log selections, seed survival, and pre-cap candidates, then audit the 18/6 discordances against validated, temporally ordered qa3 chains with gold and one-support-removed reads by model. [Round 17 logging](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1657>) |
+| M8 | **PARTLY.** Cold latency is 207.2 versus 135.1 seconds, crossover is two queries, and the 0.5% token figure is warm. Restrict the title and serving claim to those measured configurations: cached OPRM is unmeasured, and `sent_bm25prf` rebuilds sentence terms per question and borrows the native system’s budget. [Sentence baseline](</C:/Users/dell/Downloads/research_paper/vssm_pager/big_pager_rwkv7.py:1670>) |
+| m1 | **PARTLY.** The qa3 fallback “It is in the” is correct. Print the promised exact prompts. |
+| m2 | **RESOLVED.** The replacement label describes the evidence supplied and removes the ceiling inference. |
+| m3 | **RESOLVED.** The local generator, mean value recovery, and binary all-found test are distinguished. |
+| m4 | **RESOLVED.** Identical reported multi-value scores, differing multi-query/multikey scores, and inconclusive qa5 discordances warrant the proposed wording. |
+| m5 | **PARTLY.** Measure gold supports lost in the skipped tail. Its token fraction cannot establish its support fraction. |
+
+**Acceptance conditions**
+
+- **Round 16, qa1/qa4:** Optional for the narrow qa3 claim. Report both outcomes. Extend the OPRM advantage only to tasks showing a credible paired gain. The qa1 sample IDs already appeared in Round 4.
+- **Round 17:** All four controls are necessary for component attribution. Keep seed or writer credit only if its own paired contrast shows a meaningful gain. Keep expansion credit only if it beats `ga_direct` under the M2 control. Keep superiority over sentence retrieval only if `graph_auto` beats `sent_bm25prf` at comparable actual reader tokens, including separators. An inconclusive contrast leaves the corresponding advantage unestablished.
+- **Round 18:** Complete-chain recall is necessary for the multi-hop claim. The graph should uniquely recover more complete chains on its wins than BM25-PRF does on the reverse losses, and removing a necessary support should impair the gold reader. Perturbations are necessary for portability: retain that claim only if the retrieval advantage survives wording changes and same-name distractors where the gold reader remains accurate.
+
+I would move to **weak accept, confidence 4/5**, for a scoped BABILong paper if matched lexical controls and chain evidence substantiate the qa3 gain. Null seed or writer effects would narrow the contribution. If direct hits or sentence retrieval explain the gain and chain recovery does not improve, I would retain **reject**.

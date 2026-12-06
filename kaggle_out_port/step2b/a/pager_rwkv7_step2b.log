@@ -1,0 +1,240 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<2:02:59,  6.97s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:32, 28.48it/s]
+Loading weights:  20%|█▉        | 209/1059 [00:07<00:20, 41.50it/s]
+Loading weights:  24%|██▎       | 251/1059 [00:07<00:15, 50.52it/s]
+Loading weights:  27%|██▋       | 282/1059 [00:08<00:13, 57.75it/s]
+Loading weights:  29%|██▉       | 306/1059 [00:08<00:12, 59.66it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:08<00:10, 65.35it/s]
+Loading weights:  34%|███▎      | 356/1059 [00:09<00:10, 67.18it/s]
+Loading weights:  35%|███▍      | 369/1059 [00:11<00:25, 27.21it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:27, 24.07it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:27, 23.00it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:25, 23.96it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:26, 21.07it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:23, 22.33it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:19<00:20, 24.50it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:19<00:14, 32.37it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:20<00:11, 38.24it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:20<00:07, 52.22it/s]
+Loading weights:  64%|██████▎   | 674/1059 [00:20<00:06, 57.81it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:20<00:06, 56.83it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:21<00:05, 64.45it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:21<00:03, 78.08it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:21<00:03, 75.98it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:22<00:02, 89.19it/s]
+Loading weights:  81%|████████  | 855/1059 [00:22<00:02, 81.50it/s]
+Loading weights:  85%|████████▌ | 902/1059 [00:22<00:01, 118.82it/s]
+Loading weights:  87%|████████▋ | 922/1059 [00:23<00:01, 103.86it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:23<00:01, 101.06it/s]
+Loading weights:  93%|█████████▎| 988/1059 [00:23<00:00, 125.95it/s]
+Loading weights:  95%|█████████▍| 1006/1059 [00:23<00:00, 131.81it/s]
+Loading weights:  97%|█████████▋| 1024/1059 [00:23<00:00, 112.56it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:24<00:00, 138.98it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:24<00:00, 44.01it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 169s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: diag =====
+    [1] d=0.1 i=0 want 93374 (712s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.44): base=0 oracle=0 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=0 top1=0 top1_gate90=0 top1_head90=0 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the key that unlocks the door. It is a combination'
+        oracle: ' 9337. The pass key is 9337. The pass'
+        ref_gate90: ' the key that unlocks the door. It is the key'
+        forced: ' sun. The sun is yellow. The sun is yellow.'
+        forced_gate90: ' the number of the key. The key is the number of'
+        forced_head90: ' the key that opens the lock. The pass key is the'
+        top1: ' sun. The sun is yellow. The sun is yellow.'
+        top1_gate90: ' the number of the key. The key is the number of'
+        top1_head90: ' the key that opens the lock. The pass key is the'
+        top1_head99: ' the number of the sky. The sky is the number of'
+        top4_t0.02: ' yellow. The sun is yellow. The sun is yellow.'
+        top4_t0.02_gate90: ' the number of the sun. The sun is the number of'
+        ctrl_top1: ' green. The sun. The sun. The sun. The'
+        ctrl_top1_gate90: ' the key that unlocks the door. It is a combination'
+        ctrl_top1_head90: ' the key that is used to unlock the door. The pass'
+        ctrl_top1_head99: ' the key that opens the lock. The pass key is the'
+        ctrl_top4_t0.02: ' green. The sky is green. The sky is green.'
+        ctrl_top4_t0.02_gate90: ' the key that unlocks the door. It is the key'
+    [2] d=0.1 i=1 want 12804 (380s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.45): base=0 oracle=1 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=0 top1=0 top1_gate90=0 top1_head90=0 top1_head99=0 top4_t0.02=1 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' 1234.\nWhat is the pass key? The pass'
+        oracle: ' 12804. The pass key is 12804.'
+        ref_gate90: ' 1225. <|endoftext|>The sky is blue. The sun'
+        forced: ' 12 sun is yellow. The sun is yellow. The sun'
+        forced_gate90: ' 1225. What is the sky? The sky is blue'
+        forced_head90: ' 1234567890. <|endoftext|>The pass key is'
+        top1: ' 12 sun is yellow. The sun is yellow. The sun'
+        top1_gate90: ' 1225. What is the sky? The sky is blue'
+        top1_head90: ' 1234567890. <|endoftext|>The pass key is'
+        top1_head99: ' 123456. <|endoftext|>The sky is blue. The'
+        top4_t0.02: ' 12804. The sun is yellow. The sun is'
+        top4_t0.02_gate90: ' 1234. The sky is blue. The sky is blue'
+        ctrl_top1: ' green. The sun. The sun. The sun. The'
+        ctrl_top1_gate90: ' 123456. <|endoftext|>The sun is yellow. The'
+        ctrl_top1_head90: ' 123456789.\nWhat is the back key'
+        ctrl_top1_head99: ' 123456.\nWhat is the pass key? The'
+        ctrl_top4_t0.02: ' green. The sky is green. The sky is green.'
+        ctrl_top4_t0.02_gate90: ' 1234. The sky is blue. The sky is blue'
+    [3] d=0.1 i=2 want 96328 (380s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.45): base=0 oracle=1 ref_gate90=0 forced=1 forced_gate90=0 forced_head90=0 top1=1 top1_gate90=0 top1_head90=0 top1_head99=0 top4_t0.02=1 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the key that unlocks the door. It is a combination'
+        oracle: ' 96328. The pass key is 96328.'
+        ref_gate90: ' the number of the sun. The sun is the number of'
+        forced: ' 96328. The sun is yellow. The sun is'
+        forced_gate90: ' the number of the sun. The sun is the number of'
+        forced_head90: ' the key that opens the lock. The pass key is the'
+        top1: ' 96328. The sun is yellow. The sun is'
+        top1_gate90: ' the number of the sun. The sun is the number of'
+        top1_head90: ' the key that opens the lock. The pass key is the'
+        top1_head99: ' the key that opens the lock. The lock is the lock'
+        top4_t0.02: ' 96328. The sun is yellow. The sun is'
+        top4_t0.02_gate90: ' the number of the sun. The sun is the number of'
+        ctrl_top1: ' green. The sun is yellow. The sun is yellow.'
+        ctrl_top1_gate90: ' the key that unlocks the door. It is a combination'
+        ctrl_top1_head90: ' the key that is used to unlock the door. The pass'
+        ctrl_top1_head99: ' the combination of the sky and the sun. The sky is'
+        ctrl_top4_t0.02: ' green. The sky is green. The sky is green.'
+        ctrl_top4_t0.02_gate90: ' the key that unlocks the door. It is the key'
+    [4] d=0.1 i=3 want 14473 (380s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.44): base=0 oracle=0 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=0 top1=0 top1_gate90=0 top1_head90=0 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the key that unlocks the door. It is a combination'
+        oracle: ' 14. The pass key is 14. The pass key is'
+        ref_gate90: ' the key that unlocks the door. It is a combination'
+        forced: ' yellow. The sun is yellow. The sun is yellow.'
+        forced_gate90: ' the key that opens the lock. The lock is the lock'
+        forced_head90: ' 1234567890. The sun is yellow.'
+        top1: ' yellow. The sun is yellow. The sun is yellow.'
+        top1_gate90: ' the key that opens the lock. The lock is the lock'
+        top1_head90: ' 1234567890. The sun is yellow.'
+        top1_head99: ' the key that opens the lock. The lock is the lock'
+        top4_t0.02: ' green. The sun is yellow. The sun is yellow.'
+        top4_t0.02_gate90: ' the key that is used to unlock the door. It is'
+        ctrl_top1: ' green. The sun. The sun. The sun. The'
+        ctrl_top1_gate90: ' the key that unlocks the door. It is a combination'
+        ctrl_top1_head90: ' the key that is used to unlock the door. The pass'
+        ctrl_top1_head99: ' the key that opens the lock. The lock is the lock'
+        ctrl_top4_t0.02: ' green. The sky is green. The sky is green.'
+        ctrl_top4_t0.02_gate90: ' the key that unlocks the door. It is the key'
+    [5] d=0.3 i=0 want 35026 (392s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.46): base=0 oracle=1 ref_gate90=1 forced=0 forced_gate90=1 forced_head90=1 top1=0 top1_gate90=1 top1_head90=1 top1_head99=1 top4_t0.02=0 top4_t0.02_gate90=1 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the combination of the pass and the back. The pass is'
+        oracle: ' 35026. The pass key is 35026.'
+        ref_gate90: ' 35026. The sky is blue. The sun is'
+        forced: ' the pass key. The pass key is the pass key.'
+        forced_gate90: ' 35026. The sky is blue. The sun is'
+        forced_head90: ' 35026. Here is the pass key: 3502'
+        top1: ' the pass key. The pass key is the pass key.'
+        top1_gate90: ' 35026. The sky is blue. The sun is'
+        top1_head90: ' 35026. Here is the pass key: 3502'
+        top1_head99: ' 35026. The sky is blue. The sky is'
+        top4_t0.02: ' the sun is yellow. The sky is blue. The sun'
+        top4_t0.02_gate90: ' 35026. The sky is blue. The sun is'
+        ctrl_top1: ' green. The sky is blue. The sky is blue.'
+        ctrl_top1_gate90: ' 123456789.\nWhat is the pass key'
+        ctrl_top1_head90: ' the combination of the pass and the back again. The back'
+        ctrl_top1_head99: ' 1234.\nWhat is the back key? The back'
+        ctrl_top4_t0.02: ' green. The sky is blue. Here and back again.'
+        ctrl_top4_t0.02_gate90: ' the same as the sky. The sky is blue. The'
+    [6] d=0.3 i=1 want 76315 (380s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.45): base=0 oracle=1 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=1 top1=0 top1_gate90=0 top1_head90=1 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' 123456789.\nWhat is the pass key'
+        oracle: ' 76315. The pass key is 76315.'
+        ref_gate90: ' the combination of the sky and the sun. The sky is'
+        forced: ' the pass key. The pass key is the pass key.'
+        forced_gate90: ' the combination of the sky and the sun. The sky is'
+        forced_head90: ' 76315. The sky is blue. The sky is'
+        top1: ' the pass key. The pass key is the pass key.'
+        top1_gate90: ' the combination of the sky and the sun. The sky is'
+        top1_head90: ' 76315. The sky is blue. The sky is'
+        top1_head99: ' the combination of the sky and the sun. The sky is'
+        top4_t0.02: ' green. The sky is green. The sun is yellow.'
+        top4_t0.02_gate90: ' the combination of the sky and the sun. The sky is'
+        ctrl_top1: ' green. The sky is blue. The sky is blue.'
+        ctrl_top1_gate90: ' 123456789.\nWhat is the back key'
+        ctrl_top1_head90: ' the key that is the most important. Here it is:'
+        ctrl_top1_head99: ' the combination of the sky and the sun. The sky is'
+        ctrl_top4_t0.02: ' green. The sky is blue. Here and back again.'
+        ctrl_top4_t0.02_gate90: ' 123456789.\nWhat is the back key'
+    [7] d=0.3 i=2 want 22742 (381s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.44): base=0 oracle=1 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=1 top1=0 top1_gate90=0 top1_head90=1 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' 1234.\nWhat is the pass key? The pass'
+        oracle: ' 22742. The pass key is 22742.'
+        ref_gate90: ' 1234. The sky is blue. The sun is green'
+        forced: ' the pass key. The pass key is the pass key.'
+        forced_gate90: ' the combination of the sky and the sun. The sky is'
+        forced_head90: ' 22742. The sky is blue. The sky is'
+        top1: ' the pass key. The pass key is the pass key.'
+        top1_gate90: ' the combination of the sky and the sun. The sky is'
+        top1_head90: ' 22742. The sky is blue. The sky is'
+        top1_head99: ' 123456789.\nWhat is the pass key'
+        top4_t0.02: ' the yellow. The sun is yellow. The sun is yellow'
+        top4_t0.02_gate90: ' the combination of the sky and the sun. The sky is'
+        ctrl_top1: ' green. The sky is green. The sky is green.'
+        ctrl_top1_gate90: ' 123456789.\nWhat is the back key'
+        ctrl_top1_head90: ' the combination of the pass and the back again. The back'
+        ctrl_top1_head99: ' 1234.\nWhat is the back key? The back'
+        ctrl_top4_t0.02: ' green. The sky is blue. Here and back again.'
+        ctrl_top4_t0.02_gate90: ' 123456789.\nWhat is the back key'
+    [8] d=0.3 i=3 want 85796 (381s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.44): base=0 oracle=1 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=1 top1=0 top1_gate90=0 top1_head90=1 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the combination of the pass and the back. The pass is'
+        oracle: ' 85796. The pass key is 85796.'
+        ref_gate90: ' the combination of the sky and the sun. The sky is'
+        forced: ' the pass key. The pass key is the pass key.'
+        forced_gate90: ' 85892. The sky is blue. The sun is'
+        forced_head90: ' 85796. The sky is blue. The sun is'
+        top1: ' the pass key. The pass key is the pass key.'
+        top1_gate90: ' 85892. The sky is blue. The sun is'
+        top1_head90: ' 85796. The sky is blue. The sun is'
+        top1_head99: ' 85. Remember it. 85 is the pass key. Here'
+        top4_t0.02: ' the yellow. The sky is the yellow. The sky is'
+        top4_t0.02_gate90: ' the combination of the sky and the sun. The sky is'
+        ctrl_top1: ' green. The sky is blue. Here we go. Here'
+        ctrl_top1_gate90: ' 123456789.\nWhat is the pass key'
+        ctrl_top1_head90: ' the combination of the pass and the back again. The back'
+        ctrl_top1_head99: ' 1234567890.\nWhat is the pass key'
+        ctrl_top4_t0.02: ' green. The sky is blue. Here and back again.'
+        ctrl_top4_t0.02_gate90: ' 123456789.\nWhat is the sky?'
+    [9] d=0.5 i=0 want 58341 (381s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.41): base=0 oracle=0 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=0 top1=0 top1_gate90=0 top1_head90=0 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the same as the pass phrase. The pass key is the'
+        oracle: ' the pass key is the pass key is the pass key is'
+        ref_gate90: ' the number of the key. The pass key is the number'
+        forced: ' the sun. The sky is the sun. The sun is'
+        forced_gate90: ' the pass key. The pass key is the pass key.'
+        forced_head90: ' the pass key. The pass key is the pass key.'
+        top1: ' the sun. The sky is the sun. The sun is'
+        top1_gate90: ' the pass key. The pass key is the pass key.'
+        top1_head90: ' the pass key. The pass key is the pass key.'
+        top1_head99: ' the pass key. The pass key is the pass key.'
+        top4_t0.02: ' the sky. The sky is the sky. The sky is'
+        top4_t0.02_gate90: ' the number of the key. The pass key is the number'
+        ctrl_top1: ' the sun. The sun is the sun. Here we go'
+        ctrl_top1_gate90: ' the pass key. The pass key is the pass key.'
+        ctrl_top1_head90: ' the key that unlocks the door. The pass key is'
+        ctrl_top1_head99: ' the pass key. The pass key is the pass key.'
+        ctrl_top4_t0.02: ' the sun. The sun is the sun. The sun is'
+        ctrl_top4_t0.02_gate90: ' the pass key. The pass key is the pass key.'
+    [10] d=0.5 i=1 want 18028 (381s; needle anchor rank-1 in 1.00 of layers, its top-4 weight 0.41): base=0 oracle=1 ref_gate90=0 forced=0 forced_gate90=0 forced_head90=1 top1=0 top1_gate90=0 top1_head90=1 top1_head99=0 top4_t0.02=0 top4_t0.02_gate90=0 ctrl_top1=0 ctrl_top1_gate90=0 ctrl_top1_head90=0 ctrl_top1_head99=0 ctrl_top4_t0.02=0 ctrl_top4_t0.02_gate90=0
+        base: ' the number of the key that you are looking for. The'
+        oracle: ' 18028. The pass key is 18028.'
+        ref_gate90: ' the number of the key. The pass key is the number'
+        forced: ' the sun. The sky is the sun. The sun is'
+        forced_gate90: ' the pass key. The pass key is the pass key.'
+        forced_head90: ' 18028. Remember it. 18028 is the'
+        top1: ' the sun. The sky is the sun. The sun is'
+        top1_gate90: ' the pass key. The pass key is the pass key.'
+        top1_head90: ' 18028. Remember it. 18028 is the'
+        top1_head99: ' the pass key. The pass key is the pass key.'
+        top4_t0.02: ' the sun. The sky is the sun. The sky is'
+        top4_t0.02_gate90: ' the number of the key. The pass key is the number'
+        ctrl_top1: ' the sun. The sun is the sun. Here we go'
+        ctrl_top1_gate90: ' the pass key. The pass key is the pass key.'
+        ctrl_top1_head90: ' the key to the lock. The pass key is the key'
+        ctrl_top1_head99: ' the pass key. The pass key is the pass key.'
+        ctrl_top4_t0.02: ' the sun. The sun is the sun. The sun is'
+        ctrl_top4_t0.02_gate90: ' the pass key. The pass key is the pass key.'
+[diag] passkey L=131072 n=10 (4551s): base:0.00  oracle:0.70  ref_gate90:0.10  forced:0.10  forced_gate90:0.10  forced_head90:0.50  top1:0.10  top1_gate90:0.10  top1_head90:0.50  top1_head99:0.10  top4_t0.02:0.20  top4_t0.02_gate90:0.10  ctrl_top1:0.00  ctrl_top1_gate90:0.00  ctrl_top1_head90:0.00  ctrl_top1_head99:0.00  ctrl_top4_t0.02:0.00  ctrl_top4_t0.02_gate90:0.00
+  vs base: oracle +7/-0 p=0.0156; ref_gate90 +1/-0 p=1.0000; forced +1/-0 p=1.0000; forced_gate90 +1/-0 p=1.0000; forced_head90 +5/-0 p=0.0625; top1 +1/-0 p=1.0000; top1_gate90 +1/-0 p=1.0000; top1_head90 +5/-0 p=0.0625; top1_head99 +1/-0 p=1.0000; top4_t0.02 +2/-0 p=0.5000; top4_t0.02_gate90 +1/-0 p=1.0000; ctrl_top1 +0/-0 p=1.0000; ctrl_top1_gate90 +0/-0 p=1.0000; ctrl_top1_head90 +0/-0 p=1.0000; ctrl_top1_head99 +0/-0 p=1.0000; ctrl_top4_t0.02 +0/-0 p=1.0000; ctrl_top4_t0.02_gate90 +0/-0 p=1.0000
+  vs control: top1 +1/-0 p=1.0000; top1_gate90 +1/-0 p=1.0000; top1_head90 +5/-0 p=0.0625; top1_head99 +1/-0 p=1.0000; top4_t0.02 +2/-0 p=0.5000; top4_t0.02_gate90 +1/-0 p=1.0000
+  fused share {'ref_gate90': 0.24894134963768116, 'forced': 1.0, 'forced_gate90': 0.24906306612318843, 'forced_head90': 0.4223307291666667, 'top1': 1.0, 'top1_gate90': 0.24904608242753623, 'top1_head90': 0.4223307291666667, 'top1_head99': 0.18391927083333331, 'top4_t0.02': 1.0, 'top4_t0.02_gate90': 0.2492470561594203, 'ctrl_top1': 1.0, 'ctrl_top1_gate90': 0.23558084239130433, 'ctrl_top1_head90': 0.40390625, 'ctrl_top1_head99': 0.18138020833333335, 'ctrl_top4_t0.02': 1.0, 'ctrl_top4_t0.02_gate90': 0.23542515851449278}
+
+[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl

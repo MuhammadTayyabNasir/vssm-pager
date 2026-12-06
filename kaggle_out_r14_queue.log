@@ -1,0 +1,49 @@
+08:04:55 push r14smoke -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4r14smoke
+08:22:09 r14smoke finished (justtayyab): justtayyab/vssm-pager-r4r14smoke has status "KernelWorkerStatus.COMPLETE"
+  diag: notes:14.00  coverage:0.38  nb_R4_has:0.50  nb_R8_has:0.50  nbclean_R4_has:0.50  graph_auto_has:0.50  gather_has:0.50  bm25_has:0.50
+  vs gather (all-found): base +0/-0 p=1.0000; nb_R4 +1/-1 p=1.0000; nb_R8 +1/-1 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; oprm +0/-0 p=1.0000
+  diag: notes:14.00  coverage:0.12  nb_R4_has:0.00  nb_R8_has:0.00  nbclean_R4_has:0.00  graph_auto_has:0.00  gather_has:0.00  bm25_has:0.00
+  vs gather (all-found): base +0/-1 p=1.0000; nb_R4 +0/-2 p=0.5000; nb_R8 +0/-2 p=0.5000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; oprm +0/-1 p=1.0000
+  diag: notes:14.00  coverage:0.38  nb_R4_has:0.00  nb_R8_has:0.00  nbclean_R4_has:0.00  graph_auto_has:0.00  gather_has:0.00  bm25_has:0.00
+  vs gather (all-found): base +0/-1 p=1.0000; nb_R4 +0/-2 p=0.5000; nb_R8 +0/-1 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; oprm +0/-1 p=1.0000
+[notes] qa5 4k n=2 (39s): base:1.00  nb_R4:1.00  graph_auto:1.00  bm25_prf:0.50
+  diag: notes:14.00  coverage:0.33  nbclean_R4_has:1.00  graph_auto_has:1.00  bm25_prf_has:1.00  auto_agent_prec:0.05
+  vs base: nb_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25_prf +0/-1 p=1.0000
+  vs nb_R4: graph_auto +0/-0 p=1.0000; graph_auto_vs_bm25_prf +1/-0 p=1.0000
+[teamup] qa5 4k n=2 (25s): base:1.00  oprm8k:1.00
+  vs base: oprm8k +0/-0 p=1.0000
+  vs oprm: base +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+08:22:17 push ru128mv -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4ru128mv
+08:22:26 push ru128mq -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4ru128mq
+08:42:52 cm3x32c finished (justtayyab): justtayyab/vssm-pager-r4cm3x32c has status "KernelWorkerStatus.COMPLETE"
+[main] done. failed stages: none
+08:43:19 cm3x32d finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4cm3x32d has status "KernelWorkerStatus.COMPLETE"
+[main] done. failed stages: none
+08:43:39 push nq5x128a -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nq5x128a
+08:43:51 push oq5x128a -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4oq5x128a
+11:53:17 ru128mv finished (justtayyab): justtayyab/vssm-pager-r4ru128mv has status "KernelWorkerStatus.COMPLETE"
+  diag: notes:510.00  coverage:0.80  nb_R4_has:0.28  nb_R8_has:0.32  nbclean_R4_has:0.28  graph_auto_has:0.28  gather_has:0.40  bm25_has:0.40
+  vs gather (all-found): base +10/-0 p=0.0020; nb_R4 +10/-0 p=0.0020; nb_R8 +9/-0 p=0.0039; nbclean_R4 +3/-0 p=0.2500; graph_auto +3/-0 p=0.2500; bm25 +0/-0 p=1.0000; oprm +10/-0 p=0.0020
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:53:40 ru128mq finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4ru128mq has status "KernelWorkerStatus.COMPLETE"
+  diag: notes:510.00  coverage:0.77  nb_R4_has:0.08  nb_R8_has:0.12  nbclean_R4_has:0.08  graph_auto_has:0.16  gather_has:0.32  bm25_has:0.32
+  vs gather (all-found): base +8/-0 p=0.0078; nb_R4 +8/-0 p=0.0078; nb_R8 +8/-0 p=0.0078; nbclean_R4 +6/-0 p=0.0312; graph_auto +4/-0 p=0.1250; bm25 +1/-0 p=1.0000; oprm +8/-0 p=0.0078
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:54:03 nq5x128a finished (justtayyab): justtayyab/vssm-pager-r4nq5x128a has status "KernelWorkerStatus.COMPLETE"
+[notes] qa5 128k n=25 (5249s): base:0.00  nb_R4:0.20  graph_auto:0.44  bm25_prf:0.48
+  diag: notes:488.40  coverage:0.42  nbclean_R4_has:0.44  graph_auto_has:0.80  bm25_prf_has:0.88  auto_agent_prec:0.06
+  vs base: nb_R4 +5/-0 p=0.0625; graph_auto +11/-0 p=0.0010; bm25_prf +12/-0 p=0.0005
+  vs nb_R4: graph_auto +6/-0 p=0.0312; graph_auto_vs_bm25_prf +3/-4 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:54:26 oq5x128a finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4oq5x128a has status "KernelWorkerStatus.COMPLETE"
+[teamup] qa5 128k n=25 (6986s): base:0.00  oprm8k:0.28
+  vs base: oprm8k +7/-0 p=0.0156
+  vs oprm: base +0/-7 p=0.0156
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:54:33 push ru128mk -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4ru128mk
+15:41:44 ru128mk finished (justtayyab): justtayyab/vssm-pager-r4ru128mk has status "KernelWorkerStatus.COMPLETE"
+  diag: notes:510.00  coverage:0.75  nb_R4_has:0.68  nb_R8_has:0.72  nbclean_R4_has:0.68  graph_auto_has:0.40  gather_has:0.72  bm25_has:0.72
+  vs gather (all-found): base +17/-0 p=0.0000; nb_R4 +12/-0 p=0.0005; nb_R8 +14/-0 p=0.0001; nbclean_R4 +1/-1 p=1.0000; graph_auto +8/-1 p=0.0391; bm25 +0/-1 p=1.0000; oprm +5/-4 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

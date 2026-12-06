@@ -1,0 +1,15 @@
+[logger] Drive disabled; logging to /kaggle/working/confirm_vt16k/vssm_pager_big_out (not durable on Colab)
+
+===== stage: confirm =====
+/usr/local/lib/python3.13/dist-packages/fla/layers/gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}
+[confirm] vartrack L=16384 depth 0.1 done (341s)
+[confirm] vartrack L=16384 depth 0.3 done (689s)
+[confirm] vartrack L=16384 depth 0.5 done (1042s)
+[confirm] vartrack L=16384 depth 0.7 done (1385s)
+[confirm] vartrack L=16384 depth 0.9 done (1635s)
+[confirm] vartrack L=16384: base:0.23  fixed4:0.50  fixed4_ctrl:0.03  fixed8:0.33  fixed8_ctrl:0.07  | distractor answers: fixed4:0.45  fixed4_ctrl:0.80  fixed8:0.42  fixed8_ctrl:0.60  | anchors/layer, gap, hit: fixed4:15.0,341,0.71  fixed8:7.0,751,0.69  (1635s)
+
+[main] done. failed stages: none. log: ./vssm_pager_big_out/pager/pager_metrics.jsonl

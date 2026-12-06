@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\setlength{\tabcolsep}{4pt}
+
+% Every \pending{} box is a number or sentence that depends on Round 17e (held-out + lower-cased runs, pushed
+% 2026-12-06). Contrasts and the decision rule were fixed in DATA.md before any Round 17e result existed.
+\newcommand{\pending}[1]{\colorbox{yellow!50}{\footnotesize\textbf{R17e:} #1}}
+\newcommand{\todo}[1]{\colorbox{orange!30}{\footnotesize\textbf{TODO:} #1}}
+\newcommand{\mcn}[2]{+#1/$-$#2}
+
+\title{Remember the Words, Not the State:\\Re-reading Selected Sentences Gives Frozen Recurrent LMs\\Long-Context Multi-Hop Recall}
+% Muhammad Tayyab: university address used (matches the ITU affiliation); personal alternative
+% muhammadtayyab35201@gmail.com if a permanent contact is preferred.
+\author{Dr Ahmed Raza\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{ahmed.raza@itu.edu.pk}
+\and Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
+\date{Draft, 2026-12-06}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recurrent language model compresses its whole input into a fixed-size state, so facts read early in a 128K-token input are mostly gone when a question arrives. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 per task), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, at about 0.5\% of OPRM's per-question tokens after a single write pass.
+
+We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) The fresh-state re-read accounts for most of the gain over in-state memory. (ii) The model's own note writer is a bottleneck: native notes contain the complete supporting chain for only 11--14\% of questions, and sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{11}{24}, $p=0.041$; qa2 \mcn{10}{36}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; we test it on held-out questions and under lower-cased names \pending{outcome}. The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. We report every negative result, including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Linear-recurrent language models (RWKV-7~\cite{peng2025rwkv7}, Mamba-2~\cite{dao2024mamba2}, Gated DeltaNet~\cite{yang2025gdn}) process a sequence with constant memory. The price is a lossy state: on BABILong~\cite{kuratov2024babilong} at 128K tokens, RWKV-7 G1j 7.2B answers 2--5\% of the two-hop and three-hop questions from its end state (Table~\ref{tab:main}). Two families of training-free fixes exist. One keeps more \emph{state}: snapshots, anchors or caches of the recurrent state that are fused back in later~\cite{march2026,behrouz2026memcaching}. The other changes \emph{how the input is read}: OPRM~\cite{benkish2025oprm} prefills each chunk from an empty state and keeps the most confident answer; NoteBank~\cite{notebank2026} stores raw-text notes chosen by the model's own key features and replays the routed ones before the question.
+
+We began with the state family (Section~\ref{sec:state}): on single-needle passkey retrieval at 128K, fused state snapshots raise RWKV-7 from 0.175 to 0.775, but OPRM reaches 1.00 on the same prompts, and neither helps on multi-fact questions. This pushed us to the text family, and to a simple design: \emph{remember the words, not the state}. Store text spans, select a few per question, and re-read only those from an empty state.
+
+Our first system (\texttt{graph\_auto}) selected NoteBank-style native notes with a lexical entity graph and beat OPRM and NoteBank on BABILong qa2, qa3 and qa5 at 128K. A strict review asked which component produced the gain. We answered with pre-specified controls (Round 17), and they changed the paper. The fresh-state re-read and the choice of \emph{sentences} over native notes matter most; the native routing seed does not; the graph over native notes loses to sentence keyword search. Running the same link rule over sentences recovers the graph's advantage over keyword search at a tenth of the tokens, but that design was chosen after seeing the controls and is therefore tested separately on held-out questions.
+
+\paragraph{Claims.} We make three claims, each with the evidence that supports it and the scope it is limited to.
+\begin{enumerate}
+\item \textbf{Fresh-state re-read of stored text} beats in-state memory and chunked prefill for a frozen RWKV-7 on BABILong qa2, qa3, qa5 at 128K and on RULER multi-value and multi-query at 128K, and costs far less per question than OPRM after a one-time write pass (Sections~\ref{sec:main}, \ref{sec:cost}).
+\item \textbf{Sentence-level selection beats the native note writer.} The native writer rarely stores the full chain; a writer-free sentence retriever reads the same number of tokens and answers more questions (Section~\ref{sec:controls}).
+\item \textbf{A name-link rule over sentences selects multi-hop chains better than keyword search at equal tokens} on BABILong qa2 and qa3. Exploratory on the original questions; \pending{confirmed / not confirmed} on held-out questions (Section~\ref{sec:sentgraph}). It requires capitalised names (Section~\ref{sec:perturb}).
+\end{enumerate}
+We do \emph{not} claim: that the model's own features select better spans than lexical rules (they do not; Section~\ref{sec:controls}); that the method helps on single-fact lookups (it does not; qa1); that it transfers beyond bAbI-style text (untested, except RULER, where the link rule adds nothing over BM25); or that it is competitive on MemoryAgentBench (all methods are at the floor on multi-hop).
+
+% =====================================================================
+\section{Related work}
+\label{sec:related}
+\paragraph{Long context in recurrent models.} OPRM~\cite{benkish2025oprm} reads chunks from an empty state and selects an answer by entropy; we use it with 8K chunks as the main training-free baseline. MARCH~\cite{march2026} and Memory Caching~\cite{behrouz2026memcaching} store and reuse recurrent states; our Section~\ref{sec:state} is a negative comparison with that family on multi-fact questions. JRT~\cite{arora2024jrt} re-reads the prompt to improve recall; we re-read only selected spans.
+
+\paragraph{Text memories for frozen models.} NoteBank~\cite{notebank2026} stores raw-text notes selected and addressed by the model's own key/query features; it is our hop-1 baseline and the source of our native writer. Our in-state NoteBank replay is our own port to RWKV-7 G1j; numbers are ours, not the paper's.
+
+\paragraph{Entity graphs and multi-hop retrieval.} The closest design is the Contract Memory Compiler (CMC)~\cite{song2026cmc}, which builds an entity graph with latest-write-wins and traverses it from the question's entities, reading sources in order, for Transformer readers with LLM or grammar extraction. Our rule is a lexical, LLM-free special case (shared capitalised words and ``the~X'' nouns, latest facts per entity) applied to a frozen recurrent reader. Graph RAG systems~\cite{edge2024graphrag,gutierrez2024hipporag}, LLM-free co-occurrence graphs (TIGRAG~\cite{bonifazi2026tigrag}), word-linked fragment walks (MaSRead~\cite{baquero2026masread}) and iterative retrieval~\cite{trivedi2023ircot,press2023selfask} are related. We claim no novelty for linking text by shared words. What we add is (a) the controlled measurement of which parts matter for a frozen recurrent reader, and (b) the finding that the unit of storage (sentence vs native note) decides whether linking beats keyword search.
+
+\paragraph{Baselines from IR.} BM25~\cite{robertson2009bm25} with pseudo-relevance feedback (RM3-style expansion with the top-3 documents' terms~\cite{lavrenko2001relevance,abduljaleel2004umass}) is our keyword baseline, both over native notes and over sentences.
+
+\todo{settle SPRIG; add 2026 venue entries; re-run the citation check for papers citing NoteBank before submission}
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+\subsection{Reader}
+All methods share one reader: the frozen model gets the task instruction, the selected spans in book order (each followed by a newline) inside \texttt{<context>} tags, and the question with the answer prefix (Appendix~\ref{app:prompts}). The reader starts from an \emph{empty} recurrent state, so it sees only the selected spans. Greedy decoding, 5 new tokens; an answer is correct if the target word is among the first three words of the output.
+
+\subsection{Storage units}
+\textbf{Native notes} (NoteBank-style). While reading the book once in 512-token chunks, for each indexed layer and head every token gets a distinctiveness score $d = 1 - \cos(k, \bar{k}_{\text{chunk}})$; two notes of at most 64 tokens per chunk are kept around the most distinctive positions. Each note gets a routing address (a 16-dimensional slice of the receptance vector per layer and head). A 128K book yields about 488 notes, 28K tokens (23\% of the book).
+\textbf{Sentences}. The book split at sentence ends; no model features, no write pass.
+
+\subsection{Selection rules}
+\textbf{Native routing (NoteBank).} The question is run from a copy of the end state; each layer/head votes for the note whose address best matches any question token; top-$R$ notes by votes ($R=4$).
+
+\textbf{Name-link rule.} Each unit is reduced to its capitalised words (regex \verb|[A-Z][a-z]{2,}|, minus a stop list; words in more than 30\% of units are dropped) and its ``the~X'' nouns. \emph{Direct hits} are units that share the question's noun (or a capitalised question word). Every capitalised word in any direct hit is a \emph{linked entity}. The rule keeps the six latest direct hits, plus, for each linked entity, its three latest units; the union is cut to the 16 latest units and read in book order. On native notes, the NoteBank top-4 are added as a seed (\texttt{graph\_auto}); \texttt{ga\_noseed} omits the seed; \texttt{ga\_direct} keeps only direct hits and seed. Run over sentences, the same rule without seed is \texttt{sg16}; \texttt{sgfill} continues with further sentences of linked entities and then direct hits, most recent first, up to 800 reader tokens.
+
+\textbf{Keyword baselines.} BM25 ($k_1=1.2$, $b=0.75$) over the question's content words; PRF adds all terms of the top-3 units and ranks again. \texttt{bm25\_prf} ranks native notes; \texttt{sent\_bm25prf}, \texttt{sb\_m16} and \texttt{sb\_fill} rank sentences and fill to a token budget matched to the arm they control (reader tokens including separators).
+
+\textbf{Writer controls.} \texttt{mf2\_graph} replaces the native writer by a model-free one with the same count and size limits (per 512-token chunk, two notes of at most 64 tokens, grown from the highest mean-IDF sentences with at least 4 content words); \texttt{mfr\_graph} grows them from random sentences. Both store about 26K tokens per book, the same as the native writer, and use the name-link rule without seed.
+
+\subsection{Gold readers}
+For BABILong qa2/qa3 we recover the gold chain by simulating the bAbI facts (moves, gets, drops) and keep only chains that reproduce the target. \texttt{gold} reads only the chain; \texttt{gold\_mans} drops the move that puts the object in the answer room; \texttt{gold\_d} adds the 20 latest other named facts before the chain's end; \texttt{gold\_d\_m1} additionally drops the get. \texttt{qonly} reads no context.
+
+% =====================================================================
+\section{Setup}
+\textbf{Models.} RWKV-7 G1j 7.2B (main) and 2.9B; Mamba-Codestral 7B (Mamba-2) at 32K; via flash-linear-attention~\cite{fla2024} on one T4 (Kaggle). \textbf{Data.} BABILong~\cite{kuratov2024babilong} qa1--qa5 at 32K and 128K (100 samples per task; all used); held-out questions from BABILong-1k 128K samples 500--599; RULER~\cite{hsieh2024ruler} multi-value / multi-query / multi-key at 128K (n=25, our generator); MemoryAgentBench~\cite{hu2025memoryagentbench} FactConsolidation. \textbf{Baselines.} Base (end state answers), NoteBank R4 (in-state replay) and NB-clean R4 (the same notes re-read from an empty state), OPRM~\cite{benkish2025oprm} with 8K chunks and no rewind. \textbf{Statistics.} Exact two-sided McNemar tests on paired questions~\cite{mcnemar1947}; we report wins/losses (+$w$/$-l$) and a Wald 95\% interval for the paired accuracy difference. \textbf{Pre-specification.} Rounds up to 15 were exploratory; the qa1/qa4 contrast (Round 16), all Round 17/17c controls and the Round 18 perturbations were fixed before their runs; the sentence-level rule (Round 17d) is exploratory; its held-out test (Round 17e) was fixed before its run. Every run's code hash and raw output are logged (\texttt{DATA.md}).
+
+% =====================================================================
+\section{Results}
+\subsection{Fresh-state re-read beats in-state memory and chunked prefill}
+\label{sec:main}
+
+\begin{table}[t]
+\centering\small
+\caption{RWKV-7 G1j 7.2B, BABILong at 128K. Accuracy. n=100 (qa2, qa3, qa5) or 50 (qa1, qa4). All note-based methods read at most 16 notes ($\le$1K tokens) from an empty state, except NoteBank R4 (in-state).}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+task & base & NoteBank R4 & NB-clean R4 & OPRM 8K & bm25\_prf (notes) & graph\_auto \\
+\midrule
+qa2 (two facts) & 0.05 & 0.04 & -- & 0.05 & 0.10 & \textbf{0.18} \\
+qa3 (three facts) & 0.02 & 0.02 & -- & 0.14 & 0.15 & \textbf{0.27} \\
+qa5 (relations) & 0.04 & 0.11 & 0.40 & 0.30 & \textbf{0.58} & 0.53 \\
+qa1 (one fact) & 0.04 & 0.24 & 0.36 & 0.46 & \textbf{0.52} & 0.30 \\
+qa4 (two args) & 0.00 & 0.02 & 0.22 & 0.24 & \textbf{0.44} & 0.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} shows the system as originally specified. graph\_auto beats OPRM on qa2 (\mcn{17}{4}, $p=0.007$, $\Delta=+0.13$ [0.04, 0.22]), qa3 (\mcn{21}{8}, $p=0.024$, $+0.13$ [0.03, 0.23]) and qa5 (\mcn{35}{12}, $p=0.001$, $+0.23$ [0.10, 0.36]), and beats in-state NoteBank on all three ($p\le0.003$). It does not beat OPRM on qa1 (\mcn{6}{14}, $p=0.12$) or qa4 (\mcn{12}{6}, $p=0.24$), and keyword search over the same notes beats it on qa1 (\mcn{15}{4}, $p=0.019$).
+
+Where it was measured, the re-read from an empty state explains most of the gain over in-state memory: the same four NoteBank notes score 0.40 vs 0.11 on qa5, 0.36 vs 0.24 on qa1 and 0.22 vs 0.02 on qa4 when read from an empty state instead of the end state. On RULER at 128K (Table~\ref{tab:general}), NB-clean lifts NoteBank from about 0.1 to 0.6--0.7. We did not run NB-clean on qa2/qa3 at 128K. On qa5, graph\_auto beats NB-clean (\mcn{21}{8}, $p=0.024$), so linking adds to the re-read there; on qa2/qa3 the size of that addition over plain re-reading is not measured.
+
+\subsection{What does the work: controls}
+\label{sec:controls}
+
+\begin{table}[t]
+\centering\small
+\caption{Round 17/17c controls, BABILong 128K, n=100 per task, same questions as Table~\ref{tab:main}. ``Chain'' = the complete validated gold chain is inside the selection. Reader tokens include separators. graph\_auto scores 0.25 here vs 0.27 in Table~\ref{tab:main} on the same qa3 questions (rerun; GPU non-determinism).}
+\label{tab:controls}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+arm & acc & chain & tokens & acc & chain & tokens \\
+\midrule
+graph\_auto (native notes + seed) & 0.25 & 0.11 & 801 & 0.18 & 0.14 & 662 \\
+ga\_noseed (no native seed) & 0.23 & 0.11 & 703 & 0.18 & -- & 497 \\
+ga\_direct (no expansion) & 0.13 & 0.00 & 436 & 0.05 & -- & 323 \\
+bm25\_prf (native notes) & 0.15 & 0.05 & 799 & 0.10 & -- & 663 \\
+mf2\_graph (model-free writer) & 0.15 & 0.00 & -- & 0.06 & 0.04 & -- \\
+mfr\_graph (random writer) & 0.14 & 0.01 & -- & 0.08 & 0.03 & -- \\
+\textbf{sent\_bm25prf (sentences, no writer)} & \textbf{0.38} & \textbf{0.71} & 800 & \textbf{0.44} & \textbf{0.85} & 660 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:controls} answers the attribution questions.
+\begin{itemize}
+\item \textbf{Sentences beat native notes.} Sentence BM25+PRF beats graph\_auto at matched tokens on qa3 (\mcn{11}{24}, $p=0.041$, $\Delta=-0.13$ [$-0.24$, $-0.02$]) and qa2 (\mcn{10}{36}, $p=0.0002$, $-0.26$ [$-0.38$, $-0.14$]). The reason is coverage: native notes overlap only 47\% of the sentences that name a person, so the complete chain is in the note bank for 11--14\% of questions. Sentence retrieval's wins almost always contain the complete chain (19/24 on qa3, 34/36 on qa2), graph\_auto's rarely (2/11, 4/10).
+\item \textbf{The native seed adds nothing}: graph\_auto vs ga\_noseed \mcn{6}{4} (qa3), \mcn{7}{7} (qa2).
+\item \textbf{The native writer helps on qa2 only}: ga\_noseed vs mf2\_graph \mcn{15}{3} ($p=0.0075$, $+0.12$ [0.04, 0.20]) on qa2, \mcn{17}{9} ($p=0.17$) on qa3. mf2 and the random writer do not differ (\mcn{12}{11}, \mcn{6}{8}).
+\item \textbf{Expansion vs direct hits} is confounded with budget: graph\_auto beats ga\_direct (\mcn{15}{3} qa3, \mcn{13}{0} qa2), but ga\_direct runs out of direct hits at 323--436 tokens, so this is expansion plus more tokens.
+\item \textbf{Against keyword search over the same notes}, graph\_auto is ahead (\mcn{17}{7}, $p=0.064$ on qa3; \mcn{15}{7}, $p=0.13$ on qa2) but not significantly; an earlier run of qa3 on the same questions gave $p=0.023$, so we treat this as a trend.
+\end{itemize}
+In short: the native seed contributes nothing and the native writer contributes on qa2 only; these recurrent-specific parts of our original design are not the main source of the gain. The storage unit is.
+
+\subsection{Gold readers: the reader can compose, and it needs every support}
+\label{sec:gold}
+Given only the gold chain, the reader answers 0.97 (qa3) and 1.00 (qa2). Removing the answer-bearing move drops it to 0.14 and 0.04 (\mcn{83}{0}, \mcn{96}{0}); removing the get from a chain with distractor facts drops it from 0.42 to 0.27 (qa3, \mcn{16}{1}, $p=0.0003$) and from 0.67 to 0.37 (qa2, \mcn{32}{2}). Twenty distractor facts alone cut the reader from 0.97 to 0.42 (qa3) and 1.00 to 0.67 (qa2). Two consequences: selection must find every support, and extra text is not free; it costs the reader accuracy even when the chain is complete. Question-only reads score 0.00--0.03.
+
+\subsection{The name-link rule over sentences}
+\label{sec:sentgraph}
+
+\begin{table}[t]
+\centering\small
+\caption{Sentence-level selection, BABILong 128K, n=100 per task. Rows 1--4 are Round 17d (exploratory, designed after Table~\ref{tab:controls}); held-out rows are Round 17e (BABILong-1k samples 500--599, contrasts fixed in advance).}
+\label{tab:sent}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+arm & acc & chain & tokens & acc & chain & tokens \\
+\midrule
+sg16 (name links, 16 sentences) & \textbf{0.47} & 0.49 & 74 & 0.50 & 0.59 & 49 \\
+sb\_m16 (BM25+PRF, sg16's tokens) & 0.14 & 0.05 & 72 & 0.19 & 0.17 & 47 \\
+sgfill (sg16 + filler, $\le$800) & 0.35 & 1.00 & 355 & \textbf{0.60} & 1.00 & 170 \\
+sb\_fill (BM25+PRF, 800) & 0.37 & 0.70 & 798 & 0.40 & 0.91 & 798 \\
+\midrule
+held-out sg16 & \pending{} & & & \pending{} & & \\
+held-out sb\_m16 & \pending{} & & & \pending{} & & \\
+held-out sgfill / sb\_fill & \pending{} & & & \pending{} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If the bottleneck is the writer, the link rule should do better on sentences. It does (Table~\ref{tab:sent}). At equal tokens, sg16 beats sentence BM25+PRF on qa3 (\mcn{38}{5}, $\Delta=+0.33$ [0.22, 0.44]) and qa2 (\mcn{40}{9}, $+0.31$ [0.19, 0.43]), both $p<10^{-4}$, and holds the complete chain about ten times as often on qa3 (0.49 vs 0.05). Against the 660--800-token sentence retriever of Table~\ref{tab:controls}, sg16 reads about a tenth of the tokens and is not significantly different (qa3 \mcn{25}{16}, $p=0.21$; qa2 \mcn{26}{20}, $p=0.46$). On qa2, sgfill beats it (\mcn{23}{7}, $p=0.005$, $+0.16$ [0.06, 0.26]) with 170 tokens. On qa3, sgfill always contains the chain yet scores below sg16 (\mcn{9}{21}, $p=0.043$), the same distractor effect as in the gold readers.
+
+\textbf{Caveat.} This rule was chosen after Table~\ref{tab:controls}. Before any held-out result, we fixed the primary test (held-out sg16 vs sb\_m16 on qa3 and qa2, exact McNemar, Holm over two tasks, $\alpha=0.05$). \pending{Held-out result and verdict. If it fails: state that the sentence-level advantage is not confirmed and drop claim 3.}
+
+\subsection{Perturbations: what the rule depends on}
+\label{sec:perturb}
+
+\begin{table}[t]
+\centering\small
+\caption{Meaning-preserving perturbations, BABILong qa3 128K, samples 0--49 (paired with the original text). Gold readers stay at 0.96--0.98 under every perturbation.}
+\label{tab:perturb}
+\begin{tabular}{lccc}
+\toprule
+perturbation & graph\_auto & sent\_bm25prf & graph vs sent \\
+\midrule
+none & 0.22 & 0.38 & \\
+names lower-cased & 0.06 (\mcn{8}{0}, $p=0.008$) & 0.34 & \mcn{1}{15}, $p=0.0005$ \\
+adjective on every object & 0.14 & 0.24 & \mcn{5}{10} \\
+question reworded & 0.22 & 0.24 (\mcn{7}{0}, $p=0.016$) & \mcn{5}{6} \\
+30 same-name non-facts inserted & 0.22 & 0.24 ($p=0.065$) & \mcn{8}{9} \\
+\midrule
+\multicolumn{4}{l}{sg16 with lower-cased names (qa3 / qa2, n=100): \pending{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The note-level graph survives a reworded question and same-name distractor sentences, which hurt sentence BM25+PRF, but collapses when names are lower-cased (Table~\ref{tab:perturb}): the rule finds entities only by capitalisation. We expect the same for sg16 \pending{measured result}. This is a real limitation: the rule encodes a surface property of bAbI text (and of English proper names), not a learned notion of entity.
+
+\subsection{Other models and benchmarks}
+\label{sec:general}
+\begin{table}[t]
+\centering\small
+\caption{Generality checks. Accuracy, or RULER score (share of values found / all found).}
+\label{tab:general}
+\begin{tabular}{llccccc}
+\toprule
+setting & n & base & NoteBank & OPRM & keyword & graph / gather \\
+\midrule
+RWKV-7 2.9B qa2 32K & 50 & 0.08 & 0.10 & 0.08 & 0.06 & 0.16 \\
+RWKV-7 2.9B qa3 32K & 50 & 0.06 & 0.08 & 0.10 & 0.16 & 0.16 \\
+Codestral 7B qa3 32K & 100 & 0.10 & 0.13 & 0.10 & 0.15 & 0.20 \\
+Codestral 7B qa2 32K & 50 & 0.02 & 0.02 & 0.00 & 0.04 & 0.06 \\
+RULER mv 128K & 25 & 0.00 & 0.10 & 0.27/0.00 & 0.80/0.40 & 0.80/0.40 \\
+RULER mq 128K & 25 & 0.01 & 0.11 & 0.26/0.00 & 0.72/0.28 & 0.77/0.32 \\
+RULER mk 128K & 25 & 0.00 & 0.20 & 0.64 & 0.72 & 0.68 \\
+MAB FactCons.\ multi-hop 32K & 100 & \multicolumn{5}{c}{all methods 0.02--0.04 (floor)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+On Codestral (Mamba-2), graph\_auto beats OPRM on qa3 at 32K (\mcn{15}{5}, $p=0.041$); qa2 is at the floor because the reader answers with the object's holder and does not take the second hop, even when the selection contains the chain. At 2.9B the ordering holds but nothing is significant at n=50 except graph vs NoteBank on qa3. On RULER, re-reading notes from an empty state beats OPRM on mv and mq (\mcn{10}{0}, \mcn{8}{0}); the link rule (``gather'') is indistinguishable from BM25 at the same budget. MemoryAgentBench multi-hop at 32K is at the floor for every method. A DeltaNet 1.3B reader was too weak to use the selected notes at all.
+
+\subsection{Cost}
+\label{sec:cost}
+Measured on one T4 (qa2 128K, 123.5K-token books): writing native notes costs 204.5\,s per book (1.9$\times$ a plain read, 108.7\,s), once. Per question, graph\_auto takes 2.7\,s and reads 651 tokens; OPRM takes 135.1\,s and reads 124.7K tokens. graph\_auto is cheaper from the second question about a book on; for a single question it costs 1.5$\times$ OPRM. Peak GPU memory is the same (6.9--7.1\,GB). The sentence-level rule needs no write pass (one plain read is enough to tokenise and split), so its once-per-book cost is a plain read or less; \todo{measure sentence-level per-question time}. A cached OPRM, which could amortise its prefill across questions, was not measured.
+
+% =====================================================================
+\section{Storing states instead of words}
+\label{sec:state}
+Before the text memory, we stored recurrent \emph{states}: snapshots taken during the prefill, kept in a tiered store, and fused into the live output by a per-head gate. On RWKV-7 G1j 7.2B, passkey retrieval at 128K rises from 0.175 to 0.775 (\mcn{25}{0}, 94\% of an oracle at 0.825; 0.70 on 40 unseen seeds), with unchanged PG19 perplexity ($-0.3\%$). OPRM reaches 1.00 on the same prompts, and state fusion does not help on BABILong qa1 at 128K (0.02--0.08 vs base 0.04). A fixed state, however many copies are kept, does not let the reader compose facts that were written far apart; re-reading their words does. \todo{short table + pointer to appendix with the pager details}
+
+% =====================================================================
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Synthetic text.} All multi-hop evidence is BABILong (bAbI facts in PG19 filler). The link rule relies on capitalised names and ``the X'' nouns, which bAbI provides cleanly; lower-cased names break it. A non-bAbI multi-hop benchmark with a link rule that does not use capitalisation is needed before any claim of generality.
+\item \textbf{Exploratory design of the sentence rule}, tested on one held-out set of 100 questions per task.
+\item \textbf{Task scope.} The graph helps on bridge tasks (qa2, qa3); on single-fact (qa1) and relation lookups (qa4, qa5) keyword search over the same units is as good or better.
+\item \textbf{Reader limits.} Weaker readers (DeltaNet 1.3B; Codestral on qa2) fail to compose the chain even when it is selected. Distractors cut even the gold reader's accuracy by half.
+\item \textbf{Baselines.} OPRM is run with 8K chunks and no cache; NoteBank is our port. NB-clean was not run on qa2/qa3 at 128K.
+\item \textbf{Statistics.} Many contrasts were run over the project; only those marked pre-specified support confirmatory claims. Single seed (greedy decoding); GPU non-determinism changed a few answers between reruns of the same questions.
+\item \textbf{Final partial chunk.} The native writer skips the last incomplete 512-token chunk; supports there are lost to note-based arms (not to sentence arms). \todo{count gold supports in the skipped tail (m5)}
+\end{itemize}
+
+\section{Conclusion}
+For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them from an empty state works better than keeping more state or re-reading every chunk. The careful part is choosing which words: the model's own note writer misses most multi-hop chains, sentence-level retrieval does not, and a simple name-link rule over sentences finds the chain at a fraction of the tokens \pending{if confirmed}. The rule's dependence on capitalised names marks where the next step lies: links that do not depend on surface form.
+
+\appendix
+\section{Exact prompts}
+\label{app:prompts}
+qa1--qa3 instruction: ``I will give you context with the facts about positions of different persons hidden in some random text and a question. You need to answer the question based only on the information from the facts. If a person was in different locations, use the latest location to answer the question.'' followed by \texttt{<context>}, the selected spans, \texttt{</context>}, ``Question: \{q\}'' and ``Answer: \{Subject\} is in the''. For ``Where is X?'' the subject is X; for qa3 (``Where was the X before the Y?'') the regex does not match and the prefix is ``It is in the''. qa4 and qa5 have their own instructions (``Answer with one word: the name of a room.'' / ``a person's name or an object.'') and a bare ``Answer:'' prefix. \todo{RULER and MAB prompts}
+
+\section{Reproducibility}
+Code hashes, kernel names and raw logs for every run are indexed in \texttt{DATA.md}; exact code of every round is in \texttt{tools/code\_history/}. \todo{code URL}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

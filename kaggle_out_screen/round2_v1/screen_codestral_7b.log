@@ -1,0 +1,201 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [01:13<02:26, 73.31s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:13<00:00, 24.44s/it]
+The fast path is not available because one of `(selective_state_update)` is None. Falling back to the naive implementation. To install follow https://github.com/state-spaces/mamba/#installation
+The CUDA backend is not available because `causal_conv1d` is None. Falling back to the Triton backend. To install follow https://github.com/Dao-AILab/causal-conv1d
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/579 [00:00<02:58,  3.23it/s]
+Loading weights:   4%|▍         | 25/579 [00:00<00:11, 50.29it/s]
+Loading weights:   6%|▌         | 34/579 [00:00<00:15, 36.27it/s]
+Loading weights:  11%|█         | 61/579 [00:01<00:10, 49.05it/s]
+Loading weights:  14%|█▎        | 79/579 [00:01<00:07, 66.06it/s]
+Loading weights:  15%|█▌        | 89/579 [00:01<00:07, 61.81it/s]
+Loading weights:  18%|█▊        | 106/579 [00:01<00:05, 79.44it/s]
+Loading weights:  20%|██        | 117/579 [00:03<00:24, 19.16it/s]
+Loading weights:  23%|██▎       | 133/579 [00:04<00:20, 21.49it/s]
+Loading weights:  25%|██▍       | 142/579 [00:04<00:23, 18.74it/s]
+Loading weights:  26%|██▌       | 151/579 [00:05<00:20, 20.96it/s]
+Loading weights:  28%|██▊       | 160/579 [00:06<00:26, 16.02it/s]
+Loading weights:  29%|██▉       | 169/579 [00:06<00:26, 15.67it/s]
+Loading weights:  32%|███▏      | 187/579 [00:06<00:15, 24.68it/s]
+Loading weights:  35%|███▌      | 205/579 [00:07<00:11, 33.80it/s]
+Loading weights:  37%|███▋      | 214/579 [00:08<00:17, 21.24it/s]
+Loading weights:  40%|████      | 232/579 [00:08<00:15, 22.33it/s]
+Loading weights:  42%|████▏     | 241/579 [00:10<00:20, 16.38it/s]
+Loading weights:  43%|████▎     | 250/579 [00:10<00:17, 19.29it/s]
+Loading weights:  45%|████▍     | 259/579 [00:10<00:17, 18.50it/s]
+Loading weights:  46%|████▋     | 268/579 [00:11<00:17, 17.47it/s]
+Loading weights:  48%|████▊     | 277/579 [00:12<00:21, 13.79it/s]
+Loading weights:  49%|████▉     | 286/579 [00:13<00:21, 13.93it/s]
+Loading weights:  51%|█████     | 295/579 [00:13<00:23, 12.17it/s]
+Loading weights:  53%|█████▎    | 304/579 [00:14<00:17, 15.40it/s]
+Loading weights:  54%|█████▍    | 313/579 [00:14<00:13, 19.36it/s]
+Loading weights:  56%|█████▌    | 322/579 [00:14<00:10, 25.05it/s]
+Loading weights:  57%|█████▋    | 331/579 [00:14<00:09, 26.54it/s]
+Loading weights:  60%|██████    | 349/579 [00:15<00:06, 35.09it/s]
+Loading weights:  62%|██████▏   | 358/579 [00:15<00:05, 40.83it/s]
+Loading weights:  65%|██████▍   | 376/579 [00:15<00:03, 56.55it/s]
+Loading weights:  66%|██████▋   | 385/579 [00:15<00:03, 57.67it/s]
+Loading weights:  68%|██████▊   | 396/579 [00:16<00:05, 33.13it/s]
+Loading weights:  70%|██████▉   | 403/579 [00:17<00:11, 15.36it/s]
+Loading weights:  71%|███████   | 412/579 [00:17<00:09, 17.43it/s]
+Loading weights:  73%|███████▎  | 421/579 [00:18<00:11, 13.63it/s]
+Loading weights:  74%|███████▍  | 430/579 [00:20<00:13, 11.45it/s]
+Loading weights:  76%|███████▌  | 439/579 [00:20<00:11, 12.23it/s]
+Loading weights:  77%|███████▋  | 448/579 [00:21<00:10, 12.56it/s]
+Loading weights:  79%|███████▉  | 457/579 [00:22<00:10, 11.38it/s]
+Loading weights:  80%|████████  | 466/579 [00:23<00:11, 10.19it/s]
+Loading weights:  82%|████████▏ | 475/579 [00:23<00:09, 11.20it/s]
+Loading weights:  84%|████████▎ | 484/579 [00:24<00:07, 12.10it/s]
+Loading weights:  85%|████████▌ | 493/579 [00:25<00:08, 10.37it/s]
+Loading weights:  87%|████████▋ | 502/579 [00:26<00:07,  9.74it/s]
+Loading weights:  88%|████████▊ | 511/579 [00:27<00:06, 11.03it/s]
+Loading weights:  90%|████████▉ | 520/579 [00:27<00:04, 13.62it/s]
+Loading weights:  91%|█████████▏| 529/579 [00:27<00:02, 16.97it/s]
+Loading weights:  93%|█████████▎| 538/579 [00:28<00:02, 16.25it/s]
+Loading weights:  94%|█████████▍| 547/579 [00:28<00:01, 17.24it/s]
+Loading weights:  96%|█████████▌| 556/579 [00:29<00:01, 17.69it/s]
+Loading weights:  98%|█████████▊| 565/579 [00:30<00:01, 13.22it/s]
+Loading weights:  99%|█████████▉| 574/579 [00:30<00:00, 17.43it/s]
+Loading weights: 100%|██████████| 579/579 [00:31<00:00, 12.70it/s]
+Loading weights: 100%|██████████| 579/579 [00:31<00:00, 18.39it/s]
+[load] mistralai/Mamba-Codestral-7B-v0.1: 7.29B params fp16, 121s, GB per GPU [6.8, 6.8]; prefix [1]
+
+===== codestral_7b: split =====
+Traceback (most recent call last):
+  File "/kaggle/working/screen/screen_models.py", line 226, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 121, in stage_split
+    h_full, pkv = prefill(model, ids, len(ids))
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 87, in prefill
+    h, pkv = step(model, ids[s:s + block], pkv)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 71, in step
+    out = b(input_ids=x, cache_params=cache, use_cache=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/mamba2/modeling_mamba2.py", line 297, in forward
+    hidden_states, attentions, past_key_values = mixer_block(
+                                                 ~~~~~~~~~~~^
+        hidden_states,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/mamba2/modeling_mamba2.py", line 115, in forward
+    hidden_states, attentions, past_key_values = self.mixer(
+                                                 ~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/layers/mamba2.py", line 705, in forward
+    output, conv_state, ssm_state = self.torch_forward(hidden_states, last_state, use_cache, attention_mask)
+                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/fla/layers/mamba2.py", line 630, in torch_forward
+    G_intermediate = C[:, :, :, None, :, :] * B[:, :, None, :, :, :]
+                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 6.18 GiB is free. Including non-PyTorch memory, this process has 8.38 GiB memory in use. Of the allocated memory 7.99 GiB is allocated by PyTorch, and 100.20 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[main] mistralai/Mamba-Codestral-7B-v0.1: failed stages: split. log: /kaggle/working/screen_out/screen_codestral_7b.jsonl

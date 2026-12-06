@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/PYGxA5liik39YGbqU+bL8zwhyZ8</id>
+  <title>arXiv Query: search_query=ti:TiMem&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-01T09:03:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:TiMem&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.02845v2</id>
+    <title>TiMem: Temporal-Hierarchical Memory Consolidation for Long-Horizon Conversational Agents</title>
+    <updated>2026-04-30T09:12:20Z</updated>
+    <link href="https://arxiv.org/abs/2601.02845v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.02845v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Long-horizon conversational agents have to manage ever-growing interaction histories that quickly exceed the finite context windows of large language models (LLMs). Existing memory frameworks provide limited support for temporally structured information across hierarchical levels, often leading to fragmented memories and unstable long-horizon personalization. We present TiMem, a temporal--hierarchical memory framework that organizes conversations through a Temporal Memory Tree (TMT), enabling systematic memory consolidation from raw conversational observations to progressively abstracted persona representations. TiMem is characterized by three core properties: (1) temporal--hierarchical organization through TMT; (2) semantic-guided consolidation that enables memory integration across hierarchical levels without fine-tuning; and (3) complexity-aware memory recall that balances precision and efficiency across queries of varying complexity. Under a consistent evaluation setup, TiMem achieves state-of-the-art accuracy on both benchmarks, reaching 75.30% on LoCoMo and 76.88% on LongMemEval-S. It outperforms all evaluated baselines while reducing the recalled memory length by 52.20% on LoCoMo. Manifold analysis indicates clear persona separation on LoCoMo and reduced dispersion on LongMemEval-S. Overall, TiMem treats temporal continuity as a first-class organizing principle for long-horizon memory in conversational agents. The code is available at https://github.com/TiMEM-AI/timem.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-06T09:24:19Z</published>
+    <arxiv:comment>ACL 2026 Findings</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Kai Li</name>
+    </author>
+    <author>
+      <name>Xuanqing Yu</name>
+    </author>
+    <author>
+      <name>Ziyi Ni</name>
+    </author>
+    <author>
+      <name>Yi Zeng</name>
+    </author>
+    <author>
+      <name>Yao Xu</name>
+    </author>
+    <author>
+      <name>Zheqing Zhang</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Jitao Sang</name>
+    </author>
+    <author>
+      <name>Xiaogang Duan</name>
+    </author>
+    <author>
+      <name>Xuelei Wang</name>
+    </author>
+    <author>
+      <name>Chengbao Liu</name>
+    </author>
+    <author>
+      <name>Jie Tan</name>
+    </author>
+  </entry>
+</feed>

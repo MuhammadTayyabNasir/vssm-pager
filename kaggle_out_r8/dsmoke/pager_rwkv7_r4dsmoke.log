@@ -1,0 +1,89 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:53,  2.98it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:29,  3.77it/s]
+Loading weights:  16%|█▌        | 55/339 [00:00<00:01, 151.11it/s]
+Loading weights:  13%|█▎        | 43/339 [00:00<00:02, 142.03it/s]
+Loading weights:  20%|█▉        | 67/339 [00:00<00:01, 165.58it/s]
+Loading weights:  24%|██▍       | 81/339 [00:00<00:01, 162.13it/s]
+Loading weights:  26%|██▋       | 89/339 [00:00<00:01, 149.12it/s]
+Loading weights:  30%|███       | 103/339 [00:00<00:01, 146.76it/s]
+Loading weights:  32%|███▏      | 107/339 [00:00<00:01, 153.89it/s]
+Loading weights:  36%|███▌      | 122/339 [00:00<00:01, 156.73it/s]
+Loading weights:  37%|███▋      | 125/339 [00:00<00:01, 142.56it/s]
+Loading weights:  42%|████▏     | 141/339 [00:01<00:01, 132.45it/s]
+Loading weights:  42%|████▏     | 141/339 [00:01<00:01, 140.52it/s]
+Loading weights:  46%|████▋     | 157/339 [00:01<00:01, 131.91it/s]
+Loading weights:  46%|████▌     | 156/339 [00:01<00:01, 139.22it/s]
+Loading weights:  51%|█████     | 172/339 [00:01<00:01, 135.69it/s]
+Loading weights:  53%|█████▎    | 181/339 [00:01<00:01, 146.61it/s]
+Loading weights:  56%|█████▋    | 191/339 [00:01<00:01, 140.61it/s]
+Loading weights:  58%|█████▊    | 196/339 [00:01<00:01, 141.19it/s]
+Loading weights:  62%|██████▏   | 209/339 [00:01<00:01, 118.70it/s]
+Loading weights:  62%|██████▏   | 211/339 [00:01<00:00, 128.58it/s]
+Loading weights:  66%|██████▌   | 223/339 [00:01<00:00, 122.99it/s]
+Loading weights:  66%|██████▋   | 225/339 [00:01<00:00, 128.49it/s]
+Loading weights:  73%|███████▎  | 247/339 [00:01<00:00, 148.16it/s]
+Loading weights:  73%|███████▎  | 249/339 [00:01<00:00, 150.91it/s]
+Loading weights:  78%|███████▊  | 263/339 [00:01<00:00, 142.91it/s]
+Loading weights:  78%|███████▊  | 265/339 [00:01<00:00, 142.96it/s]
+Loading weights:  82%|████████▏ | 279/339 [00:02<00:00, 134.59it/s]
+Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 136.05it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:02<00:00, 127.06it/s]
+Loading weights:  89%|████████▉ | 303/339 [00:02<00:00, 157.02it/s]
+Loading weights:  94%|█████████▎| 317/339 [00:02<00:00, 150.90it/s]
+Loading weights:  94%|█████████▍| 320/339 [00:02<00:00, 156.60it/s]
+Loading weights:  98%|█████████▊| 333/339 [00:02<00:00, 145.36it/s]
+Loading weights:  99%|█████████▉| 336/339 [00:02<00:00, 138.99it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 135.33it/s]
+
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 140.14it/s]
+[load] fla-hub/delta_net-1.3B-100B on Tesla T4 (24 layers, 56s)[load] fla-hub/delta_net-1.3B-100B on Tesla T4 (24 layers, 56s)
+
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 1580.88 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 7072.55 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 8723.05 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 9100.05 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 8258.94 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 8322.86 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 8965.44 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 8588.55 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 9059.95 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 9500.34 examples/s]
+    [qa2 4k 1] #0 want 'kitchen' (247s) notes=14 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa3 4k 1] #0 want 'kitchen' (251s) notes=14 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa3 4k 2] #1 want 'bathroom' (6s) notes=14 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+[fla] qa3 4k n=2 (257s): base:0.00  nb_R4:0.00  nbclean_R4:0.00  graph:0.00  graph_auto:0.00  bm25_prf:0.00  oprm8k:0.00
+  graph_auto vs: base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+[main] done. failed stages: none
+    [qa2 4k 2] #1 want 'garden' (11s) notes=12 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+[fla] qa2 4k n=2 (258s): base:0.00  nb_R4:0.00  nbclean_R4:0.00  graph:0.00  graph_auto:0.00  bm25_prf:0.00  oprm8k:0.00
+  graph_auto vs: base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+[main] done. failed stages: none
+[main] workers exit codes [0, 0]
+[main] done. failed stages: none

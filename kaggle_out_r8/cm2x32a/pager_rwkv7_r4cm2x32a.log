@@ -1,0 +1,130 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [01:02<02:05, 62.59s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:08<00:00, 18.59s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:08<00:00, 22.99s/it]
+
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/579 [00:00<09:36,  1.00it/s]
+Loading weights:   6%|▌         | 34/579 [00:01<00:13, 40.91it/s]
+Loading weights:   9%|▊         | 50/579 [00:01<00:10, 52.61it/s]
+Loading weights:  11%|█         | 63/579 [00:01<00:09, 54.65it/s]
+Loading weights:  13%|█▎        | 73/579 [00:01<00:08, 59.45it/s]
+Loading weights:  14%|█▍        | 83/579 [00:01<00:07, 64.30it/s]
+Loading weights:  16%|█▌        | 92/579 [00:01<00:08, 54.75it/s]
+Loading weights:  18%|█▊        | 106/579 [00:02<00:08, 54.16it/s]
+Loading weights:  21%|██        | 119/579 [00:02<00:06, 66.87it/s]
+Loading weights:  23%|██▎       | 133/579 [00:02<00:06, 65.16it/s]
+Loading weights:  25%|██▍       | 142/579 [00:02<00:07, 60.40it/s]
+Loading weights:  26%|██▌       | 151/579 [00:02<00:07, 59.87it/s]
+Loading weights:  29%|██▉       | 169/579 [00:03<00:05, 80.41it/s]
+Loading weights:  31%|███       | 179/579 [00:03<00:05, 71.87it/s]
+Loading weights:  32%|███▏      | 188/579 [00:03<00:05, 74.26it/s]
+Loading weights:  34%|███▍      | 197/579 [00:05<00:22, 16.93it/s]
+Loading weights:  35%|███▌      | 205/579 [00:05<00:20, 17.84it/s]
+Loading weights:  37%|███▋      | 214/579 [00:06<00:21, 17.11it/s]
+Loading weights:  39%|███▊      | 223/579 [00:06<00:18, 19.29it/s]
+Loading weights:  40%|████      | 232/579 [00:06<00:14, 24.67it/s]
+Loading weights:  42%|████▏     | 241/579 [00:06<00:11, 29.98it/s]
+Loading weights:  45%|████▍     | 259/579 [00:06<00:07, 42.46it/s]
+Loading weights:  46%|████▋     | 268/579 [00:06<00:06, 45.98it/s]
+Loading weights:  48%|████▊     | 277/579 [00:07<00:06, 50.16it/s]
+Loading weights:  51%|█████     | 295/579 [00:07<00:04, 68.59it/s]
+Loading weights:  53%|█████▎    | 304/579 [00:07<00:04, 62.70it/s]
+Loading weights:  54%|█████▍    | 313/579 [00:07<00:04, 63.84it/s]
+Loading weights:  56%|█████▌    | 322/579 [00:07<00:05, 50.34it/s]
+Loading weights:  59%|█████▊    | 340/579 [00:07<00:03, 71.68it/s]
+Loading weights:  62%|██████▏   | 358/579 [00:08<00:02, 85.51it/s]
+Loading weights:  64%|██████▎   | 369/579 [00:08<00:03, 67.24it/s]
+Loading weights:  68%|██████▊   | 394/579 [00:08<00:02, 80.92it/s]
+Loading weights:  70%|██████▉   | 404/579 [00:10<00:09, 19.06it/s]
+Loading weights:  71%|███████   | 412/579 [00:10<00:08, 20.24it/s]
+Loading weights:  73%|███████▎  | 421/579 [00:11<00:09, 16.98it/s]
+Loading weights:  74%|███████▍  | 430/579 [00:12<00:11, 12.76it/s]
+Loading weights:  76%|███████▌  | 439/579 [00:13<00:11, 11.80it/s]
+Loading weights:  77%|███████▋  | 448/579 [00:14<00:10, 13.05it/s]
+Loading weights:  79%|███████▉  | 457/579 [00:14<00:08, 14.23it/s]
+Loading weights:  80%|████████  | 466/579 [00:15<00:06, 17.37it/s]
+Loading weights:  82%|████████▏ | 475/579 [00:15<00:04, 22.17it/s]
+Loading weights:  84%|████████▎ | 484/579 [00:15<00:03, 28.09it/s]
+Loading weights:  85%|████████▌ | 493/579 [00:15<00:02, 30.80it/s]
+Loading weights:  87%|████████▋ | 502/579 [00:15<00:02, 32.62it/s]
+Loading weights:  91%|█████████▏| 529/579 [00:16<00:01, 48.11it/s]
+Loading weights:  94%|█████████▍| 547/579 [00:16<00:00, 57.93it/s]
+Loading weights:  96%|█████████▌| 556/579 [00:16<00:00, 58.17it/s]
+Loading weights:  99%|█████████▉| 574/579 [00:16<00:00, 75.30it/s]
+Loading weights: 100%|██████████| 579/579 [00:16<00:00, 34.34it/s]
+[load] mistralai/Mamba-Codestral-7B-v0.1 on Tesla T4 x2 (64 layers, 124s)
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 428.91 examples/s]
+Generating qa1 split: 100 examples [00:00, 427.97 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 939.38 examples/s]
+Generating qa2 split: 100 examples [00:00, 935.54 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 889.94 examples/s]
+Generating qa3 split: 100 examples [00:00, 886.68 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 987.61 examples/s]
+Generating qa4 split: 100 examples [00:00, 984.16 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 920.69 examples/s]
+Generating qa5 split: 100 examples [00:00, 917.57 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 999.54 examples/s]
+Generating qa6 split: 100 examples [00:00, 996.18 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 983.51 examples/s]
+Generating qa7 split: 100 examples [00:00, 980.89 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 999.84 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 982.41 examples/s]
+Generating qa9 split: 100 examples [00:00, 978.55 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 933.83 examples/s]
+Generating qa10 split: 100 examples [00:00, 930.54 examples/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+    [qa2 32k 1] #0 want 'kitchen' (182s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 2] #1 want 'garden' (177s) notes=130 base=0 nb_R4=0 nbclean_R4=1 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 3] #2 want 'bedroom' (176s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 4] #3 want 'bedroom' (182s) notes=132 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=1 bm25_prf=0 oprm8k=0
+    [qa2 32k 5] #4 want 'kitchen' (173s) notes=128 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 6] #5 want 'hallway' (173s) notes=128 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 7] #6 want 'kitchen' (174s) notes=128 base=0 nb_R4=1 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 8] #7 want 'garden' (171s) notes=126 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 9] #8 want 'bedroom' (177s) notes=128 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 10] #9 want 'bathroom' (166s) notes=124 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 11] #10 want 'bathroom' (184s) notes=134 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 12] #11 want 'bedroom' (175s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 13] #12 want 'bathroom' (172s) notes=126 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 14] #13 want 'kitchen' (179s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 15] #14 want 'bedroom' (178s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 16] #15 want 'garden' (175s) notes=128 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 17] #16 want 'bedroom' (173s) notes=128 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 18] #17 want 'bedroom' (163s) notes=122 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 19] #18 want 'garden' (174s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 20] #19 want 'garden' (177s) notes=132 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 21] #20 want 'office' (169s) notes=126 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 22] #21 want 'bedroom' (175s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+    [qa2 32k 23] #22 want 'garden' (177s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=1 oprm8k=0
+    [qa2 32k 24] #23 want 'bathroom' (177s) notes=130 base=0 nb_R4=0 nbclean_R4=0 graph=1 graph_auto=1 bm25_prf=0 oprm8k=0
+    [qa2 32k 25] #24 want 'office' (180s) notes=132 base=0 nb_R4=0 nbclean_R4=0 graph=0 graph_auto=0 bm25_prf=0 oprm8k=0
+[fla] qa2 32k n=25 (4382s): base:0.00  nb_R4:0.04  nbclean_R4:0.04  graph:0.04  graph_auto:0.08  bm25_prf:0.04  oprm8k:0.00
+  graph_auto vs: base +2/-0 p=0.5000; nb_R4 +2/-1 p=1.0000; nbclean_R4 +2/-1 p=1.0000; graph +1/-0 p=1.0000; bm25_prf +2/-1 p=1.0000; oprm8k +2/-0 p=0.5000
+[main] done. failed stages: none

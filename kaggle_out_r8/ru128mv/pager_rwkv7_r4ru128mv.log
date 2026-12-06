@@ -1,0 +1,75 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:20:01,  7.94s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:08<00:36, 25.13it/s]
+Loading weights:  20%|██        | 213/1059 [00:08<00:22, 37.64it/s]
+Loading weights:  24%|██▍       | 257/1059 [00:08<00:16, 47.18it/s]
+Loading weights:  27%|██▋       | 290/1059 [00:09<00:13, 55.77it/s]
+Loading weights:  30%|██▉       | 317/1059 [00:09<00:12, 61.83it/s]
+Loading weights:  32%|███▏      | 338/1059 [00:09<00:10, 69.09it/s]
+Loading weights:  34%|███▎      | 357/1059 [00:09<00:11, 61.44it/s]
+Loading weights:  35%|███▌      | 372/1059 [00:12<00:26, 26.31it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:28, 23.23it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:32, 19.63it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:27, 22.00it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:29, 19.09it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.55it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.42it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:21<00:16, 27.90it/s]
+Loading weights:  58%|█████▊    | 612/1059 [00:21<00:13, 34.24it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:22<00:12, 34.71it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:22<00:08, 47.99it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:22<00:06, 56.06it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:23<00:04, 67.83it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:23<00:04, 71.05it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:23<00:03, 84.53it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:24<00:03, 78.90it/s]
+Loading weights:  81%|████████  | 855/1059 [00:24<00:02, 91.91it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:24<00:01, 86.68it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:25<00:01, 104.84it/s]
+Loading weights:  89%|████████▉ | 942/1059 [00:25<00:01, 109.70it/s]
+Loading weights:  90%|█████████ | 956/1059 [00:25<00:01, 85.19it/s] 
+Loading weights:  93%|█████████▎| 987/1059 [00:25<00:00, 112.72it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:26<00:00, 111.48it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:26<00:00, 122.49it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:26<00:00, 40.28it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 170s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: ruler =====
+    [1] mv #0 want ['7852213', '2344633', '3904357', '9911371'] (781s) notes=510 cov=0.75 linked=18 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.50 gather=0.75 bm25=0.75 oprm=0.00
+    [2] mv #1 want ['1753821', '1479521', '5020972', '6765640'] (448s) notes=510 cov=1.00 linked=8 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.25
+    [3] mv #2 want ['9732971', '6019171', '4883893', '1208277'] (447s) notes=510 cov=1.00 linked=10 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.25 gather=1.00 bm25=1.00 oprm=0.25
+    [4] mv #3 want ['8773280', '7906630', '1967364', '3480599'] (451s) notes=510 cov=1.00 linked=12 base=0.00 nb_R4=0.25 nb_R8=1.00 nbclean_R4=1.00 graph_auto=0.50 gather=1.00 bm25=1.00 oprm=0.25
+    [5] mv #4 want ['2926177', '8322900', '7279799', '8570210'] (449s) notes=510 cov=1.00 linked=5 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.25
+    [6] mv #5 want ['1799022', '3812513', '7538138', '1760472'] (455s) notes=510 cov=0.50 linked=18 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.50 graph_auto=0.00 gather=0.50 bm25=0.50 oprm=0.25
+    [7] mv #6 want ['2608966', '1552880', '2132879', '9976323'] (442s) notes=510 cov=0.75 linked=7 base=0.00 nb_R4=0.25 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.25
+    [8] mv #7 want ['3277977', '2187656', '6790323', '5150833'] (443s) notes=510 cov=0.75 linked=9 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.50 graph_auto=0.25 gather=0.75 bm25=0.75 oprm=0.50
+    [9] mv #8 want ['2135216', '5723398', '3475080', '1625615'] (451s) notes=510 cov=0.75 linked=11 base=0.00 nb_R4=0.25 nb_R8=0.25 nbclean_R4=0.75 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.25
+    [10] mv #9 want ['3031146', '1464946', '7325841', '1059782'] (449s) notes=510 cov=0.75 linked=4 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.25
+    [11] mv #10 want ['5325372', '4831016', '1222175', '7215586'] (443s) notes=510 cov=0.75 linked=18 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.25 gather=0.75 bm25=0.75 oprm=0.25
+    [12] mv #11 want ['4724769', '7189424', '2478731', '6247968'] (441s) notes=510 cov=1.00 linked=8 base=0.00 nb_R4=0.25 nb_R8=0.00 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.50
+    [13] mv #12 want ['2455906', '6500443', '9117738', '3138810'] (446s) notes=510 cov=0.25 linked=7 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.25 graph_auto=0.25 gather=0.25 bm25=0.25 oprm=0.25
+    [14] mv #13 want ['4169394', '4247280', '4964114', '7747364'] (440s) notes=510 cov=1.00 linked=12 base=0.00 nb_R4=0.75 nb_R8=0.25 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.50
+    [15] mv #14 want ['4709784', '4753098', '8149365', '7474406'] (439s) notes=510 cov=0.75 linked=5 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.25
+    [16] mv #15 want ['6789851', '6732084', '5390562', '7743445'] (443s) notes=510 cov=0.75 linked=19 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.25 graph_auto=0.00 gather=0.75 bm25=0.75 oprm=0.25
+    [17] mv #16 want ['3917702', '7241618', '4397020', '3856469'] (440s) notes=510 cov=0.25 linked=7 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.25 graph_auto=0.25 gather=0.25 bm25=0.25 oprm=0.25
+    [18] mv #17 want ['4441791', '9536878', '1763169', '2616161'] (441s) notes=510 cov=0.75 linked=9 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.50 gather=0.75 bm25=0.75 oprm=0.25
+    [19] mv #18 want ['7872406', '9424474', '1977499', '7606910'] (446s) notes=510 cov=1.00 linked=13 base=0.00 nb_R4=0.25 nb_R8=0.25 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.50
+    [20] mv #19 want ['1966994', '9244900', '9789757', '1784981'] (441s) notes=510 cov=0.75 linked=5 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.00 gather=0.75 bm25=0.75 oprm=0.25
+    [21] mv #20 want ['9794730', '3475304', '2277259', '1813803'] (447s) notes=510 cov=0.75 linked=16 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.75 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.00
+    [22] mv #21 want ['3801436', '3374067', '7925800', '7461627'] (445s) notes=510 cov=1.00 linked=9 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.25
+    [23] mv #22 want ['9631517', '9253676', '9961363', '2137528'] (444s) notes=510 cov=1.00 linked=11 base=0.00 nb_R4=0.25 nb_R8=0.00 nbclean_R4=0.25 graph_auto=0.25 gather=1.00 bm25=1.00 oprm=0.25
+    [24] mv #23 want ['6808350', '6867082', '3000624', '7432316'] (445s) notes=510 cov=1.00 linked=12 base=0.00 nb_R4=0.25 nb_R8=0.25 nbclean_R4=1.00 graph_auto=1.00 gather=1.00 bm25=1.00 oprm=0.25
+    [25] mv #24 want ['7443001', '5444722', '6209668', '7224857'] (440s) notes=510 cov=0.75 linked=8 base=0.00 nb_R4=0.00 nb_R8=0.00 nbclean_R4=0.50 graph_auto=0.75 gather=0.75 bm25=0.75 oprm=0.25
+[ruler] mv 131072 n=25 (11458s) score: base:0.00  nb_R4:0.10  nb_R8:0.08  nbclean_R4:0.71  graph_auto:0.58  gather:0.80  bm25:0.80  oprm:0.27
+  all-found: base:0.00  nb_R4:0.00  nb_R8:0.04  nbclean_R4:0.28  graph_auto:0.28  gather:0.40  bm25:0.40  oprm:0.00
+  diag: notes:510.00  coverage:0.80  nb_R4_has:0.28  nb_R8_has:0.32  nbclean_R4_has:0.28  graph_auto_has:0.28  gather_has:0.40  bm25_has:0.40
+  vs gather (all-found): base +10/-0 p=0.0020; nb_R4 +10/-0 p=0.0020; nb_R8 +9/-0 p=0.0039; nbclean_R4 +3/-0 p=0.2500; graph_auto +3/-0 p=0.2500; bm25 +0/-0 p=1.0000; oprm +10/-0 p=0.0020
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

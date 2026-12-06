@@ -1,0 +1,6 @@
+torch>=2.1
+numpy
+flash-linear-attention
+datasets
+matplotlib>=3.8
+transformers

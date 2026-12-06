@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/siSEUiVVvgnXTKN/bdG/gwJN9Yw</id>
+  <title>arXiv Query: search_query=&amp;id_list=2610.15715,2503.07903&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-01T09:01:48Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2610.15715,2503.07903" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.15715v1</id>
+    <title>History Replays Itself: Unleashing Long-Context Capability in Linear Attention</title>
+    <updated>2026-10-11T15:58:04Z</updated>
+    <link href="https://arxiv.org/abs/2610.15715v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.15715v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Linear attention promises the efficiency needed for long-context language modelling, yet its fixed-size recurrent state must simultaneously support ongoing computation and preserve information from an ever-growing history. This coupling has reinforced a prevailing view that the state's memory capacity defines the model's long-context capability. We challenge this presumed ceiling: \emph{recurrent computation need not bear the full burden of long-term storage}. We introduce NoteBank, a sparse episodic memory that archives selected text before future queries are known, uses the backbone's native features for writing and addressing, and reads retrieved evidence through its native forward computation via replay. This \emph{training-free, plug-and-play} interface requires no external embedding model, separately trained retriever, or separate neural reader. At one million tokens, it raises Gated DeltaNet's mean accuracy across six RULER retrieval tasks from 1.7% to 70.3%, with no observed significant retrieval degradation from 4K to 1M tokens. This recovery adds $\leqslant$0.025% to analytical FLOPs, with persistent context storage approximately 1/2,600 that of a Transformer's full MHA KV cache at matched width, depth, and precision. Experiments extend from three 1.3B recurrent backbones to Mamba-2-8B and post-trained Qwen3.5-9B, demonstrating gains on LongBench v1/v2 and MemoryAgentBench. Together, these results show that sparse evidence storage and native replay can substantially expand the long-context capability of pretrained linear attention models while retaining the efficiency of recurrent computation.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-11T15:58:04Z</published>
+    <arxiv:comment>See our project in https://nanboli.github.io/notebank-page</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Li Nanbo</name>
+    </author>
+    <author>
+      <name>Firas Laakom</name>
+    </author>
+    <author>
+      <name>Yilan Zhang</name>
+    </author>
+    <author>
+      <name>Piotr Piękos</name>
+    </author>
+    <author>
+      <name>Yimeng Chen</name>
+    </author>
+    <author>
+      <name>Liangyu Wang</name>
+    </author>
+    <author>
+      <name>Yifan Xu</name>
+    </author>
+    <author>
+      <name>Mateusz Ostaszewski</name>
+    </author>
+    <author>
+      <name>Dandan Guo</name>
+    </author>
+    <author>
+      <name>Wenyi Wang</name>
+    </author>
+    <author>
+      <name>Yanning Dai</name>
+    </author>
+    <author>
+      <name>Yuhui Wang</name>
+    </author>
+    <author>
+      <name>Jürgen Schmidhuber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.07903v1</id>
+    <title>Can Memory-Augmented Language Models Generalize on Reasoning-in-a-Haystack Tasks?</title>
+    <updated>2025-03-10T22:48:53Z</updated>
+    <link href="https://arxiv.org/abs/2503.07903v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.07903v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models often expose their brittleness in reasoning tasks, especially while executing long chains of reasoning over context. We propose MemReasoner, a new and simple memory-augmented LLM architecture, in which the memory learns the relative order of facts in context, and enables hopping over them, while the decoder selectively attends to the memory. MemReasoner is trained end-to-end, with optional supporting fact supervision of varying degrees. We train MemReasoner, along with existing memory-augmented transformer models and a state-space model, on two distinct synthetic multi-hop reasoning tasks. Experiments performed under a variety of challenging scenarios, including the presence of long distractor text or target answer changes in test set, show strong generalization of MemReasoner on both single- and two-hop tasks. This generalization of MemReasoner is achieved using none-to-weak supporting fact supervision (using none and 1\% of supporting facts for one- and two-hop tasks, respectively). In contrast, baseline models overall struggle to generalize and benefit far less from using full supporting fact supervision. The results highlight the importance of explicit memory mechanisms, combined with additional weak supervision, for improving large language model's context processing ability toward reasoning tasks.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-10T22:48:53Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Payel Das</name>
+    </author>
+    <author>
+      <name>Ching-Yun Ko</name>
+    </author>
+    <author>
+      <name>Sihui Dai</name>
+    </author>
+    <author>
+      <name>Georgios Kollias</name>
+    </author>
+    <author>
+      <name>Subhajit Chaudhury</name>
+    </author>
+    <author>
+      <name>Aurelie Lozano</name>
+    </author>
+  </entry>
+</feed>

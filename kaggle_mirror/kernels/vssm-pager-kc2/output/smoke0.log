@@ -1,0 +1,22 @@
+[logger] Drive disabled; logging to /kaggle/working/smoke0/vssm_pager_big_out (not durable on Colab)
+
+===== stage: calibrate =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}
+[calibrate] it 0: tau=1.0000 -> 1.00 anchors/layer; lam=100 -> 6.29 (target 4)
+[calibrate] it 1: tau=0.5000 -> 8.53 anchors/layer; lam=1e+04 -> 0.00 (target 4)
+[calibrate] it 2: tau=0.7500 -> 3.53 anchors/layer; lam=1e+03 -> 0.65 (target 4)
+[calibrate] it 3: tau=0.6250 -> 5.82 anchors/layer; lam=316 -> 2.35 (target 4)
+[calibrate] it 4: tau=0.6875 -> 4.24 anchors/layer; lam=178 -> 4.47 (target 4)
+[calibrate] it 5: tau=0.7188 -> 3.94 anchors/layer; lam=237 -> 3.12 (target 4)
+[calibrate] drift tau=0.7188 (3.94), forget lam=178 (4.47), target 4
+
+===== stage: gate2_calib =====
+[gate] thresholds (mean over layers): q0.9: 0.068; share of passkey-question token-heads above them: q0.9: 0.53
+
+===== stage: throughput =====
+[throughput] L=2048 (1929 tokens, Tesla T4): full 0.80s (2.4K tok/s, peak 2322 MB)  blocks 0.83s (2.3K tok/s, peak 2261 MB)  pager4 1.05s (1.8K tok/s, peak 2290 MB)  fused4 1.14s (1.7K tok/s, peak 2290 MB)  | decode ms/token: base 44.3  fused4 64.7  | state 24.0 MB, anchors: b4 2.0/layer 35 MB  (7s)
+
+[main] done. failed stages: none. log: ./vssm_pager_big_out/pager_quick/pager_metrics.jsonl

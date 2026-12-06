@@ -1,0 +1,421 @@
+Downloading confirm_mk16k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.32k [00:00<?, ?B/s]100%|██████████| 1.32k/1.32k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 185kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 183kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 216kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 216kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 390kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 149kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 149kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 240kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 240kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 149kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 149kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 900kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/vssm_pager_big_out/pager
+  0%|          | 0.00/869k [00:00<?, ?B/s]100%|██████████| 869k/869k [00:03<00:00, 276kB/s]100%|██████████| 869k/869k [00:03<00:00, 276kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk16k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_mk8k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.32k [00:00<?, ?B/s]100%|██████████| 1.32k/1.32k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 158kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 158kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 165kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 165kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 594kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 162kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 162kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 213kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 213kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 153kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 151kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 1.20MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/vssm_pager_big_out/pager
+  0%|          | 0.00/869k [00:00<?, ?B/s]100%|██████████| 869k/869k [00:02<00:00, 313kB/s]100%|██████████| 869k/869k [00:02<00:00, 313kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_mk8k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_pk16k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.25k [00:00<?, ?B/s]100%|██████████| 1.25k/1.25k [00:00<00:00, 276kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 180kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 180kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 221kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 221kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 494kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 152kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 152kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 194kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 193kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 143kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 143kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 546kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/vssm_pager_big_out/pager
+  0%|          | 0.00/869k [00:00<?, ?B/s]100%|██████████| 869k/869k [00:01<00:00, 477kB/s]100%|██████████| 869k/869k [00:01<00:00, 477kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk16k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_pk32k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.25k [00:00<?, ?B/s]100%|██████████| 1.25k/1.25k [00:00<00:00, 601kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 195kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 195kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 167kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 167kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 321kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 121kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 121kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 165kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 165kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 110kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 110kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 2.36MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/vssm_pager_big_out/pager
+  0%|          | 0.00/869k [00:00<?, ?B/s]100%|██████████| 869k/869k [00:03<00:00, 260kB/s]100%|██████████| 869k/869k [00:03<00:00, 260kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk32k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_pk8k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.24k [00:00<?, ?B/s]100%|██████████| 1.24k/1.24k [00:00<00:00, 313kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 233kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 233kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 211kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 211kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 350kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 153kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 153kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 156kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 155kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 146kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 145kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/vssm_pager_big_out/pager
+  0%|          | 0.00/868k [00:00<?, ?B/s]100%|██████████| 868k/868k [00:03<00:00, 251kB/s]100%|██████████| 868k/868k [00:03<00:00, 251kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_pk8k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_ppl.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/949 [00:00<?, ?B/s]100%|██████████| 949/949 [00:00<00:00, 372kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 160kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 160kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 226kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 226kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 534kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 137kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 134kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 254kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 249kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 193kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 192kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 447kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/vssm_pager_big_out/pager
+  0%|          | 0.00/858k [00:00<?, ?B/s]100%|██████████| 858k/858k [00:01<00:00, 513kB/s]100%|██████████| 858k/858k [00:01<00:00, 512kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading pg19_ids_16384_8.pt to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/vssm_pager_big_out
+  0%|          | 0.00/515k [00:00<?, ?B/s]100%|██████████| 515k/515k [00:01<00:00, 411kB/s]100%|██████████| 515k/515k [00:01<00:00, 411kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_ppl/vssm_pager_big_out/pg19_ids_16384_8.pt
+Downloading confirm_vt16k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.31k [00:00<?, ?B/s]100%|██████████| 1.31k/1.31k [00:00<00:00, 669kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 215kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 215kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 198kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 198kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 581kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 159kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 159kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 173kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 173kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 173kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 173kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 228kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/vssm_pager_big_out/pager
+  0%|          | 0.00/870k [00:00<?, ?B/s]100%|██████████| 870k/870k [00:02<00:00, 338kB/s]100%|██████████| 870k/870k [00:02<00:00, 338kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt16k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading confirm_vt8k.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.32k [00:00<?, ?B/s]100%|██████████| 1.32k/1.32k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 208kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 208kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 172kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 172kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 590kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 116kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 116kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 111kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 111kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 108kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 108kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/vssm_pager_big_out/pager
+  0%|          | 0.00/869k [00:00<?, ?B/s]100%|██████████| 869k/869k [00:01<00:00, 654kB/s]100%|██████████| 869k/869k [00:01<00:00, 654kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\confirm_vt8k/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading smoke0.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.81k [00:00<?, ?B/s]100%|██████████| 1.81k/1.81k [00:00<00:00, 925kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 215kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 215kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 137kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 136kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 493kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 178kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 178kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 219kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 219kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 142kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 138kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 302kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out/pager
+  0%|          | 0.00/853k [00:00<?, ?B/s]100%|██████████| 853k/853k [00:02<00:00, 333kB/s]100%|██████████| 853k/853k [00:02<00:00, 333kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out/pager_quick
+  0%|          | 0.00/6.26k [00:00<?, ?B/s]100%|██████████| 6.26k/6.26k [00:00<00:00, 1.22MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out/pager_quick/pager_metrics.jsonl
+Downloading pg19_ids_16384_8.pt to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out
+  0%|          | 0.00/515k [00:00<?, ?B/s]100%|██████████| 515k/515k [00:01<00:00, 291kB/s]100%|██████████| 515k/515k [00:01<00:00, 291kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke0/vssm_pager_big_out/pg19_ids_16384_8.pt
+Downloading smoke1.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/1.83k [00:00<?, ?B/s]100%|██████████| 1.83k/1.83k [00:00<00:00, 119kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 204kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 203kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 188kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 188kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 144kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 140kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 140kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 204kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 204kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 114kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 109kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 114kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out/pager
+  0%|          | 0.00/853k [00:00<?, ?B/s]100%|██████████| 853k/853k [00:01<00:00, 647kB/s]100%|██████████| 853k/853k [00:01<00:00, 647kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out/pager_quick
+  0%|          | 0.00/7.00k [00:00<?, ?B/s]100%|██████████| 7.00k/7.00k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out/pager_quick/pager_metrics.jsonl
+Downloading pg19_ids_16384_8.pt to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out
+  0%|          | 0.00/515k [00:00<?, ?B/s]100%|██████████| 515k/515k [00:01<00:00, 275kB/s]100%|██████████| 515k/515k [00:01<00:00, 275kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\smoke1/vssm_pager_big_out/pg19_ids_16384_8.pt
+Downloading throughput.log to kaggle_mirror/kernels/vssm-pager-kc2/output
+  0%|          | 0.00/24.9k [00:00<?, ?B/s]100%|██████████| 24.9k/24.9k [00:00<00:00, 174kB/s]100%|██████████| 24.9k/24.9k [00:00<00:00, 174kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 162kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 162kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 145kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 145kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__/big_probe.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__
+  0%|          | 0.00/9.14k [00:00<?, ?B/s]100%|██████████| 9.14k/9.14k [00:00<00:00, 368kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 176kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 172kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 123kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 123kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 170kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 168kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/big_probe.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/logger.py
+Downloading pager_metrics.jsonl to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/vssm_pager_big_out/pager
+  0%|          | 0.00/863k [00:00<?, ?B/s]100%|██████████| 863k/863k [00:04<00:00, 202kB/s]100%|██████████| 863k/863k [00:04<00:00, 202kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/vssm_pager_big_out/pager/pager_metrics.jsonl
+Downloading pager_summary.md to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/vssm_pager_big_out/pager
+  0%|          | 0.00/22.0k [00:00<?, ?B/s]100%|██████████| 22.0k/22.0k [00:00<00:00, 113kB/s]100%|██████████| 22.0k/22.0k [00:00<00:00, 113kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\throughput/vssm_pager_big_out/pager/pager_summary.md
+Kernel log downloaded to kaggle_mirror/kernels/vssm-pager-kc2/output\vssm-pager-kc2.log 

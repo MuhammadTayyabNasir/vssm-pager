@@ -1,0 +1,57 @@
+17:24:41 mmh32 finished (justtayyab): justtayyab/vssm-pager-r4mmh32 has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+17:24:51 msh32 finished (justtayyab): justtayyab/vssm-pager-r4msh32 has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+17:25:02 msmoke finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4msmoke has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+[mab] row 0: source='factconsolidation_mh_6k' context chars=26157 questions=100
+[mab] row 1: source='factconsolidation_mh_32k' context chars=136565 questions=100
+[mab] row 2: source='factconsolidation_mh_64k' context chars=273473 questions=100
+[mab] row 3: source='factconsolidation_mh_262k' context chars=1118123 questions=100
+[mab] row 4: source='factconsolidation_sh_6k' context chars=26157 questions=100
+[mab] row 5: source='factconsolidation_sh_32k' context chars=136565 questions=100
+[mab] row 6: source='factconsolidation_sh_64k' context chars=273473 questions=100
+[mab] row 7: source='factconsolidation_sh_262k' context chars=1118123 questions=100
+[mab] using rows [0, 1, 2, 3]
+[mab] row 0 (factconsolidation_mh_6k): 6993 tokens
+[mab] row 1 (factconsolidation_mh_32k): 34000 tokens (truncated)
+[mab] row 2 (factconsolidation_mh_64k): 34000 tokens (truncated)
+[mab] row 3 (factconsolidation_mh_262k): 34000 tokens (truncated)
+[mab] ['mh'] n=8 (788s): base:0.000  nb_R4:0.000  nbclean_R4:0.000  graph_auto:0.000  bm25:0.000  bm25_prf:0.000  oprm8k:0.000
+  diag: notes:105.500  any_note_has:0.125  nbclean_R4_has:0.000  graph_auto_has:0.000  bm25_has:0.125  bm25_prf_has:0.125  oprm8k_any:0.000
+  vs base: nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+  vs graph_auto (graph wins/loses): base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+17:25:13 oq2x32c finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4oq2x32c has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+[teamup] qa2 32k n=50 (3475s): base:0.08  oprm8k:0.16
+  vs base: oprm8k +7/-3 p=0.3438
+  vs oprm: base +3/-7 p=0.3438
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+17:25:20 push msmoke2 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4msmoke2
+17:25:27 push s29q2 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4s29q2
+17:25:35 push gq3x32 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4gq3x32
+17:25:43 push s29q3 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4s29q3
+17:40:08 msmoke2 finished (justtayyab): justtayyab/vssm-pager-r4msmoke2 has status "KernelWorkerStatus.COMPLETE"
+[mab] row 0: source='factconsolidation_mh_6k' context chars=26157 questions=100
+[mab] row 1: source='factconsolidation_mh_32k' context chars=136565 questions=100
+[mab] row 2: source='factconsolidation_mh_64k' context chars=273473 questions=100
+[mab] row 3: source='factconsolidation_mh_262k' context chars=1118123 questions=100
+[mab] row 4: source='factconsolidation_sh_6k' context chars=26157 questions=100
+[mab] row 5: source='factconsolidation_sh_32k' context chars=136565 questions=100
+[mab] row 6: source='factconsolidation_sh_64k' context chars=273473 questions=100
+[mab] row 7: source='factconsolidation_sh_262k' context chars=1118123 questions=100
+[mab] using rows [0, 1]
+[mab] row 0 (factconsolidation_mh_6k): 6993 tokens
+[mab] row 1 (factconsolidation_mh_32k): 34000 tokens (truncated)
+[mab] ['mh'] n=8 (614s): base:0.000  nb_R4:0.000  nbclean_R4:0.000  graph_auto:0.000  bm25:0.000  bm25_prf:0.000  oprm8k:0.000
+  diag: notes:4012.500  any_note_has:1.000  nbclean_R4_has:0.000  graph_auto_has:0.125  bm25_has:0.125  bm25_prf_has:0.125  oprm8k_any:0.000
+  vs base: nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+  vs graph_auto (graph wins/loses): base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+17:40:32 push nq3x128b -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nq3x128b
+19:11:57 s29q2 finished (justtayyab): justtayyab/vssm-pager-r4s29q2 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 32k n=50 (1917s): base:0.08  nb_R4:0.10  graph:0.14  graph_auto:0.16  bm25_prf:0.06
+  diag: notes:120.20  coverage:0.39  nbclean_R4_has:0.06  graph_has:0.24  graph_auto_has:0.24  bm25_prf_has:0.08  auto_agent_prec:0.19
+  vs base: nb_R4 +2/-1 p=1.0000; graph +6/-3 p=0.5078; graph_auto +7/-3 p=0.3438; bm25_prf +2/-3 p=1.0000
+  vs nb_R4: graph +5/-3 p=0.7266; graph_auto +7/-4 p=0.5488; graph_auto_vs_graph +2/-1 p=1.0000; graph_auto_vs_bm25_prf +7/-2 p=0.1797
+[teamup] qa2 32k n=50 (1540s): base:0.08  oprm8k:0.08
+  vs base: oprm8k +3/-3 p=1.0000
+  vs oprm: base +3/-3 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

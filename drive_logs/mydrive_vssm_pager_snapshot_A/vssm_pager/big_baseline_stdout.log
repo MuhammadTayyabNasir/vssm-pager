@@ -1,0 +1,445 @@
+
+===== stage: env =====
+[env] chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+[env] fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+===== stage: load =====
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:23,  4.03it/s]Loading weights:   1%|          | 2/339 [00:00<01:20,  4.18it/s]Loading weights:   9%|▊         | 29/339 [00:00<00:04, 64.35it/s]Loading weights:  13%|█▎        | 44/339 [00:00<00:03, 84.59it/s]Loading weights:  21%|██        | 71/339 [00:00<00:02, 122.44it/s]Loading weights:  29%|██▉       | 98/339 [00:00<00:01, 152.43it/s]Loading weights:  34%|███▍      | 116/339 [00:01<00:01, 129.52it/s]Loading weights:  42%|████▏     | 141/339 [00:01<00:01, 154.66it/s]Loading weights:  47%|████▋     | 159/339 [00:01<00:02, 76.49it/s] Loading weights:  51%|█████     | 172/339 [00:02<00:02, 65.78it/s]Loading weights:  54%|█████▍    | 183/339 [00:02<00:02, 53.18it/s]Loading weights:  58%|█████▊    | 196/339 [00:02<00:02, 59.53it/s]Loading weights:  60%|██████    | 205/339 [00:02<00:02, 54.07it/s]Loading weights:  63%|██████▎   | 213/339 [00:03<00:03, 41.46it/s]Loading weights:  66%|██████▌   | 224/339 [00:03<00:02, 49.77it/s]Loading weights:  68%|██████▊   | 231/339 [00:03<00:02, 42.68it/s]Loading weights:  71%|███████   | 239/339 [00:03<00:02, 34.59it/s]Loading weights:  75%|███████▍  | 253/339 [00:04<00:02, 36.03it/s]Loading weights:  79%|███████▉  | 267/339 [00:04<00:01, 36.78it/s]Loading weights:  83%|████████▎ | 281/339 [00:05<00:01, 36.31it/s]Loading weights:  87%|████████▋ | 295/339 [00:05<00:01, 33.96it/s]Loading weights:  91%|█████████ | 309/339 [00:05<00:00, 35.59it/s]Loading weights:  95%|█████████▌| 323/339 [00:06<00:00, 34.94it/s]Loading weights:  99%|█████████▉| 337/339 [00:06<00:00, 41.55it/s]Loading weights: 100%|██████████| 339/339 [00:06<00:00, 52.03it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: linear-moe-hub/Gated-Deltanet-1.3B
+Key                                        | Status     |                                                                                                
+-------------------------------------------+------------+------------------------------------------------------------------------------------------------
+model.layers.{0...23}.attn.D               | UNEXPECTED |                                                                                                
+model.layers.{0...23}.mlp.up_proj.weight   | MISSING    |                                                                                                
+model.layers.{0...23}.mlp.gate_proj.weight | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([11264, 2048]) vs model:torch.Size([5632, 2048])
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Traceback (most recent call last):
+  File "/content/vssm_pager/big_baseline.py", line 504, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 316, in stage_load
+    model, tok = ensure_model(ctx)
+                 ~~~~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 306, in ensure_model
+    dtype, info = pick_dtype(ctx.args.model, ctx.device, ctx.args.dtype, ctx.logger)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 190, in pick_dtype
+    model, tok, _ = load_model(name, torch.float32, device)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 151, in load_model
+    model, info = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, output_loading_info=True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py", line 406, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4356, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4540, in _finalize_model_loading
+    log_state_dict_report(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        logger=logger,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/loading_report.py", line 316, in log_state_dict_report
+    raise RuntimeError(
+        "You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!"
+    )
+RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!
+
+===== stage: ppl =====
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:11,  1.77it/s]Loading weights:   1%|          | 2/339 [00:00<02:12,  2.54it/s]Loading weights:   4%|▍         | 15/339 [00:01<00:17, 18.15it/s]Loading weights:   9%|▊         | 29/339 [00:01<00:09, 33.94it/s]Loading weights:  12%|█▏        | 42/339 [00:01<00:06, 43.99it/s]Loading weights:  14%|█▍        | 48/339 [00:01<00:07, 40.03it/s]Loading weights:  17%|█▋        | 56/339 [00:01<00:06, 42.78it/s]Loading weights:  18%|█▊        | 61/339 [00:02<00:07, 36.59it/s]Loading weights:  21%|██        | 70/339 [00:02<00:06, 43.16it/s]Loading weights:  22%|██▏       | 75/339 [00:02<00:07, 35.82it/s]Loading weights:  25%|██▍       | 84/339 [00:02<00:05, 43.50it/s]Loading weights:  26%|██▋       | 89/339 [00:02<00:07, 35.18it/s]Loading weights:  29%|██▉       | 98/339 [00:02<00:05, 43.96it/s]Loading weights:  31%|███       | 104/339 [00:03<00:06, 36.03it/s]Loading weights:  33%|███▎      | 113/339 [00:03<00:07, 31.17it/s]Loading weights:  37%|███▋      | 127/339 [00:03<00:06, 33.98it/s]Loading weights:  42%|████▏     | 141/339 [00:04<00:04, 40.58it/s]Loading weights:  50%|████▉     | 169/339 [00:04<00:02, 73.56it/s]Loading weights:  58%|█████▊    | 196/339 [00:04<00:01, 103.03it/s]Loading weights:  62%|██████▏   | 211/339 [00:04<00:01, 110.43it/s]Loading weights:  70%|███████   | 238/339 [00:04<00:00, 139.57it/s]Loading weights:  76%|███████▌  | 256/339 [00:04<00:00, 137.61it/s]Loading weights:  83%|████████▎ | 281/339 [00:04<00:00, 146.03it/s]Loading weights:  91%|█████████ | 309/339 [00:04<00:00, 160.15it/s]Loading weights:  96%|█████████▋| 327/339 [00:05<00:00, 154.52it/s]Loading weights: 100%|██████████| 339/339 [00:05<00:00, 65.80it/s] 
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: linear-moe-hub/Gated-Deltanet-1.3B
+Key                                        | Status     |                                                                                                
+-------------------------------------------+------------+------------------------------------------------------------------------------------------------
+model.layers.{0...23}.attn.D               | UNEXPECTED |                                                                                                
+model.layers.{0...23}.mlp.up_proj.weight   | MISSING    |                                                                                                
+model.layers.{0...23}.mlp.gate_proj.weight | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([11264, 2048]) vs model:torch.Size([5632, 2048])
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Traceback (most recent call last):
+  File "/content/vssm_pager/big_baseline.py", line 504, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 330, in stage_ppl
+    model, tok = ensure_model(ctx)
+                 ~~~~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 306, in ensure_model
+    dtype, info = pick_dtype(ctx.args.model, ctx.device, ctx.args.dtype, ctx.logger)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 190, in pick_dtype
+    model, tok, _ = load_model(name, torch.float32, device)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 151, in load_model
+    model, info = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, output_loading_info=True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py", line 406, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4356, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4540, in _finalize_model_loading
+    log_state_dict_report(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        logger=logger,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/loading_report.py", line 316, in log_state_dict_report
+    raise RuntimeError(
+        "You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!"
+    )
+RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!
+
+===== stage: recall =====
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:04,  5.25it/s]Loading weights:   5%|▌         | 17/339 [00:00<00:04, 71.53it/s]Loading weights:  13%|█▎        | 44/339 [00:00<00:02, 143.58it/s]Loading weights:  25%|██▍       | 84/339 [00:00<00:01, 228.69it/s]Loading weights:  32%|███▏      | 110/339 [00:00<00:01, 226.42it/s]Loading weights:  40%|███▉      | 135/339 [00:00<00:01, 203.17it/s]Loading weights:  46%|████▋     | 157/339 [00:00<00:01, 176.34it/s]Loading weights:  54%|█████▎    | 182/339 [00:01<00:00, 177.84it/s]Loading weights:  59%|█████▉    | 201/339 [00:01<00:01, 91.34it/s] Loading weights:  64%|██████▎   | 216/339 [00:01<00:01, 74.54it/s]Loading weights:  67%|██████▋   | 228/339 [00:02<00:01, 63.77it/s]Loading weights:  71%|███████   | 239/339 [00:02<00:01, 54.62it/s]Loading weights:  75%|███████▍  | 253/339 [00:02<00:01, 57.98it/s]Loading weights:  83%|████████▎ | 281/339 [00:02<00:00, 85.37it/s]Loading weights:  87%|████████▋ | 296/339 [00:02<00:00, 94.44it/s]Loading weights:  95%|█████████▌| 323/339 [00:03<00:00, 117.81it/s]Loading weights: 100%|██████████| 339/339 [00:03<00:00, 107.98it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: linear-moe-hub/Gated-Deltanet-1.3B
+Key                                        | Status     |                                                                                                
+-------------------------------------------+------------+------------------------------------------------------------------------------------------------
+model.layers.{0...23}.attn.D               | UNEXPECTED |                                                                                                
+model.layers.{0...23}.mlp.up_proj.weight   | MISSING    |                                                                                                
+model.layers.{0...23}.mlp.gate_proj.weight | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([11264, 2048]) vs model:torch.Size([5632, 2048])
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Traceback (most recent call last):
+  File "/content/vssm_pager/big_baseline.py", line 504, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 352, in stage_recall
+    model, tok = ensure_model(ctx)
+                 ~~~~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 306, in ensure_model
+    dtype, info = pick_dtype(ctx.args.model, ctx.device, ctx.args.dtype, ctx.logger)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 190, in pick_dtype
+    model, tok, _ = load_model(name, torch.float32, device)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 151, in load_model
+    model, info = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, output_loading_info=True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py", line 406, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4356, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4540, in _finalize_model_loading
+    log_state_dict_report(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        logger=logger,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/loading_report.py", line 316, in log_state_dict_report
+    raise RuntimeError(
+        "You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!"
+    )
+RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!
+
+===== stage: speed =====
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:39,  3.39it/s]Loading weights:   4%|▍         | 15/339 [00:00<00:07, 42.29it/s]Loading weights:  13%|█▎        | 43/339 [00:00<00:02, 104.25it/s]Loading weights:  17%|█▋        | 58/339 [00:00<00:02, 116.82it/s]Loading weights:  25%|██▌       | 85/339 [00:00<00:01, 155.95it/s]Loading weights:  30%|███       | 103/339 [00:00<00:01, 157.10it/s]Loading weights:  36%|███▌      | 121/339 [00:01<00:01, 152.23it/s]Loading weights:  41%|████      | 138/339 [00:01<00:01, 148.19it/s]Loading weights:  46%|████▌     | 155/339 [00:01<00:01, 138.16it/s]Loading weights:  54%|█████▍    | 183/339 [00:01<00:00, 169.27it/s]Loading weights:  59%|█████▉    | 201/339 [00:01<00:00, 149.17it/s]Loading weights:  64%|██████▍   | 217/339 [00:01<00:00, 133.07it/s]Loading weights:  68%|██████▊   | 232/339 [00:01<00:00, 109.76it/s]Loading weights:  72%|███████▏  | 244/339 [00:02<00:00, 97.30it/s] Loading weights:  75%|███████▌  | 255/339 [00:02<00:00, 92.83it/s]Loading weights:  79%|███████▉  | 267/339 [00:02<00:00, 92.27it/s]Loading weights:  83%|████████▎ | 281/339 [00:02<00:00, 83.38it/s]Loading weights:  87%|████████▋ | 295/339 [00:02<00:00, 76.52it/s]Loading weights:  91%|█████████ | 309/339 [00:02<00:00, 73.88it/s]Loading weights:  95%|█████████▌| 323/339 [00:03<00:00, 75.63it/s]Loading weights:  99%|█████████▉| 337/339 [00:03<00:00, 81.59it/s]Loading weights: 100%|██████████| 339/339 [00:03<00:00, 102.71it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: linear-moe-hub/Gated-Deltanet-1.3B
+Key                                        | Status     |                                                                                                
+-------------------------------------------+------------+------------------------------------------------------------------------------------------------
+model.layers.{0...23}.attn.D               | UNEXPECTED |                                                                                                
+model.layers.{0...23}.mlp.up_proj.weight   | MISSING    |                                                                                                
+model.layers.{0...23}.mlp.gate_proj.weight | MISMATCH   | Reinit due to size mismatch - ckpt: torch.Size([11264, 2048]) vs model:torch.Size([5632, 2048])
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Traceback (most recent call last):
+  File "/content/vssm_pager/big_baseline.py", line 504, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/vssm_pager/big_baseline.py", line 381, in stage_speed
+    model, tok = ensure_model(ctx)
+                 ~~~~~~~~~~~~^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 306, in ensure_model
+    dtype, info = pick_dtype(ctx.args.model, ctx.device, ctx.args.dtype, ctx.logger)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 190, in pick_dtype
+    model, tok, _ = load_model(name, torch.float32, device)
+                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/vssm_pager/big_baseline.py", line 151, in load_model
+    model, info = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, output_loading_info=True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py", line 406, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4356, in from_pretrained
+    loading_info = cls._finalize_model_loading(model, load_config, loading_info)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4540, in _finalize_model_loading
+    log_state_dict_report(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        logger=logger,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/loading_report.py", line 316, in log_state_dict_report
+    raise RuntimeError(
+        "You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!"
+    )
+RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!
+
+===== stage: summary =====
+# Baseline: pretrained Gated DeltaNet (no paging)
+
+GPU Tesla T4, torch 2.11.0+cu130, fla 0.6.0, transformers 5.21.0
+
+- chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+- fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+
+[main] done. failed stages: ['load', 'ppl', 'recall', 'speed']. log: /content/drive/MyDrive/vssm_pager_big_quick/baseline_metrics.jsonl
+
+===== stage: env =====
+[env] chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+[env] fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+===== stage: load =====
+[load] linear-moe-hub/Gated-Deltanet-1.3B in fp16 ({'fp32_mean_nll': 0.08643776923418045, 'fp16_mean_nll': 0.0864197239279747, 'mean_abs_nll_diff': 0.0003128342505078763, 'chosen': 'fp16'}); conversions ['dropped unused attn.D', 'split fused mlp.gate_proj into gate_proj + up_proj']; missing 0, unexpected 0
+[load] 1.148B params; one full recurrent state = 12.0 MB (FP16); equal-width Transformer KV cache = 192 KB/token
+[load] sanity: mean NLL on the second half of a repeated sentence = 0.051 (OK)
+
+[main] done. failed stages: none. log: /content/drive/MyDrive/vssm_pager_big_quick/baseline_metrics.jsonl
+
+===== stage: env =====
+[env] chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+[env] fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+===== stage: load =====
+[load] linear-moe-hub/Gated-Deltanet-1.3B in fp16 ({'fp32_mean_nll': 0.08643776923418045, 'fp16_mean_nll': 0.0864197239279747, 'mean_abs_nll_diff': 0.0003128342505078763, 'chosen': 'fp16'}); conversions ['dropped unused attn.D', 'split fused mlp.gate_proj into gate_proj + up_proj']; missing 0, unexpected 0
+[load] 1.148B params; one full recurrent state = 12.0 MB (FP16); equal-width Transformer KV cache = 192 KB/token
+[load] sanity: mean NLL on the second half of a repeated sentence = 0.051 (OK)
+
+===== stage: ppl =====
+[ppl] ctx=  2048 ppl=14.54  by position: 0-1024:12.5, 1024-2048:16.8
+
+===== stage: recall =====
+[recall] passkey   len=  1024 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] passkey   len=  2048 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] passkey   len=  4096 acc=0.750 (n=4)  by depth: 0.25:0.50, 0.75:1.00
+[recall] multikey  len=  1024 acc=0.500 (n=4)  by depth: 0.25:1.00, 0.75:0.00
+[recall] multikey  len=  2048 acc=0.000 (n=4)  by depth: 0.25:0.00, 0.75:0.00
+[recall] multikey  len=  4096 acc=0.000 (n=4)  by depth: 0.25:0.00, 0.75:0.00
+[recall] vartrack  len=  1024 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] vartrack  len=  2048 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] vartrack  len=  4096 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+
+===== stage: speed =====
+[speed] len=  2048 prefill 2,432 tok/s  decode 21.1 tok/s  peak VRAM 2,329 MB
+[speed] len=  4096 prefill 2,418 tok/s  decode 17.1 tok/s  peak VRAM 2,459 MB
+
+===== stage: summary =====
+# Baseline: pretrained Gated DeltaNet (no paging)
+
+GPU Tesla T4, torch 2.11.0+cu130, fla 0.6.0, transformers 5.21.0
+
+- chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+- fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+Model linear-moe-hub/Gated-Deltanet-1.3B: 1.148B params, fp16; one full state 12.0 MB; equal-width Transformer KV cache 192 KB/token
+
+## Long-document perplexity (by position)
+
+| ctx | ppl | by position |
+|---|---|---|
+| 2048 | 14.54 | 0-1024: 12.5, 1024-2048: 16.8 |
+
+## Synthetic recall (exact match)
+
+| task | 1024 | 2048 | 4096 |
+|---|---|---|---|
+| multikey | 0.50 | 0.00 | 0.00 |
+| passkey | 1.00 | 1.00 | 0.75 |
+| vartrack | 1.00 | 1.00 | 1.00 |
+
+## Speed (batch 1)
+
+| length | prefill tok/s | decode tok/s | peak VRAM MB |
+|---|---|---|---|
+| 2048 | 2,432 | 21.1 | 2,329 |
+| 4096 | 2,418 | 17.1 | 2,459 |
+
+
+[main] done. failed stages: none. log: /content/drive/MyDrive/vssm_pager_big_quick/baseline_metrics.jsonl
+
+===== stage: env =====
+[env] chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+[env] fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+===== stage: load =====
+[load] linear-moe-hub/Gated-Deltanet-1.3B in fp16 ({'fp32_mean_nll': 0.08643776923418045, 'fp16_mean_nll': 0.0864197239279747, 'mean_abs_nll_diff': 0.0003128342505078763, 'chosen': 'fp16'}); conversions ['dropped unused attn.D', 'split fused mlp.gate_proj into gate_proj + up_proj']; missing 0, unexpected 0
+[load] 1.148B params; one full recurrent state = 12.0 MB (FP16); equal-width Transformer KV cache = 192 KB/token
+[load] sanity: mean NLL on the second half of a repeated sentence = 0.051 (OK)
+
+===== stage: ppl =====
+[ppl] ctx=  2048 ppl=14.54  by position: 0-1024:12.5, 1024-2048:16.8
+[ppl] ctx=  4096 ppl=14.37  by position: 0-1024:12.5, 1024-2048:16.9, 2048-3072:14.5, 3072-4096:13.9
+
+===== stage: recall =====
+[recall] passkey   len=  1024 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] passkey   len=  2048 acc=1.000 (n=4)  by depth: 0.25:1.00, 0.75:1.00
+[recall] passkey   len=  4096 acc=0.750 (n=4)  by depth: 0.25:0.50, 0.75:1.00
+[recall] multikey  len=  1024 acc=0.500 (n=4)  by depth: 0.25:1.00, 0.75:0.00
+[recall] multikey  len=  2048 acc=0.000 (n=4)  by depth: 0.25:0.00, 0.75:0.00
+[recall] multikey  len=  4096 acc=0.000 (n=4)  by depth: 0.25:0.00, 0.75:0.00
+[recall] vartrack  len=  1024 acc=0.250 (n=4)  by depth: 0.25:0.50, 0.75:0.00
+[recall] vartrack  len=  2048 acc=0.250 (n=4)  by depth: 0.25:0.00, 0.75:0.50
+[recall] vartrack  len=  4096 acc=0.250 (n=4)  by depth: 0.25:0.50, 0.75:0.00
+
+===== stage: speed =====
+[speed] len=  2048 prefill 2,411 tok/s  decode 19.8 tok/s  peak VRAM 2,361 MB
+[speed] len=  4096 prefill 2,420 tok/s  decode 22.0 tok/s  peak VRAM 2,475 MB
+
+===== stage: summary =====
+# Baseline: pretrained Gated DeltaNet (no paging)
+
+GPU Tesla T4, torch 2.11.0+cu130, fla 0.6.0, transformers 5.21.0
+
+- chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+- fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+Model linear-moe-hub/Gated-Deltanet-1.3B: 1.148B params, fp16; one full state 12.0 MB; equal-width Transformer KV cache 192 KB/token
+
+## Long-document perplexity (by position)
+
+| ctx | ppl | by position |
+|---|---|---|
+| 2048 | 14.54 | 0-1024: 12.5, 1024-2048: 16.8 |
+| 4096 | 14.37 | 0-1024: 12.5, 1024-2048: 16.9, 2048-3072: 14.5, 3072-4096: 13.9 |
+
+## Synthetic recall (exact match)
+
+| task | 1024 | 2048 | 4096 |
+|---|---|---|---|
+| multikey | 0.50 | 0.00 | 0.00 |
+| passkey | 1.00 | 1.00 | 0.75 |
+| vartrack | 0.25 | 0.25 | 0.25 |
+
+## Speed (batch 1)
+
+| length | prefill tok/s | decode tok/s | peak VRAM MB |
+|---|---|---|---|
+| 2048 | 2,411 | 19.8 | 2,361 |
+| 4096 | 2,420 | 22.0 | 2,475 |
+
+
+[main] done. failed stages: none. log: /content/drive/MyDrive/vssm_pager_big_quick/baseline_metrics.jsonl
+
+===== stage: env =====
+[env] chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+[env] fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+===== stage: load =====
+[load] linear-moe-hub/Gated-Deltanet-1.3B in fp16 ({'fp32_mean_nll': 0.08643776923418045, 'fp16_mean_nll': 0.0864197239279747, 'mean_abs_nll_diff': 0.0003128342505078763, 'chosen': 'fp16'}); conversions ['dropped unused attn.D', 'split fused mlp.gate_proj into gate_proj + up_proj']; missing 0, unexpected 0
+[load] 1.148B params; one full recurrent state = 12.0 MB (FP16); equal-width Transformer KV cache = 192 KB/token
+[load] sanity: mean NLL on the second half of a repeated sentence = 0.051 (OK)
+
+===== stage: ppl =====
+[ppl] ctx=  2048 ppl=12.40  by position: 0-1024:10.5, 1024-2048:14.6
+[ppl] ctx=  4096 ppl=13.23  by position: 0-1024:10.5, 1024-2048:14.6, 2048-3072:14.4, 3072-4096:13.8
+[ppl] ctx=  8192 ppl=14.13  by position: 0-1024:10.5, 1024-2048:14.6, 2048-3072:14.4, 3072-4096:13.8, 4096-5120:14.2, 5120-6144:15.9, 6144-7168:15.4, 7168-8192:14.9
+[ppl] ctx= 16384 ppl=14.12  by position: 0-1024:10.5, 1024-2048:14.6, 2048-3072:14.4, 3072-4096:13.8, 4096-5120:14.2, 5120-6144:15.9, 6144-7168:15.4, 7168-8192:14.9, 8192-9216:14.3, 9216-10240:12.8, 10240-11264:12.6, 11264-12288:14.6, 12288-13312:14.7, 13312-14336:14.9, 14336-15360:13.4, 15360-16384:15.8
+
+===== stage: recall =====
+[recall] passkey   len=  1024 acc=1.000 (n=20)  by depth: 0.1:1.00, 0.3:1.00, 0.5:1.00, 0.7:1.00, 0.9:1.00
+[recall] passkey   len=  2048 acc=1.000 (n=20)  by depth: 0.1:1.00, 0.3:1.00, 0.5:1.00, 0.7:1.00, 0.9:1.00
+[recall] passkey   len=  4096 acc=0.700 (n=20)  by depth: 0.1:0.50, 0.3:0.00, 0.5:1.00, 0.7:1.00, 0.9:1.00
+[recall] passkey   len=  8192 acc=0.500 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.50, 0.7:1.00, 0.9:1.00
+[recall] passkey   len= 16384 acc=0.200 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.00, 0.9:1.00
+[recall] multikey  len=  1024 acc=0.400 (n=20)  by depth: 0.1:0.75, 0.3:0.25, 0.5:0.25, 0.7:0.00, 0.9:0.75
+[recall] multikey  len=  2048 acc=0.150 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.25, 0.9:0.50
+[recall] multikey  len=  4096 acc=0.150 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.25, 0.9:0.50
+[recall] multikey  len=  8192 acc=0.250 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.50, 0.9:0.75
+[recall] multikey  len= 16384 acc=0.050 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.00, 0.9:0.25
+[recall] vartrack  len=  1024 acc=0.250 (n=20)  by depth: 0.1:0.50, 0.3:0.50, 0.5:0.00, 0.7:0.00, 0.9:0.25
+[recall] vartrack  len=  2048 acc=0.450 (n=20)  by depth: 0.1:0.75, 0.3:0.25, 0.5:0.25, 0.7:0.25, 0.9:0.75
+[recall] vartrack  len=  4096 acc=0.450 (n=20)  by depth: 0.1:0.75, 0.3:0.00, 0.5:0.50, 0.7:0.25, 0.9:0.75
+[recall] vartrack  len=  8192 acc=0.300 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.75, 0.7:0.50, 0.9:0.25
+[recall] vartrack  len= 16384 acc=0.300 (n=20)  by depth: 0.1:0.00, 0.3:0.00, 0.5:0.00, 0.7:0.50, 0.9:1.00
+
+===== stage: speed =====
+[speed] len=  2048 prefill 2,396 tok/s  decode 21.9 tok/s  peak VRAM 2,361 MB
+[speed] len=  4096 prefill 2,413 tok/s  decode 21.1 tok/s  peak VRAM 2,475 MB
+[speed] len=  8192 prefill 2,401 tok/s  decode 22.3 tok/s  peak VRAM 2,703 MB
+[speed] len= 16384 prefill 2,248 tok/s  decode 21.7 tok/s  peak VRAM 3,159 MB
+
+===== stage: summary =====
+# Baseline: pretrained Gated DeltaNet (no paging)
+
+GPU Tesla T4, torch 2.11.0+cu130, fla 0.6.0, transformers 5.21.0
+
+- chunk_gated_delta_rule: fla ok (rel out 8.8e-04, state 6.4e-04)
+- fused_recurrent_gated_delta_rule: fla ok (rel out 1.8e-04, state 2.0e-07)
+
+Model linear-moe-hub/Gated-Deltanet-1.3B: 1.148B params, fp16; one full state 12.0 MB; equal-width Transformer KV cache 192 KB/token
+
+## Long-document perplexity (by position)
+
+| ctx | ppl | by position |
+|---|---|---|
+| 2048 | 12.40 | 0-1024: 10.5, 1024-2048: 14.6 |
+| 4096 | 13.23 | 0-1024: 10.5, 1024-2048: 14.6, 2048-3072: 14.4, 3072-4096: 13.8 |
+| 8192 | 14.13 | 0-1024: 10.5, 1024-2048: 14.6, 2048-3072: 14.4, 3072-4096: 13.8, 4096-5120: 14.2, 5120-6144: 15.9, 6144-7168: 15.4, 7168-8192: 14.9 |
+| 16384 | 14.12 | 0-1024: 10.5, 1024-2048: 14.6, 2048-3072: 14.4, 3072-4096: 13.8, 4096-5120: 14.2, 5120-6144: 15.9, 6144-7168: 15.4, 7168-8192: 14.9, 8192-9216: 14.3, 9216-10240: 12.8, 10240-11264: 12.6, 11264-12288: 14.6, 12288-13312: 14.7, 13312-14336: 14.9, 14336-15360: 13.4, 15360-16384: 15.8 |
+
+## Synthetic recall (exact match)
+
+| task | 1024 | 2048 | 4096 | 8192 | 16384 |
+|---|---|---|---|---|---|
+| multikey | 0.40 | 0.15 | 0.15 | 0.25 | 0.05 |
+| passkey | 1.00 | 1.00 | 0.70 | 0.50 | 0.20 |
+| vartrack | 0.25 | 0.45 | 0.45 | 0.30 | 0.30 |
+
+## Speed (batch 1)
+
+| length | prefill tok/s | decode tok/s | peak VRAM MB |
+|---|---|---|---|
+| 2048 | 2,396 | 21.9 | 2,361 |
+| 4096 | 2,413 | 21.1 | 2,475 |
+| 8192 | 2,401 | 22.3 | 2,703 |
+| 16384 | 2,248 | 21.7 | 3,159 |
+
+
+[main] done. failed stages: none. log: /content/drive/MyDrive/vssm_pager_big/baseline_metrics.jsonl

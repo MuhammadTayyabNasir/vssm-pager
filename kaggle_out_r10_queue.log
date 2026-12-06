@@ -1,0 +1,39 @@
+22:03:17 push nf3x128a -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nf3x128a
+22:03:23 push nf3x128b -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4nf3x128b
+22:03:30 push nf2x32 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4nf2x32
+22:14:30 nfsmoke finished (justtayyab): justtayyab/vssm-pager-r4nfsmoke has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 4k n=2 (369s): nb_R4:0.50  graph_auto:0.00  graph_nf:0.00  graph_nf_top:0.00
+  diag: notes:11.00  coverage:0.25  nbclean_R4_has:0.50  graph_auto_has:0.50  graph_nf_has:0.50  graph_nf_top_has:0.50  auto_agent_prec:0.17
+  vs base: 
+  vs nb_R4: graph_auto +0/-1 p=1.0000; graph_nf +0/-1 p=1.0000; graph_nf_top +0/-1 p=1.0000; graph_nf_vs_graph_nf_top +0/-0 p=1.0000; graph_auto_vs_graph_nf +0/-0 p=1.0000; graph_auto_vs_graph_nf_top +0/-0 p=1.0000
+[notes] qa3 4k n=2 (41s): nb_R4:0.00  graph_auto:0.00  graph_nf:0.00  graph_nf_top:0.00
+  diag: notes:14.00  coverage:0.37  nbclean_R4_has:0.00  graph_auto_has:0.50  graph_nf_has:0.50  graph_nf_top_has:0.50  auto_agent_prec:0.14
+  vs base: 
+  vs nb_R4: graph_auto +0/-0 p=1.0000; graph_nf +0/-0 p=1.0000; graph_nf_top +0/-0 p=1.0000; graph_nf_vs_graph_nf_top +0/-0 p=1.0000; graph_auto_vs_graph_nf +0/-0 p=1.0000; graph_auto_vs_graph_nf_top +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+22:14:43 push nf3x32 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nf3x32
+23:14:19 nf3x32 finished (justtayyab): justtayyab/vssm-pager-r4nf3x32 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 32k n=50 (3296s): nb_R4:0.14  graph_auto:0.30  graph_nf:0.20  graph_nf_top:0.22
+  diag: notes:120.16  coverage:0.44  nbclean_R4_has:0.16  graph_auto_has:0.68  graph_nf_has:0.54  graph_nf_top_has:0.44  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto +11/-3 p=0.0574; graph_nf +5/-2 p=0.4531; graph_nf_top +9/-5 p=0.4240; graph_nf_vs_graph_nf_top +4/-5 p=1.0000; graph_auto_vs_graph_nf +8/-3 p=0.2266; graph_auto_vs_graph_nf_top +7/-3 p=0.3438
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+23:35:44 nf3x128b finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4nf3x128b has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=25 (5227s): nb_R4:0.00  graph_auto:0.20  graph_nf:0.16  graph_nf_top:0.20
+  diag: notes:485.68  coverage:0.46  nbclean_R4_has:0.16  graph_auto_has:0.44  graph_nf_has:0.24  graph_nf_top_has:0.28  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto +5/-0 p=0.0625; graph_nf +4/-0 p=0.1250; graph_nf_top +5/-0 p=0.0625; graph_nf_vs_graph_nf_top +2/-3 p=1.0000; graph_auto_vs_graph_nf +3/-2 p=1.0000; graph_auto_vs_graph_nf_top +2/-2 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+23:38:37 nf3x128a finished (justtayyab): justtayyab/vssm-pager-r4nf3x128a has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=25 (5371s): nb_R4:0.00  graph_auto:0.24  graph_nf:0.08  graph_nf_top:0.20
+  diag: notes:488.88  coverage:0.49  nbclean_R4_has:0.08  graph_auto_has:0.44  graph_nf_has:0.24  graph_nf_top_has:0.24  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto +6/-0 p=0.0312; graph_nf +2/-0 p=0.5000; graph_nf_top +5/-0 p=0.0625; graph_nf_vs_graph_nf_top +0/-3 p=0.2500; graph_auto_vs_graph_nf +4/-0 p=0.1250; graph_auto_vs_graph_nf_top +2/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+01:20:51 nf2x32 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4nf2x32 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 32k n=50 (3488s): nb_R4:0.02  graph_auto:0.20  graph_nf:0.08  graph_nf_top:0.10
+  diag: notes:120.20  coverage:0.46  nbclean_R4_has:0.14  graph_auto_has:0.46  graph_nf_has:0.30  graph_nf_top_has:0.20  auto_agent_prec:0.20
+  vs base: 
+  vs nb_R4: graph_auto +10/-1 p=0.0117; graph_nf +4/-1 p=0.3750; graph_nf_top +5/-1 p=0.2188; graph_nf_vs_graph_nf_top +2/-3 p=1.0000; graph_auto_vs_graph_nf +9/-3 p=0.1460; graph_auto_vs_graph_nf_top +8/-3 p=0.2266
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

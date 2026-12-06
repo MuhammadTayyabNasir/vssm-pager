@@ -1,0 +1,72 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:05<1:44:15,  5.91s/it]
+Loading weights:  12%|█▏        | 129/1059 [00:06<00:30, 30.28it/s]
+Loading weights:  19%|█▊        | 197/1059 [00:06<00:19, 45.18it/s]
+Loading weights:  23%|██▎       | 240/1059 [00:06<00:14, 55.37it/s]
+Loading weights:  26%|██▌       | 272/1059 [00:06<00:11, 68.23it/s]
+Loading weights:  29%|██▊       | 304/1059 [00:07<00:09, 75.75it/s]
+Loading weights:  31%|███       | 329/1059 [00:07<00:09, 80.22it/s]
+Loading weights:  33%|███▎      | 349/1059 [00:07<00:10, 67.74it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:09<00:22, 30.77it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:24, 27.32it/s]
+Loading weights:  40%|████      | 426/1059 [00:11<00:17, 36.37it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:11<00:13, 44.13it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:12<00:09, 57.43it/s]
+Loading weights:  48%|████▊     | 513/1059 [00:12<00:08, 67.59it/s]
+Loading weights:  50%|████▉     | 526/1059 [00:12<00:08, 60.54it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:12<00:06, 81.08it/s]
+Loading weights:  54%|█████▍    | 571/1059 [00:12<00:05, 86.11it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:13<00:05, 80.77it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:13<00:05, 80.08it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:13<00:04, 93.64it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:14<00:04, 87.76it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:14<00:03, 104.31it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:14<00:02, 113.17it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:14<00:02, 115.55it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:15<00:01, 121.07it/s]
+Loading weights:  81%|████████  | 855/1059 [00:15<00:01, 117.15it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:15<00:01, 129.57it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:15<00:00, 139.88it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:15<00:00, 136.17it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:16<00:00, 129.62it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:16<00:00, 128.21it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:16<00:00, 144.54it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:16<00:00, 63.28it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 159s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: selftest =====
+[selftest a] blockwise (R=1024) vs 4K-segment prefill: max state rel err 1.00e-02; anchors per paged layer 4.0 (expected 4), positions ok True, last anchor vs final state rel err 0.00015948717191349715
+[selftest b] d=0.3 i=0 want 35026 (prefill 217s, 63 anchors/layer, needle anchor at 40960): base=0 oracle_r7=1 oracle_lp_all=1 oracle_lp_paged=1 pager_g0.25=1 pager_g0.6=0 | routing hit g0.25 1.00
+      base: ' the combination of the pass and the back. The pass is'
+      oracle_r7: ' 35026. The pass key is 35026.'
+      oracle_lp_all: ' 35026. The pass key is 35026.'
+      oracle_lp_paged: ' 35026. The pass key is 35026.'
+      pager_g0.25: ' 35026. Here is the sky. Here is the'
+      pager_g0.6: ' the sky is the sun. The sky is the sun.'
+[selftest b] d=0.7 i=0 want 54363 (prefill 191s, 63 anchors/layer, needle anchor at 92160): base=0 oracle_r7=1 oracle_lp_all=1 oracle_lp_paged=1 pager_g0.25=1 pager_g0.6=1 | routing hit g0.25 1.00
+      base: ' 5436. Remember it. 5436 is the pass key'
+      oracle_r7: ' 54363. The pass key is 54363.'
+      oracle_lp_all: ' 54363. The pass key is 54363.'
+      oracle_lp_paged: ' 54363. The pass key is 54363.'
+      pager_g0.25: ' 54363. Remember it. 54363. The'
+      pager_g0.6: ' 54363. The sun is yellow. The sky is'
+[selftest b] d=0.9 i=0 want 70719 (prefill 196s, 63 anchors/layer, needle anchor at 118784): base=0 oracle_r7=1 oracle_lp_all=1 oracle_lp_paged=0 pager_g0.25=0 pager_g0.6=0 | routing hit g0.25 1.00
+      base: ' the key that opens the door. The pass key is the'
+      oracle_r7: ' 70719. The pass key is 70719.'
+      oracle_lp_all: ' 70719. The pass key is 70719.'
+      oracle_lp_paged: ' the pass key. The pass key is the pass key.'
+      pager_g0.25: ' the pass key. The pass key is the pass key.'
+      pager_g0.6: ' the sun. The sky is blue. The sun is yellow'
+[selftest b] oracle via LayerPager agrees with oracle via big_rwkv7 on every prompt: True (identical text: True); acc {'base': 0.0, 'oracle_r7': 1.0, 'oracle_lp_all': 1.0, 'oracle_lp_paged': 0.6666666666666666, 'pager_g0.25': 0.6666666666666666, 'pager_g0.6': 0.3333333333333333}
+
+===== stage: gate_calib =====
+[gate] PG19 2 x 65536 (227s): thresholds (mean over layers) q0.5: 0.072, q0.9: 0.354, q0.97: 0.503, q0.99: 0.582; share of passkey-question token-heads above them: q0.5: 0.725, q0.9: 0.255, q0.97: 0.144, q0.99: 0.100; routing hit on the probe questions 1.00
+
+[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl

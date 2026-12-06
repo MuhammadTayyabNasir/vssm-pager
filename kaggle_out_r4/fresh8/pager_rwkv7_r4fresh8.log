@@ -1,0 +1,151 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:14:40,  7.64s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:35, 26.09it/s]
+Loading weights:  20%|█▉        | 211/1059 [00:08<00:22, 38.43it/s]
+Loading weights:  24%|██▍       | 254/1059 [00:08<00:17, 47.03it/s]
+Loading weights:  27%|██▋       | 285/1059 [00:08<00:13, 56.47it/s]
+Loading weights:  29%|██▉       | 312/1059 [00:09<00:12, 60.64it/s]
+Loading weights:  32%|███▏      | 339/1059 [00:09<00:09, 73.93it/s]
+Loading weights:  34%|███▍      | 362/1059 [00:11<00:24, 28.86it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:24, 27.31it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:28, 22.45it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.84it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:27, 20.48it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 22.20it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.07it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:21, 21.64it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:22, 19.65it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:18, 21.28it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:27<00:18, 20.22it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:28<00:12, 27.36it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:28<00:08, 34.38it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:28<00:05, 45.41it/s]
+Loading weights:  76%|███████▌  | 800/1059 [00:28<00:05, 48.77it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:29<00:04, 54.63it/s]
+Loading weights:  80%|███████▉  | 844/1059 [00:29<00:03, 68.22it/s]
+Loading weights:  81%|████████  | 857/1059 [00:29<00:03, 63.92it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:29<00:02, 68.06it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:30<00:01, 86.95it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:30<00:01, 83.76it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:30<00:00, 101.59it/s]
+Loading weights:  95%|█████████▌| 1008/1059 [00:30<00:00, 111.62it/s]
+Loading weights:  97%|█████████▋| 1022/1059 [00:31<00:00, 95.30it/s] 
+Loading weights:  99%|█████████▉| 1053/1059 [00:31<00:00, 108.50it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:31<00:00, 33.84it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 173s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: diag =====
+    [1] d=0.1 i=8 want 64231 (738s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' 64231. The sun is yellow. The sun is'
+        hyb_head90: ' 64231. The sky is blue. The sky is'
+        hyb_head97: ' 64231. The sun is yellow. The sky is'
+        ctrl_hyb_head90: ' 123456789. The pass key is 1234'
+    [2] d=0.1 i=9 want 60650 (425s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' a number that is used to unlock a door. It is'
+        hyb_head90: ' 60650. The pass key is 60650.'
+        hyb_head97: ' 60650. The sun is yellow. The sky is'
+        ctrl_hyb_head90: ' 1234567890. The pass key is 1234'
+    [3] d=0.1 i=10 want 89857 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' a number that is used to unlock a door. It is'
+        hyb_head90: ' 89857. The sun is yellow. The sky is'
+        hyb_head97: ' 89567. The sun is yellow. The sky is'
+        ctrl_hyb_head90: ' 123456789. The pass key is 1234'
+    [4] d=0.1 i=11 want 18699 (425s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' a number that is used to unlock a door. It is'
+        hyb_head90: ' 123456789. The pass key is 1234'
+        hyb_head97: ' 1234. The pass key is 1234. The pass'
+        ctrl_hyb_head90: ' 123456789. The pass key is 1234'
+    [5] d=0.3 i=8 want 37929 (435s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 37929. The pass key is 37929.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'
+    [6] d=0.3 i=9 want 63499 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 123456.\nWhat is the pass key? The'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'
+    [7] d=0.3 i=10 want 38348 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the same as the sky. The pass key is the same'
+        hyb_head90: ' 38348. The pass key is 38348.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'
+    [8] d=0.3 i=11 want 91307 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the same as the sky. The pass key is the same'
+        hyb_head90: ' 91307. The pass key is 91307.'
+        hyb_head97: ' a combination of numbers. The pass key is a combination of'
+        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'
+    [9] d=0.5 i=8 want 17511 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 17511. The pass key is 17511.'
+        hyb_head97: ' 17511. The pass key is 17511.'
+        ctrl_hyb_head90: ' the number of the sun. The sun is the number of'
+    [10] d=0.5 i=9 want 28432 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 28432. Remember it. 28432 is the'
+        hyb_head97: ' 28432. Remember it. 28432 is the'
+        ctrl_hyb_head90: ' the same as the pass phrase. The pass phrase is the'
+    [11] d=0.5 i=10 want 69152 (425s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 69152. The pass key is 69152.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the same as the pass phrase. The pass key is the'
+    [12] d=0.5 i=11 want 21945 (424s; needle anchor rank-1 in 0.92 of layers, weight 0.92 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 21945. The pass key is 21945.'
+        hyb_head97: ' 21945. The pass key is 21945.'
+        ctrl_hyb_head90: ' the same as the pass phrase. The pass phrase is the'
+    [13] d=0.7 i=8 want 68611 (428s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' the pass key. The pass key is the pass key.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the key to the door. The pass key is the key'
+    [14] d=0.7 i=9 want 70565 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' the pass key. The pass key is the pass key.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the number of the pass. The pass key is the number'
+    [15] d=0.7 i=10 want 97528 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 97528. The pass key is 97528.'
+        hyb_head97: ' 97528. The pass key is 97528.'
+        ctrl_hyb_head90: ' the number of the pass. The pass key is the number'
+    [16] d=0.7 i=11 want 45401 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' the pass key. The pass key is the pass key.'
+        hyb_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_hyb_head90: ' the number of the pass. The pass key is the number'
+    [17] d=0.9 i=8 want 74067 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=1
+        base: ' 74067.\nThe pass key is 74067'
+        hyb_head90: ' 74067. Remember it. 74067. The'
+        hyb_head97: ' 74067. Remember it. 74067. The'
+        ctrl_hyb_head90: ' 74067. The pass key is 74067.'
+    [18] d=0.9 i=9 want 38234 (425s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=1
+        base: ' 38234. Remember it. 38234 is the'
+        hyb_head90: ' 38234. Remember it. 38234. The'
+        hyb_head97: ' 38234. Remember it. 38234. 38'
+        ctrl_hyb_head90: ' 38234. The pass key is 38234.'
+    [19] d=0.9 i=10 want 70332 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0
+        base: ' the pass key. The pass key is the pass key.'
+        hyb_head90: ' 70332. The pass key is 70332.'
+        hyb_head97: ' 70332. The pass key is 70332.'
+        ctrl_hyb_head90: ' 7033578. The pass key is 703357'
+    [20] d=0.9 i=11 want 91612 (424s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=1
+        base: ' 91612.\nThe pass key is 91612'
+        hyb_head90: ' 91612. Remember it. 91612 is the'
+        hyb_head97: ' 91612. Remember it. 91612. The'
+        ctrl_hyb_head90: ' 91612. The pass key is 91612.'
+[diag] passkey L=131072 spacing=2048 n=20 (8973s): base:0.20  hyb_head90:0.75  hyb_head97:0.50  ctrl_hyb_head90:0.15
+  vs base: hyb_head90 +11/-0 p=0.0010; hyb_head97 +6/-0 p=0.0312; ctrl_hyb_head90 +0/-1 p=1.0000
+  vs control: hyb_head90 +12/-0 p=0.0005
+  fused share {'hyb_head90': 0.41943359375, 'hyb_head97': 0.26044921875, 'ctrl_hyb_head90': 0.39957682291666663}
+  prefill fused share 0.0931 (control prefill 0.0931)
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

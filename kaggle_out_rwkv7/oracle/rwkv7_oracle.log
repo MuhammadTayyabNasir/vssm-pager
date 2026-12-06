@@ -1,0 +1,52 @@
+
+===== stage: oracle =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:02<46:51,  2.66s/it]
+Loading weights:   0%|          | 2/1059 [00:03<25:36,  1.45s/it]
+Loading weights:  11%|█         | 113/1059 [00:03<00:15, 60.54it/s]
+Loading weights:  15%|█▍        | 155/1059 [00:03<00:11, 77.74it/s]
+Loading weights:  18%|█▊        | 187/1059 [00:03<00:10, 84.55it/s]
+Loading weights:  20%|██        | 212/1059 [00:04<00:08, 98.61it/s]
+Loading weights:  22%|██▏       | 236/1059 [00:04<00:08, 93.37it/s]
+Loading weights:  25%|██▍       | 261/1059 [00:04<00:08, 99.46it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:04<00:07, 104.05it/s]
+Loading weights:  31%|███       | 327/1059 [00:05<00:06, 110.60it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:05<00:05, 126.64it/s]
+Loading weights:  36%|███▌      | 376/1059 [00:07<00:17, 38.05it/s] 
+Loading weights:  37%|███▋      | 393/1059 [00:07<00:20, 32.22it/s]
+Loading weights:  40%|████      | 426/1059 [00:08<00:15, 39.70it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:08<00:11, 52.12it/s]
+Loading weights:  45%|████▌     | 480/1059 [00:08<00:09, 62.64it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:09<00:09, 58.52it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:09<00:06, 83.73it/s]
+Loading weights:  51%|█████     | 540/1059 [00:09<00:05, 89.94it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:09<00:05, 88.87it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:09<00:04, 99.16it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:10<00:04, 101.74it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:10<00:03, 108.65it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:10<00:03, 112.43it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:10<00:03, 111.56it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:11<00:02, 139.98it/s]
+Loading weights:  73%|███████▎  | 774/1059 [00:12<00:05, 51.16it/s] 
+Loading weights:  75%|███████▍  | 789/1059 [00:13<00:09, 29.64it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:14<00:07, 29.67it/s]
+Loading weights:  81%|████████  | 855/1059 [00:15<00:04, 40.88it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:15<00:03, 46.31it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:15<00:02, 63.19it/s]
+Loading weights:  89%|████████▉ | 942/1059 [00:15<00:01, 72.04it/s]
+Loading weights:  90%|█████████ | 957/1059 [00:16<00:01, 71.50it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:16<00:00, 82.85it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:16<00:00, 102.14it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:16<00:00, 114.69it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:16<00:00, 63.34it/s] 
+[load] fla-hub/rwkv7-7.2B-g0 fp16, 32 RWKV-7 layers wrapped, 89s; weights GB per GPU {0: 6.7, 1: 6.71}; prefix []
+[oracle] multikey L=32768 (32750 tokens): base:0.50  post_g0.25:0.60  post_g0.5:0.40  post_g1:0.00  pre_g0.5:0.00  (n=10, 750s)
+[oracle] passkey L=40960 (40936 tokens): base:0.70  post_g0.25:0.90  post_g0.5:0.50  post_g1:0.00  pre_g0.5:0.00  (n=10, 448s)
+[oracle] passkey L=49152 (49136 tokens): base:0.00  post_g0.25:0.00  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 523s)
+[oracle] passkey L=65536 (65536 tokens): base:0.00  post_g0.25:0.00  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 632s)
+
+[main] done. failed stages: none. log: rwkv7_out/smoke_oracle.jsonl

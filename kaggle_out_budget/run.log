@@ -1,0 +1,293 @@
+[logger] Drive disabled; logging to /kaggle/working/vssm_pager/vssm_pager_big_out (not durable on Colab)
+
+===== stage: selftest =====
+/usr/local/lib/python3.13/dist-packages/fla/layers/gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}
+[selftest] {'blockwise_state_rel_err': 0.0016914285952225327, 'fixed_anchors_per_layer': 4.0, 'expected': 4, 'drift_anchors': 13.0, 'forget_anchors': 10.0, 'base_same_as_unblocked': True, 'gamma0_noop': True, 'fixed_answer': '89341. The pass key is ', 'answer': '89341', 'first_layer_top': [2048, 1024, 3922, 3072], 'needle_span': [1184, 1209, 3922], 'passed': True}
+
+===== stage: calibrate =====
+
+===== stage: gate2_calib =====
+
+===== stage: budget_calib =====
+[budget_calib] it 0: b4: 1.00/26.18 (target 15)  b8: 1.00/26.18 (target 7)  b16: 1.00/26.18 (target 3)  b32: 1.00/26.18 (target 1)
+[budget_calib] it 1: b4: 28.00/0.12 (target 15)  b8: 28.00/0.12 (target 7)  b16: 28.00/0.12 (target 3)  b32: 28.00/0.12 (target 1)
+[budget_calib] it 2: b4: 9.47/3.41 (target 15)  b8: 9.47/3.41 (target 7)  b16: 9.47/3.41 (target 3)  b32: 9.47/3.41 (target 1)
+[budget_calib] it 3: b4: 20.41/10.41 (target 15)  b8: 1.88/10.41 (target 7)  b16: 1.88/0.76 (target 3)  b32: 1.88/0.76 (target 1)
+[budget_calib] it 4: b4: 12.35/18.88 (target 15)  b8: 4.65/6.29 (target 7)  b16: 4.65/1.71 (target 3)  b32: 1.41/1.71 (target 1)
+[budget_calib] it 5: b4: 15.82/12.82 (target 15)  b8: 9.06/8.24 (target 7)  b16: 2.41/2.41 (target 3)  b32: 1.18/1.41 (target 1)
+[budget_calib] it 6: b4: 13.47/15.65 (target 15)  b8: 6.24/6.88 (target 7)  b16: 3.29/3.00 (target 3)  b32: 1.12/1.06 (target 1)
+[budget_calib] it 7: b4: 14.41/13.24 (target 15)  b8: 6.88/7.24 (target 7)  b16: 2.59/3.24 (target 3)  b32: 1.06/1.06 (target 1)
+[budget_calib] it 8: b4: 15.35/15.65 (target 15)  b8: 7.59/7.18 (target 7)  b16: 2.82/3.06 (target 3)  b32: 1.06/0.76 (target 1)
+[budget_calib] it 9: b4: 15.00/15.59 (target 15)  b8: 7.24/7.12 (target 7)  b16: 2.94/3.06 (target 3)  b32: 1.06/1.00 (target 1)
+[budget_calib] it 10: b4: 15.24/13.88 (target 15)  b8: 7.12/7.00 (target 7)  b16: 3.18/3.00 (target 3)  b32: 1.06/1.06 (target 1)
+[budget_calib] it 11: b4: 15.24/15.47 (target 15)  b8: 6.94/7.06 (target 7)  b16: 3.06/3.00 (target 3)  b32: 1.06/1.00 (target 1)
+[budget_calib] it 12: b4: 15.12/15.06 (target 15)  b8: 7.06/7.06 (target 7)  b16: 2.94/3.00 (target 3)  b32: 1.00/1.06 (target 1)
+[budget_calib] it 13: b4: 15.00/14.29 (target 15)  b8: 7.00/7.06 (target 7)  b16: 3.06/3.00 (target 3)  b32: 1.06/1.00 (target 1)
+[budget_calib] b4: tau=0.6620 (15.00), lam=218 (15.06), target 15  b8: tau=0.7885 (7.00), lam=483 (7.00), target 7  b16: tau=0.8296 (3.06), lam=1.14e+03 (3.00), target 3  b32: tau=0.9998 (1.00), lam=2.98e+03 (1.00), target 1
+
+===== stage: budget =====
+[budget] passkey L=8192 depth 0.1 done (312s)
+[budget] passkey L=8192 depth 0.3 done (623s)
+[budget] passkey L=8192 depth 0.5 done (934s)
+[budget] passkey L=8192 depth 0.7 done (1248s)
+[budget] passkey L=8192 depth 0.9 done (1563s)
+[budget] passkey L=8192: base:0.55  fixed4:1.00  fixed4_ctrl:0.90  drift4:0.47  drift4_ctrl:0.85  forget4:1.00  forget4_ctrl:0.60  fixed8:1.00  fixed8_ctrl:0.78  drift8:0.60  drift8_ctrl:0.85  forget8:0.93  forget8_ctrl:0.70  fixed16:0.55  fixed16_ctrl:0.55  drift16:0.60  drift16_ctrl:0.82  forget16:0.68  forget16_ctrl:0.70  fixed32:0.55  fixed32_ctrl:0.55  drift32:0.55  drift32_ctrl:0.55  forget32:0.53  forget32_ctrl:0.60  | distractor answers:   | anchors/layer, gap, hit: fixed4:7.0,356,0.77  drift4:8.9,1059,0.90  forget4:7.1,756,0.88  fixed8:3.0,931,0.60  drift8:5.1,1897,0.98  forget8:3.4,957,0.74  fixed16:1.0,1711,0.60  drift16:3.6,2282,0.98  forget16:1.5,1939,0.80  fixed32:0.0,-1,0.00  drift32:1.1,1021,1.00  forget32:0.4,2748,0.80  (1563s)
+[budget] passkey L=16384 depth 0.1 done (436s)
+[budget] passkey L=16384 depth 0.3 done (870s)
+[budget] passkey L=16384 depth 0.5 done (1298s)
+[budget] passkey L=16384 depth 0.7 done (1725s)
+[budget] passkey L=16384 depth 0.9 done (2149s)
+[budget] passkey L=16384: base:0.25  fixed4:1.00  fixed4_ctrl:0.25  drift4:0.40  drift4_ctrl:0.42  forget4:1.00  forget4_ctrl:0.23  fixed8:0.88  fixed8_ctrl:0.38  drift8:0.40  drift8_ctrl:0.40  forget8:0.80  forget8_ctrl:0.33  fixed16:0.65  fixed16_ctrl:0.38  drift16:0.38  drift16_ctrl:0.42  forget16:0.35  forget16_ctrl:0.40  fixed32:0.25  fixed32_ctrl:0.25  drift32:0.25  drift32_ctrl:0.25  forget32:0.23  forget32_ctrl:0.20  | distractor answers:   | anchors/layer, gap, hit: fixed4:15.0,311,0.96  drift4:16.2,1445,0.91  forget4:14.9,1488,0.95  fixed8:7.0,721,0.78  drift8:8.3,2105,0.94  forget8:7.1,1491,0.90  fixed16:3.0,1877,0.60  drift16:5.8,3606,0.95  forget16:3.0,2157,0.78  fixed32:1.0,3439,0.60  drift32:1.1,3135,1.00  forget32:1.1,4526,0.86  (2149s)
+[budget] multikey L=16384 depth 0.1 done (425s)
+[budget] multikey L=16384 depth 0.3 done (850s)
+[budget] multikey L=16384 depth 0.5 done (1273s)
+[budget] multikey L=16384 depth 0.7 done (1695s)
+[budget] multikey L=16384 depth 0.9 done (2119s)
+[budget] multikey L=16384: base:0.00  fixed4:0.15  fixed4_ctrl:0.03  drift4:0.07  drift4_ctrl:0.00  forget4:0.15  forget4_ctrl:0.03  fixed8:0.17  fixed8_ctrl:0.03  drift8:0.00  drift8_ctrl:0.03  forget8:0.20  forget8_ctrl:0.00  fixed16:0.12  fixed16_ctrl:0.00  drift16:0.00  drift16_ctrl:0.00  forget16:0.05  forget16_ctrl:0.03  fixed32:0.00  fixed32_ctrl:0.00  drift32:0.00  drift32_ctrl:0.00  forget32:0.00  forget32_ctrl:0.00  | distractor answers: base:0.33  fixed4:0.75  fixed4_ctrl:0.82  drift4:0.38  drift4_ctrl:0.35  forget4:0.62  forget4_ctrl:0.75  fixed8:0.60  fixed8_ctrl:0.72  drift8:0.33  drift8_ctrl:0.30  forget8:0.53  forget8_ctrl:0.62  fixed16:0.42  fixed16_ctrl:0.45  drift16:0.38  drift16_ctrl:0.38  forget16:0.30  forget16_ctrl:0.35  fixed32:0.33  fixed32_ctrl:0.33  drift32:0.33  drift32_ctrl:0.38  forget32:0.33  forget32_ctrl:0.33  | anchors/layer, gap, hit: fixed4:15.0,325,0.99  drift4:17.3,1456,0.93  forget4:15.1,1523,0.94  fixed8:7.0,735,0.79  drift8:8.2,2496,0.97  forget8:7.2,1432,0.92  fixed16:3.0,1889,0.60  drift16:4.8,3658,0.94  forget16:3.0,1982,0.78  fixed32:1.0,3452,0.60  drift32:1.2,5668,1.00  forget32:1.1,4615,0.88  (2119s)
+[budget] vartrack L=16384 depth 0.1 done (423s)
+[budget] vartrack L=16384 depth 0.3 done (846s)
+[budget] vartrack L=16384 depth 0.5 done (1267s)
+[budget] vartrack L=16384 depth 0.7 done (1688s)
+[budget] vartrack L=16384 depth 0.9 done (2109s)
+[budget] vartrack L=16384: base:0.23  fixed4:0.30  fixed4_ctrl:0.03  drift4:0.10  drift4_ctrl:0.03  forget4:0.28  forget4_ctrl:0.03  fixed8:0.28  fixed8_ctrl:0.03  drift8:0.07  drift8_ctrl:0.05  forget8:0.23  forget8_ctrl:0.03  fixed16:0.20  fixed16_ctrl:0.03  drift16:0.15  drift16_ctrl:0.15  forget16:0.12  forget16_ctrl:0.05  fixed32:0.23  fixed32_ctrl:0.23  drift32:0.20  drift32_ctrl:0.20  forget32:0.23  forget32_ctrl:0.23  | distractor answers: base:0.03  fixed4:0.68  fixed4_ctrl:0.80  drift4:0.03  drift4_ctrl:0.03  forget4:0.50  forget4_ctrl:0.70  fixed8:0.47  fixed8_ctrl:0.55  drift8_ctrl:0.03  forget8:0.23  forget8_ctrl:0.30  fixed16:0.10  fixed16_ctrl:0.17  drift16:0.03  drift16_ctrl:0.03  fixed32:0.03  fixed32_ctrl:0.03  drift32:0.03  drift32_ctrl:0.03  forget32:0.03  forget32_ctrl:0.03  | anchors/layer, gap, hit: fixed4:15.0,342,0.70  drift4:16.1,1820,0.79  forget4:14.6,1474,0.65  fixed8:7.0,752,0.72  drift8:8.4,2904,0.91  forget8:7.0,1429,0.73  fixed16:3.0,1904,0.60  drift16:5.3,3087,0.92  forget16:3.0,2055,0.74  fixed32:1.0,3464,0.60  drift32:1.2,5514,0.97  forget32:1.0,4215,0.86  (2109s)
+
+===== stage: summary =====
+# vSSM-Pager (training-free) on Gated DeltaNet 1.3B
+
+Calibration (needle-free haystack): drift tau = 0.6622 (15.0 anchors/layer), forget lam = 218 (15.1); target 15 (= fixed).
+
+
+## multikey (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.17 [d 0.45] | 0.00 [d 0.33] |
+| mean4_state | 0.17 (+2/-2, p=1.000) [d 0.70] | 0.20 (+8/-0, p=0.008) [d 0.72] |
+| mean4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.85] | 0.05 (+2/-0, p=0.500) [d 0.85] |
+| max1_state | 0.15 (+4/-5, p=1.000) [d 0.40] | 0.03 (+1/-0, p=1.000) [d 0.15] |
+| max1_state_ctrl | 0.05 (+0/-5, p=0.062) [d 0.50] | 0.03 (+1/-0, p=1.000) [d 0.25] |
+| max1_delta | 0.15 (+5/-6, p=1.000) [d 0.40] | 0.03 (+1/-0, p=1.000) [d 0.12] |
+| max1_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.47] | 0.00 (+0/-0, p=1.000) [d 0.17] |
+| mean4_delta | 0.17 (+1/-1, p=1.000) [d 0.68] | 0.12 (+5/-0, p=0.062) [d 0.78] |
+| mean4_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.88] | 0.03 (+1/-0, p=1.000) [d 0.93] |
+| max2_delta | 0.17 (+2/-2, p=1.000) [d 0.47] | 0.15 (+6/-0, p=0.031) [d 0.40] |
+| max2_delta_ctrl | 0.10 (+0/-3, p=0.250) [d 0.55] | 0.00 (+0/-0, p=1.000) [d 0.55] |
+
+Route hit (first anchor after the target needle in the top-k): 8K mean4_state 0.96, max1_state 0.30, max1_delta 0.30, mean4_delta 0.94, max2_delta 0.56; 16K mean4_state 0.90, max1_state 0.16, max1_delta 0.17, mean4_delta 0.89, max2_delta 0.40
+- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; mean4_state 0.00/0.00/0.50/0.25/0.12; mean4_state_ctrl 0.00/0.00/0.00/0.12/0.00; max1_state 0.25/0.12/0.12/0.25/0.00; max1_state_ctrl 0.00/0.00/0.12/0.12/0.00; max1_delta 0.12/0.12/0.38/0.12/0.00; max1_delta_ctrl 0.00/0.00/0.12/0.00/0.12; mean4_delta 0.00/0.00/0.38/0.25/0.25; mean4_delta_ctrl 0.00/0.00/0.12/0.00/0.00; max2_delta 0.00/0.00/0.50/0.25/0.12; max2_delta_ctrl 0.00/0.00/0.12/0.25/0.12
+- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; mean4_state 0.25/0.25/0.12/0.25/0.12; mean4_state_ctrl 0.00/0.00/0.00/0.12/0.12; max1_state 0.00/0.00/0.00/0.00/0.12; max1_state_ctrl 0.00/0.00/0.00/0.00/0.12; max1_delta 0.00/0.12/0.00/0.00/0.00; max1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; mean4_delta 0.00/0.00/0.12/0.25/0.25; mean4_delta_ctrl 0.00/0.00/0.00/0.12/0.00; max2_delta 0.12/0.00/0.12/0.25/0.25; max2_delta_ctrl 0.00/0.00/0.00/0.00/0.00
+
+## passkey (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 16K (n=40) |
+|---|---|
+| base | 0.25 |
+| mean4_state | 1.00 (+30/-0, p=0.000) |
+| mean4_state_ctrl | 0.28 (+1/-0, p=1.000) |
+| max1_state | 0.47 (+9/-0, p=0.004) |
+| max1_state_ctrl | 0.30 (+2/-0, p=0.500) |
+| max1_delta | 0.60 (+14/-0, p=0.000) |
+| max1_delta_ctrl | 0.30 (+2/-0, p=0.500) |
+| mean4_delta | 1.00 (+30/-0, p=0.000) |
+| mean4_delta_ctrl | 0.28 (+1/-0, p=1.000) |
+| max2_delta | 1.00 (+30/-0, p=0.000) |
+| max2_delta_ctrl | 0.25 (+0/-0, p=1.000) |
+
+Route hit (first anchor after the target needle in the top-k): 16K mean4_state 0.95, max1_state 0.44, max1_delta 0.43, mean4_delta 0.96, max2_delta 0.98
+- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; mean4_state 1.00/1.00/1.00/1.00/1.00; mean4_state_ctrl 0.00/0.00/0.00/0.38/1.00; max1_state 0.00/0.00/0.38/1.00/1.00; max1_state_ctrl 0.00/0.00/0.00/0.50/1.00; max1_delta 0.12/0.38/0.50/1.00/1.00; max1_delta_ctrl 0.00/0.00/0.00/0.50/1.00; mean4_delta 1.00/1.00/1.00/1.00/1.00; mean4_delta_ctrl 0.00/0.00/0.00/0.38/1.00; max2_delta 1.00/1.00/1.00/1.00/1.00; max2_delta_ctrl 0.00/0.00/0.00/0.25/1.00
+
+## vartrack (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.33 [d 0.10] | 0.23 [d 0.03] |
+| mean4_state | 0.30 (+7/-8, p=1.000) [d 0.65] | 0.20 (+6/-7, p=1.000) [d 0.75] |
+| mean4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.95] | 0.03 (+0/-8, p=0.008) [d 0.93] |
+| max1_state | 0.25 (+4/-7, p=0.549) [d 0.38] | 0.17 (+3/-5, p=0.727) [d 0.12] |
+| max1_state_ctrl | 0.03 (+0/-12, p=0.000) [d 0.68] | 0.05 (+0/-7, p=0.016) [d 0.17] |
+| max1_delta | 0.12 (+2/-10, p=0.039) [d 0.07] | 0.12 (+1/-5, p=0.219) [d 0.03] |
+| max1_delta_ctrl | 0.12 (+2/-10, p=0.039) [d 0.15] | 0.12 (+1/-5, p=0.219) [d 0.05] |
+| mean4_delta | 0.38 (+9/-7, p=0.804) [d 0.53] | 0.30 (+8/-5, p=0.581) [d 0.65] |
+| mean4_delta_ctrl | 0.00 (+0/-13, p=0.000) [d 0.95] | 0.03 (+0/-8, p=0.008) [d 0.90] |
+| max2_delta | 0.25 (+5/-8, p=0.581) [d 0.17] | 0.07 (+0/-6, p=0.031) [d 0.07] |
+| max2_delta_ctrl | 0.07 (+0/-10, p=0.002) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.15] |
+
+Route hit (first anchor after the target needle in the top-k): 8K mean4_state 0.68, max1_state 0.17, max1_delta 0.17, mean4_delta 0.76, max2_delta 0.40; 16K mean4_state 0.51, max1_state 0.05, max1_delta 0.04, mean4_delta 0.76, max2_delta 0.17
+- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; mean4_state 0.75/0.12/0.00/0.12/0.50; mean4_state_ctrl 0.00/0.00/0.00/0.00/0.00; max1_state 0.38/0.12/0.25/0.12/0.38; max1_state_ctrl 0.00/0.00/0.00/0.12/0.00; max1_delta 0.12/0.00/0.00/0.00/0.50; max1_delta_ctrl 0.00/0.00/0.00/0.25/0.38; mean4_delta 0.50/0.50/0.12/0.25/0.50; mean4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; max2_delta 0.50/0.00/0.00/0.12/0.62; max2_delta_ctrl 0.00/0.00/0.00/0.12/0.25
+- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; mean4_state 0.38/0.25/0.00/0.12/0.25; mean4_state_ctrl 0.00/0.00/0.00/0.00/0.12; max1_state 0.00/0.25/0.12/0.12/0.38; max1_state_ctrl 0.00/0.00/0.00/0.00/0.25; max1_delta 0.00/0.00/0.00/0.00/0.62; max1_delta_ctrl 0.00/0.00/0.00/0.00/0.62; mean4_delta 0.50/0.25/0.00/0.25/0.50; mean4_delta_ctrl 0.00/0.00/0.00/0.00/0.12; max2_delta 0.00/0.00/0.00/0.00/0.38; max2_delta_ctrl 0.00/0.00/0.00/0.00/0.38
+
+## multikey (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.17 [d 0.45] | 0.00 [d 0.33] |
+| z1_state | 0.20 (+2/-1, p=1.000) [d 0.42] | 0.05 (+2/-0, p=0.500) [d 0.30] |
+| z1_state_ctrl | 0.07 (+0/-4, p=0.125) [d 0.47] | 0.07 (+3/-0, p=0.250) [d 0.25] |
+| z1_delta | 0.12 (+2/-4, p=0.688) [d 0.45] | 0.07 (+3/-0, p=0.250) [d 0.33] |
+| z1_delta_ctrl | 0.10 (+1/-4, p=0.375) [d 0.45] | 0.05 (+2/-0, p=0.500) [d 0.40] |
+| z2_delta | 0.07 (+0/-4, p=0.125) [d 0.50] | 0.05 (+2/-0, p=0.500) [d 0.38] |
+| z2_delta_ctrl | 0.07 (+0/-4, p=0.125) [d 0.62] | 0.00 (+0/-0, p=1.000) [d 0.57] |
+| z4_delta | 0.17 (+1/-1, p=1.000) [d 0.65] | 0.07 (+3/-0, p=0.250) [d 0.80] |
+| z4_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.82] | 0.03 (+1/-0, p=1.000) [d 0.93] |
+
+Route hit (first anchor after the target needle in the top-k): 8K z1_state 0.23, z1_delta 0.23, z2_delta 0.56, z4_delta 0.99; 16K z1_state 0.04, z1_delta 0.04, z2_delta 0.39, z4_delta 0.87
+- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; z1_state 0.25/0.00/0.12/0.25/0.38; z1_state_ctrl 0.00/0.00/0.00/0.12/0.25; z1_delta 0.12/0.00/0.00/0.25/0.25; z1_delta_ctrl 0.00/0.00/0.00/0.25/0.25; z2_delta 0.00/0.00/0.25/0.12/0.00; z2_delta_ctrl 0.00/0.00/0.12/0.12/0.12; z4_delta 0.00/0.00/0.38/0.25/0.25; z4_delta_ctrl 0.00/0.00/0.12/0.00/0.00
+- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; z1_state 0.00/0.00/0.00/0.00/0.25; z1_state_ctrl 0.00/0.00/0.00/0.12/0.25; z1_delta 0.00/0.00/0.00/0.00/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.12; z2_delta 0.00/0.00/0.00/0.00/0.25; z2_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z4_delta 0.00/0.00/0.00/0.12/0.25; z4_delta_ctrl 0.00/0.00/0.00/0.12/0.00
+
+## passkey (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 16K (n=40) |
+|---|---|
+| base | 0.25 |
+| z1_state | 0.38 (+5/-0, p=0.062) |
+| z1_state_ctrl | 0.30 (+2/-0, p=0.500) |
+| z1_delta | 0.47 (+9/-0, p=0.004) |
+| z1_delta_ctrl | 0.30 (+2/-0, p=0.500) |
+| z2_delta | 1.00 (+30/-0, p=0.000) |
+| z2_delta_ctrl | 0.35 (+4/-0, p=0.125) |
+| z4_delta | 1.00 (+30/-0, p=0.000) |
+| z4_delta_ctrl | 0.35 (+4/-0, p=0.125) |
+
+Route hit (first anchor after the target needle in the top-k): 16K z1_state 0.32, z1_delta 0.31, z2_delta 1.00, z4_delta 1.00
+- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; z1_state 0.00/0.00/0.00/0.88/1.00; z1_state_ctrl 0.00/0.00/0.00/0.50/1.00; z1_delta 0.00/0.00/0.38/1.00/1.00; z1_delta_ctrl 0.00/0.00/0.00/0.50/1.00; z2_delta 1.00/1.00/1.00/1.00/1.00; z2_delta_ctrl 0.00/0.00/0.00/0.75/1.00; z4_delta 1.00/1.00/1.00/1.00/1.00; z4_delta_ctrl 0.00/0.00/0.00/0.75/1.00
+
+## vartrack (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.33 [d 0.10] | 0.23 [d 0.03] |
+| z1_state | 0.30 (+6/-7, p=1.000) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.20] |
+| z1_state_ctrl | 0.12 (+0/-8, p=0.008) [d 0.35] | 0.12 (+0/-4, p=0.125) [d 0.17] |
+| z1_delta | 0.25 (+6/-9, p=0.607) [d 0.35] | 0.07 (+0/-6, p=0.031) [d 0.20] |
+| z1_delta_ctrl | 0.07 (+0/-10, p=0.002) [d 0.38] | 0.12 (+0/-4, p=0.125) [d 0.17] |
+| z2_delta | 0.23 (+6/-10, p=0.454) [d 0.38] | 0.05 (+1/-8, p=0.039) [d 0.10] |
+| z2_delta_ctrl | 0.05 (+0/-11, p=0.001) [d 0.47] | 0.03 (+0/-8, p=0.008) [d 0.25] |
+| z4_delta | 0.30 (+7/-8, p=1.000) [d 0.42] | 0.17 (+3/-5, p=0.727) [d 0.25] |
+| z4_delta_ctrl | 0.03 (+0/-12, p=0.000) [d 0.85] | 0.03 (+0/-8, p=0.008) [d 0.62] |
+
+Route hit (first anchor after the target needle in the top-k): 8K z1_state 0.21, z1_delta 0.21, z2_delta 0.49, z4_delta 0.86; 16K z1_state 0.02, z1_delta 0.02, z2_delta 0.30, z4_delta 0.70
+- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; z1_state 0.75/0.00/0.00/0.25/0.50; z1_state_ctrl 0.00/0.00/0.00/0.25/0.38; z1_delta 0.75/0.00/0.00/0.12/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.25; z2_delta 0.62/0.12/0.00/0.12/0.25; z2_delta_ctrl 0.00/0.00/0.00/0.12/0.12; z4_delta 0.50/0.38/0.00/0.25/0.38; z4_delta_ctrl 0.00/0.00/0.00/0.00/0.12
+- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; z1_state 0.00/0.00/0.00/0.00/0.38; z1_state_ctrl 0.00/0.00/0.00/0.12/0.50; z1_delta 0.00/0.00/0.00/0.00/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.50; z2_delta 0.00/0.12/0.00/0.00/0.12; z2_delta_ctrl 0.00/0.00/0.00/0.00/0.12; z4_delta 0.00/0.25/0.00/0.12/0.50; z4_delta_ctrl 0.00/0.00/0.00/0.00/0.12
+
+## multikey (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.17 [d 0.45] | 0.00 [d 0.33] |
+| mean_nf4_state | 0.17 (+2/-2, p=1.000) [d 0.68] | 0.15 (+6/-0, p=0.031) [d 0.75] |
+| mean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.82] |
+| mean_nf4_delta | 0.15 (+1/-2, p=1.000) [d 0.72] | 0.12 (+5/-0, p=0.062) [d 0.80] |
+| mean_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.88] | 0.00 (+0/-0, p=1.000) [d 0.95] |
+| max_nf1_delta | 0.17 (+3/-3, p=1.000) [d 0.40] | 0.07 (+3/-0, p=0.250) [d 0.30] |
+| max_nf1_delta_ctrl | 0.10 (+0/-3, p=0.250) [d 0.53] | 0.00 (+0/-0, p=1.000) [d 0.35] |
+| z_nf1_delta | 0.12 (+3/-5, p=0.727) [d 0.40] | 0.00 (+0/-0, p=1.000) [d 0.25] |
+| z_nf1_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.53] | 0.00 (+0/-0, p=1.000) [d 0.53] |
+| z_nf4_delta | 0.20 (+2/-1, p=1.000) [d 0.72] | 0.12 (+5/-0, p=0.062) [d 0.80] |
+| z_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.88] | 0.00 (+0/-0, p=1.000) [d 0.95] |
+
+Route hit (first anchor after the target needle in the top-k): 8K mean_nf4_state 0.79, mean_nf4_delta 0.77, max_nf1_delta 0.31, z_nf1_delta 0.30, z_nf4_delta 0.80; 16K mean_nf4_state 0.99, mean_nf4_delta 0.95, max_nf1_delta 0.30, z_nf1_delta 0.36, z_nf4_delta 0.99
+- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; mean_nf4_state 0.00/0.00/0.50/0.25/0.12; mean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; mean_nf4_delta 0.00/0.00/0.38/0.25/0.12; mean_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00; max_nf1_delta 0.00/0.00/0.62/0.25/0.00; max_nf1_delta_ctrl 0.00/0.00/0.25/0.12/0.12; z_nf1_delta 0.00/0.12/0.25/0.12/0.12; z_nf1_delta_ctrl 0.00/0.00/0.12/0.00/0.00; z_nf4_delta 0.00/0.00/0.50/0.25/0.25; z_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00
+- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; mean_nf4_state 0.12/0.25/0.00/0.25/0.12; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; mean_nf4_delta 0.00/0.00/0.12/0.25/0.25; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; max_nf1_delta 0.12/0.00/0.12/0.00/0.12; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z_nf1_delta 0.00/0.00/0.00/0.00/0.00; z_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z_nf4_delta 0.00/0.00/0.12/0.25/0.25; z_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00
+
+## passkey (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 16K (n=40) |
+|---|---|
+| base | 0.25 |
+| mean_nf4_state | 1.00 (+30/-0, p=0.000) |
+| mean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |
+| mean_nf4_delta | 1.00 (+30/-0, p=0.000) |
+| mean_nf4_delta_ctrl | 0.25 (+0/-0, p=1.000) |
+| max_nf1_delta | 1.00 (+30/-0, p=0.000) |
+| max_nf1_delta_ctrl | 0.17 (+0/-3, p=0.250) |
+| z_nf1_delta | 1.00 (+30/-0, p=0.000) |
+| z_nf1_delta_ctrl | 0.40 (+6/-0, p=0.031) |
+| z_nf4_delta | 1.00 (+30/-0, p=0.000) |
+| z_nf4_delta_ctrl | 0.33 (+3/-0, p=0.250) |
+
+Route hit (first anchor after the target needle in the top-k): 16K mean_nf4_state 0.96, mean_nf4_delta 0.96, max_nf1_delta 0.98, z_nf1_delta 1.00, z_nf4_delta 1.00
+- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; mean_nf4_state 1.00/1.00/1.00/1.00/1.00; mean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; mean_nf4_delta 1.00/1.00/1.00/1.00/1.00; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/1.00; max_nf1_delta 1.00/1.00/1.00/1.00/1.00; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.88; z_nf1_delta 1.00/1.00/1.00/1.00/1.00; z_nf1_delta_ctrl 0.00/0.00/0.00/1.00/1.00; z_nf4_delta 1.00/1.00/1.00/1.00/1.00; z_nf4_delta_ctrl 0.00/0.00/0.00/0.62/1.00
+
+## vartrack (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.33 [d 0.10] | 0.23 [d 0.03] |
+| mean_nf4_state | 0.38 (+7/-5, p=0.774) [d 0.50] | 0.33 (+9/-5, p=0.424) [d 0.65] |
+| mean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.80] |
+| mean_nf4_delta | 0.35 (+7/-6, p=1.000) [d 0.53] | 0.35 (+9/-4, p=0.267) [d 0.65] |
+| mean_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.80] |
+| max_nf1_delta | 0.25 (+1/-4, p=0.375) [d 0.03] | 0.15 (+1/-4, p=0.375) |
+| max_nf1_delta_ctrl | 0.23 (+1/-5, p=0.219) [d 0.05] | 0.07 (+0/-6, p=0.031) [d 0.03] |
+| z_nf1_delta | 0.20 (+2/-7, p=0.180) [d 0.15] | 0.10 (+2/-7, p=0.180) [d 0.05] |
+| z_nf1_delta_ctrl | 0.15 (+0/-7, p=0.016) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.15] |
+| z_nf4_delta | 0.30 (+5/-6, p=1.000) [d 0.45] | 0.33 (+7/-3, p=0.344) [d 0.38] |
+| z_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.70] |
+
+Route hit (first anchor after the target needle in the top-k): 8K mean_nf4_state 0.66, mean_nf4_delta 0.73, max_nf1_delta 0.20, z_nf1_delta 0.27, z_nf4_delta 0.75; 16K mean_nf4_state 0.72, mean_nf4_delta 0.81, max_nf1_delta 0.13, z_nf1_delta 0.28, z_nf4_delta 0.85
+- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; mean_nf4_state 0.38/0.38/0.12/0.38/0.62; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; mean_nf4_delta 0.00/0.62/0.25/0.25/0.62; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38; max_nf1_delta 0.00/0.00/0.12/0.38/0.75; max_nf1_delta_ctrl 0.00/0.00/0.00/0.50/0.62; z_nf1_delta 0.00/0.12/0.12/0.25/0.50; z_nf1_delta_ctrl 0.00/0.00/0.00/0.25/0.50; z_nf4_delta 0.00/0.50/0.12/0.25/0.62; z_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38
+- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; mean_nf4_state 0.62/0.25/0.00/0.38/0.38; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; mean_nf4_delta 0.50/0.38/0.00/0.38/0.50; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25; max_nf1_delta 0.00/0.00/0.00/0.00/0.75; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.38; z_nf1_delta 0.00/0.25/0.00/0.00/0.25; z_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.38; z_nf4_delta 0.38/0.38/0.00/0.38/0.50; z_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25
+
+## multikey (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.17 [d 0.45] | 0.00 [d 0.33] |
+| rmean_nf4_state | 0.15 (+2/-3, p=1.000) [d 0.62] | 0.15 (+6/-0, p=0.031) [d 0.70] |
+| rmean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.80] |
+| rmax_nf1_state | 0.17 (+3/-3, p=1.000) [d 0.60] | 0.17 (+7/-0, p=0.016) [d 0.38] |
+| rmax_nf1_state_ctrl | 0.05 (+0/-5, p=0.062) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.45] |
+| rmean_nf4_delta | 0.20 (+3/-2, p=1.000) [d 0.65] | 0.10 (+4/-0, p=0.125) [d 0.78] |
+| rmean_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.82] | 0.00 (+0/-0, p=1.000) [d 0.90] |
+| omean_nf4_state | 0.15 (+2/-3, p=1.000) [d 0.65] | 0.15 (+6/-0, p=0.031) [d 0.70] |
+| omean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.82] | 0.03 (+1/-0, p=1.000) [d 0.80] |
+| omax_nf1_state | 0.17 (+3/-3, p=1.000) [d 0.60] | 0.20 (+8/-0, p=0.008) [d 0.33] |
+| omax_nf1_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.50] |
+
+Route hit (first anchor after the target needle in the top-k): 8K rmean_nf4_state 0.79, rmax_nf1_state 0.46, rmean_nf4_delta 0.79, omean_nf4_state 0.79, omax_nf1_state 0.47; 16K rmean_nf4_state 0.98, rmax_nf1_state 0.47, rmean_nf4_delta 0.98, omean_nf4_state 0.97, omax_nf1_state 0.50
+- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; rmean_nf4_state 0.00/0.00/0.50/0.12/0.12; rmean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; rmax_nf1_state 0.00/0.12/0.50/0.25/0.00; rmax_nf1_state_ctrl 0.00/0.00/0.25/0.00/0.00; rmean_nf4_delta 0.00/0.00/0.50/0.25/0.25; rmean_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00; omean_nf4_state 0.00/0.00/0.50/0.12/0.12; omean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; omax_nf1_state 0.00/0.12/0.50/0.25/0.00; omax_nf1_state_ctrl 0.00/0.00/0.12/0.00/0.00
+- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; rmean_nf4_state 0.12/0.25/0.00/0.25/0.12; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmax_nf1_state 0.12/0.25/0.12/0.12/0.25; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmean_nf4_delta 0.00/0.00/0.00/0.25/0.25; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; omean_nf4_state 0.12/0.25/0.00/0.25/0.12; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; omax_nf1_state 0.12/0.38/0.12/0.12/0.25; omax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12
+
+## passkey (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 16K (n=40) |
+|---|---|
+| base | 0.25 |
+| rmean_nf4_state | 1.00 (+30/-0, p=0.000) |
+| rmean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |
+| rmax_nf1_state | 1.00 (+30/-0, p=0.000) |
+| rmax_nf1_state_ctrl | 0.25 (+0/-0, p=1.000) |
+| rmean_nf4_delta | 1.00 (+30/-0, p=0.000) |
+| rmean_nf4_delta_ctrl | 0.25 (+0/-0, p=1.000) |
+| omean_nf4_state | 1.00 (+30/-0, p=0.000) |
+| omean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |
+| omax_nf1_state | 1.00 (+30/-0, p=0.000) |
+| omax_nf1_state_ctrl | 0.25 (+0/-0, p=1.000) |
+
+Route hit (first anchor after the target needle in the top-k): 16K rmean_nf4_state 0.98, rmax_nf1_state 0.97, rmean_nf4_delta 0.98, omean_nf4_state 0.99, omax_nf1_state 0.98
+- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; rmean_nf4_state 1.00/1.00/1.00/1.00/1.00; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; rmax_nf1_state 1.00/1.00/1.00/1.00/1.00; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.25/1.00; rmean_nf4_delta 1.00/1.00/1.00/1.00/1.00; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/1.00; omean_nf4_state 1.00/1.00/1.00/1.00/1.00; omean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; omax_nf1_state 1.00/1.00/1.00/1.00/1.00; omax_nf1_state_ctrl 0.00/0.00/0.00/0.25/1.00
+
+## vartrack (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor
+
+| condition | 8K (n=40) | 16K (n=40) |
+|---|---|---|
+| base | 0.33 [d 0.10] | 0.23 [d 0.03] |
+| rmean_nf4_state | 0.33 (+5/-5, p=1.000) [d 0.47] | 0.17 (+2/-4, p=0.688) [d 0.10] |
+| rmean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.57] |
+| rmax_nf1_state | 0.28 (+4/-6, p=0.754) [d 0.33] | 0.15 (+2/-5, p=0.453) [d 0.12] |
+| rmax_nf1_state_ctrl | 0.05 (+0/-11, p=0.001) [d 0.65] | 0.03 (+0/-8, p=0.008) [d 0.17] |
+| rmean_nf4_delta | 0.28 (+2/-4, p=0.688) [d 0.33] | 0.12 (+0/-4, p=0.125) [d 0.07] |
+| rmean_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.50] |
+| omean_nf4_state | 0.33 (+5/-5, p=1.000) [d 0.50] | 0.15 (+2/-5, p=0.453) [d 0.10] |
+| omean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.57] |
+| omax_nf1_state | 0.28 (+4/-6, p=0.754) [d 0.35] | 0.17 (+2/-4, p=0.688) [d 0.12] |
+| omax_nf1_state_ctrl | 0.05 (+0/-11, p=0.001) [d 0.65] | 0.03 (+0/-8, p=0.008) [d 0.17] |
+
+Route hit (first anchor after the target needle in the top-k): 8K rmean_nf4_state 0.67, rmax_nf1_state 0.21, rmean_nf4_delta 0.67, omean_nf4_state 0.68, omax_nf1_state 0.21; 16K rmean_nf4_state 0.50, rmax_nf1_state 0.12, rmean_nf4_delta 0.49, omean_nf4_state 0.50, omax_nf1_state 0.11
+- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; rmean_nf4_state 0.38/0.25/0.00/0.38/0.62; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; rmax_nf1_state 0.12/0.25/0.25/0.25/0.50; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.12/0.12; rmean_nf4_delta 0.00/0.25/0.12/0.38/0.62; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38; omean_nf4_state 0.38/0.25/0.00/0.38/0.62; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; omax_nf1_state 0.12/0.25/0.25/0.25/0.50; omax_nf1_state_ctrl 0.00/0.00/0.00/0.12/0.12
+- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; rmean_nf4_state 0.00/0.12/0.00/0.25/0.50; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmax_nf1_state 0.00/0.12/0.00/0.25/0.38; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmean_nf4_delta 0.00/0.00/0.00/0.00/0.62; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25; omean_nf4_state 0.00/0.12/0.00/0.25/0.38; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; omax_nf1_state 0.00/0.12/0.00/0.25/0.50; omax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12
+
+[main] done. failed stages: none. log: ./vssm_pager_big_out/pager/pager_metrics.jsonl

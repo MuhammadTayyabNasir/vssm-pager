@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/otEwbRWnOj3Vj0/MozAeciQ0xFw</id>
+  <title>arXiv Query: search_query=ti:CItruS&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-01T09:04:02Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:CItruS&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>22</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2309.05645v3</id>
+    <title>CitDet: A Benchmark Dataset for Citrus Fruit Detection</title>
+    <updated>2024-10-10T00:35:59Z</updated>
+    <link href="https://arxiv.org/abs/2309.05645v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.05645v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this letter, we present a new dataset to advance the state of the art in detecting citrus fruit and accurately estimate yield on trees affected by the Huanglongbing (HLB) disease in orchard environments via imaging. Despite the fact that significant progress has been made in solving the fruit detection problem, the lack of publicly available datasets has complicated direct comparison of results. For instance, citrus detection has long been of interest to the agricultural research community, yet there is an absence of work, particularly involving public datasets of citrus affected by HLB. To address this issue, we enhance state-of-the-art object detection methods for use in typical orchard settings. Concretely, we provide high-resolution images of citrus trees located in an area known to be highly affected by HLB, along with high-quality bounding box annotations of citrus fruit. Fruit on both the trees and the ground are labeled to allow for identification of fruit location, which contributes to advancements in yield estimation and potential measure of HLB impact via fruit drop. The dataset consists of over 32,000 bounding box annotations for fruit instances contained in 579 high-resolution images. In summary, our contributions are the following: (i) we introduce a novel dataset along with baseline performance benchmarks on multiple contemporary object detection algorithms, (ii) we show the ability to accurately capture fruit location on tree or on ground, and finally (ii) we present a correlation of our results with yield estimations.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-11T17:37:08Z</published>
+    <arxiv:comment>To be published in IEEE Robotics and Automation Letters (RA-L)</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jordan A. James</name>
+    </author>
+    <author>
+      <name>Heather K. Manching</name>
+    </author>
+    <author>
+      <name>Matthew R. Mattia</name>
+    </author>
+    <author>
+      <name>Kim D. Bowman</name>
+    </author>
+    <author>
+      <name>Amanda M. Hulse-Kemp</name>
+    </author>
+    <author>
+      <name>William J. Beksi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cond-mat/0008203v1</id>
+    <title>A Cellular Automata Model for Citrus Variagated Chlorosis</title>
+    <updated>2000-08-14T20:50:40Z</updated>
+    <link href="https://arxiv.org/abs/cond-mat/0008203v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/cond-mat/0008203v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  A cellular automata model is proposed to analyze the progress of Citrus Variegated Chlorosis epidemics in São Paulo oranges plantation. In this model epidemiological and environmental features, such as motility of sharpshooter vectors which perform Lévy flights, hydric and nutritional level of plant stress and seasonal climatic effects, are included. The observed epidemics data were quantitatively reproduced by the proposed model varying the parameters controlling vectors motility, plant stress and initial population of diseased plants.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.CG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2000-08-14T20:50:40Z</published>
+    <arxiv:comment>10 pages, 10 figures, Scheduled tentatively for the issue of: 01Nov00</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Phys. Rev. E, November 2000</arxiv:journal_ref>
+    <author>
+      <name>M. L. Martins</name>
+    </author>
+    <author>
+      <name>G. Ceotto</name>
+    </author>
+    <author>
+      <name>S. G. Alves</name>
+    </author>
+    <author>
+      <name>C. C. B. Bufon</name>
+    </author>
+    <author>
+      <name>J. M. Silva</name>
+    </author>
+    <author>
+      <name>F. F. Laranjeira</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevE.62.7024</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevE.62.7024" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.03239v1</id>
+    <title>Bad Citrus: Reducing Adversarial Costs with Model Distances</title>
+    <updated>2022-10-06T22:40:20Z</updated>
+    <link href="https://arxiv.org/abs/2210.03239v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.03239v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent work by Jia et al., showed the possibility of effectively computing pairwise model distances in weight space, using a model explanation technique known as LIME. This method requires query-only access to the two models under examination. We argue this insight can be leveraged by an adversary to reduce the net cost (number of queries) of launching an evasion campaign against a deployed model. We show that there is a strong negative correlation between the success rate of adversarial transfer and the distance between the victim model and the surrogate used to generate the evasive samples. Thus, we propose and evaluate a method to reduce adversarial costs by finding the closest surrogate model for adversarial transfer.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-06T22:40:20Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Giorgio Severi</name>
+    </author>
+    <author>
+      <name>Will Pearce</name>
+    </author>
+    <author>
+      <name>Alina Oprea</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1606.00632v1</id>
+    <title>Noise Induced Synchronization on Collective Dynamics of Citrus Production</title>
+    <updated>2016-06-02T11:34:15Z</updated>
+    <link href="https://arxiv.org/abs/1606.00632v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1606.00632v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is very common to observe nonlinear features in agricultural and ecological systems. For example, in tree crop production, alternate bearing is well known phenomena caused by nonlinear dynamics. Production of single tree of Citrus Unshiu trees is recognized to be driven by a mechanistic process modeled with the so-called "resource budget model", which demonstrates phenomenon of alternate bearing. However, the term of alternative bearing is used not only for an individual tree's production but also for total production of a large sized population of trees. In this paper, we developed noise induced uncoupled dynamics model for population alternate bearing based on Isagi's resource budget model. Based on numerical experiments with the developed model, theoretical possibility of a substantial alternate bearing effect even in a national market was proposed.</summary>
+    <category term="q-bio.PE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.CD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-06-02T11:34:15Z</published>
+    <arxiv:comment>6 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="q-bio.PE"/>
+    <arxiv:journal_ref>Journal of the Japanese Society of Agricultural Machinery and food Engineers,Volume78(3),221-226,2016</arxiv:journal_ref>
+    <author>
+      <name>Nina Sviridova</name>
+    </author>
+    <author>
+      <name>Kenshi Sakai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2105.01553v1</id>
+    <title>Combining Supervised and Un-supervised Learning for Automatic Citrus Segmentation</title>
+    <updated>2021-05-04T15:09:01Z</updated>
+    <link href="https://arxiv.org/abs/2105.01553v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2105.01553v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Citrus segmentation is a key step of automatic citrus picking. While most current image segmentation approaches achieve good segmentation results by pixel-wise segmentation, these supervised learning-based methods require a large amount of annotated data, and do not consider the continuous temporal changes of citrus position in real-world applications. In this paper, we first train a simple CNN with a small number of labelled citrus images in a supervised manner, which can roughly predict the citrus location from each frame. Then, we extend a state-of-the-art unsupervised learning approach to pre-learn the citrus's potential movements between frames from unlabelled citrus's videos. To take advantages of both networks, we employ the multimodal transformer to combine supervised learned static information and unsupervised learned movement information. The experimental results show that combing both network allows the prediction accuracy reached at 88.3$\%$ IOU and 93.6$\%$ precision, outperforming the original supervised baseline 1.2$\%$ and 2.4$\%$. Compared with most of the existing citrus segmentation methods, our method uses a small amount of supervised data and a large number of unsupervised data, while learning the pixel level location information and the temporal information of citrus changes to enhance the segmentation effect.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-05-04T15:09:01Z</published>
+    <arxiv:comment>7 pages,4 figures,Prepare for submission</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Heqing Huang</name>
+    </author>
+    <author>
+      <name>Tongbin Huang</name>
+    </author>
+    <author>
+      <name>Zhen Li</name>
+    </author>
+    <author>
+      <name>Zhiwei Wei</name>
+    </author>
+    <author>
+      <name>Shilei Lv</name>
+    </author>
+  </entry>
+</feed>

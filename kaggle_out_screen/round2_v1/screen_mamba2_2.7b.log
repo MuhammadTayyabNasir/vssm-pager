@@ -1,0 +1,153 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+The fast path is not available because one of `(selective_state_update)` is None. Falling back to the naive implementation. To install follow https://github.com/state-spaces/mamba/#installation
+The CUDA backend is not available because `causal_conv1d` is None. Falling back to the Triton backend. To install follow https://github.com/Dao-AILab/causal-conv1d
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+Mamba2 does not recommend using Triton's conv1d backend, as it is untested and may contain bugs.
+
+Loading weights:   0%|          | 0/578 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 43/578 [00:00<00:01, 362.77it/s]
+Loading weights:  15%|█▌        | 87/578 [00:00<00:01, 361.43it/s]
+Loading weights:  23%|██▎       | 133/578 [00:00<00:01, 391.01it/s]
+Loading weights:  30%|██▉       | 173/578 [00:00<00:01, 389.62it/s]
+Loading weights:  37%|███▋      | 214/578 [00:00<00:00, 379.06it/s]
+Loading weights:  44%|████▍     | 253/578 [00:00<00:00, 376.71it/s]
+Loading weights:  51%|█████     | 295/578 [00:00<00:00, 380.62it/s]
+Loading weights:  58%|█████▊    | 334/578 [00:00<00:00, 381.19it/s]
+Loading weights:  65%|██████▌   | 376/578 [00:00<00:00, 379.69it/s]
+Loading weights:  72%|███████▏  | 414/578 [00:01<00:00, 379.05it/s]
+Loading weights:  79%|███████▉  | 457/578 [00:01<00:00, 379.23it/s]
+Loading weights:  86%|████████▌ | 497/578 [00:01<00:00, 384.46it/s]
+Loading weights:  93%|█████████▎| 536/578 [00:01<00:00, 373.92it/s]
+Loading weights: 100%|█████████▉| 576/578 [00:01<00:00, 379.95it/s]
+Loading weights: 100%|██████████| 578/578 [00:01<00:00, 380.68it/s]
+[load] AntonV/mamba2-2.7b-hf: 2.70B params fp16, 82s, GB per GPU [5.0]; prefix []
+
+===== mamba2_2.7b: split =====
+Traceback (most recent call last):
+  File "/kaggle/working/screen/screen_models.py", line 226, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 121, in stage_split
+    h_full, pkv = prefill(model, ids, len(ids))
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 87, in prefill
+    h, pkv = step(model, ids[s:s + block], pkv)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 71, in step
+    out = b(input_ids=x, cache_params=cache, use_cache=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/mamba2/modeling_mamba2.py", line 297, in forward
+    hidden_states, attentions, past_key_values = mixer_block(
+                                                 ~~~~~~~~~~~^
+        hidden_states,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/mamba2/modeling_mamba2.py", line 115, in forward
+    hidden_states, attentions, past_key_values = self.mixer(
+                                                 ~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/layers/mamba2.py", line 705, in forward
+    output, conv_state, ssm_state = self.torch_forward(hidden_states, last_state, use_cache, attention_mask)
+                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/fla/layers/mamba2.py", line 630, in torch_forward
+    G_intermediate = C[:, :, :, None, :, :] * B[:, :, None, :, :, :]
+                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 30.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 8.36 GiB is free. Including non-PyTorch memory, this process has 6.20 GiB memory in use. Of the allocated memory 5.78 GiB is allocated by PyTorch, and 78.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[main] AntonV/mamba2-2.7b-hf: failed stages: split. log: /kaggle/working/screen_out/screen_mamba2_2.7b.jsonl

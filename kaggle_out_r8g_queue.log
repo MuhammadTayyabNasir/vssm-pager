@@ -1,0 +1,17 @@
+02:42:40 mmh32b finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4mmh32b has status "KernelWorkerStatus.COMPLETE"
+[mab] row 0: source='factconsolidation_mh_6k' context chars=26157 questions=100
+[mab] row 1: source='factconsolidation_mh_32k' context chars=136565 questions=100
+[mab] row 2: source='factconsolidation_mh_64k' context chars=273473 questions=100
+[mab] row 3: source='factconsolidation_mh_262k' context chars=1118123 questions=100
+[mab] row 4: source='factconsolidation_sh_6k' context chars=26157 questions=100
+[mab] row 5: source='factconsolidation_sh_32k' context chars=136565 questions=100
+[mab] row 6: source='factconsolidation_sh_64k' context chars=273473 questions=100
+[mab] row 7: source='factconsolidation_sh_262k' context chars=1118123 questions=100
+[mab] using rows [1]
+[mab] row 1 (factconsolidation_mh_32k): 34000 tokens (truncated)
+[mab] ['mh', '32k'] n=100 (2544s): base:0.020  nb_R4:0.020  nbclean_R4:0.030  graph_auto:0.040  bm25:0.020  bm25_prf:0.030  oprm8k:0.040
+  diag: notes:6637.000  any_note_has:0.960  nbclean_R4_has:0.020  graph_auto_has:0.040  bm25_has:0.060  bm25_prf_has:0.110  oprm8k_any:0.050
+  vs base: nb_R4 +1/-1 p=1.0000; nbclean_R4 +2/-1 p=1.0000; graph_auto +3/-1 p=0.6250; bm25 +1/-1 p=1.0000; bm25_prf +2/-1 p=1.0000; oprm8k +2/-0 p=0.5000
+  vs graph_auto (graph wins/loses): base +3/-1 p=0.6250; nb_R4 +2/-0 p=0.5000; nbclean_R4 +1/-0 p=1.0000; bm25 +2/-0 p=0.5000; bm25_prf +3/-2 p=1.0000; oprm8k +3/-3 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

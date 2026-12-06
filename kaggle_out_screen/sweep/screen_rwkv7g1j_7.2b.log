@@ -1,0 +1,73 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:42,  7.70s/it]
+Loading weights:   9%|▉         | 96/1059 [00:08<01:03, 15.05it/s] 
+Loading weights:  14%|█▍        | 150/1059 [00:08<00:34, 26.40it/s]
+Loading weights:  16%|█▌        | 172/1059 [00:09<00:28, 31.29it/s]
+Loading weights:  18%|█▊        | 195/1059 [00:09<00:23, 36.63it/s]
+Loading weights:  22%|██▏       | 228/1059 [00:09<00:17, 46.53it/s]
+Loading weights:  25%|██▍       | 261/1059 [00:09<00:12, 63.71it/s]
+Loading weights:  26%|██▋       | 280/1059 [00:09<00:11, 70.46it/s]
+Loading weights:  28%|██▊       | 297/1059 [00:10<00:10, 73.28it/s]
+Loading weights:  31%|███       | 327/1059 [00:10<00:08, 82.09it/s]
+Loading weights:  32%|███▏      | 344/1059 [00:10<00:10, 69.88it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:12<00:23, 30.05it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:26, 24.69it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:27, 23.07it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.60it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:25, 22.20it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:20<00:24, 22.11it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:23, 20.91it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:22, 20.93it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:21, 20.52it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:19, 20.57it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:28<00:18, 20.02it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:16, 20.45it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:31<00:15, 19.91it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:33<00:13, 20.52it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:35<00:12, 19.70it/s]
+Loading weights:  81%|████████  | 855/1059 [00:36<00:09, 20.46it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:38<00:08, 19.50it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:39<00:06, 20.80it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:41<00:05, 19.21it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:43<00:03, 20.86it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:45<00:02, 18.93it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:45<00:00, 23.42it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:45<00:00, 23.12it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 7.20B params fp16, 173s, GB per GPU [6.7, 6.7]; prefix []
+
+===== rwkv7g1j_7.2b: split =====
+[split] last hidden rel err 2.72e-03, same 16 greedy tokens True
+
+===== rwkv7g1j_7.2b: ppl =====
+[ppl] PG19 2 x 65536: ppl 13.25, non-finite chunks 0; 0K-4K:14.00 4K-8K:12.83 8K-12K:12.19 12K-16K:11.68 16K-20K:11.76 20K-24K:12.76 24K-28K:12.02 28K-32K:11.39 32K-36K:13.14 36K-40K:12.33 40K-44K:12.89 44K-48K:13.28 48K-52K:15.85 52K-56K:16.57 56K-60K:16.02 60K-64K:14.74  (613 tok/s)
+
+===== rwkv7g1j_7.2b: recall =====
+[recall] multikey8 L=32768 (32763 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (293s)
+    d=0.9 distractor: ' 2352324.<|endoftext|>The provided text is a collection' (want 2739780)
+[recall] multikey16 L=32768 (32747 tokens): ok 7/10, wrong number 0, distractor 3, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:0.0 0.9:0.5  (294s)
+    d=0.7 distractor: ' 2304059.<|endoftext|>The provided text appears to be' (want 2343841)
+    d=0.7 distractor: ' 5834620.<|endoftext|>The provided text appears to be' (want 6375097)
+    d=0.9 distractor: ': 4844388.<|endoftext|>The provided text is a' (want 3696158)
+[recall] passkey L=65536 (65536 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (544s)
+[recall] multikey8 L=65536 (65512 tokens): ok 9/10, wrong number 1, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:0.5 0.7:1.0 0.9:1.0  (544s)
+    d=0.5 wrong_number: ': 3285819.<|endoftext|>The provided text is a' (want 3285810)
+[recall] passkey L=131072 (131061 tokens): ok 1/10, wrong number 1, distractor 0, no number 8; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.0  (1042s)
+    d=0.1 no_number: ' the key that unlocks the door. It is a combination' (want 92309)
+    d=0.1 no_number: ' the key that unlocks the door. It is a combination' (want 89076)
+    d=0.3 no_number: ' 123456.\nWhat is the pass key? The' (want 80536)
+    d=0.3 no_number: ' 123456789.\nWhat is the pass key' (want 87558)
+    d=0.5 no_number: ' the number of the key that you are looking for. The' (want 85914)
+    d=0.5 no_number: ' the key that opens the door. The pass key is the' (want 63708)
+    d=0.7 no_number: ' the key that opens the lock. The pass key is the' (want 16621)
+    d=0.9 no_number: ' 8387.\n8387 is the pass key.\n' (want 83532)
+    d=0.9 wrong_number: ' 51910.\n51910 is the pass key' (want 51913)
+
+[main] fla-hub/RWKV7-G1j-7.2B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_7.2b.jsonl

@@ -1,0 +1,30 @@
+
+===== stage: oracle =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/795 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/795 [00:00<00:45, 17.53it/s]
+Loading weights:  12%|█▏        | 96/795 [00:00<00:01, 355.21it/s]
+Loading weights:  20%|██        | 162/795 [00:00<00:01, 411.10it/s]
+Loading weights:  29%|██▊       | 228/795 [00:00<00:01, 463.10it/s]
+Loading weights:  37%|███▋      | 294/795 [00:00<00:01, 449.81it/s]
+Loading weights:  45%|████▌     | 360/795 [00:00<00:00, 477.01it/s]
+Loading weights:  54%|█████▎    | 426/795 [00:01<00:00, 442.92it/s]
+Loading weights:  62%|██████▏   | 492/795 [00:01<00:00, 426.95it/s]
+Loading weights:  70%|███████   | 558/795 [00:01<00:00, 446.44it/s]
+Loading weights:  78%|███████▊  | 624/795 [00:01<00:00, 444.27it/s]
+Loading weights:  87%|████████▋ | 690/795 [00:01<00:00, 485.88it/s]
+Loading weights:  94%|█████████▎| 745/795 [00:01<00:00, 495.63it/s]
+Loading weights: 100%|██████████| 795/795 [00:01<00:00, 450.66it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-1.5B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-1.5B-20260831 fp16, 24 RWKV-7 layers wrapped, 105s; weights GB per GPU {0: 2.85}; prefix []
+[oracle] multikey L=65536 (65522 tokens): base:0.50  post_g0.1:0.50  post_g0.25:0.55  post_g0.4:0.25  pre_g0.25:0.15  post_g0.25_lo:0.50  post_g0.25_hi:0.50  (n=20, 1054s)
+[oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.1:0.45  post_g0.25:0.55  post_g0.4:0.20  pre_g0.25:0.10  post_g0.25_lo:0.40  post_g0.25_hi:0.50  (n=20, 720s)
+[oracle] passkey L=98304 (98286 tokens): base:0.00  post_g0.1:0.00  post_g0.25:0.20  post_g0.4:0.30  pre_g0.25:0.00  post_g0.25_lo:0.05  post_g0.25_hi:0.00  (n=20, 983s)
+[oracle] passkey L=131072 (131061 tokens): base:0.00  post_g0.1:0.05  post_g0.25:0.05  post_g0.4:0.10  pre_g0.25:0.00  post_g0.25_lo:0.00  post_g0.25_hi:0.05  (n=20, 1256s)
+
+[main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_1.5b/smoke_oracle.jsonl

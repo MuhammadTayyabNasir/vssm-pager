@@ -1,0 +1,54 @@
+
+===== stage: oracle =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:18:36,  7.86s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:36, 25.42it/s]
+Loading weights:  21%|██        | 218/1059 [00:08<00:21, 38.31it/s]
+Loading weights:  25%|██▍       | 264/1059 [00:09<00:17, 44.44it/s]
+Loading weights:  28%|██▊       | 295/1059 [00:09<00:15, 48.75it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:10<00:12, 56.01it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:12<00:22, 31.37it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:22, 30.01it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:26, 23.73it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:24, 24.69it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.12it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:20<00:23, 22.99it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:22<00:25, 19.84it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:21, 21.80it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:22, 19.60it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:16, 23.65it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:13, 28.13it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:27<00:10, 31.89it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:27<00:07, 40.08it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:28<00:05, 47.88it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:28<00:04, 54.53it/s]
+Loading weights:  81%|████████  | 855/1059 [00:28<00:03, 65.45it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:29<00:02, 68.42it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:29<00:01, 75.77it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:30<00:01, 75.55it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:30<00:00, 88.50it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:30<00:00, 83.51it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:30<00:00, 101.31it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:31<00:00, 34.16it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831 fp16, 32 RWKV-7 layers wrapped, 202s; weights GB per GPU {0: 6.7, 1: 6.71}; prefix []
+    [1] d=0.1 i=1 want 12804: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [2] d=0.1 i=2 want 96328: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [3] d=0.3 i=0 want 35026: base=0 all_g0.6=1 only_q0=1 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [4] d=0.3 i=1 want 76315: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=1 drop_q0=1 drop_q1=1 drop_q2=0 drop_q3=0
+    [5] d=0.3 i=2 want 22742: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [6] d=0.3 i=3 want 85796: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [7] d=0.5 i=1 want 18028: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [8] d=0.5 i=2 want 46196: base=0 all_g0.6=1 only_q0=0 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [9] d=0.7 i=0 want 54363: base=0 all_g0.6=1 only_q0=1 only_q1=0 only_q2=0 only_q3=0 drop_q0=1 drop_q1=1 drop_q2=1 drop_q3=0
+    [10] d=0.7 i=2 want 31209: base=0 all_g0.6=1 only_q0=1 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=1 drop_q2=0 drop_q3=0
+    [11] d=0.9 i=0 want 70719: base=0 all_g0.6=1 only_q0=1 only_q1=0 only_q2=0 only_q3=0 drop_q0=0 drop_q1=0 drop_q2=1 drop_q3=0
+[oracle] passkey L=131072 (131061 tokens): base:0.00  all_g0.6:1.00  only_q0:0.36  only_q1:0.00  only_q2:0.00  only_q3:0.09  drop_q0:0.18  drop_q1:0.91  drop_q2:0.18  drop_q3:0.00  (n=11, 1831s)
+
+[main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_7.2b_layers/smoke_oracle.jsonl

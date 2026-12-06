@@ -1,0 +1,222 @@
+[{"stream_name":"stdout","time":1.432129875,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.4324732789999999,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.432746266,"data":"big_pager_rwkv7.py a4ea36f29622aede\n"}
+,{"stream_name":"stdout","time":1.432940744,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.4332068040000001,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.4332730009999999,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":7.279358013,"data":"GPU 0: Tesla T4 (UUID: GPU-80b2439d-2d95-8603-c41c-6818adcfe13f)\n"}
+,{"stream_name":"stdout","time":7.279392535,"data":"GPU 1: Tesla T4 (UUID: GPU-f0a90f2a-3797-2582-ec1d-23cb0b9e7932)\n"}
+,{"stream_name":"stdout","time":117.368793759,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":162.225461668,"data":"\n"}
+,{"stream_name":"stdout","time":170.16371723,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":170.27873731,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:19:58,  7.94s/it]\n"}
+,{"stream_name":"stdout","time":170.903821531,"data":"Loading weights:  14%|█▎        | 143/1059 [00:08\u003c00:36, 25.16it/s]\n"}
+,{"stream_name":"stdout","time":171.570850796,"data":"Loading weights:  20%|██        | 216/1059 [00:08\u003c00:22, 37.63it/s]\n"}
+,{"stream_name":"stdout","time":171.685500345,"data":"Loading weights:  25%|██▍       | 261/1059 [00:09\u003c00:18, 42.77it/s]\n"}
+,{"stream_name":"stdout","time":171.988259425,"data":"Loading weights:  28%|██▊       | 294/1059 [00:09\u003c00:14, 52.65it/s]\n"}
+,{"stream_name":"stdout","time":172.524007195,"data":"Loading weights:  31%|███       | 327/1059 [00:09\u003c00:12, 60.11it/s]\n"}
+,{"stream_name":"stdout","time":174.126405324,"data":"Loading weights:  33%|███▎      | 351/1059 [00:10\u003c00:12, 56.27it/s]\n"}
+,{"stream_name":"stdout","time":175.611485562,"data":"Loading weights:  35%|███▍      | 368/1059 [00:11\u003c00:21, 32.65it/s]\n"}
+,{"stream_name":"stdout","time":177.20900913,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:25, 26.22it/s]\n"}
+,{"stream_name":"stdout","time":178.826751302,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:26, 24.08it/s]\n"}
+,{"stream_name":"stdout","time":180.549032421,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:26, 22.77it/s]\n"}
+,{"stream_name":"stdout","time":182.083687081,"data":"Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:26, 21.50it/s]\n"}
+,{"stream_name":"stdout","time":183.838817898,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:24, 21.50it/s]\n"}
+,{"stream_name":"stdout","time":185.426051252,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:24, 20.60it/s]\n"}
+,{"stream_name":"stdout","time":187.140281271,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:23\u003c00:22, 20.65it/s]\n"}
+,{"stream_name":"stdout","time":187.994616914,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:24\u003c00:21, 20.21it/s]\n"}
+,{"stream_name":"stdout","time":188.375440321,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:25\u003c00:17, 23.61it/s]\n"}
+,{"stream_name":"stdout","time":188.789469196,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:26\u003c00:12, 30.24it/s]\n"}
+,{"stream_name":"stdout","time":189.137660432,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:26\u003c00:09, 37.19it/s]\n"}
+,{"stream_name":"stdout","time":189.54872762,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:26\u003c00:06, 45.51it/s]\n"}
+,{"stream_name":"stdout","time":189.954184947,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:27\u003c00:05, 52.37it/s]\n"}
+,{"stream_name":"stdout","time":190.242266263,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:27\u003c00:04, 58.59it/s]\n"}
+,{"stream_name":"stdout","time":190.755431771,"data":"Loading weights:  81%|████████  | 855/1059 [00:28\u003c00:02, 68.66it/s]\n"}
+,{"stream_name":"stdout","time":190.917459129,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:28\u003c00:02, 67.33it/s]\n"}
+,{"stream_name":"stdout","time":191.154016508,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:28\u003c00:01, 84.20it/s]\n"}
+,{"stream_name":"stdout","time":191.420537602,"data":"Loading weights:  89%|████████▉ | 942/1059 [00:28\u003c00:01, 85.45it/s]\n"}
+,{"stream_name":"stdout","time":191.744390722,"data":"Loading weights:  90%|█████████ | 954/1059 [00:29\u003c00:01, 75.07it/s]\n"}
+,{"stream_name":"stdout","time":192.068536147,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:29\u003c00:00, 83.17it/s]\n"}
+,{"stream_name":"stdout","time":192.311452896,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:29\u003c00:00, 88.78it/s]\n"}
+,{"stream_name":"stdout","time":192.312264469,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:30\u003c00:00, 100.25it/s]\n"}
+,{"stream_name":"stdout","time":192.312285246,"data":"Loading weights: 100%|██████████| 1059/1059 [00:30\u003c00:00, 35.20it/s] \n"}
+,{"stream_name":"stdout","time":193.131190788,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":193.131225314,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":193.131229925,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":194.517595491,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 181s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":194.517625986,"data":"\n"}
+,{"stream_name":"stdout","time":194.517630601,"data":"===== stage: diag =====\n"}
+,{"stream_name":"stdout","time":804.331291369,"data":"    [1] d=0.1 i=0 want 9717316 (590s; needle anchor rank-1 in 0.17 of layers, weight 0.12 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":804.331359515,"data":"        base: ' 9717316.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":804.331367994,"data":"        oracle: ': 9717316. The special magic number for can'\n"}
+,{"stream_name":"stdout","time":804.331373264,"data":"        ref_gate90: ' 9717316.\u003c|endoftext|\u003eThe provided text contains a large'\n"}
+,{"stream_name":"stdout","time":804.331378517,"data":"        top1_head90: ': 9717316.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":804.331385883,"data":"        top1_head97: ' 9717316.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":804.331393935,"data":"        ctrl_top1_head90: ': 9717316.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":804.331397327,"data":"        ctrl_top1_head97: ' 9717316.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1024.626674561,"data":"    [2] d=0.1 i=1 want 4702153 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.13 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1024.626755207,"data":"        base: ' 4702153.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":1024.626763112,"data":"        oracle: ': 4702153. The special magic number for'\n"}
+,{"stream_name":"stdout","time":1024.626768016,"data":"        ref_gate90: ' 4702153.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1024.626772493,"data":"        top1_head90: ': 4702153.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1024.626776587,"data":"        top1_head97: ' 4702153.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1024.626780612,"data":"        ctrl_top1_head90: ': 4702153.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1024.626784664,"data":"        ctrl_top1_head97: ' 4702153.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1249.970578682,"data":"    [3] d=0.1 i=2 want 4672151 (208s; needle anchor rank-1 in 0.33 of layers, weight 0.19 under ref_gate90): base=0 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":1249.9706242,"data":"        base: ' 4616347.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":1249.970630914,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":1249.970636402,"data":"        ref_gate90: ': 4672151.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1249.970641639,"data":"        top1_head90: ': 4672151.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1249.970646393,"data":"        top1_head97: ': 4672151.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1249.970651302,"data":"        ctrl_top1_head90: ': 4616347.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1249.970656713,"data":"        ctrl_top1_head97: ': 4616347.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1470.865185005,"data":"    [4] d=0.1 i=3 want 3074046 (203s; needle anchor rank-1 in 0.04 of layers, weight 0.12 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1470.865232126,"data":"        base: ' 3074046.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":1470.865240248,"data":"        oracle: ': 3074046. One of the special magic'\n"}
+,{"stream_name":"stdout","time":1470.865246082,"data":"        ref_gate90: ' 3074046.\u003c|endoftext|\u003eThe provided text contains a large'\n"}
+,{"stream_name":"stdout","time":1470.865252342,"data":"        top1_head90: ' 3074046.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1470.865258208,"data":"        top1_head97: ' 3074046.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1470.865264147,"data":"        ctrl_top1_head90: ' 3074046.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1470.86527382,"data":"        ctrl_top1_head97: ' 3074046.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1700.038972414,"data":"    [5] d=0.3 i=0 want 3742139 (212s; needle anchor rank-1 in 0.00 of layers, weight 0.06 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1700.039018149,"data":"        base: ': 3742139.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":1700.039039575,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":1700.039044051,"data":"        ref_gate90: ': 3742139.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1700.039048643,"data":"        top1_head90: ': 3742139.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1700.039052435,"data":"        top1_head97: ': 3742139.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1700.039056443,"data":"        ctrl_top1_head90: ': 3742139.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1700.039060698,"data":"        ctrl_top1_head97: ': 3742139.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":1925.117703603,"data":"    [6] d=0.3 i=1 want 8004387 (207s; needle anchor rank-1 in 0.46 of layers, weight 0.22 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1925.117750752,"data":"        base: ' 8004387.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":1925.117757391,"data":"        oracle: ' the special magic number for thunder. The special magic number for'\n"}
+,{"stream_name":"stdout","time":1925.117761039,"data":"        ref_gate90: ' 8004387.\u003c|endoftext|\u003eWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1925.117764656,"data":"        top1_head90: ' 8004387.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1925.117768238,"data":"        top1_head97: ' 8004387.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":1925.117771572,"data":"        ctrl_top1_head90: ': 8004387.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":1925.117775011,"data":"        ctrl_top1_head97: ' 8004387.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":2149.829701302,"data":"    [7] d=0.3 i=2 want 6737534 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.03 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":2149.82973314,"data":"        base: ': 6737534.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":2149.829761284,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":2149.829767474,"data":"        ref_gate90: ': 6737534.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":2149.829773599,"data":"        top1_head90: ': 2438466.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2149.82977955,"data":"        top1_head97: ': 6737534.\u003c|endoftext|\u003eThe grass is green.'\n"}
+,{"stream_name":"stdout","time":2149.82978525,"data":"        ctrl_top1_head90: ': 9293696.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2149.829790383,"data":"        ctrl_top1_head97: ': 2912618.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":2374.896185925,"data":"    [8] d=0.3 i=3 want 5548827 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.10 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":2374.896228054,"data":"        base: ' 5548827.\u003c|endoftext|\u003eThe provided text is a collection'\n"}
+,{"stream_name":"stdout","time":2374.896235419,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":2374.896242797,"data":"        ref_gate90: ' 5548827.\u003c|endoftext|\u003eWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":2374.89628255,"data":"        top1_head90: ': 5548827.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2374.896288013,"data":"        top1_head97: ': 5548827.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2374.896292623,"data":"        ctrl_top1_head90: ': 5548827.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2374.896297292,"data":"        ctrl_top1_head97: ' 5548827.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":2599.99715868,"data":"    [9] d=0.5 i=0 want 7058944 (208s; needle anchor rank-1 in 0.17 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":2599.99720287,"data":"        base: ': 9356152.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":2599.997210103,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":2599.997215623,"data":"        ref_gate90: ': 9356152.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2599.997221081,"data":"        top1_head90: ' 9357152.\\n\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":2599.997225855,"data":"        top1_head97: ': 9357152.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2599.997231089,"data":"        ctrl_top1_head90: ': 9357152.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2599.997236675,"data":"        ctrl_top1_head97: ' 9357152.\\nWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":2820.934145055,"data":"    [10] d=0.5 i=1 want 8772057 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=0 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":2820.934184908,"data":"        base: ': 8772057.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":2820.934191506,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":2820.934196384,"data":"        ref_gate90: ': 8772057.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":2820.934201715,"data":"        top1_head90: ': 5491015.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2820.934206602,"data":"        top1_head97: ': 8676045.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2820.934211699,"data":"        ctrl_top1_head90: ': 8772057.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":2820.934216499,"data":"        ctrl_top1_head97: ': 8772057.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3041.746810748,"data":"    [11] d=0.5 i=2 want 5968904 (203s; needle anchor rank-1 in 0.08 of layers, weight 0.12 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":3041.746855952,"data":"        base: ': 5968904.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":3041.746861662,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":3041.746865362,"data":"        ref_gate90: ': 5968904.\u003c|endoftext|\u003eWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3041.746868825,"data":"        top1_head90: ': 7446732.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3041.746872157,"data":"        top1_head97: ': 5968904.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3041.746875445,"data":"        ctrl_top1_head90: ': 7446732.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3041.746887979,"data":"        ctrl_top1_head97: ': 5732919.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3262.876371049,"data":"    [12] d=0.5 i=3 want 6014339 (204s; needle anchor rank-1 in 0.12 of layers, weight 0.10 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":3262.876405218,"data":"        base: ': 3064962.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":3262.876409994,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":3262.876413431,"data":"        ref_gate90: ': 3064962.\u003c|endoftext|\u003eThe grass is green.'\n"}
+,{"stream_name":"stdout","time":3262.876416982,"data":"        top1_head90: ': 3064962.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3262.876420561,"data":"        top1_head97: ': 3064962.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3262.876424116,"data":"        ctrl_top1_head90: ': 4026250.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3262.876427638,"data":"        ctrl_top1_head97: ': 3064962.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3492.576340039,"data":"    [13] d=0.7 i=0 want 7790450 (212s; needle anchor rank-1 in 0.17 of layers, weight 0.16 under ref_gate90): base=1 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":3492.576381813,"data":"        base: ': 7790450.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":3492.576389032,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":3492.576394444,"data":"        ref_gate90: ': 1446179.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":3492.576399731,"data":"        top1_head90: ': 1763130.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3492.57640612,"data":"        top1_head97: ': 1446179.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3492.57641113,"data":"        ctrl_top1_head90: ': 1763130.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3492.576416024,"data":"        ctrl_top1_head97: ': 7790450.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3713.070365348,"data":"    [14] d=0.7 i=1 want 5602417 (203s; needle anchor rank-1 in 0.08 of layers, weight 0.07 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":3713.07041211,"data":"        base: ': 2430657.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":3713.070417818,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":3713.070422743,"data":"        ref_gate90: ': 2430657.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":3713.07045158,"data":"        top1_head90: ': 2430657.\\nThe grass is green.'\n"}
+,{"stream_name":"stdout","time":3713.070457521,"data":"        top1_head97: ': 2430657.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3713.07046277,"data":"        ctrl_top1_head90: ': 2430657.\\nThe grass is green.'\n"}
+,{"stream_name":"stdout","time":3713.070468708,"data":"        ctrl_top1_head97: ': 2430657.\u003c|endoftext|\u003eThe grass is green.'\n"}
+,{"stream_name":"stdout","time":3933.787590675,"data":"    [15] d=0.7 i=2 want 6649185 (203s; needle anchor rank-1 in 0.25 of layers, weight 0.26 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":3933.787645266,"data":"        base: ': 6649185.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":3933.787651364,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":3933.787675878,"data":"        ref_gate90: ': 6649185.\u003c|endoftext|\u003eThe provided text contains a'\n"}
+,{"stream_name":"stdout","time":3933.787680158,"data":"        top1_head90: ': 6649185.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3933.787684558,"data":"        top1_head97: ': 6649185.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3933.787689049,"data":"        ctrl_top1_head90: ': 6649185.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":3933.78769375,"data":"        ctrl_top1_head97: ': 6649185.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4154.264398735,"data":"    [16] d=0.7 i=3 want 8315400 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":4154.26445441,"data":"        base: ': 6119751.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":4154.264461689,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":4154.264466883,"data":"        ref_gate90: ': 8315400.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4154.264471791,"data":"        top1_head90: ': 2044958.\\nThe grass is green.'\n"}
+,{"stream_name":"stdout","time":4154.264476469,"data":"        top1_head97: ': 8315400.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4154.26448163,"data":"        ctrl_top1_head90: ': 4088702.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4154.264487003,"data":"        ctrl_top1_head97: ': 6119751.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4374.886316139,"data":"    [17] d=0.9 i=0 want 8001203 (203s; needle anchor rank-1 in 0.00 of layers, weight 0.05 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4374.886358844,"data":"        base: ': 8001203.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":4374.886366316,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":4374.886371441,"data":"        ref_gate90: ': 8001203.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4374.886376226,"data":"        top1_head90: ': 8001203.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4374.886381582,"data":"        top1_head97: ': 8001203.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4374.886386239,"data":"        ctrl_top1_head90: ': 8337942.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4374.886390969,"data":"        ctrl_top1_head97: ': 8001203.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4599.792379341,"data":"    [18] d=0.9 i=1 want 3884070 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.01 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":4599.792412836,"data":"        base: ': 7112720.\u003c|endoftext|\u003eThe provided text is a'\n"}
+,{"stream_name":"stdout","time":4599.79241752,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":4599.79243249,"data":"        ref_gate90: ': 7112720.\u003c|endoftext|\u003eWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4599.792437017,"data":"        top1_head90: ': 2659468.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4599.792440361,"data":"        top1_head97: ': 7112720.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4599.79244309,"data":"        ctrl_top1_head90: ': 7112720.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4599.792445745,"data":"        ctrl_top1_head97: ': 7112720.\u003c|endoftext|\u003eThe grass is green.'\n"}
+,{"stream_name":"stdout","time":4820.012363314,"data":"    [19] d=0.9 i=2 want 9485227 (203s; needle anchor rank-1 in 0.00 of layers, weight 0.00 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4820.012403122,"data":"        base: ' 9485227.\u003c|endoftext|\u003eWhat is the special magic number'\n"}
+,{"stream_name":"stdout","time":4820.012409624,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":4820.012414791,"data":"        ref_gate90: ': 9485227.\u003c|endoftext|\u003eWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4820.012419803,"data":"        top1_head90: ': 9485227.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4820.012424792,"data":"        top1_head97: ': 9485227.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4820.012429644,"data":"        ctrl_top1_head90: ': 9485227.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":4820.012511311,"data":"        ctrl_top1_head97: ': 9485227.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":5040.236530219,"data":"    [20] d=0.9 i=3 want 5945590 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":5040.236611681,"data":"        base: ': 6826260.\u003c|endoftext|\u003eThe provided text appears to'\n"}
+,{"stream_name":"stdout","time":5040.236621234,"data":"        oracle: ' the grass is the grass is the grass is the grass is'\n"}
+,{"stream_name":"stdout","time":5040.236745985,"data":"        ref_gate90: ': 6439987.\u003c|endoftext|\u003eThe provided text appears to'\n"}
+,{"stream_name":"stdout","time":5040.236765694,"data":"        top1_head90: ': 1875917.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":5040.236770506,"data":"        top1_head97: ': 6826260.\\n\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":5040.236806486,"data":"        ctrl_top1_head90: ': 6826260.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":5040.236812299,"data":"        ctrl_top1_head97: ': 6826260.\\nWhat is the special magic'\n"}
+,{"stream_name":"stdout","time":5040.376084965,"data":"[diag] multikey8 L=65536 spacing=2048 n=20 (4846s): base:0.65  oracle:0.15  ref_gate90:0.70  top1_head90:0.50  top1_head97:0.65  ctrl_top1_head90:0.45  ctrl_top1_head97:0.55\n"}
+,{"stream_name":"stdout","time":5040.3761146,"data":"  vs base: oracle +0/-10 p=0.0020; ref_gate90 +2/-1 p=1.0000; top1_head90 +1/-4 p=0.3750; top1_head97 +2/-2 p=1.0000; ctrl_top1_head90 +0/-4 p=0.1250; ctrl_top1_head97 +0/-2 p=0.5000\n"}
+,{"stream_name":"stdout","time":5040.376121298,"data":"  vs control: top1_head90 +2/-1 p=1.0000; top1_head97 +4/-2 p=0.6875\n"}
+,{"stream_name":"stdout","time":5040.376133877,"data":"  fused share {'ref_gate90': 0.25465732977642275, 'top1_head90': 0.4828125, 'top1_head97': 0.31106770833333336, 'ctrl_top1_head90': 0.47978515625, 'ctrl_top1_head97': 0.30787760416666665}\n"}
+,{"stream_name":"stdout","time":5040.388585139,"data":"\n"}
+,{"stream_name":"stdout","time":5040.38861382,"data":"[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":5047.012611056,"data":"exit code 0 5040s\n"}
+,{"stream_name":"stderr","time":5049.578799257,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5049.578840205,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5049.892888713,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5049.892924818,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5050.877310441,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5052.087733621,"data":"[NbConvertApp] Writing 315219 bytes to __results__.html\n"}
+]

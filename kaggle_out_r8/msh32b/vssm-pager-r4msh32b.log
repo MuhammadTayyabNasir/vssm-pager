@@ -1,0 +1,187 @@
+[{"stream_name":"stdout","time":1.7704842109999999,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.770880135,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.771560863,"data":"big_pager_rwkv7.py 6607741d48f117dd\n"}
+,{"stream_name":"stdout","time":1.771748826,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.771958153,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.772017223,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.772194593,"data":"notes_fla.py 7649ca299314ce5d\n"}
+,{"stream_name":"stdout","time":8.102529809,"data":"GPU 0: Tesla T4 (UUID: GPU-ff90e410-2ec9-923e-8b93-551e7d31b806)\n"}
+,{"stream_name":"stdout","time":8.102564096,"data":"GPU 1: Tesla T4 (UUID: GPU-8853fe6a-f5e1-ec02-9d1d-fe417554e84f)\n"}
+,{"stream_name":"stdout","time":119.710160043,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":159.826186639,"data":"\n"}
+,{"stream_name":"stdout","time":167.55827765,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":167.678151383,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:16:06,  7.72s/it]\n"}
+,{"stream_name":"stdout","time":168.204497244,"data":"Loading weights:  14%|█▎        | 144/1059 [00:07\u003c00:35, 26.03it/s]\n"}
+,{"stream_name":"stdout","time":168.764356899,"data":"Loading weights:  20%|██        | 216/1059 [00:08\u003c00:21, 39.31it/s]\n"}
+,{"stream_name":"stdout","time":168.901317086,"data":"Loading weights:  25%|██▍       | 262/1059 [00:08\u003c00:17, 45.88it/s]\n"}
+,{"stream_name":"stdout","time":169.002240712,"data":"Loading weights:  28%|██▊       | 294/1059 [00:09\u003c00:13, 55.47it/s]\n"}
+,{"stream_name":"stdout","time":169.648032557,"data":"Loading weights:  30%|███       | 322/1059 [00:09\u003c00:11, 66.81it/s]\n"}
+,{"stream_name":"stdout","time":171.538802103,"data":"Loading weights:  33%|███▎      | 350/1059 [00:09\u003c00:11, 59.33it/s]\n"}
+,{"stream_name":"stdout","time":172.924094344,"data":"Loading weights:  35%|███▌      | 371/1059 [00:11\u003c00:21, 31.80it/s]\n"}
+,{"stream_name":"stdout","time":174.815931965,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:25, 25.85it/s]\n"}
+,{"stream_name":"stdout","time":176.214082397,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:28, 22.30it/s]\n"}
+,{"stream_name":"stdout","time":178.133043937,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:26, 22.70it/s]\n"}
+,{"stream_name":"stdout","time":179.472801049,"data":"Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:27, 20.63it/s]\n"}
+,{"stream_name":"stdout","time":181.460618137,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:24, 21.72it/s]\n"}
+,{"stream_name":"stdout","time":182.759757138,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:25, 19.85it/s]\n"}
+,{"stream_name":"stdout","time":184.764934473,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:22, 21.26it/s]\n"}
+,{"stream_name":"stdout","time":186.06426302,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:24\u003c00:22, 19.53it/s]\n"}
+,{"stream_name":"stdout","time":188.141350229,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:26\u003c00:19, 21.00it/s]\n"}
+,{"stream_name":"stdout","time":189.428972448,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:28\u003c00:19, 19.14it/s]\n"}
+,{"stream_name":"stdout","time":191.178563171,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:29\u003c00:16, 20.72it/s]\n"}
+,{"stream_name":"stdout","time":192.020629223,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:31\u003c00:15, 20.12it/s]\n"}
+,{"stream_name":"stdout","time":192.592708049,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:32\u003c00:11, 23.57it/s]\n"}
+,{"stream_name":"stdout","time":192.764830773,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:32\u003c00:08, 28.68it/s]\n"}
+,{"stream_name":"stdout","time":192.906230721,"data":"Loading weights:  81%|████████  | 855/1059 [00:32\u003c00:05, 38.48it/s]\n"}
+,{"stream_name":"stdout","time":193.208575343,"data":"Loading weights:  83%|████████▎ | 876/1059 [00:33\u003c00:03, 45.76it/s]\n"}
+,{"stream_name":"stdout","time":193.485014272,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:33\u003c00:03, 44.73it/s]\n"}
+,{"stream_name":"stdout","time":193.880602369,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:33\u003c00:02, 58.15it/s]\n"}
+,{"stream_name":"stdout","time":194.197184683,"data":"Loading weights:  90%|█████████ | 954/1059 [00:34\u003c00:01, 64.94it/s]\n"}
+,{"stream_name":"stdout","time":194.629268846,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:34\u003c00:00, 74.19it/s]\n"}
+,{"stream_name":"stdout","time":194.761496581,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:34\u003c00:00, 74.87it/s]\n"}
+,{"stream_name":"stdout","time":194.786824416,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:34\u003c00:00, 95.97it/s]\n"}
+,{"stream_name":"stdout","time":194.786847737,"data":"Loading weights: 100%|██████████| 1059/1059 [00:34\u003c00:00, 30.30it/s]\n"}
+,{"stream_name":"stdout","time":195.539352644,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":195.53937644,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":195.539380645,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":196.72837323,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 181s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":196.728415083,"data":"\n"}
+,{"stream_name":"stdout","time":196.728419531,"data":"===== stage: mab =====\n"}
+,{"stream_name":"stdout","time":201.315941327,"data":"\n"}
+,{"stream_name":"stdout","time":201.599247818,"data":"Generating Accurate_Retrieval split:   0%|          | 0/22 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":201.603599586,"data":"Generating Accurate_Retrieval split: 100%|██████████| 22/22 [00:00\u003c00:00, 77.72 examples/s]\n"}
+,{"stream_name":"stdout","time":201.603616542,"data":"Generating Accurate_Retrieval split: 100%|██████████| 22/22 [00:00\u003c00:00, 76.49 examples/s]\n"}
+,{"stream_name":"stdout","time":201.604082908,"data":"\n"}
+,{"stream_name":"stdout","time":201.642229805,"data":"Generating Test_Time_Learning split:   0%|          | 0/6 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":201.642258763,"data":"Generating Test_Time_Learning split: 100%|██████████| 6/6 [00:00\u003c00:00, 158.55 examples/s]\n"}
+,{"stream_name":"stdout","time":201.642673038,"data":"\n"}
+,{"stream_name":"stdout","time":202.038570477,"data":"Generating Long_Range_Understanding split:   0%|          | 0/110 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":202.048125571,"data":"Generating Long_Range_Understanding split: 100%|██████████| 110/110 [00:00\u003c00:00, 278.19 examples/s]\n"}
+,{"stream_name":"stdout","time":202.04816317,"data":"Generating Long_Range_Understanding split: 100%|██████████| 110/110 [00:00\u003c00:00, 271.48 examples/s]\n"}
+,{"stream_name":"stdout","time":202.048528272,"data":"\n"}
+,{"stream_name":"stdout","time":202.062626555,"data":"Generating Conflict_Resolution split:   0%|          | 0/8 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":202.062644026,"data":"Generating Conflict_Resolution split: 100%|██████████| 8/8 [00:00\u003c00:00, 580.86 examples/s]\n"}
+,{"stream_name":"stdout","time":202.075458847,"data":"[mab] row 0: source='factconsolidation_mh_6k' context chars=26157 questions=100\n"}
+,{"stream_name":"stdout","time":202.076340919,"data":"[mab] row 1: source='factconsolidation_mh_32k' context chars=136565 questions=100\n"}
+,{"stream_name":"stdout","time":202.07741124,"data":"[mab] row 2: source='factconsolidation_mh_64k' context chars=273473 questions=100\n"}
+,{"stream_name":"stdout","time":202.079251589,"data":"[mab] row 3: source='factconsolidation_mh_262k' context chars=1118123 questions=100\n"}
+,{"stream_name":"stdout","time":202.079964972,"data":"[mab] row 4: source='factconsolidation_sh_6k' context chars=26157 questions=100\n"}
+,{"stream_name":"stdout","time":202.080837133,"data":"[mab] row 5: source='factconsolidation_sh_32k' context chars=136565 questions=100\n"}
+,{"stream_name":"stdout","time":202.081815909,"data":"[mab] row 6: source='factconsolidation_sh_64k' context chars=273473 questions=100\n"}
+,{"stream_name":"stdout","time":202.08348051,"data":"[mab] row 7: source='factconsolidation_sh_262k' context chars=1118123 questions=100\n"}
+,{"stream_name":"stdout","time":202.083495552,"data":"[mab] using rows [5]\n"}
+,{"stream_name":"stdout","time":202.366947831,"data":"[mab] row 5 (factconsolidation_sh_32k): 34000 tokens (truncated)\n"}
+,{"stream_name":"stdout","time":655.927368222,"data":"    [1] row 5 q0 want ['basketball'] (47.1s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":674.048503611,"data":"    [2] row 5 q1 want ['flanker'] (18.1s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":692.216823252,"data":"    [3] row 5 q2 want ['rugby'] (18.2s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":710.388475185,"data":"    [4] row 5 q3 want ['Methodism'] (18.2s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":728.831937527,"data":"    [5] row 5 q4 want ['association football'] (18.4s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":759.27492818,"data":"    [6] row 5 q5 want ['Rupnagar'] (30.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":777.271619894,"data":"    [7] row 5 q6 want ['United States of America'] (18.0s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":798.772056147,"data":"    [8] row 5 q7 want ['Montanus of Phrygia'] (21.5s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":816.939357318,"data":"    [9] row 5 q8 want ['London'] (18.2s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":843.73507557,"data":"    [10] row 5 q9 want ['Rome'] (26.8s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":861.617838756,"data":"    [11] row 5 q10 want ['Kingdom of Ireland'] (17.9s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":882.790314895,"data":"    [12] row 5 q11 want ['Israel'] (21.2s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":900.2205068,"data":"    [13] row 5 q12 want ['Apple Inc.'] (17.4s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":919.277488483,"data":"    [14] row 5 q13 want ['baseball'] (19.1s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":936.945021717,"data":"    [15] row 5 q14 want ['Beirut'] (17.7s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":954.209610605,"data":"    [16] row 5 q15 want ['Italy'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":971.757221039,"data":"    [17] row 5 q16 want ['association football'] (17.5s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":993.160944393,"data":"    [18] row 5 q17 want ['Amala Paul'] (21.4s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1010.71605709,"data":"    [19] row 5 q18 want ['Charles Darwin'] (17.6s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1028.458346702,"data":"    [20] row 5 q19 want ['Church of Greece'] (17.7s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1057.213416701,"data":"    [21] row 5 q20 want ['shooting guard'] (28.8s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1074.606857644,"data":"    [22] row 5 q21 want ['rugby'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1092.08555589,"data":"    [23] row 5 q22 want ['Spanish'] (17.5s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1111.146364997,"data":"    [24] row 5 q23 want ['Charlie Hebdo'] (19.1s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1128.701466635,"data":"    [25] row 5 q24 want ['Olga of Kiev'] (17.6s) base=1 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1147.669537482,"data":"    [26] row 5 q25 want ['United States of America'] (19.0s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1165.201214928,"data":"    [27] row 5 q26 want ['Ireland'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1182.380933172,"data":"    [28] row 5 q27 want ['sumo'] (17.2s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1201.311775481,"data":"    [29] row 5 q28 want ['United States of America'] (18.9s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1218.665677966,"data":"    [30] row 5 q29 want ['baseball'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1236.01736921,"data":"    [31] row 5 q30 want ['Apple Inc.'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1253.521683378,"data":"    [32] row 5 q31 want ['Beverly Hills'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1272.106961239,"data":"    [33] row 5 q32 want ['Catholicism'] (18.6s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1290.467712004,"data":"    [34] row 5 q33 want ['Washington, D.C.'] (18.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1307.801868122,"data":"    [35] row 5 q34 want ['United States of America'] (17.3s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1325.088537579,"data":"    [36] row 5 q35 want ['baseball'] (17.3s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1342.445968198,"data":"    [37] row 5 q36 want ['University of Calcutta'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1359.729119019,"data":"    [38] row 5 q37 want ['NBC'] (17.3s) base=1 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1377.814416558,"data":"    [39] row 5 q38 want ['goaltender'] (18.1s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1395.576952464,"data":"    [40] row 5 q39 want ['Tehran'] (17.8s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1417.482170237,"data":"    [41] row 5 q40 want ['American Broadcasting Company'] (21.9s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1434.992499137,"data":"    [42] row 5 q41 want ['Vijay Mallya'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1452.487852658,"data":"    [43] row 5 q42 want ['superhero'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1469.894429587,"data":"    [44] row 5 q43 want ['Ghana'] (17.4s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1486.87693476,"data":"    [45] row 5 q44 want ['Scientology'] (17.0s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1506.012322465,"data":"    [46] row 5 q45 want ['Ford Motor Company'] (19.1s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1523.290928458,"data":"    [47] row 5 q46 want ['Terrance Dicks'] (17.3s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1540.890117041,"data":"    [48] row 5 q47 want ['Africa'] (17.6s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1558.165918719,"data":"    [49] row 5 q48 want ['baseball'] (17.3s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1575.490542666,"data":"    [50] row 5 q49 want ['association football'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1592.823259584,"data":"    [51] row 5 q50 want ['defensive end'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1611.669313463,"data":"    [52] row 5 q51 want ['Roch Marc Christian Kaboré'] (18.8s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1628.594501388,"data":"    [53] row 5 q52 want ['Madonna'] (16.9s) base=0 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1645.875317693,"data":"    [54] row 5 q53 want ['association football'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1663.312687544,"data":"    [55] row 5 q54 want ['Germany'] (17.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1680.561511582,"data":"    [56] row 5 q55 want ['Finnish'] (17.2s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1698.026598634,"data":"    [57] row 5 q56 want ['Adalbert of Prague'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1724.97963103,"data":"    [58] row 5 q57 want ['Connachta'] (27.0s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1742.42921788,"data":"    [59] row 5 q58 want ['Apple Inc.'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1759.554459714,"data":"    [60] row 5 q59 want ['Asia'] (17.1s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1778.456639169,"data":"    [61] row 5 q60 want ['John Evelyn'] (18.9s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1797.148501064,"data":"    [62] row 5 q61 want ['Yale University'] (18.7s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1815.430674061,"data":"    [63] row 5 q62 want ['United Kingdom'] (18.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1832.74367527,"data":"    [64] row 5 q63 want ['Dax Shepard'] (17.3s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1850.962683545,"data":"    [65] row 5 q64 want ['Neuromancer'] (18.2s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1869.5334705,"data":"    [66] row 5 q65 want ['Catholic Church'] (18.6s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1887.119267121,"data":"    [67] row 5 q66 want ['Sundar Pichai'] (17.6s) base=0 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1904.551452373,"data":"    [68] row 5 q67 want ['Ukraine'] (17.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1921.739239014,"data":"    [69] row 5 q68 want ['Google'] (17.2s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1939.20676942,"data":"    [70] row 5 q69 want ['Thomas Kyd'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1956.513087779,"data":"    [71] row 5 q70 want ['Allen Ginsberg'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1973.936798702,"data":"    [72] row 5 q71 want ['Arabic'] (17.4s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1991.440563664,"data":"    [73] row 5 q72 want ['London'] (17.5s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2008.704320468,"data":"    [74] row 5 q73 want ['William Shakespeare'] (17.3s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2027.664258492,"data":"    [75] row 5 q74 want ['J-pop'] (19.0s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2045.103299469,"data":"    [76] row 5 q75 want ['Epic Games'] (17.4s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2062.501854161,"data":"    [77] row 5 q76 want ['Scotland'] (17.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2079.91045368,"data":"    [78] row 5 q77 want ['Malaysia'] (17.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2098.327116892,"data":"    [79] row 5 q78 want ['Eugène Schneider'] (18.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2116.896490457,"data":"    [80] row 5 q79 want ['basketball'] (18.6s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2134.237825114,"data":"    [81] row 5 q80 want ['Israel'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2151.733560324,"data":"    [82] row 5 q81 want ['Philippines'] (17.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2168.876000067,"data":"    [83] row 5 q82 want ['Sue Grafton'] (17.1s) base=1 nb_R4=1 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2187.771227194,"data":"    [84] row 5 q83 want ['Great Britain'] (18.9s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2205.158785596,"data":"    [85] row 5 q84 want ['French'] (17.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2222.752310998,"data":"    [86] row 5 q85 want ['Bob Bradley'] (17.6s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2240.088556916,"data":"    [87] row 5 q86 want ['Aston Martin Lagonda'] (17.3s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2257.692013182,"data":"    [88] row 5 q87 want ['interdenominational organization'] (17.6s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2275.622257153,"data":"    [89] row 5 q88 want ['Stirling Silliphanta'] (17.9s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2293.000105336,"data":"    [90] row 5 q89 want ['midfielder'] (17.4s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2310.387253118,"data":"    [91] row 5 q90 want ['United States of America'] (17.4s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2327.837200682,"data":"    [92] row 5 q91 want ['Goldust'] (17.4s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2346.71827119,"data":"    [93] row 5 q92 want ['Blue Origin'] (18.9s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2364.152047052,"data":"    [94] row 5 q93 want ['Iceland'] (17.4s) base=0 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2381.411963827,"data":"    [95] row 5 q94 want ['rugby'] (17.3s) base=0 nb_R4=0 nbclean_R4=1 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2400.128427088,"data":"    [96] row 5 q95 want ['India'] (18.7s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2417.439187591,"data":"    [97] row 5 q96 want ['Constantinople'] (17.3s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2440.256565284,"data":"    [98] row 5 q97 want ['Germany'] (22.8s) base=1 nb_R4=1 nbclean_R4=1 graph_auto=1 bm25=1 bm25_prf=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2458.871170796,"data":"    [99] row 5 q98 want ['Mauro Carlesse'] (18.6s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2476.884028805,"data":"    [100] row 5 q99 want ['midfielder'] (18.0s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=1 bm25=0 bm25_prf=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2477.10895049,"data":"[mab] ['sh', '32k'] n=100 (2275s): base:0.300  nb_R4:0.400  nbclean_R4:0.480  graph_auto:0.480  bm25:0.460  bm25_prf:0.460  oprm8k:0.270\n"}
+,{"stream_name":"stdout","time":2477.10898897,"data":"  diag: notes:6637.000  any_note_has:0.980  nbclean_R4_has:0.880  graph_auto_has:0.880  bm25_has:0.890  bm25_prf_has:0.870  oprm8k_any:0.410\n"}
+,{"stream_name":"stdout","time":2477.10899587,"data":"  vs base: nb_R4 +12/-2 p=0.0129; nbclean_R4 +24/-6 p=0.0014; graph_auto +24/-6 p=0.0014; bm25 +24/-8 p=0.0070; bm25_prf +22/-6 p=0.0037; oprm8k +4/-7 p=0.5488\n"}
+,{"stream_name":"stdout","time":2477.109037122,"data":"  vs graph_auto (graph wins/loses): base +24/-6 p=0.0014; nb_R4 +17/-9 p=0.1686; nbclean_R4 +3/-3 p=1.0000; bm25 +12/-10 p=0.8318; bm25_prf +11/-9 p=0.8238; oprm8k +26/-5 p=0.0002\n"}
+,{"stream_name":"stdout","time":2477.142891279,"data":"\n"}
+,{"stream_name":"stdout","time":2477.142915178,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":2483.278140509,"data":"exit code 0 2475s\n"}
+,{"stream_name":"stderr","time":2485.609033195,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2485.609114151,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2485.899226984,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2485.89925614,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2486.736335285,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2487.811071717,"data":"[NbConvertApp] Writing 346146 bytes to __results__.html\n"}
+]

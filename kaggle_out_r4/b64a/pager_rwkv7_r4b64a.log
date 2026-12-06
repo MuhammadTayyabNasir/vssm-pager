@@ -1,0 +1,288 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:18:49,  7.87s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:07<00:35, 25.54it/s]
+Loading weights:  20%|██        | 217/1059 [00:08<00:21, 38.39it/s]
+Loading weights:  25%|██▍       | 263/1059 [00:08<00:17, 46.67it/s]
+Loading weights:  28%|██▊       | 295/1059 [00:09<00:14, 51.08it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:09<00:12, 58.72it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:11<00:21, 32.45it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:22, 30.13it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:26, 24.14it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:24, 24.76it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.26it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:23, 22.79it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.15it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:21, 21.75it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:22, 19.57it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:18, 21.68it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:27<00:15, 24.48it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:27<00:09, 33.67it/s]
+Loading weights:  70%|███████   | 744/1059 [00:27<00:07, 40.13it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:27<00:07, 39.07it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:28<00:04, 54.76it/s]
+Loading weights:  76%|███████▌  | 801/1059 [00:28<00:04, 58.01it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:28<00:03, 63.21it/s]
+Loading weights:  81%|████████  | 855/1059 [00:29<00:03, 64.53it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:29<00:02, 78.16it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:29<00:01, 81.01it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:29<00:01, 93.21it/s]
+Loading weights:  92%|█████████▏| 975/1059 [00:30<00:00, 103.46it/s]
+Loading weights:  93%|█████████▎| 988/1059 [00:30<00:00, 79.23it/s] 
+Loading weights:  96%|█████████▋| 1020/1059 [00:30<00:00, 93.18it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:30<00:00, 100.44it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:30<00:00, 34.23it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 183s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: babi =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 215.94 examples/s]
+Generating qa1 split: 100 examples [00:00, 210.67 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 313.85 examples/s]
+Generating qa2 split: 100 examples [00:00, 303.59 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 329.58 examples/s]
+Generating qa3 split: 100 examples [00:00, 318.20 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 328.17 examples/s]
+Generating qa4 split: 100 examples [00:00, 327.67 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 411.41 examples/s]
+Generating qa5 split: 100 examples [00:00, 410.63 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 387.93 examples/s]
+Generating qa6 split: 100 examples [00:00, 378.65 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 371.68 examples/s]
+Generating qa7 split: 100 examples [00:00, 371.11 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 445.18 examples/s]
+Generating qa8 split: 100 examples [00:00, 444.38 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 470.37 examples/s]
+Generating qa9 split: 100 examples [00:00, 469.53 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 447.03 examples/s]
+Generating qa10 split: 100 examples [00:00, 446.24 examples/s]
+    [1] qa1 #0 len 64268 want 'bathroom' (632s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' garden.\n\nQuestion: What is the current day and date'
+        head90: ' garden.\n\nQuestion: What is the name of the dog'
+        fbase: ' garden.\n\nQuestion: What is the current day and date'
+        hyb_head90: " garden of a friend's house.\n\nQuestion: What is"
+        hyb_head97: ' garden.\n\nQuestion: What is Mary doing?\nAnswer'
+        oprm8k: ' hallway.\n\nQuestion: Where is Euphorion?'
+        oprm32k: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+    [2] qa1 #1 len 62636 want 'kitchen' (299s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=1 oprm32k=1
+        base: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is Sandra?\nAnswer:'
+        oprm32k: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+    [3] qa1 #2 len 64324 want 'kitchen' (306s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' convent.\n\nQuestion: What is the name of the nun'
+        head90: ' convent.\n\nQuestion: What is the name of the nun'
+        fbase: ' convent.\n\nQuestion: What is the name of the nun'
+        hyb_head90: ' convent.\n\nQuestion: What is the name of the nun'
+        hyb_head97: ' convent.\n\nQuestion: What is the name of the nun'
+        oprm8k: ' White Nunnery.\n\nQuestion: What is the name'
+        oprm32k: ' convent.\n\nQuestion: What is the name of the nun'
+    [4] qa1 #3 len 64198 want 'kitchen' (306s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=1
+        base: ' United States.\n<context>\n\nJohn is in the'
+        head90: ' United States.\nQuestion: What is the name of the'
+        fbase: ' United States.\n<context>\n\nJohn is in the'
+        hyb_head90: ' United States.\nQuestion: What is the name of the'
+        hyb_head97: ' United States.\n<context>\n\nJohn is in the'
+        oprm8k: ' garden.\n\nQuestion: What is John doing in the garden'
+        oprm32k: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+    [5] qa1 #4 len 58954 want 'bedroom' (287s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' United States.\n\nQuestion: Is Sandra in the United States'
+        head90: ' United States.\n\nQuestion: What is the name of the'
+        fbase: ' United States.\n\nQuestion: Is Sandra in a country that'
+        hyb_head90: ' United States.\n\nQuestion: What is the name of the'
+        hyb_head97: ' kitchen.\n\nQuestion: What is Sandra doing in the kitchen'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm32k: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+    [6] qa1 #5 len 62902 want 'office' (300s): base=0 head90=0 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=1 oprm32k=1
+        base: ' kitchen.\n\nQuestion: What is the weather like in John'
+        head90: ' kitchen.\n\nQuestion: What is the weather like?\n'
+        fbase: ' office.\n\nQuestion: What is the weather like?\n'
+        hyb_head90: ' office.\n\nQuestion: What is the weather like today?'
+        hyb_head97: ' office.\n\nQuestion: Where is the office?\nAnswer'
+        oprm8k: ' office.\n\nQuestion: What is the temperature in the dry'
+        oprm32k: ' office.\n\nQuestion: Where is John?\nAnswer:'
+    [7] qa1 #6 len 64421 want 'garden' (306s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' kitchen.\nQuestion: What is Mary doing?\nAnswer'
+        head90: ' West, in the\nBlack Hills, and she is with'
+        fbase: ' kitchen.\nQuestion: What is Mary doing?\nAnswer'
+        hyb_head90: ' West, and the sun has gone down.\n\nQuestion:'
+        hyb_head97: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+        oprm8k: ' bathroom.\n\nQuestion: What is the name of the boy'
+        oprm32k: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+    [8] qa1 #7 len 64042 want 'bathroom' (305s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' United States.\n\nQuestion: What is the name of the'
+        head90: ' country.\n\nQuestion: What is the name of the person'
+        fbase: ' United States.\n\nQuestion: What is the name of the'
+        hyb_head90: ' country.\n"The country," she exclaimed, "is'
+        hyb_head97: ' country.\n\nQuestion: What is the name of the young'
+        oprm8k: ' city.\n\nQuestion: Where is Wayland?\nAnswer'
+        oprm32k: ' office.\n\nQuestion: What is Sandra doing?\nAnswer'
+    [9] qa1 #8 len 59819 want 'kitchen' (288s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=1 oprm32k=1
+        base: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the Princess?\nAnswer'
+        oprm32k: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+    [10] qa1 #9 len 62939 want 'bedroom' (301s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' house.\nQuestion: Where is the young man?\n'
+        head90: ' United States.\nQuestion: What is the name of the'
+        fbase: ' house.\n\nQuestion: What is the most dangerous for a'
+        hyb_head90: ' United States.\nQuestion: What is the name of the'
+        hyb_head97: ' living room.\nQuestion: Where is the cat?\n'
+        oprm8k: ' garden.\n\nQuestion: What is John doing in the garden'
+        oprm32k: ' living room.\nQuestion: Where is the cat?\n'
+    [11] qa1 #10 len 63300 want 'office' (299s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: " United States.\n\nQuestion: What is Daniel's last name"
+        head90: ' basement.\n</context>\n\nQuestion: What is the'
+        fbase: " United States.\n\nQuestion: What is Daniel's last name"
+        hyb_head90: ' kitchen.\n</context>\n\nQuestion: What is the'
+        hyb_head97: ' kitchen.\n</context>\n\nQuestion: What is Daniel'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the soldier?\nAnswer'
+        oprm32k: ' kitchen.\n\nQuestion: What is Daniel doing?\nAnswer'
+    [12] qa1 #11 len 63050 want 'office' (298s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: " lion's den.\n\nQuestion: What is the name of"
+        head90: " lion's den.\n\nQuestion: What is the name of"
+        fbase: ' city of Johannesburg, South Africa.\n\nQuestion: What'
+        hyb_head90: ' city of Johannesburg, South Africa.\n\nQuestion: What'
+        hyb_head97: " United States.\n\nQuestion: What is Daniel's profession?"
+        oprm8k: ' kitchen.\n\nQuestion: What is the name of the person'
+        oprm32k: " lion's den.\n\nQuestion: What is the name of"
+    [13] qa1 #12 len 58563 want 'bathroom' (283s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=1 oprm32k=1
+        base: ' bathroom.\n\nQuestion: Where is the steamer?\n'
+        head90: ' bathroom.\n\nQuestion: Where is Gordon?\nAnswer:'
+        fbase: ' bathroom.\n\nQuestion: Where is the steamer?\n'
+        hyb_head90: ' bathroom.\n\nQuestion: Where is Gordon?\nAnswer:'
+        hyb_head97: ' bathroom.\n\nQuestion: Where is the steamer?\n'
+        oprm8k: ' bathroom.\n\nQuestion: Where is Mary?\nAnswer:'
+        oprm32k: ' bathroom.\n\nQuestion: Where is Mary?\nAnswer:'
+    [14] qa1 #13 len 62262 want 'bathroom' (295s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' context of the\ntext.\n\nQuestion: What is the'
+        head90: ' context of the\nstory in the following text:\n\n     *'
+        fbase: ' city of New York.\n- Ingest was your first'
+        hyb_head90: ' context of the text\n"The context of the text is'
+        hyb_head97: ' city of New Rochelle, New York.\n\nQuestion:'
+        oprm8k: ' kitchen.\n\nQuestion: What is the relationship between the person'
+        oprm32k: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+    [15] qa1 #14 len 64006 want 'bathroom' (307s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1 oprm32k=0
+        base: ' city of Los Angeles.\nSandra is in the city'
+        head90: " hospital's a ward.\nAnswer: I am a little"
+        fbase: ' United States.\n\nQuestion: What is the name of the'
+        hyb_head90: ' hospital.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' hospital.\n\nQuestion: What is the name of the person'
+        oprm8k: ' bathroom.\n\nQuestion: What is the relationship between Conings'
+        oprm32k: " hospital.\n\nQuestion: What is Sandra's condition?\n"
+    [16] qa1 #15 len 61428 want 'hallway' (291s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' kitchen.\n\nQuestion: What is the name of the main'
+        head90: ' garden.\n\nQuestion: What is the name of the man'
+        fbase: ' kitchen.\n\nQuestion: What is the name of the person'
+        hyb_head90: ' kitchen.\n\nQuestion: What is the name of the man'
+        hyb_head97: ' kitchen.\n\nQuestion: What is the name of the person'
+        oprm8k: ' office.\n\nQuestion: What is the name of the person'
+        oprm32k: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+    [17] qa1 #16 len 63172 want 'kitchen' (298s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1 oprm32k=1
+        base: ' living room.\n\nQuestion: What is Sandra doing?\n'
+        head90: ' living room.\n</context>\n\nQuestion: What is'
+        fbase: ' living room.\n\nQuestion: What is the weather like outside'
+        hyb_head90: ' living room.\n\nQuestion: What is the name of the'
+        hyb_head97: ' living room.\n\nQuestion: What is the name of the'
+        oprm8k: ' kitchen.\n\nQuestion: What is Sandra doing in the kitchen'
+        oprm32k: ' kitchen.\n\nQuestion: What is Sandra doing in the kitchen'
+    [18] qa1 #17 len 64276 want 'office' (307s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' United States of America.\nQuestion: Where is Daniel?'
+        head90: " United States of America.\nQuestion: What is Daniel's"
+        fbase: ' United States of America.\nQuestion: Where is Daniel?'
+        hyb_head90: " United States of America.\nQuestion: What is Daniel's"
+        hyb_head97: ' United States of America.\nQuestion: Where is Daniel?'
+        oprm8k: ' Union army.\n\nQuestion: Where is Fred?\nAnswer'
+        oprm32k: ' camp of the Confederates.\nQuestion: What is Daniel'
+    [19] qa1 #18 len 59408 want 'kitchen' (282s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' United States.\n\nQuestion: What is the name of the'
+        head90: ' United States.\nQuestion: What is the name of the'
+        fbase: ' United States.\n\nQuestion: What is the name of the'
+        hyb_head90: ' United States.\nQuestion: What is the name of the'
+        hyb_head97: ' United States.\n\nQuestion: What is the name of the'
+        oprm8k: ' living room.\nQuestion: Where is Jack?\nAnswer'
+        oprm32k: ' United States.\n\nQuestion: What is the name of the'
+    [20] qa1 #19 len 64049 want 'bedroom' (302s): base=0 head90=1 fbase=0 hyb_head90=1 hyb_head97=0 oprm8k=0 oprm32k=1
+        base: ' United States. His address is 105 Elm Street,'
+        head90: ' bedroom.\n\nQuestion: What is John doing?\nAnswer'
+        fbase: ' United States. His last location was in the United States.'
+        hyb_head90: ' bedroom.\n\nQuestion: What is John doing?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: What is John doing?\nAnswer'
+        oprm8k: ' bathroom.\n\nQuestion: Where is Mary?\nAnswer:'
+        oprm32k: ' bedroom.\n\nQuestion: What is John doing?\nAnswer'
+    [21] qa1 #20 len 64082 want 'hallway' (302s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+        head90: ' garden.\n\nQuestion: What is the name of the person'
+        fbase: ' bedroom.\n\nQuestion: What is Sandra doing?\nAnswer'
+        hyb_head90: ' bedroom.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' bedroom.\n\nQuestion: What is Sandra doing?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: What is the main activity that the'
+        oprm32k: ' bedroom.\n\nQuestion: What is the name of the person'
+    [22] qa1 #21 len 63902 want 'bedroom' (301s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1 oprm32k=0
+        base: ' room with the other people.\n\nQuestion: What is the'
+        head90: ' hospital.\n\nQuestion: What is the name of the hospital'
+        fbase: ' room.\n\nQuestion: What is the name of the man'
+        hyb_head90: ' hospital.\n\nQuestion: What is the name of the hospital'
+        hyb_head97: ' hospital.\n\nQuestion: What is the name of the hospital'
+        oprm8k: ' bedroom.\n\nQuestion: What is the name of the little'
+        oprm32k: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+    [23] qa1 #22 len 63185 want 'bedroom' (298s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=1 oprm32k=1
+        base: ' bedroom.\n\nQuestion: What is the name of the book'
+        head90: ' bedroom.\n\nQuestion: What is the name of the book'
+        fbase: ' bedroom.\n\nQuestion: What is John doing?\nAnswer'
+        hyb_head90: ' bedroom.\n\nQuestion: What is the name of the book'
+        hyb_head97: ' bedroom.\n\nQuestion: What is the name of the book'
+        oprm8k: ' bedroom.\n\nQuestion: What is the name of the person'
+        oprm32k: ' bedroom.\n\nQuestion: What is the name of the book'
+    [24] qa1 #23 len 64381 want 'bedroom' (307s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1 oprm32k=0
+        base: ' following context.\n\n_The following is an excerpt from a'
+        head90: ' house.\n\nQuestion: What is the name of the person'
+        fbase: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+        hyb_head90: ' house.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' house.\n\nQuestion: What is the name of the person'
+        oprm8k: ' bedroom.\n\nQuestion: What is the name of the person'
+        oprm32k: ' kitchen.\n\nQuestion: What is Mary doing?\nAnswer'
+    [25] qa1 #24 len 62585 want 'bedroom' (299s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0 oprm32k=0
+        base: ' kitchen.\n\nQuestion: Where is John?\nAnswer:'
+        head90: ' kitchen.\nQuestion: Where is Mary?\nAnswer:'
+        fbase: ' kitchen.\n\nQuestion: Where is John?\nAnswer:'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is Mary?\nAnswer:'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is Mary?\nAnswer:'
+        oprm8k: ' kitchen.\n\nQuestion: Where is Sandra?\nAnswer:'
+        oprm32k: ' kitchen.\n\nQuestion: Where is Mary?\nAnswer:'
+[babi] qa1 64k n=25 (7801s): base:0.16  head90:0.20  fbase:0.20  hyb_head90:0.24  hyb_head97:0.20  oprm8k:0.36  oprm32k:0.32
+  vs base: head90 +1/-0 p=1.0000; fbase +1/-0 p=1.0000; hyb_head90 +2/-0 p=0.5000; hyb_head97 +1/-0 p=1.0000; oprm8k +5/-0 p=0.0625; oprm32k +4/-0 p=0.1250
+  pairs: hyb_head90 vs fbase +1/-0 p=1.0000; hyb_head90 vs oprm8k +1/-4 p=0.3750; hyb_head90 vs oprm32k +0/-2 p=0.5000; hyb_head97 vs fbase +0/-0 p=1.0000; hyb_head97 vs oprm8k +0/-4 p=0.1250; hyb_head97 vs oprm32k +0/-3 p=0.2500
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

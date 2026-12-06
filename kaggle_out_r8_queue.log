@@ -1,0 +1,141 @@
+09:52:31 oq3x32c finished: muhammadmobeennasir/vssm-pager-r4oq3x32c has status "KernelWorkerStatus.COMPLETE"
+[teamup] qa3 32k n=50 (3440s): base:0.06  oprm8k:0.20
+  vs base: oprm8k +7/-0 p=0.0156
+  vs oprm: base +0/-7 p=0.0156
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+10:08:42 nq2x32c finished: justtayyab/vssm-pager-r4nq2x32c has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 32k n=50 (3033s): base:0.08  nb_R4:0.06  graph:0.24  graph_auto:0.28  bm25_prf:0.16
+  diag: notes:119.44  coverage:0.43  nbclean_R4_has:0.10  graph_has:0.40  graph_auto_has:0.40  bm25_prf_has:0.28  auto_agent_prec:0.26
+  vs base: nb_R4 +0/-1 p=1.0000; graph +12/-4 p=0.0768; graph_auto +14/-4 p=0.0309; bm25_prf +8/-4 p=0.3877
+  vs nb_R4: graph +12/-3 p=0.0352; graph_auto +14/-3 p=0.0127; graph_auto_vs_graph +2/-0 p=0.5000; graph_auto_vs_bm25_prf +14/-8 p=0.2863
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+10:08:50 push 1:oq2x32c: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:11:44 nq3x32c finished: muhammadmobeennasir/vssm-pager-r4nq3x32c has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 32k n=50 (3218s): base:0.06  nb_R4:0.08  graph:0.24  graph_auto:0.28  bm25_prf:0.28
+  diag: notes:119.76  coverage:0.42  nbclean_R4_has:0.12  graph_has:0.56  graph_auto_has:0.56  bm25_prf_has:0.56  auto_agent_prec:0.26
+  vs base: nb_R4 +2/-1 p=1.0000; graph +11/-2 p=0.0225; graph_auto +13/-2 p=0.0074; bm25_prf +13/-2 p=0.0074
+  vs nb_R4: graph +10/-2 p=0.0386; graph_auto +12/-2 p=0.0129; graph_auto_vs_graph +4/-2 p=0.6875; graph_auto_vs_bm25_prf +7/-7 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+10:11:48 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:14:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:17:04 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:19:41 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:22:18 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:24:56 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:27:34 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:30:13 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:32:49 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:35:29 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:38:08 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:40:46 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:43:24 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:46:03 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:48:53 oq3x128 finished: justtayyab/vssm-pager-r4oq3x128 has status "KernelWorkerStatus.COMPLETE"
+[teamup] qa3 128k n=25 (5953s): base:0.00  oprm8k:0.12
+  vs base: oprm8k +3/-0 p=0.2500
+  vs oprm: base +0/-3 p=0.2500
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+10:48:59 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:51:33 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:54:07 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:56:43 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+10:59:17 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:01:51 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:04:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:07:03 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:09:38 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:12:16 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:14:51 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:17:26 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:20:01 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:22:35 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:25:10 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:27:46 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:30:21 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:32:59 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:35:35 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:38:11 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:40:47 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:43:26 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:46:00 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:48:46 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:51:21 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:53:57 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:56:31 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+11:59:06 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:01:41 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:04:15 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:06:49 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:09:25 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:11:59 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:14:33 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:17:08 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:19:43 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:22:17 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:24:53 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:27:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:30:01 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:32:35 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:35:09 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:37:43 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:40:18 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:42:53 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:45:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:48:02 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:50:37 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:53:13 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+12:55:46 push 1:oq2x32c: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+12:58:18 push 1:oq2x32c: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+13:00:51 push 1:oq2x32c: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+13:03:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:06:01 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:08:36 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:11:13 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:13:50 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:16:25 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:19:01 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:21:36 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:24:11 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+13:26:45 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:15:46 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:18:20 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:20:54 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:23:28 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:26:02 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:28:37 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:31:12 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:33:46 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:36:20 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:38:54 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:41:30 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:44:04 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:46:40 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:49:17 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:51:52 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:54:27 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:57:01 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+14:59:38 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:02:12 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:04:47 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:07:21 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:09:55 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:12:29 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:15:03 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:17:37 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:20:10 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:22:44 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:25:18 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:27:52 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:30:26 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:33:00 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:35:34 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:38:09 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+15:40:44 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:03:16 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:05:50 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:08:24 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:10:58 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:13:31 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:16:07 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:18:41 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+16:21:15 push 1:oq2x32c: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel

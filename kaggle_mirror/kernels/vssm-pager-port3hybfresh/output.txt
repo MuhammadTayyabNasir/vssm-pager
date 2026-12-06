@@ -1,0 +1,57 @@
+Downloading pager_rwkv7_hybfresh.log to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output
+  0%|          | 0.00/15.4k [00:00<?, ?B/s]100%|██████████| 15.4k/15.4k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\pager_rwkv7_hybfresh.log
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 244kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 243kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_pager.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__
+  0%|          | 0.00/138k [00:00<?, ?B/s]100%|██████████| 138k/138k [00:00<00:00, 355kB/s]100%|██████████| 138k/138k [00:00<00:00, 355kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__/big_pager.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 184kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 184kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__/big_probe.cpython-313.pyc
+Downloading big_rwkv7.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__
+  0%|          | 0.00/52.3k [00:00<?, ?B/s]100%|██████████| 52.3k/52.3k [00:00<00:00, 248kB/s]100%|██████████| 52.3k/52.3k [00:00<00:00, 248kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__/big_rwkv7.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 3.73MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 194kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 194kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/big_baseline.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 292kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 292kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/big_pager.py
+Downloading big_pager_rwkv7.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/44.3k [00:00<?, ?B/s]100%|██████████| 44.3k/44.3k [00:00<00:00, 251kB/s]100%|██████████| 44.3k/44.3k [00:00<00:00, 251kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/big_pager_rwkv7.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 214kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 214kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/big_probe.py
+Downloading big_rwkv7.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/30.0k [00:00<?, ?B/s]100%|██████████| 30.0k/30.0k [00:00<00:00, 206kB/s]100%|██████████| 30.0k/30.0k [00:00<00:00, 204kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/big_rwkv7.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 1.74MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/logger.py
+Downloading pager_rwkv7.jsonl to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/pager_rwkv7_out
+  0%|          | 0.00/57.4k [00:00<?, ?B/s]100%|██████████| 57.4k/57.4k [00:00<00:00, 263kB/s]100%|██████████| 57.4k/57.4k [00:00<00:00, 246kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/pager_rwkv7_out/pager_rwkv7.jsonl
+Downloading thresholds_step3e.json to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen
+  0%|          | 0.00/7.12k [00:00<?, ?B/s]100%|██████████| 7.12k/7.12k [00:00<?, ?B/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\screen/thresholds_step3e.json
+Kernel log downloaded to kaggle_mirror/kernels/vssm-pager-port3hybfresh/output\vssm-pager-port3hybfresh.log 

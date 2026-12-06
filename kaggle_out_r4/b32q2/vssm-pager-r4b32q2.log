@@ -1,0 +1,454 @@
+[{"stream_name":"stdout","time":1.034918453,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.035258319,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.035703922,"data":"big_pager_rwkv7.py a03f3637d6a30e8c\n"}
+,{"stream_name":"stdout","time":1.035929645,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.036155413,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.036236801,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":6.204553187,"data":"GPU 0: Tesla T4 (UUID: GPU-b86a3716-6db7-2238-e125-e4b3071d41bc)\n"}
+,{"stream_name":"stdout","time":6.2045803,"data":"GPU 1: Tesla T4 (UUID: GPU-fe8b7647-cbdd-1257-8bf1-7e1ad099ff2c)\n"}
+,{"stream_name":"stdout","time":105.468139933,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":145.771356774,"data":"\n"}
+,{"stream_name":"stdout","time":151.887504195,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":151.991313427,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c1:47:50,  6.12s/it]\n"}
+,{"stream_name":"stdout","time":152.791958131,"data":"Loading weights:  14%|█▍        | 146/1059 [00:06\u003c00:27, 33.23it/s]\n"}
+,{"stream_name":"stdout","time":153.113729768,"data":"Loading weights:  22%|██▏       | 229/1059 [00:07\u003c00:17, 47.82it/s]\n"}
+,{"stream_name":"stdout","time":153.351574076,"data":"Loading weights:  26%|██▋       | 279/1059 [00:07\u003c00:13, 59.24it/s]\n"}
+,{"stream_name":"stdout","time":154.004417375,"data":"Loading weights:  30%|██▉       | 316/1059 [00:07\u003c00:10, 68.91it/s]\n"}
+,{"stream_name":"stdout","time":155.711637725,"data":"Loading weights:  33%|███▎      | 345/1059 [00:08\u003c00:11, 61.98it/s]\n"}
+,{"stream_name":"stdout","time":157.325980017,"data":"Loading weights:  35%|███▍      | 366/1059 [00:09\u003c00:19, 36.44it/s]\n"}
+,{"stream_name":"stdout","time":158.22342679,"data":"Loading weights:  37%|███▋      | 393/1059 [00:11\u003c00:23, 28.36it/s]\n"}
+,{"stream_name":"stdout","time":158.502585509,"data":"Loading weights:  40%|████      | 426/1059 [00:12\u003c00:20, 30.44it/s]\n"}
+,{"stream_name":"stdout","time":158.987792539,"data":"Loading weights:  43%|████▎     | 459/1059 [00:12\u003c00:15, 39.05it/s]\n"}
+,{"stream_name":"stdout","time":159.117692236,"data":"Loading weights:  46%|████▋     | 492/1059 [00:13\u003c00:12, 44.74it/s]\n"}
+,{"stream_name":"stdout","time":159.237820023,"data":"Loading weights:  50%|████▉     | 525/1059 [00:13\u003c00:08, 59.39it/s]\n"}
+,{"stream_name":"stdout","time":159.573397783,"data":"Loading weights:  52%|█████▏    | 546/1059 [00:13\u003c00:07, 69.09it/s]\n"}
+,{"stream_name":"stdout","time":159.752007995,"data":"Loading weights:  53%|█████▎    | 561/1059 [00:13\u003c00:07, 62.94it/s]\n"}
+,{"stream_name":"stdout","time":159.885509236,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:13\u003c00:05, 79.83it/s]\n"}
+,{"stream_name":"stdout","time":160.232804712,"data":"Loading weights:  58%|█████▊    | 612/1059 [00:14\u003c00:04, 91.19it/s]\n"}
+,{"stream_name":"stdout","time":160.369384981,"data":"Loading weights:  59%|█████▉    | 626/1059 [00:14\u003c00:05, 73.25it/s]\n"}
+,{"stream_name":"stdout","time":160.58993164,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:14\u003c00:04, 98.66it/s]\n"}
+,{"stream_name":"stdout","time":160.741276434,"data":"Loading weights:  63%|██████▎   | 672/1059 [00:14\u003c00:04, 90.21it/s]\n"}
+,{"stream_name":"stdout","time":160.856117967,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:14\u003c00:03, 96.32it/s]\n"}
+,{"stream_name":"stdout","time":161.21153246,"data":"Loading weights:  67%|██████▋   | 711/1059 [00:15\u003c00:03, 112.58it/s]\n"}
+,{"stream_name":"stdout","time":161.626832857,"data":"Loading weights:  68%|██████▊   | 725/1059 [00:15\u003c00:04, 79.48it/s] \n"}
+,{"stream_name":"stdout","time":161.84083305,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:15\u003c00:03, 77.44it/s]\n"}
+,{"stream_name":"stdout","time":162.237364843,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:16\u003c00:02, 95.78it/s]\n"}
+,{"stream_name":"stdout","time":162.468232389,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:16\u003c00:02, 90.89it/s]\n"}
+,{"stream_name":"stdout","time":162.972786714,"data":"Loading weights:  81%|████████  | 855/1059 [00:16\u003c00:01, 103.61it/s]\n"}
+,{"stream_name":"stdout","time":163.124714331,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:17\u003c00:01, 87.23it/s] \n"}
+,{"stream_name":"stdout","time":163.255732234,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:17\u003c00:01, 107.44it/s]\n"}
+,{"stream_name":"stdout","time":163.468048602,"data":"Loading weights:  89%|████████▉ | 942/1059 [00:17\u003c00:01, 116.31it/s]\n"}
+,{"stream_name":"stdout","time":163.655328642,"data":"Loading weights:  90%|█████████ | 957/1059 [00:17\u003c00:00, 103.53it/s]\n"}
+,{"stream_name":"stdout","time":163.9431749,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:17\u003c00:00, 118.01it/s]\n"}
+,{"stream_name":"stdout","time":164.105324163,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:18\u003c00:00, 116.81it/s]\n"}
+,{"stream_name":"stdout","time":164.133051527,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:18\u003c00:00, 136.26it/s]\n"}
+,{"stream_name":"stdout","time":164.133077884,"data":"Loading weights: 100%|██████████| 1059/1059 [00:18\u003c00:00, 57.67it/s] \n"}
+,{"stream_name":"stdout","time":165.036248953,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":165.036280253,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":165.036284359,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":166.304230822,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 155s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":166.304263828,"data":"\n"}
+,{"stream_name":"stdout","time":166.304284355,"data":"===== stage: babi =====\n"}
+,{"stream_name":"stdout","time":180.223005001,"data":"\n"}
+,{"stream_name":"stdout","time":180.419629404,"data":"Generating qa1 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":180.419849431,"data":"Generating qa1 split: 100 examples [00:00, 509.00 examples/s]\n"}
+,{"stream_name":"stdout","time":180.419859123,"data":"Generating qa1 split: 100 examples [00:00, 507.94 examples/s]\n"}
+,{"stream_name":"stdout","time":180.420230059,"data":"\n"}
+,{"stream_name":"stdout","time":180.559719823,"data":"Generating qa2 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":180.560023951,"data":"Generating qa2 split: 100 examples [00:00, 718.35 examples/s]\n"}
+,{"stream_name":"stdout","time":180.560040493,"data":"Generating qa2 split: 100 examples [00:00, 715.97 examples/s]\n"}
+,{"stream_name":"stdout","time":180.560516842,"data":"\n"}
+,{"stream_name":"stdout","time":180.671278818,"data":"Generating qa3 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":180.671756324,"data":"Generating qa3 split: 100 examples [00:00, 904.43 examples/s]\n"}
+,{"stream_name":"stdout","time":180.671777834,"data":"Generating qa3 split: 100 examples [00:00, 899.12 examples/s]\n"}
+,{"stream_name":"stdout","time":180.672190021,"data":"\n"}
+,{"stream_name":"stdout","time":180.784788316,"data":"Generating qa4 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":180.785012476,"data":"Generating qa4 split: 100 examples [00:00, 890.09 examples/s]\n"}
+,{"stream_name":"stdout","time":180.785022436,"data":"Generating qa4 split: 100 examples [00:00, 886.86 examples/s]\n"}
+,{"stream_name":"stdout","time":180.785418815,"data":"\n"}
+,{"stream_name":"stdout","time":180.888080375,"data":"Generating qa5 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":180.888332615,"data":"Generating qa5 split: 100 examples [00:00, 976.17 examples/s]\n"}
+,{"stream_name":"stdout","time":180.8883447,"data":"Generating qa5 split: 100 examples [00:00, 972.60 examples/s]\n"}
+,{"stream_name":"stdout","time":180.888788365,"data":"\n"}
+,{"stream_name":"stdout","time":181.011399809,"data":"Generating qa6 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.011673741,"data":"Generating qa6 split: 100 examples [00:00, 817.22 examples/s]\n"}
+,{"stream_name":"stdout","time":181.011688256,"data":"Generating qa6 split: 100 examples [00:00, 814.53 examples/s]\n"}
+,{"stream_name":"stdout","time":181.012111555,"data":"\n"}
+,{"stream_name":"stdout","time":181.121015296,"data":"Generating qa7 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.121235193,"data":"Generating qa7 split: 100 examples [00:00, 920.18 examples/s]\n"}
+,{"stream_name":"stdout","time":181.12124302,"data":"Generating qa7 split: 100 examples [00:00, 917.40 examples/s]\n"}
+,{"stream_name":"stdout","time":181.121626652,"data":"\n"}
+,{"stream_name":"stdout","time":181.225189967,"data":"Generating qa8 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.225441141,"data":"Generating qa8 split: 100 examples [00:00, 967.63 examples/s]\n"}
+,{"stream_name":"stdout","time":181.225450637,"data":"Generating qa8 split: 100 examples [00:00, 964.26 examples/s]\n"}
+,{"stream_name":"stdout","time":181.225921164,"data":"\n"}
+,{"stream_name":"stdout","time":181.329558343,"data":"Generating qa9 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.329827076,"data":"Generating qa9 split: 100 examples [00:00, 966.99 examples/s]\n"}
+,{"stream_name":"stdout","time":181.32983611,"data":"Generating qa9 split: 100 examples [00:00, 963.24 examples/s]\n"}
+,{"stream_name":"stdout","time":181.330205954,"data":"\n"}
+,{"stream_name":"stdout","time":181.43498882,"data":"Generating qa10 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.43515063,"data":"Generating qa10 split: 100 examples [00:00, 956.77 examples/s]\n"}
+,{"stream_name":"stdout","time":181.43516358,"data":"Generating qa10 split: 100 examples [00:00, 953.76 examples/s]\n"}
+,{"stream_name":"stdout","time":622.715699364,"data":"    [1] qa2 #0 len 31848 want 'kitchen' (441s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":622.715755927,"data":"        base: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":622.715771972,"data":"        head90: ' park.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":622.71577654,"data":"        fbase: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":622.715780453,"data":"        hyb_head90: ' park.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":622.715784274,"data":"        hyb_head97: ' park.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":622.715787974,"data":"        oprm8k: ' street.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":750.455653871,"data":"    [2] qa2 #1 len 31997 want 'garden' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":750.455690326,"data":"        base: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":750.455695738,"data":"        head90: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":750.455701154,"data":"        fbase: ' fridge.\\n\\nQuestion: What is the name of the character'\n"}
+,{"stream_name":"stdout","time":750.455705783,"data":"        hyb_head90: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":750.455709896,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":750.455714131,"data":"        oprm8k: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":878.028468882,"data":"    [3] qa2 #2 len 31714 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":878.028531501,"data":"        base: ' Garden of Eden.\\n\\nQuestion: Where is the Garden of'\n"}
+,{"stream_name":"stdout","time":878.028535734,"data":"        head90: ' Garden of Eden.\\nQuestion: Where is the Garden of'\n"}
+,{"stream_name":"stdout","time":878.028539001,"data":"        fbase: ' Garden of Eden.\\n\\nQuestion: Where is the Garden of'\n"}
+,{"stream_name":"stdout","time":878.028542272,"data":"        hyb_head90: ' Garden of Eden.\\nQuestion: Where is the Garden of'\n"}
+,{"stream_name":"stdout","time":878.028545494,"data":"        hyb_head97: ' Garden of Eden.\\nQuestion: Where is the Garden of'\n"}
+,{"stream_name":"stdout","time":878.028548691,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.357397175,"data":"    [4] qa2 #3 len 32148 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1006.357435713,"data":"        base: ' basket.\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.357442334,"data":"        head90: ' basket.\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.357447255,"data":"        fbase: ' basket.\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.35745218,"data":"        hyb_head90: ' kitchen.\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.35745719,"data":"        hyb_head97: ' basket.\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1006.357465096,"data":"        oprm8k: ' bathroom.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302402564,"data":"    [5] qa2 #4 len 31142 want 'kitchen' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":1131.302437826,"data":"        base: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302454397,"data":"        head90: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302458558,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302462356,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302466141,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1131.302469397,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399295629,"data":"    [6] qa2 #5 len 31409 want 'hallway' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1257.399327257,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399332778,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399337281,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399341956,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399346488,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1257.399350846,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055147611,"data":"    [7] qa2 #6 len 29576 want 'kitchen' (120s): base=0 head90=1 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1377.055187699,"data":"        base: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055196783,"data":"        head90: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055203551,"data":"        fbase: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055208935,"data":"        hyb_head90: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055214541,"data":"        hyb_head97: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1377.055220384,"data":"        oprm8k: ' office.\\n\\nQuestion: What is the relationship between the milk'\n"}
+,{"stream_name":"stdout","time":1499.950910232,"data":"    [8] qa2 #7 len 30544 want 'garden' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1499.950946788,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":1499.950952873,"data":"        head90: ' refrigerator.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":1499.950957312,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":1499.950961779,"data":"        hyb_head90: ' refrigerator.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":1499.95096636,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":1499.950970747,"data":"        oprm8k: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":1619.519197077,"data":"    [9] qa2 #8 len 30596 want 'bedroom' (120s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1619.519249024,"data":"        base: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1619.519274121,"data":"        head90: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1619.519277275,"data":"        fbase: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1619.519279799,"data":"        hyb_head90: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1619.519282113,"data":"        hyb_head97: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1619.51928452,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1741.374506017,"data":"    [10] qa2 #9 len 29315 want 'bathroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1741.374543958,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":1741.374548126,"data":"        head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1741.374551431,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":1741.374554509,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1741.374557614,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1741.374560759,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1868.048544147,"data":"    [11] qa2 #10 len 31646 want 'bathroom' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1868.048579715,"data":"        base: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":1868.048585657,"data":"        head90: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":1868.048590546,"data":"        fbase: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":1868.048595407,"data":"        hyb_head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":1868.048600902,"data":"        hyb_head97: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":1868.048605325,"data":"        oprm8k: ' hallway.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":1992.219425899,"data":"    [12] qa2 #11 len 31766 want 'bedroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1992.219462784,"data":"        base: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":1992.219471829,"data":"        head90: ' kitchen.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1992.219518034,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":1992.219525832,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: What is the name of the man'\n"}
+,{"stream_name":"stdout","time":1992.219530631,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: What is the name of the man'\n"}
+,{"stream_name":"stdout","time":1992.219535116,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2117.534945089,"data":"    [13] qa2 #12 len 31276 want 'bathroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2117.534994659,"data":"        base: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2117.534999114,"data":"        head90: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2117.535001582,"data":"        fbase: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2117.535004128,"data":"        hyb_head90: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2117.535006487,"data":"        hyb_head97: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2117.535008822,"data":"        oprm8k: ' cupboard.\\n\\nQuestion: Where is the cupboard?'\n"}
+,{"stream_name":"stdout","time":2240.508301655,"data":"    [14] qa2 #13 len 31614 want 'kitchen' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2240.508336388,"data":"        base: ' park.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":2240.508342711,"data":"        head90: ' park.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":2240.508347526,"data":"        fbase: ' living room.\\n\\nQuestion: What is the name of the'\n"}
+,{"stream_name":"stdout","time":2240.508351867,"data":"        hyb_head90: ' park.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":2240.50835681,"data":"        hyb_head97: ' park.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":2240.50836132,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: What is the main purpose of the'\n"}
+,{"stream_name":"stdout","time":2365.065554349,"data":"    [15] qa2 #14 len 32019 want 'bedroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2365.065608917,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2365.065616664,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2365.065622205,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2365.065626797,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2365.065631346,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2365.065635872,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the cat?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828048925,"data":"    [16] qa2 #15 len 30613 want 'garden' (120s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2484.828116339,"data":"        base: ' fridge.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828123794,"data":"        head90: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828128931,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828133772,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828138469,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2484.828143292,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the orange?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2606.654264937,"data":"    [17] qa2 #16 len 31146 want 'bedroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2606.654328065,"data":"        base: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":2606.65433326,"data":"        head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":2606.654336687,"data":"        fbase: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":2606.654340419,"data":"        hyb_head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":2606.654344267,"data":"        hyb_head97: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":2606.654348366,"data":"        oprm8k: ' bedroom.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930026277,"data":"    [18] qa2 #17 len 29321 want 'bedroom' (115s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2721.930061347,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930068054,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930073601,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930078844,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930083575,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2721.930087854,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the cat?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2849.299553302,"data":"    [19] qa2 #18 len 31942 want 'garden' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2849.299629981,"data":"        base: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2849.299636707,"data":"        head90: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2849.299640212,"data":"        fbase: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2849.299643417,"data":"        hyb_head90: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":2849.299646637,"data":"        hyb_head97: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":2849.299649766,"data":"        oprm8k: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":2975.931770709,"data":"    [20] qa2 #19 len 31581 want 'garden' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2975.931816079,"data":"        base: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2975.931822481,"data":"        head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2975.931827153,"data":"        fbase: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2975.931831187,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2975.931835905,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2975.931841211,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":3093.129174249,"data":"    [21] qa2 #20 len 29901 want 'office' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3093.129221544,"data":"        base: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3093.129227476,"data":"        head90: ' basket.\\n\\nQuestion: What is the color of the apple'\n"}
+,{"stream_name":"stdout","time":3093.129231229,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3093.129234856,"data":"        hyb_head90: ' basket.\\n\\nQuestion: What is the apple doing?\\n'\n"}
+,{"stream_name":"stdout","time":3093.129238252,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3093.129242139,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272367262,"data":"    [22] qa2 #21 len 31492 want 'bedroom' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3219.272403856,"data":"        base: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272409825,"data":"        head90: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272414796,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272418816,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272423214,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3219.272427951,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: What is the name of the book'\n"}
+,{"stream_name":"stdout","time":3342.07074986,"data":"    [23] qa2 #22 len 31491 want 'garden' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3342.070782727,"data":"        base: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3342.070788429,"data":"        head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3342.070792799,"data":"        fbase: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3342.070797309,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3342.070802186,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3342.070806516,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":3465.850696624,"data":"    [24] qa2 #23 len 31803 want 'bathroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3465.850732696,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":3465.850738973,"data":"        head90: ' refrigerator.\\nQuestion: What is the name of the detective'\n"}
+,{"stream_name":"stdout","time":3465.850743685,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":3465.850748236,"data":"        hyb_head90: ' refrigerator.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":3465.850761002,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the name of the detective'\n"}
+,{"stream_name":"stdout","time":3465.850765265,"data":"        oprm8k: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":3590.29045571,"data":"    [25] qa2 #24 len 31995 want 'office' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3590.290527521,"data":"        base: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3590.290534554,"data":"        head90: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3590.290538682,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3590.290542353,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3590.290545825,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: What is the apple doing?\\n'\n"}
+,{"stream_name":"stdout","time":3590.290549224,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124746545,"data":"    [26] qa2 #25 len 27169 want 'garden' (108s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3698.124787335,"data":"        base: ' garden.\\n\\nQuestion: Where is the baby?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124792338,"data":"        head90: ' garden.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124795635,"data":"        fbase: ' garden.\\n\\nQuestion: Where is the baby?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124798868,"data":"        hyb_head90: ' garden.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124802173,"data":"        hyb_head97: ' garden.\\n\\nQuestion: Where is the baby?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3698.124805309,"data":"        oprm8k: ' hay.\\n\\nQuestion: Where is the hay?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.538952802,"data":"    [27] qa2 #26 len 31170 want 'garden' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3823.538992205,"data":"        base: ' city.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.538998227,"data":"        head90: ' city.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.539002674,"data":"        fbase: ' city.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.539006852,"data":"        hyb_head90: ' city.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.539011325,"data":"        hyb_head97: ' city.\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3823.539015736,"data":"        oprm8k: ' bathroom.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":3951.697411002,"data":"    [28] qa2 #27 len 32115 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3951.697449136,"data":"        base: ' basket.\\n\\nQuestion: What is the color of the apple'\n"}
+,{"stream_name":"stdout","time":3951.697454701,"data":"        head90: ' hand of the young man.\\n\\nQuestion: What is the'\n"}
+,{"stream_name":"stdout","time":3951.697459233,"data":"        fbase: ' fridge.\\n\\nQuestion: What is the color of the fridge'\n"}
+,{"stream_name":"stdout","time":3951.697463719,"data":"        hyb_head90: ' hand of the young woman.\\n\\nQuestion: What is the'\n"}
+,{"stream_name":"stdout","time":3951.69746814,"data":"        hyb_head97: ' hand of the young woman.\\n\\nQuestion: What is the'\n"}
+,{"stream_name":"stdout","time":3951.697472782,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the cat?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625878352,"data":"    [29] qa2 #28 len 31353 want 'hallway' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4073.625916902,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625956701,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625978613,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625984372,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625989286,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4073.625993855,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the orange?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.242822092,"data":"    [30] qa2 #29 len 31322 want 'hallway' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4199.242870743,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.242877388,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.242882341,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.24288714,"data":"        hyb_head90: ' garden.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.242891922,"data":"        hyb_head97: ' garden.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4199.242896734,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459059374,"data":"    [31] qa2 #30 len 28893 want 'hallway' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4316.45909658,"data":"        base: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459103271,"data":"        head90: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459108132,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459112757,"data":"        hyb_head90: ' kitchen.\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459117544,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4316.459121975,"data":"        oprm8k: ' garden.\\n\\nQuestion: What is the name of the book'\n"}
+,{"stream_name":"stdout","time":4440.551019876,"data":"    [32] qa2 #31 len 31854 want 'garden' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":4440.551058127,"data":"        base: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":4440.551064212,"data":"        head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":4440.551079801,"data":"        fbase: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":4440.551084381,"data":"        hyb_head90: ' park.\\nQuestion: Where is the park?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4440.551088861,"data":"        hyb_head97: ' park.\\nQuestion: Where is the park?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4440.551093167,"data":"        oprm8k: ' garden.\\n\\nQuestion: What is the name of the house'\n"}
+,{"stream_name":"stdout","time":4568.749298917,"data":"    [33] qa2 #32 len 32056 want 'hallway' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4568.749340193,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4568.749346061,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4568.749351116,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4568.749355729,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4568.749360293,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4568.74936465,"data":"        oprm8k: ' bathroom.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4695.101929095,"data":"    [34] qa2 #33 len 31430 want 'kitchen' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4695.101964417,"data":"        base: ' hallway.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4695.101969645,"data":"        head90: ' hallway.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":4695.101974162,"data":"        fbase: ' hallway.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4695.101978695,"data":"        hyb_head90: ' hallway.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":4695.101988305,"data":"        hyb_head97: ' hallway.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":4695.101992415,"data":"        oprm8k: ' garden.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":4821.674175794,"data":"    [35] qa2 #34 len 31455 want 'hallway' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4821.674213354,"data":"        base: ' fridge.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":4821.674221557,"data":"        head90: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":4821.674230881,"data":"        fbase: ' fridge.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":4821.67423446,"data":"        hyb_head90: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":4821.674238137,"data":"        hyb_head97: ' fridge.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":4821.674332139,"data":"        oprm8k: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542619094,"data":"    [36] qa2 #35 len 30903 want 'kitchen' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":4942.542665923,"data":"        base: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542671089,"data":"        head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542674698,"data":"        fbase: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542678201,"data":"        hyb_head90: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542681548,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":4942.542684831,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5067.356540574,"data":"    [37] qa2 #36 len 31013 want 'office' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5067.356587653,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the temperature of the milk'\n"}
+,{"stream_name":"stdout","time":5067.356600034,"data":"        head90: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5067.356604391,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the temperature of the milk'\n"}
+,{"stream_name":"stdout","time":5067.356607481,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5067.35661045,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the name of the character'\n"}
+,{"stream_name":"stdout","time":5067.35661359,"data":"        oprm8k: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":5178.298525745,"data":"    [38] qa2 #37 len 28041 want 'hallway' (111s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5178.29859272,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the name of the main'\n"}
+,{"stream_name":"stdout","time":5178.298598951,"data":"        head90: ' refrigerator.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5178.298604119,"data":"        fbase: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":5178.298608551,"data":"        hyb_head90: ' refrigerator.\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":5178.298613025,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":5178.298617488,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123075038,"data":"    [39] qa2 #38 len 29713 want 'bathroom' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5295.123111597,"data":"        base: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123117831,"data":"        head90: ' milk.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123122371,"data":"        fbase: ' milk.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123127068,"data":"        hyb_head90: ' milk.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123131909,"data":"        hyb_head97: ' milk.\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5295.123230794,"data":"        oprm8k: ' fridge.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5419.12905387,"data":"    [40] qa2 #39 len 30873 want 'bathroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5419.129097025,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5419.12910356,"data":"        head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5419.129108851,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5419.129113484,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: Where is the milk?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5419.12911846,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5419.129134023,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":5544.558212695,"data":"    [41] qa2 #40 len 31292 want 'bathroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5544.558240991,"data":"        base: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5544.558245312,"data":"        head90: ' hand of the person who is holding it.\\n\\nQuestion:'\n"}
+,{"stream_name":"stdout","time":5544.558248754,"data":"        fbase: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5544.558251985,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5544.55825537,"data":"        hyb_head97: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5544.558258505,"data":"        oprm8k: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5671.912300047,"data":"    [42] qa2 #41 len 31864 want 'hallway' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5671.912332228,"data":"        base: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5671.912357612,"data":"        head90: ' corner of the room.\\n\\nQuestion: What is the man'\n"}
+,{"stream_name":"stdout","time":5671.912363577,"data":"        fbase: ' living-room.\\n\\nQuestion: Where is the football?'\n"}
+,{"stream_name":"stdout","time":5671.912368801,"data":"        hyb_head90: ' living-room.\\n\\nQuestion: What is the name of'\n"}
+,{"stream_name":"stdout","time":5671.912373846,"data":"        hyb_head97: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":5671.912378832,"data":"        oprm8k: ' garden.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5796.053061446,"data":"    [43] qa2 #42 len 31859 want 'garden' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5796.053102791,"data":"        base: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5796.053109824,"data":"        head90: ' room with the stove, where the man with gray mousta'\n"}
+,{"stream_name":"stdout","time":5796.053114474,"data":"        fbase: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5796.053119521,"data":"        hyb_head90: ' hand of the young man with the handsome face and\\ngold'\n"}
+,{"stream_name":"stdout","time":5796.053124099,"data":"        hyb_head97: ' garden.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":5796.053128836,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5920.513434143,"data":"    [44] qa2 #43 len 31958 want 'bedroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5920.513505446,"data":"        base: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5920.513515787,"data":"        head90: ' kitchen.\\n\\nQuestion: What is the name of the child'\n"}
+,{"stream_name":"stdout","time":5920.513520501,"data":"        fbase: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5920.513524945,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: What is the apple doing?\\n'\n"}
+,{"stream_name":"stdout","time":5920.513529443,"data":"        hyb_head97: ' basket.\\n\\nQuestion: Where is the basket?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":5920.513547605,"data":"        oprm8k: ' basket.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6043.078963274,"data":"    [45] qa2 #44 len 31489 want 'kitchen' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6043.07900654,"data":"        base: ' milk-house.\\n\\nQuestion: Where is the milk-'\n"}
+,{"stream_name":"stdout","time":6043.079012396,"data":"        head90: ' milk house.\\n\\nQuestion: What is the name of the'\n"}
+,{"stream_name":"stdout","time":6043.079016843,"data":"        fbase: ' milk room.\\nQuestion: Where is the milk?\\n'\n"}
+,{"stream_name":"stdout","time":6043.079021309,"data":"        hyb_head90: ' tank.\\n\\nQuestion: What is the name of the fort'\n"}
+,{"stream_name":"stdout","time":6043.079025158,"data":"        hyb_head97: ' silver bowl.\\n\\nQuestion: What is the name of the'\n"}
+,{"stream_name":"stdout","time":6043.079029836,"data":"        oprm8k: ' fridge.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":6164.089087598,"data":"    [46] qa2 #45 len 30813 want 'bedroom' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6164.089124065,"data":"        base: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6164.089131184,"data":"        head90: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6164.089138096,"data":"        fbase: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6164.089144164,"data":"        hyb_head90: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6164.089149114,"data":"        hyb_head97: ' kitchen.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6164.089154322,"data":"        oprm8k: ' Grange.\\n\\nQuestion: What is the name of the'\n"}
+,{"stream_name":"stdout","time":6285.509163972,"data":"    [47] qa2 #46 len 30997 want 'hallway' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6285.509202794,"data":"        base: ' garden.\\n\\nQuestion: Where is the garden?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6285.509209554,"data":"        head90: ' garden.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6285.509217559,"data":"        fbase: ' garden.\\n\\nQuestion: Where is the garden?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6285.509223828,"data":"        hyb_head90: ' garden.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6285.50922816,"data":"        hyb_head97: ' garden.\\n\\nQuestion: Where is the garden?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6285.509232726,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Where is the apple?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6407.976809131,"data":"    [48] qa2 #47 len 31437 want 'garden' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6407.976845829,"data":"        base: ' refrigerator.\\n\\nQuestion: What is the name of the dog'\n"}
+,{"stream_name":"stdout","time":6407.976853619,"data":"        head90: ' refrigerator.\\n\\nQuestion: What is the name of the dog'\n"}
+,{"stream_name":"stdout","time":6407.976858289,"data":"        fbase: ' refrigerator.\\n\\nQuestion: What is the name of the dog'\n"}
+,{"stream_name":"stdout","time":6407.976862378,"data":"        hyb_head90: ' refrigerator.\\n\\nQuestion: What is the weather like today?'\n"}
+,{"stream_name":"stdout","time":6407.976866523,"data":"        hyb_head97: ' refrigerator.\\n\\nQuestion: What is the name of the dog'\n"}
+,{"stream_name":"stdout","time":6407.976881339,"data":"        oprm8k: ' refrigerator.\\n\\nQuestion: What is the capital of France?'\n"}
+,{"stream_name":"stdout","time":6529.650851773,"data":"    [49] qa2 #48 len 31274 want 'kitchen' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":6529.650889262,"data":"        base: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":6529.650893457,"data":"        head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":6529.650896711,"data":"        fbase: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":6529.650899918,"data":"        hyb_head90: ' living room.\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":6529.650903309,"data":"        hyb_head97: ' living room.\\n\\nQuestion: Where is the football?\\n'\n"}
+,{"stream_name":"stdout","time":6529.650906694,"data":"        oprm8k: ' kitchen.\\n\\nQuestion: Who is the person that is going'\n"}
+,{"stream_name":"stdout","time":6651.626439062,"data":"    [50] qa2 #49 len 31330 want 'bathroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6651.626500433,"data":"        base: ' garden.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6651.626510242,"data":"        head90: ' backyard.\\n\\nQuestion: What is the name of the football'\n"}
+,{"stream_name":"stdout","time":6651.62651558,"data":"        fbase: ' garden.\\n\\nQuestion: Where is the football?\\nAnswer'\n"}
+,{"stream_name":"stdout","time":6651.626520829,"data":"        hyb_head90: ' backyard.\\n\\nQuestion: What is the name of the football'\n"}
+,{"stream_name":"stdout","time":6651.626525877,"data":"        hyb_head97: ' garden.\\n\\nQuestion: What is the name of the football'\n"}
+,{"stream_name":"stdout","time":6651.626530416,"data":"        oprm8k: ' bedroom.\\n\\nQuestion: What is the name of the person'\n"}
+,{"stream_name":"stdout","time":6651.626571286,"data":"[babi] qa2 32k n=50 (6470s): base:0.02  head90:0.04  fbase:0.02  hyb_head90:0.02  hyb_head97:0.04  oprm8k:0.12\n"}
+,{"stream_name":"stdout","time":6651.62662133,"data":"  vs base: head90 +1/-0 p=1.0000; fbase +0/-0 p=1.0000; hyb_head90 +0/-0 p=1.0000; hyb_head97 +1/-0 p=1.0000; oprm8k +6/-1 p=0.1250\n"}
+,{"stream_name":"stdout","time":6651.626639267,"data":"  pairs: hyb_head90 vs fbase +0/-0 p=1.0000; hyb_head90 vs oprm8k +1/-6 p=0.1250; hyb_head97 vs fbase +1/-0 p=1.0000; hyb_head97 vs oprm8k +2/-6 p=0.2891\n"}
+,{"stream_name":"stdout","time":6651.627817832,"data":"\n"}
+,{"stream_name":"stdout","time":6651.627830006,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":6656.401986219,"data":"exit code 0 6650s\n"}
+,{"stream_name":"stderr","time":6658.382206889,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6658.382238174,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6658.593292585,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6658.593321978,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6659.334547309,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6660.190166288,"data":"[NbConvertApp] Writing 322331 bytes to __results__.html\n"}
+]

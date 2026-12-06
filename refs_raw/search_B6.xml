@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/bn48PfcVKiU1TVGzrbqYierzSaw</id>
+  <title>arXiv Query: search_query=ti:EviReform&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-01T09:03:16Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:EviReform&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.13006v1</id>
+    <title>EviReform: Evidence-Guided Query Reformulation for Multi-Hop Graph Retrieval</title>
+    <updated>2026-08-13T09:25:39Z</updated>
+    <link href="https://arxiv.org/abs/2608.13006v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.13006v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-hop retrieval must recover passages that provide sufficient evidence together. An initial passage often resolves an entity or relation implicit in the question, making the missing evidence easier to describe only after retrieval begins. Graph retrieval improves access to related evidence through stored corpus structure, but its retrieval signal is commonly derived from the original question. Complementary evidence must then be reached through stored relations even when an observed passage provides a more direct semantic cue. We introduce EviReform, which separates revising the retrieval request from aggregating evidence in the graph. Retrieved source passages formulate residual queries for the unresolved information need. The original and residual retrieval signals are normalized separately, combined, and propagated between propositions that share entities. On 2WikiMultiHopQA, HotpotQA, and MuSiQue, EviReform exceeds the strongest baseline by up to 5.59 Recall@5 points and 4.50 F1 points. These results show that observed evidence can guide graph retrieval toward the part of a supporting chain left underspecified by the original question. Code is available at https://github.com/XrazyMee/EviReform.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-13T09:25:39Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xinlong Xu</name>
+    </author>
+    <author>
+      <name>Yoshua Y. Li</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,144 @@
+\begin{thebibliography}{10}
+
+\bibitem{abduljaleel2004umass}
+Nasreen Abdul-Jaleel, James Allan, W.~Bruce Croft, Fernando Diaz, Leah Larkey,
+  Xiaoyan Li, Mark~D. Smucker, and Courtney Wade.
+\newblock {UMass} at {TREC} 2004: Novelty and {HARD}.
+\newblock In {\em Proceedings of the Thirteenth Text REtrieval Conference (TREC
+  2004)}, 2004.
+
+\bibitem{arora2024jrt}
+Simran Arora, Aman Timalsina, Aaryan Singhal, Benjamin Spector, Sabri Eyuboglu,
+  Xinyi Zhao, Ashish Rao, Atri Rudra, and Christopher Ré.
+\newblock {Just read twice: closing the recall gap for recurrent language
+  models}, 2024.
+\newblock Published at ICML 2024.
+
+\bibitem{baquero2026masread}
+Carlos Baquero, Luís Brito, and João Resende.
+\newblock {MaSRead: Content-Addressed Reading of Replicated Latent Stores},
+  2026.
+
+\bibitem{behrouz2026memcaching}
+Ali Behrouz, Zeman Li, Yuan Deng, Peilin Zhong, Meisam Razaviyayn, and Vahab
+  Mirrokni.
+\newblock {Memory Caching: RNNs with Growing Memory}, 2026.
+
+\bibitem{benkish2025oprm}
+Assaf Ben-Kish, Itamar Zimerman, M.~Jehanzeb Mirza, Lior Wolf, James Glass,
+  Leonid Karlinsky, and Raja Giryes.
+\newblock {Overflow Prevention Enhances Long-Context Recurrent LLMs}, 2025.
+\newblock Published at COLM 2025.
+
+\bibitem{bonifazi2026tigrag}
+Gianluca Bonifazi, Christopher Buratti, Michele Marchetti, Federica Parlapiano,
+  Giulia Quaglieri, Davide Traini, Domenico Ursino, and Luca Virgili.
+\newblock {Efficient Retrieval-Augmented Generation via Token Co-occurrence
+  Graphs}, 2026.
+
+\bibitem{dao2024mamba2}
+Tri Dao and Albert Gu.
+\newblock {Transformers are SSMs: Generalized Models and Efficient Algorithms
+  Through Structured State Space Duality}, 2024.
+\newblock Published at ICML 2024.
+
+\bibitem{edge2024graphrag}
+Darren Edge, Ha~Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody,
+  Steven Truitt, Dasha Metropolitansky, Robert~Osazuwa Ness, and Jonathan
+  Larson.
+\newblock {From Local to Global: A Graph RAG Approach to Query-Focused
+  Summarization}, 2024.
+
+\bibitem{gutierrez2024hipporag}
+Bernal~Jiménez Gutiérrez, Yiheng Shu, Yu~Gu, Michihiro Yasunaga, and Yu~Su.
+\newblock {HippoRAG: Neurobiologically Inspired Long-Term Memory for Large
+  Language Models}, 2024.
+\newblock Published at NeurIPS 2024.
+
+\bibitem{hsieh2024ruler}
+Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei
+  Jia, Yang Zhang, and Boris Ginsburg.
+\newblock {RULER: What's the Real Context Size of Your Long-Context Language
+  Models?}, 2024.
+\newblock Published at COLM 2024.
+
+\bibitem{hu2025memoryagentbench}
+Yuanzhe Hu, Yu~Wang, and Julian McAuley.
+\newblock {Evaluating Memory in LLM Agents via Incremental Multi-Turn
+  Interactions}, 2025.
+
+\bibitem{kuratov2024babilong}
+Yuri Kuratov, Aydar Bulatov, Petr Anokhin, Ivan Rodkin, Dmitry Sorokin, Artyom
+  Sorokin, and Mikhail Burtsev.
+\newblock {BABILong: Testing the Limits of LLMs with Long Context
+  Reasoning-in-a-Haystack}, 2024.
+\newblock Published at NeurIPS 2024 Datasets and Benchmarks Track.
+
+\bibitem{lavrenko2001relevance}
+Victor Lavrenko and W.~Bruce Croft.
+\newblock Relevance-based language models.
+\newblock In {\em Proceedings of the 24th Annual International ACM SIGIR
+  Conference on Research and Development in Information Retrieval}, pages
+  120--127, 2001.
+
+\bibitem{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock {\em Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{notebank2026}
+Li~Nanbo, Firas Laakom, Yilan Zhang, Piotr Piękos, Yimeng Chen, Liangyu Wang,
+  Yifan Xu, Mateusz Ostaszewski, Dandan Guo, Wenyi Wang, Yanning Dai, Yuhui
+  Wang, and Jürgen Schmidhuber.
+\newblock {History Replays Itself: Unleashing Long-Context Capability in Linear
+  Attention}, 2026.
+
+\bibitem{peng2025rwkv7}
+Bo~Peng, Ruichong Zhang, Daniel Goldstein, Eric Alcaide, Xingjian Du, Haowen
+  Hou, Jiaju Lin, Jiaxing Liu, Janna Lu, William Merrill, Guangyu Song, Kaifeng
+  Tan, Saiteja Utpala, Nathan Wilce, Johan~S. Wind, et~al.
+\newblock {RWKV-7 "Goose" with Expressive Dynamic State Evolution}, 2025.
+
+\bibitem{press2023selfask}
+Ofir Press, Muru Zhang, Sewon Min, Ludwig Schmidt, Noah~A. Smith, and Mike
+  Lewis.
+\newblock {Measuring and Narrowing the Compositionality Gap in Language
+  Models}, 2022.
+\newblock Published at Findings of EMNLP 2023.
+
+\bibitem{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock {\em Foundations and Trends in Information Retrieval}, 3(4):333--389,
+  2009.
+
+\bibitem{song2026cmc}
+Zhi Song, XiMing Xing, Chunhan Li, Weian Mao, Zhenchao Tang, Hanbo Huang, Fan
+  Xu, Jiale Zhou, Jiahui Guan, Zejian Ding, Chen Ma, and Lusheng Wang.
+\newblock {Contract Memory Compiler: Resolve, Then Traverse}, 2026.
+
+\bibitem{trivedi2023ircot}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {Interleaving Retrieval with Chain-of-Thought Reasoning for
+  Knowledge-Intensive Multi-Step Questions}, 2022.
+\newblock Published at ACL 2023.
+
+\bibitem{yang2025gdn}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
+\newblock {Gated Delta Networks: Improving Mamba2 with Delta Rule}, 2024.
+\newblock Published at ICLR 2025.
+
+\bibitem{fla2024}
+Songlin Yang and Yu~Zhang.
+\newblock {FLA}: A {Triton}-based library for hardware-efficient
+  implementations of linear attention mechanism.
+\newblock \url{https://github.com/fla-org/flash-linear-attention}, 2024.
+
+\bibitem{march2026}
+Ming Zhang, Kaisen Yang, Shu Yu, Ermo Hua, Ning Ding, Xia Hu, Bowen Zhou,
+  Chaochao Lu, and Youbang Sun.
+\newblock {MARCH: Scaling Recurrent Memory with Content-Routed State Anchors},
+  2026.
+
+\end{thebibliography}

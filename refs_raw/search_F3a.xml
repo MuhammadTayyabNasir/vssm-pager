@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/r7DIMNHZ1ViMWOdvR5ZOhNnz6gk</id>
+  <title>arXiv Query: search_query=ti:"APEX-MEM"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-01T09:03:41Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22APEX-MEM%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2604.14362v1</id>
+    <title>APEX-MEM: Agentic Semi-Structured Memory with Temporal Reasoning for Long-Term Conversational AI</title>
+    <updated>2026-04-15T19:25:02Z</updated>
+    <link href="https://arxiv.org/abs/2604.14362v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.14362v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models still struggle with reliable long-term conversational memory: simply enlarging context windows or applying naive retrieval often introduces noise and destabilizes responses. We present APEX-MEM, a conversational memory system that combines three key innovations: (1) a property graph which uses domain-agnostic ontology to structure conversations as temporally grounded events in an entity-centric framework, (2) append-only storage that preserves the full temporal evolution of information, and (3) a multi-tool retrieval agent that understands and resolves conflicting or evolving information at query time, producing a compact and contextually relevant memory summary. This retrieval-time resolution preserves the full interaction history while suppressing irrelevant details. APEX-MEM achieves 88.88% accuracy on LOCOMO's Question Answering task and 86.2% on LongMemEval, outperforming state-of-the-art session-aware approaches and demonstrating that structured property graphs enable more temporally coherent long-term conversational reasoning.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-15T19:25:02Z</published>
+    <arxiv:comment>Accepted to ACL 2026 Mains</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Pratyay Banerjee</name>
+    </author>
+    <author>
+      <name>Masud Moshtaghi</name>
+    </author>
+    <author>
+      <name>Shivashankar Subramanian</name>
+    </author>
+    <author>
+      <name>Amita Misra</name>
+    </author>
+    <author>
+      <name>Ankit Chadha</name>
+    </author>
+  </entry>
+</feed>

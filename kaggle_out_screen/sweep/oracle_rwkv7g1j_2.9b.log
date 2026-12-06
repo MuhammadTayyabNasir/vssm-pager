@@ -1,0 +1,32 @@
+
+===== stage: oracle =====
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:00<03:32,  4.98it/s]
+Loading weights:   0%|          | 2/1059 [00:00<02:31,  6.97it/s]
+Loading weights:   9%|▉         | 96/1059 [00:00<00:03, 307.51it/s]
+Loading weights:  15%|█▌        | 162/1059 [00:00<00:02, 327.03it/s]
+Loading weights:  22%|██▏       | 228/1059 [00:00<00:02, 379.05it/s]
+Loading weights:  25%|██▌       | 267/1059 [00:00<00:02, 379.70it/s]
+Loading weights:  29%|██▉       | 306/1059 [00:00<00:02, 371.31it/s]
+Loading weights:  32%|███▏      | 344/1059 [00:01<00:02, 351.40it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:01<00:01, 369.26it/s]
+Loading weights:  41%|████      | 431/1059 [00:01<00:01, 344.17it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:01<00:01, 348.74it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:01<00:01, 349.39it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:01<00:01, 353.26it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:02<00:01, 366.11it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:02<00:00, 350.31it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:02<00:00, 372.75it/s]
+Loading weights:  81%|████████  | 860/1059 [00:02<00:00, 360.05it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:02<00:00, 365.41it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:02<00:00, 367.34it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:02<00:00, 414.83it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:03<00:00, 352.08it/s]
+[load] fla-hub/RWKV7-G1j-2.9B-20260831 fp16, 32 RWKV-7 layers wrapped, 39s; weights GB per GPU {0: 5.49}; prefix []
+[oracle] multikey L=65536 (65522 tokens): base:0.30  post_g0.25:0.40  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 624s)
+[oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.25:0.50  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 591s)
+
+[main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_2.9b/smoke_oracle.jsonl

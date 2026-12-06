@@ -1,0 +1,47 @@
+
+===== stage: oracle =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:19:12,  7.89s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:08<00:36, 25.30it/s]
+Loading weights:  20%|██        | 216/1059 [00:08<00:21, 38.61it/s]
+Loading weights:  25%|██▍       | 262/1059 [00:09<00:17, 45.28it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:09<00:14, 51.53it/s]
+Loading weights:  31%|███       | 328/1059 [00:09<00:11, 64.48it/s]
+Loading weights:  33%|███▎      | 354/1059 [00:09<00:11, 62.44it/s]
+Loading weights:  35%|███▌      | 373/1059 [00:12<00:22, 30.53it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:24, 26.98it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:28, 21.91it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.42it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:27, 20.42it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:23, 22.31it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:25, 19.62it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:21, 21.37it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:22, 19.47it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:16, 23.75it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:12, 30.09it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:26<00:08, 39.87it/s]
+Loading weights:  70%|███████   | 744/1059 [00:26<00:06, 47.29it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:26<00:06, 46.39it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:26<00:04, 62.19it/s]
+Loading weights:  76%|███████▋  | 810/1059 [00:27<00:03, 75.54it/s]
+Loading weights:  78%|███████▊  | 824/1059 [00:27<00:03, 67.43it/s]
+Loading weights:  81%|████████  | 855/1059 [00:27<00:02, 73.98it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:28<00:01, 87.37it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:28<00:01, 84.74it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:28<00:01, 99.26it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:29<00:00, 92.41it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:29<00:00, 108.40it/s]
+Loading weights:  98%|█████████▊| 1041/1059 [00:29<00:00, 119.26it/s]
+Loading weights: 100%|█████████▉| 1056/1059 [00:29<00:00, 111.26it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:29<00:00, 35.88it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831 fp16, 32 RWKV-7 layers wrapped, 177s; weights GB per GPU {0: 6.7, 1: 6.71}; prefix []
+[oracle] passkey L=131072 (131061 tokens): base:0.20  post_g0.25:0.50  post_g0.4:0.70  post_g0.6:0.75  pre_g0.4:0.00  post_g0.4_lo:0.30  (n=20, 2481s)
+
+[main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_7.2b_128k/smoke_oracle.jsonl

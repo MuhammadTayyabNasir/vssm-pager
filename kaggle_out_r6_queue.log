@@ -1,0 +1,5 @@
+08:10:06 sq2b finished: COMPLETE
+[split] qa2 32k n=25 (1281s): oprm8k:0.12  gather:0.04  chain:0.04
+  diag: oprm_any:0.16  copied_has_target:0.04  with_holder:0.12
+  vs oprm: gather +0/-2 p=0.5000; chain +0/-2 p=0.5000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

@@ -1,0 +1,24 @@
+07:17:39 push cmsmoke -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4cmsmoke
+07:28:11 cmsmoke finished (justtayyab): justtayyab/vssm-pager-r4cmsmoke has status "KernelWorkerStatus.COMPLETE"
+[main] done. failed stages: none
+07:28:16 push cm2x32a -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4cm2x32a
+07:28:20 push cm3x32a -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4cm3x32a
+07:28:26 push cm2x32b -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4cm2x32b
+07:28:31 push cm3x32b -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4cm3x32b
+07:34:04 cm2x32a finished (justtayyab): justtayyab/vssm-pager-r4cm2x32a has status "KernelWorkerStatus.ERROR"
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 264.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 166.81 MiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 13.96 GiB is allocated by PyTorch, and 317.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[main] done. failed stages: qa2-32k
+07:34:24 cm3x32a finished (justtayyab): justtayyab/vssm-pager-r4cm3x32a has status "KernelWorkerStatus.ERROR"
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 264.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 120.81 MiB is free. Including non-PyTorch memory, this process has 14.44 GiB memory in use. Of the allocated memory 13.96 GiB is allocated by PyTorch, and 363.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[main] done. failed stages: qa3-32k
+07:34:45 cm2x32b finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4cm2x32b has status "KernelWorkerStatus.ERROR"
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 264.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 166.81 MiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 13.96 GiB is allocated by PyTorch, and 317.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[main] done. failed stages: qa2-32k
+07:35:09 cm3x32b finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4cm3x32b has status "KernelWorkerStatus.ERROR"
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 264.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 162.81 MiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 13.96 GiB is allocated by PyTorch, and 321.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[main] done. failed stages: qa3-32k
+ALLDONE

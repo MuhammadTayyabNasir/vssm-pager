@@ -1,0 +1,82 @@
+[{"stream_name":"stdout","time":1.504927587,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.5053940749999999,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.50563528,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.5058744229999999,"data":"big_rwkv7.py aec4556ddb45ce6c\n"}
+,{"stream_name":"stdout","time":1.505963134,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":8.068625768,"data":"GPU 0: Tesla T4 (UUID: GPU-f4f878b3-736a-4926-5ed6-e8368a91a483)\n"}
+,{"stream_name":"stdout","time":8.068662597,"data":"GPU 1: Tesla T4 (UUID: GPU-9df123a2-bee0-5a98-a15a-71a1e49548c4)\n"}
+,{"stream_name":"stdout","time":16.344771857,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":16.344800232,"data":"[oracle_rwkv7g1j_1.5b] ===== stage: oracle =====\n"}
+,{"stream_name":"stdout","time":16.345127726,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":16.345140526,"data":"[oracle_rwkv7g1j_2.9b] ===== stage: oracle =====\n"}
+,{"stream_name":"stdout","time":101.414042258,"data":"[oracle_rwkv7g1j_1.5b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":102.329223575,"data":"[oracle_rwkv7g1j_2.9b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":118.065186506,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":118.182279394,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:   0%|          | 0/795 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":118.370601949,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:   0%|          | 2/795 [00:00\u003c00:45, 17.53it/s]\n"}
+,{"stream_name":"stdout","time":118.505554886,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  12%|█▏        | 96/795 [00:00\u003c00:01, 355.21it/s]\n"}
+,{"stream_name":"stdout","time":118.620175075,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  20%|██        | 162/795 [00:00\u003c00:01, 411.10it/s]\n"}
+,{"stream_name":"stdout","time":118.774102625,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  29%|██▊       | 228/795 [00:00\u003c00:01, 463.10it/s]\n"}
+,{"stream_name":"stdout","time":118.896716885,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  37%|███▋      | 294/795 [00:00\u003c00:01, 449.81it/s]\n"}
+,{"stream_name":"stdout","time":119.06716737,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  45%|████▌     | 360/795 [00:00\u003c00:00, 477.01it/s]\n"}
+,{"stream_name":"stdout","time":119.233579849,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  54%|█████▎    | 426/795 [00:01\u003c00:00, 442.92it/s]\n"}
+,{"stream_name":"stdout","time":119.366629376,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  62%|██████▏   | 492/795 [00:01\u003c00:00, 426.95it/s]\n"}
+,{"stream_name":"stdout","time":119.516773088,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  70%|███████   | 558/795 [00:01\u003c00:00, 446.44it/s]\n"}
+,{"stream_name":"stdout","time":119.623914755,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  78%|███████▊  | 624/795 [00:01\u003c00:00, 444.27it/s]\n"}
+,{"stream_name":"stdout","time":119.728742044,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  87%|████████▋ | 690/795 [00:01\u003c00:00, 485.88it/s]\n"}
+,{"stream_name":"stdout","time":119.829289092,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  94%|█████████▎| 745/795 [00:01\u003c00:00, 495.63it/s]\n"}
+,{"stream_name":"stdout","time":119.829320477,"data":"[oracle_rwkv7g1j_1.5b] Loading weights: 100%|██████████| 795/795 [00:01\u003c00:00, 450.66it/s]\n"}
+,{"stream_name":"stdout","time":120.37651767,"data":"[oracle_rwkv7g1j_1.5b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-1.5B-20260831:\n"}
+,{"stream_name":"stdout","time":120.3765524,"data":"[oracle_rwkv7g1j_1.5b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":120.376557218,"data":"[oracle_rwkv7g1j_1.5b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":121.650019041,"data":"[oracle_rwkv7g1j_1.5b] [load] fla-hub/RWKV7-G1j-1.5B-20260831 fp16, 24 RWKV-7 layers wrapped, 105s; weights GB per GPU {0: 2.85}; prefix []\n"}
+,{"stream_name":"stdout","time":131.554237484,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":131.718974629,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":131.850535386,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   0%|          | 1/1059 [00:00\u003c02:52,  6.14it/s]\n"}
+,{"stream_name":"stdout","time":131.957606726,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   6%|▌         | 63/1059 [00:00\u003c00:03, 254.07it/s]\n"}
+,{"stream_name":"stdout","time":132.094835863,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  11%|█         | 117/1059 [00:00\u003c00:02, 353.58it/s]\n"}
+,{"stream_name":"stdout","time":132.245138356,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  15%|█▍        | 156/1059 [00:00\u003c00:02, 321.96it/s]\n"}
+,{"stream_name":"stdout","time":132.356113067,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  18%|█▊        | 195/1059 [00:00\u003c00:02, 297.51it/s]\n"}
+,{"stream_name":"stdout","time":132.470813482,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  22%|██▏       | 229/1059 [00:00\u003c00:02, 300.09it/s]\n"}
+,{"stream_name":"stdout","time":132.605285965,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  25%|██▍       | 262/1059 [00:00\u003c00:02, 296.40it/s]\n"}
+,{"stream_name":"stdout","time":132.806133854,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  28%|██▊       | 294/1059 [00:01\u003c00:02, 276.79it/s]\n"}
+,{"stream_name":"stdout","time":132.986598715,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  34%|███▍      | 360/1059 [00:01\u003c00:02, 298.40it/s]\n"}
+,{"stream_name":"stdout","time":133.086530293,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  40%|████      | 426/1059 [00:01\u003c00:01, 323.54it/s]\n"}
+,{"stream_name":"stdout","time":133.252737845,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  43%|████▎     | 460/1059 [00:01\u003c00:01, 325.31it/s]\n"}
+,{"stream_name":"stdout","time":133.441592409,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  47%|████▋     | 493/1059 [00:01\u003c00:02, 282.31it/s]\n"}
+,{"stream_name":"stdout","time":133.673375337,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  53%|█████▎    | 558/1059 [00:01\u003c00:01, 306.04it/s]\n"}
+,{"stream_name":"stdout","time":133.831430147,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  59%|█████▉    | 624/1059 [00:02\u003c00:01, 296.36it/s]\n"}
+,{"stream_name":"stdout","time":133.997424191,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  65%|██████▌   | 690/1059 [00:02\u003c00:01, 329.24it/s]\n"}
+,{"stream_name":"stdout","time":134.159637414,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  68%|██████▊   | 724/1059 [00:02\u003c00:01, 293.28it/s]\n"}
+,{"stream_name":"stdout","time":134.261484314,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  75%|███████▍  | 789/1059 [00:02\u003c00:00, 324.13it/s]\n"}
+,{"stream_name":"stdout","time":134.389720788,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  78%|███████▊  | 822/1059 [00:02\u003c00:00, 324.12it/s]\n"}
+,{"stream_name":"stdout","time":134.489436086,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  81%|████████  | 855/1059 [00:02\u003c00:00, 306.68it/s]\n"}
+,{"stream_name":"stdout","time":134.630583386,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  84%|████████▍ | 888/1059 [00:02\u003c00:00, 311.65it/s]\n"}
+,{"stream_name":"stdout","time":134.841114718,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  87%|████████▋ | 921/1059 [00:03\u003c00:00, 288.19it/s]\n"}
+,{"stream_name":"stdout","time":135.014010514,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  93%|█████████▎| 987/1059 [00:03\u003c00:00, 297.30it/s]\n"}
+,{"stream_name":"stdout","time":135.014717003,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  99%|█████████▉| 1053/1059 [00:03\u003c00:00, 324.42it/s]\n"}
+,{"stream_name":"stdout","time":135.014739965,"data":"[oracle_rwkv7g1j_2.9b] Loading weights: 100%|██████████| 1059/1059 [00:03\u003c00:00, 306.07it/s]\n"}
+,{"stream_name":"stdout","time":135.574086819,"data":"[oracle_rwkv7g1j_2.9b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-2.9B-20260831:\n"}
+,{"stream_name":"stdout","time":135.574110259,"data":"[oracle_rwkv7g1j_2.9b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":135.574114663,"data":"[oracle_rwkv7g1j_2.9b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":136.786405636,"data":"[oracle_rwkv7g1j_2.9b] [load] fla-hub/RWKV7-G1j-2.9B-20260831 fp16, 32 RWKV-7 layers wrapped, 120s; weights GB per GPU {0: 5.49}; prefix []\n"}
+,{"stream_name":"stdout","time":1175.908749376,"data":"[oracle_rwkv7g1j_1.5b] [oracle] multikey L=65536 (65522 tokens): base:0.50  post_g0.1:0.50  post_g0.25:0.55  post_g0.4:0.25  pre_g0.25:0.15  post_g0.25_lo:0.50  post_g0.25_hi:0.50  (n=20, 1054s)\n"}
+,{"stream_name":"stdout","time":1644.245607346,"data":"[oracle_rwkv7g1j_2.9b] [oracle] multikey L=65536 (65522 tokens): base:0.40  post_g0.1:0.40  post_g0.25:0.35  post_g0.4:0.05  pre_g0.25:0.00  post_g0.25_lo:0.30  post_g0.25_hi:0.45  (n=20, 1507s)\n"}
+,{"stream_name":"stdout","time":1895.973012114,"data":"[oracle_rwkv7g1j_1.5b] [oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.1:0.45  post_g0.25:0.55  post_g0.4:0.20  pre_g0.25:0.10  post_g0.25_lo:0.40  post_g0.25_hi:0.50  (n=20, 720s)\n"}
+,{"stream_name":"stdout","time":2819.381668633,"data":"[oracle_rwkv7g1j_2.9b] [oracle] multikey8 L=65536 (65518 tokens): base:0.45  post_g0.1:0.50  post_g0.25:0.30  post_g0.4:0.00  pre_g0.25:0.00  post_g0.25_lo:0.30  post_g0.25_hi:0.65  (n=20, 1175s)\n"}
+,{"stream_name":"stdout","time":2879.429090532,"data":"[oracle_rwkv7g1j_1.5b] [oracle] passkey L=98304 (98286 tokens): base:0.00  post_g0.1:0.00  post_g0.25:0.20  post_g0.4:0.30  pre_g0.25:0.00  post_g0.25_lo:0.05  post_g0.25_hi:0.00  (n=20, 983s)\n"}
+,{"stream_name":"stdout","time":4135.87036185,"data":"[oracle_rwkv7g1j_1.5b] [oracle] passkey L=131072 (131061 tokens): base:0.00  post_g0.1:0.05  post_g0.25:0.05  post_g0.4:0.10  pre_g0.25:0.00  post_g0.25_lo:0.00  post_g0.25_hi:0.05  (n=20, 1256s)\n"}
+,{"stream_name":"stdout","time":4135.871781074,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":4135.871801588,"data":"[oracle_rwkv7g1j_1.5b] [main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_1.5b/smoke_oracle.jsonl\n"}
+,{"stream_name":"stdout","time":4475.116203566,"data":"[oracle_rwkv7g1j_2.9b] [oracle] passkey L=98304 (98286 tokens): base:0.05  post_g0.1:0.10  post_g0.25:0.10  post_g0.4:0.05  pre_g0.25:0.00  post_g0.25_lo:0.10  post_g0.25_hi:0.05  (n=20, 1656s)\n"}
+,{"stream_name":"stdout","time":6596.459842885,"data":"[oracle_rwkv7g1j_2.9b] [oracle] passkey L=131072 (131061 tokens): base:0.00  post_g0.1:0.00  post_g0.25:0.05  post_g0.4:0.00  pre_g0.25:0.00  post_g0.25_lo:0.05  post_g0.25_hi:0.00  (n=20, 2121s)\n"}
+,{"stream_name":"stdout","time":6596.461547612,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":6596.461565535,"data":"[oracle_rwkv7g1j_2.9b] [main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_2.9b/smoke_oracle.jsonl\n"}
+,{"stream_name":"stdout","time":6599.119522912,"data":"results (rc, seconds): {'oracle_rwkv7g1j_1.5b': (0, 4134), 'oracle_rwkv7g1j_2.9b': (0, 6591)}\n"}
+,{"stream_name":"stderr","time":6601.495379459,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6601.495441924,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6601.779211519,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6601.779237745,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6602.612921627,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6603.710957044,"data":"[NbConvertApp] Writing 303076 bytes to __results__.html\n"}
+]

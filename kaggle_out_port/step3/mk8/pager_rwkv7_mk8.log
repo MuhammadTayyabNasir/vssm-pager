@@ -1,0 +1,208 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:19:58,  7.94s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:08<00:36, 25.16it/s]
+Loading weights:  20%|██        | 216/1059 [00:08<00:22, 37.63it/s]
+Loading weights:  25%|██▍       | 261/1059 [00:09<00:18, 42.77it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:09<00:14, 52.65it/s]
+Loading weights:  31%|███       | 327/1059 [00:09<00:12, 60.11it/s]
+Loading weights:  33%|███▎      | 351/1059 [00:10<00:12, 56.27it/s]
+Loading weights:  35%|███▍      | 368/1059 [00:11<00:21, 32.65it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:25, 26.22it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:26, 24.08it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:26, 22.77it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.50it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.50it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.60it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:22, 20.65it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 20.21it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:17, 23.61it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:12, 30.24it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:26<00:09, 37.19it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:26<00:06, 45.51it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:27<00:05, 52.37it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:27<00:04, 58.59it/s]
+Loading weights:  81%|████████  | 855/1059 [00:28<00:02, 68.66it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:28<00:02, 67.33it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:28<00:01, 84.20it/s]
+Loading weights:  89%|████████▉ | 942/1059 [00:28<00:01, 85.45it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:29<00:01, 75.07it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:29<00:00, 83.17it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:29<00:00, 88.78it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:30<00:00, 100.25it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:30<00:00, 35.20it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 181s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: diag =====
+    [1] d=0.1 i=0 want 9717316 (590s; needle anchor rank-1 in 0.17 of layers, weight 0.12 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 9717316.<|endoftext|>The provided text is a collection'
+        oracle: ': 9717316. The special magic number for can'
+        ref_gate90: ' 9717316.<|endoftext|>The provided text contains a large'
+        top1_head90: ': 9717316.\nWhat is the special magic'
+        top1_head97: ' 9717316.\nWhat is the special magic number'
+        ctrl_top1_head90: ': 9717316.\nWhat is the special magic'
+        ctrl_top1_head97: ' 9717316.\nWhat is the special magic number'
+    [2] d=0.1 i=1 want 4702153 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.13 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 4702153.<|endoftext|>The provided text is a collection'
+        oracle: ': 4702153. The special magic number for'
+        ref_gate90: ' 4702153.\nWhat is the special magic number'
+        top1_head90: ': 4702153.\nWhat is the special magic'
+        top1_head97: ' 4702153.\nWhat is the special magic number'
+        ctrl_top1_head90: ': 4702153.\nWhat is the special magic'
+        ctrl_top1_head97: ' 4702153.\nWhat is the special magic number'
+    [3] d=0.1 i=2 want 4672151 (208s; needle anchor rank-1 in 0.33 of layers, weight 0.19 under ref_gate90): base=0 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' 4616347.<|endoftext|>The provided text is a collection'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 4672151.\nWhat is the special magic'
+        top1_head90: ': 4672151.\nWhat is the special magic'
+        top1_head97: ': 4672151.\nWhat is the special magic'
+        ctrl_top1_head90: ': 4616347.\nWhat is the special magic'
+        ctrl_top1_head97: ': 4616347.\nWhat is the special magic'
+    [4] d=0.1 i=3 want 3074046 (203s; needle anchor rank-1 in 0.04 of layers, weight 0.12 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 3074046.<|endoftext|>The provided text is a collection'
+        oracle: ': 3074046. One of the special magic'
+        ref_gate90: ' 3074046.<|endoftext|>The provided text contains a large'
+        top1_head90: ' 3074046.\nWhat is the special magic number'
+        top1_head97: ' 3074046.\nWhat is the special magic number'
+        ctrl_top1_head90: ' 3074046.\nWhat is the special magic number'
+        ctrl_top1_head97: ' 3074046.\nWhat is the special magic number'
+    [5] d=0.3 i=0 want 3742139 (212s; needle anchor rank-1 in 0.00 of layers, weight 0.06 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ': 3742139.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 3742139.\nWhat is the special magic'
+        top1_head90: ': 3742139.\nWhat is the special magic'
+        top1_head97: ': 3742139.\nWhat is the special magic'
+        ctrl_top1_head90: ': 3742139.\nWhat is the special magic'
+        ctrl_top1_head97: ': 3742139.<|endoftext|>The provided text contains a'
+    [6] d=0.3 i=1 want 8004387 (207s; needle anchor rank-1 in 0.46 of layers, weight 0.22 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 8004387.<|endoftext|>The provided text is a collection'
+        oracle: ' the special magic number for thunder. The special magic number for'
+        ref_gate90: ' 8004387.<|endoftext|>What is the special magic number'
+        top1_head90: ' 8004387.\nWhat is the special magic number'
+        top1_head97: ' 8004387.\nWhat is the special magic number'
+        ctrl_top1_head90: ': 8004387.\nWhat is the special magic'
+        ctrl_top1_head97: ' 8004387.\nWhat is the special magic number'
+    [7] d=0.3 i=2 want 6737534 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.03 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 6737534.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 6737534.<|endoftext|>The provided text contains a'
+        top1_head90: ': 2438466.\nWhat is the special magic'
+        top1_head97: ': 6737534.<|endoftext|>The grass is green.'
+        ctrl_top1_head90: ': 9293696.\nWhat is the special magic'
+        ctrl_top1_head97: ': 2912618.<|endoftext|>The provided text contains a'
+    [8] d=0.3 i=3 want 5548827 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.10 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 5548827.<|endoftext|>The provided text is a collection'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ' 5548827.<|endoftext|>What is the special magic number'
+        top1_head90: ': 5548827.\nWhat is the special magic'
+        top1_head97: ': 5548827.\nWhat is the special magic'
+        ctrl_top1_head90: ': 5548827.\nWhat is the special magic'
+        ctrl_top1_head97: ' 5548827.\nWhat is the special magic number'
+    [9] d=0.5 i=0 want 7058944 (208s; needle anchor rank-1 in 0.17 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 9356152.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 9356152.\nWhat is the special magic'
+        top1_head90: ' 9357152.\n\nWhat is the special magic number'
+        top1_head97: ': 9357152.\nWhat is the special magic'
+        ctrl_top1_head90: ': 9357152.\nWhat is the special magic'
+        ctrl_top1_head97: ' 9357152.\nWhat is the special magic number'
+    [10] d=0.5 i=1 want 8772057 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=0 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ': 8772057.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 8772057.<|endoftext|>The provided text is a'
+        top1_head90: ': 5491015.\nWhat is the special magic'
+        top1_head97: ': 8676045.\nWhat is the special magic'
+        ctrl_top1_head90: ': 8772057.\nWhat is the special magic'
+        ctrl_top1_head97: ': 8772057.\nWhat is the special magic'
+    [11] d=0.5 i=2 want 5968904 (203s; needle anchor rank-1 in 0.08 of layers, weight 0.12 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 5968904.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 5968904.<|endoftext|>What is the special magic'
+        top1_head90: ': 7446732.\nWhat is the special magic'
+        top1_head97: ': 5968904.\nWhat is the special magic'
+        ctrl_top1_head90: ': 7446732.\nWhat is the special magic'
+        ctrl_top1_head97: ': 5732919.\nWhat is the special magic'
+    [12] d=0.5 i=3 want 6014339 (204s; needle anchor rank-1 in 0.12 of layers, weight 0.10 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 3064962.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 3064962.<|endoftext|>The grass is green.'
+        top1_head90: ': 3064962.\nWhat is the special magic'
+        top1_head97: ': 3064962.\nWhat is the special magic'
+        ctrl_top1_head90: ': 4026250.\nWhat is the special magic'
+        ctrl_top1_head97: ': 3064962.\nWhat is the special magic'
+    [13] d=0.7 i=0 want 7790450 (212s; needle anchor rank-1 in 0.17 of layers, weight 0.16 under ref_gate90): base=1 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=1
+        base: ': 7790450.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 1446179.<|endoftext|>The provided text contains a'
+        top1_head90: ': 1763130.\nWhat is the special magic'
+        top1_head97: ': 1446179.\nWhat is the special magic'
+        ctrl_top1_head90: ': 1763130.\nWhat is the special magic'
+        ctrl_top1_head97: ': 7790450.\nWhat is the special magic'
+    [14] d=0.7 i=1 want 5602417 (203s; needle anchor rank-1 in 0.08 of layers, weight 0.07 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 2430657.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 2430657.<|endoftext|>The provided text contains a'
+        top1_head90: ': 2430657.\nThe grass is green.'
+        top1_head97: ': 2430657.\nWhat is the special magic'
+        ctrl_top1_head90: ': 2430657.\nThe grass is green.'
+        ctrl_top1_head97: ': 2430657.<|endoftext|>The grass is green.'
+    [15] d=0.7 i=2 want 6649185 (203s; needle anchor rank-1 in 0.25 of layers, weight 0.26 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ': 6649185.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 6649185.<|endoftext|>The provided text contains a'
+        top1_head90: ': 6649185.\nWhat is the special magic'
+        top1_head97: ': 6649185.\nWhat is the special magic'
+        ctrl_top1_head90: ': 6649185.\nWhat is the special magic'
+        ctrl_top1_head97: ': 6649185.\nWhat is the special magic'
+    [16] d=0.7 i=3 want 8315400 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=1 top1_head90=0 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 6119751.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 8315400.\nWhat is the special magic'
+        top1_head90: ': 2044958.\nThe grass is green.'
+        top1_head97: ': 8315400.\nWhat is the special magic'
+        ctrl_top1_head90: ': 4088702.\nWhat is the special magic'
+        ctrl_top1_head97: ': 6119751.\nWhat is the special magic'
+    [17] d=0.9 i=0 want 8001203 (203s; needle anchor rank-1 in 0.00 of layers, weight 0.05 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=1
+        base: ': 8001203.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 8001203.\nWhat is the special magic'
+        top1_head90: ': 8001203.\nWhat is the special magic'
+        top1_head97: ': 8001203.\nWhat is the special magic'
+        ctrl_top1_head90: ': 8337942.\nWhat is the special magic'
+        ctrl_top1_head97: ': 8001203.\nWhat is the special magic'
+    [18] d=0.9 i=1 want 3884070 (208s; needle anchor rank-1 in 0.00 of layers, weight 0.01 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 7112720.<|endoftext|>The provided text is a'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 7112720.<|endoftext|>What is the special magic'
+        top1_head90: ': 2659468.\nWhat is the special magic'
+        top1_head97: ': 7112720.\nWhat is the special magic'
+        ctrl_top1_head90: ': 7112720.\nWhat is the special magic'
+        ctrl_top1_head97: ': 7112720.<|endoftext|>The grass is green.'
+    [19] d=0.9 i=2 want 9485227 (203s; needle anchor rank-1 in 0.00 of layers, weight 0.00 under ref_gate90): base=1 oracle=0 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 9485227.<|endoftext|>What is the special magic number'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 9485227.<|endoftext|>What is the special magic'
+        top1_head90: ': 9485227.\nWhat is the special magic'
+        top1_head97: ': 9485227.\nWhat is the special magic'
+        ctrl_top1_head90: ': 9485227.\nWhat is the special magic'
+        ctrl_top1_head97: ': 9485227.\nWhat is the special magic'
+    [20] d=0.9 i=3 want 5945590 (203s; needle anchor rank-1 in 0.12 of layers, weight 0.11 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ': 6826260.<|endoftext|>The provided text appears to'
+        oracle: ' the grass is the grass is the grass is the grass is'
+        ref_gate90: ': 6439987.<|endoftext|>The provided text appears to'
+        top1_head90: ': 1875917.\nWhat is the special magic'
+        top1_head97: ': 6826260.\n\nWhat is the special magic'
+        ctrl_top1_head90: ': 6826260.\nWhat is the special magic'
+        ctrl_top1_head97: ': 6826260.\nWhat is the special magic'
+[diag] multikey8 L=65536 spacing=2048 n=20 (4846s): base:0.65  oracle:0.15  ref_gate90:0.70  top1_head90:0.50  top1_head97:0.65  ctrl_top1_head90:0.45  ctrl_top1_head97:0.55
+  vs base: oracle +0/-10 p=0.0020; ref_gate90 +2/-1 p=1.0000; top1_head90 +1/-4 p=0.3750; top1_head97 +2/-2 p=1.0000; ctrl_top1_head90 +0/-4 p=0.1250; ctrl_top1_head97 +0/-2 p=0.5000
+  vs control: top1_head90 +2/-1 p=1.0000; top1_head97 +4/-2 p=0.6875
+  fused share {'ref_gate90': 0.25465732977642275, 'top1_head90': 0.4828125, 'top1_head97': 0.31106770833333336, 'ctrl_top1_head90': 0.47978515625, 'ctrl_top1_head97': 0.30787760416666665}
+
+[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl

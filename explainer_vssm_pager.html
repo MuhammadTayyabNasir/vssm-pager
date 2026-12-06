@@ -1,0 +1,661 @@
+<title>vSSM-Pager Story</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column like a lab notebook; each chapter is a page with a margin note ("like you're five") beside the real terms. The glossary at the end is the study sheet. */
+:root {
+  --paper: #f6f8fb;
+  --sheet: #ffffff;
+  --ink: #18223a;
+  --ink-soft: #4a5672;
+  --rule: #d8dfeb;
+  --blue: #2f56c9;
+  --blue-wash: #e6ecfb;
+  --amber: #b86e00;
+  --amber-wash: #fdf1dc;
+  --good: #2c7a4b;
+  --bad: #b23b3b;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1420; --sheet: #161d2d; --ink: #e5eaf5; --ink-soft: #a3aec6; --rule: #2a3550;
+    --blue: #8aa7ff; --blue-wash: #1c2847; --amber: #f0b45a; --amber-wash: #2e2414;
+    --good: #6fcf97; --bad: #f08a8a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1420; --sheet: #161d2d; --ink: #e5eaf5; --ink-soft: #a3aec6; --rule: #2a3550;
+  --blue: #8aa7ff; --blue-wash: #1c2847; --amber: #f0b45a; --amber-wash: #2e2414;
+  --good: #6fcf97; --bad: #f08a8a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.05rem; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem; margin: 0;
+}
+main { max-width: 46rem; margin: 0 auto; display: grid; gap: 2.75rem; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 1rem; scroll-margin-top: 1rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+.lede { font-size: 1.2rem; color: var(--ink-soft); }
+.kid { background: var(--amber-wash); border-left: 3px solid var(--amber); padding: 0.9rem 1.1rem; border-radius: 0 6px 6px 0; }
+.kid .tag { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 0.25rem; }
+dl.terms { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 0.5rem 1.2rem; margin: 0; }
+dl.terms dt { font-family: var(--mono); font-size: 0.85rem; color: var(--blue); padding-top: 0.15rem; }
+dl.terms dd { margin: 0; min-width: 0; }
+@media (max-width: 520px) { dl.terms { grid-template-columns: 1fr; } dl.terms dd { margin-bottom: 0.4rem; } }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 2px solid var(--rule); }
+.timeline li { position: relative; padding: 0 0 1.4rem 1.4rem; display: grid; gap: 0.3rem; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--blue); }
+.timeline li.now::before { background: var(--amber); border-color: var(--amber); }
+.timeline li.next::before { border-style: dashed; border-color: var(--ink-soft); }
+.timeline .when { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 0.05rem 0.5rem; border-radius: 99px; border: 1px solid currentColor; vertical-align: 0.1em; }
+.chip.ok { color: var(--good); } .chip.no { color: var(--bad); } .chip.run { color: var(--amber); } .chip.todo { color: var(--ink-soft); }
+.chart { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.1rem 0.8rem; display: grid; gap: 0.55rem; }
+.chart .ctitle { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+.bar { display: grid; grid-template-columns: minmax(8.5rem, 13rem) 1fr 3rem; align-items: center; gap: 0.7rem; font-size: 0.9rem; }
+.bar .lab { min-width: 0; }
+.bar .track { height: 0.9rem; background: var(--blue-wash); border-radius: 3px; position: relative; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--blue); border-radius: 3px; }
+.bar.base .fill { background: var(--ink-soft); }
+.bar.oracle .fill { background: var(--good); }
+.bar.ctrl .fill { background: var(--bad); }
+.bar .v { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.axis { display: grid; grid-template-columns: minmax(8.5rem, 13rem) 1fr 3rem; gap: 0.7rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+.axis .ticks { display: flex; justify-content: space-between; }
+@media (max-width: 520px) { .bar, .axis { grid-template-columns: 7rem 1fr 2.6rem; font-size: 0.8rem; } }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--display); font-weight: 600; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.diagram { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.diagram text { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.diagram .soft { fill: var(--ink-soft); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+footer { font-size: 0.85rem; color: var(--ink-soft); }
+a { color: var(--blue); }
+nav.toc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1.1rem; }
+nav.toc ol { margin: 0.4rem 0 0; padding-left: 1.3rem; columns: 2 14rem; column-gap: 1.5rem; font-size: 0.95rem; }
+/* glossary */
+.gsearch { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: 0.6rem 0; display: grid; gap: 0.35rem; }
+.gsearch input { font: inherit; font-size: 1rem; width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); }
+.gsearch small { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); }
+.ggroup { display: grid; gap: 0.7rem; }
+.ggroup > h3 { padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.entry { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem 0.95rem; display: grid; gap: 0.35rem; }
+.entry h4 { font-family: var(--mono); font-size: 0.92rem; color: var(--blue); font-weight: 600; }
+.entry h4 .aka { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--ink-soft); font-size: 0.88rem; }
+.entry .k { color: var(--amber); font-size: 0.98rem; }
+.entry .k::before { content: "Like you're five · "; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.entry .r { font-size: 0.95rem; }
+.entry .r::before { content: "Real meaning · "; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.entry .ex { font-size: 0.88rem; color: var(--ink-soft); }
+.entry .ex::before { content: "In our project · "; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.qa { display: grid; gap: 0.8rem; }
+.qa details { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 0.7rem 0.95rem; }
+.qa summary { cursor: pointer; font-family: var(--display); font-weight: 600; }
+.qa details p { margin-top: 0.5rem; }
+.hidden { display: none !important; }
+.chip.mix { color: var(--amber); }
+table.ledger { font-size: 0.88rem; min-width: 640px; }
+table.ledger td:first-child { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; }
+table.ledger td:nth-child(2) { font-weight: 600; min-width: 9rem; }
+table.ledger tr.grp td { background: var(--blue-wash); font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+.tally { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-family: var(--mono); font-size: 0.85rem; }
+</style>
+
+<main>
+
+<header style="display:grid;gap:0.9rem">
+  <span class="eyebrow">Research notebook · updated 12 Nov 2026</span>
+  <h1>vSSM-Pager: teaching a forgetful model to look back</h1>
+  <p class="lede">What we built, what worked, what did not, and what is still running. Each idea comes first in plain words, then in the real terms we use in the paper. Every technical word on this page is explained in the <a href="#glossary">study glossary</a> at the bottom, which you can search.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <span class="eyebrow">On this page</span>
+  <ol>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#honest">How we check honestly</a></li>
+    <li><a href="#act1">Act 1 · the 1.3B model</a></li>
+    <li><a href="#act2">Act 2 · finding a second model</a></li>
+    <li><a href="#act3">Act 3 · the 7B port</a></li>
+    <li><a href="#step3">Steps 3–5 · fresh prompts, breadth, writing, speed</a></li>
+    <li><a href="#step3d">Step 3d · the windowed gate (running)</a></li>
+    <li><a href="#ledger">Every experiment so far (all 41)</a></li>
+    <li><a href="#left">What is left</a></li>
+    <li><a href="#qa">Practice questions</a></li>
+    <li><a href="#glossary">Study glossary (every term)</a></li>
+  </ol>
+</nav>
+
+<section id="problem">
+  <span class="eyebrow">The problem</span>
+  <h2>A reader with a tiny notebook</h2>
+  <div class="kid"><span class="tag">Like you're five</span>
+    Picture a child reading a very long book. They are not allowed to flip back. All they have is one small notebook page for notes. As they read, they keep rubbing out old notes to make room for new ones. Somewhere on page 10 the book says <em>"the secret number is 93374"</em>. At the very end it asks: <em>"what was the secret number?"</em> By then the note has been rubbed out, so the child guesses.</div>
+  <p>Our models are <strong>recurrent language models</strong> (also called state-space models or linear-attention models). They read text one piece at a time and keep a fixed-size memory called the <strong>state</strong>. That makes them fast and cheap on long text, because the memory never grows. The price is that old facts fade or get written over. A Transformer is different: it keeps every word it has seen, which is why it costs so much more on long inputs.</p>
+  <p>Our test is the <strong>passkey</strong> task. We hide one number (the "needle") at some depth inside a long pile of filler text (the "haystack"), then ask for it at the end.</p>
+</section>
+
+<section id="idea">
+  <span class="eyebrow">The idea</span>
+  <h2>Take photos of the notebook</h2>
+  <div class="kid"><span class="tag">Like you're five</span>
+    Give the child a camera. Every couple of pages they snap a photo of their notebook page. They still never flip back through the book itself. When the question comes, they pick the photo that seems to fit it best, look at it, and mix what they see into their answer. They do not swap their notebook for the photo; they just peek at it.</div>
+  <div class="diagram wrap">
+    <svg viewBox="0 0 640 170" role="img" aria-label="A long text with snapshots taken every 2K tokens; at the question the pager picks a snapshot and blends its reading into the answer.">
+      <rect x="10" y="40" width="560" height="26" rx="4" fill="var(--blue-wash)" stroke="var(--rule)"/>
+      <text x="14" y="30" class="soft">the long text (128K tokens) →</text>
+      <rect x="150" y="40" width="10" height="26" fill="var(--amber)"/>
+      <text x="128" y="86" fill="var(--amber)">needle</text>
+      <g fill="var(--blue)">
+        <rect x="80" y="70" width="4" height="10"/><rect x="170" y="70" width="4" height="10"/><rect x="260" y="70" width="4" height="10"/>
+        <rect x="350" y="70" width="4" height="10"/><rect x="440" y="70" width="4" height="10"/><rect x="530" y="70" width="4" height="10"/>
+      </g>
+      <text x="200" y="104" fill="var(--blue)">▲ snapshots ("anchors"), one every 2K tokens</text>
+      <rect x="580" y="40" width="52" height="26" rx="4" fill="var(--sheet)" stroke="var(--ink-soft)"/>
+      <text x="586" y="57">ask</text>
+      <path d="M172 82 C 172 150, 600 150, 604 70" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="300" y="160" fill="var(--good)">route: pick the best snapshot → fuse it into the answer</text>
+    </svg>
+  </div>
+  <dl class="terms">
+    <dt>anchor</dt><dd>A saved copy of the model's state at one point in the text. We keep one every 2,048 tokens: <span class="num">63</span> anchors for a 128K-token prompt.</dd>
+    <dt>routing</dt><dd>Choosing which anchors fit the question. We score every anchor against the question and keep the best ones (first the top 4, now just the top 1).</dd>
+    <dt>fusion (γ)</dt><dd>Reading the chosen anchor with the question and adding that reading to the model's normal output, scaled by γ. With γ = 0.6, the extra reading counts for 60%.</dd>
+    <dt>gate</dt><dd>A rule that skips fusion unless the old anchors fit the question clearly better than the recent text does. Without it, the photos also spill into ordinary writing and make it worse.</dd>
+    <dt>training-free</dt><dd>We never retrain the model. The pager is wrapped around a model that already exists.</dd>
+  </dl>
+</section>
+
+<section id="honest">
+  <span class="eyebrow">How we check honestly</span>
+  <h2>Three helpers that keep us honest</h2>
+  <dl class="terms">
+    <dt>oracle</dt><dd><strong>The cheat sheet.</strong> We hand the model the perfect photo, taken right after the needle. Nothing real can do better, so the oracle shows the best possible result.</dd>
+    <dt>control</dt><dd><strong>The fake photo.</strong> We run the pager on the same text with the needle removed. If the score still goes up, the gain came from something other than memory. If it goes down, the photos are doing harm.</dd>
+    <dt>McNemar p</dt><dd><strong>Was it luck?</strong> We test the same prompts in every condition and count the prompts each one fixes or breaks. A p-value below 0.05 means the difference is unlikely to be luck.</dd>
+  </dl>
+</section>
+
+<section id="act1">
+  <span class="eyebrow">Act 1 · finished</span>
+  <h2>It works on the first model</h2>
+  <p>The first full study used <strong>Gated DeltaNet 1.3B</strong>, a model that really does forget a passkey after a few thousand tokens.</p>
+  <ol class="timeline">
+    <li><span class="when">18 Oct</span><h3>Pilot on small models we trained ourselves</h3><p>Paging helped (passkey <span class="num">48% → 75%</span>). It also showed the trick has limits: nothing helped at 32× the training length.</p></li>
+    <li><span class="when">2–3 Nov</span><h3>Baseline and probes</h3><p>The cheat-sheet photo lifted passkey at 16K from <span class="num">0.23</span> to <span class="num">0.97</span>. So the memory exists inside the saved state; the model just loses it later.</p></li>
+    <li><span class="when">3–5 Nov</span><h3>The real pager, and seventeen ways of choosing photos</h3><p>The real pager reached <span class="num">0.97</span> at 16K. The margin gate removed the writing-quality cost (perplexity <span class="num">−0.2%</span>). Snapshots at fixed spacing beat the "smart" triggers that fire on surprise or drift.</p></li>
+    <li><span class="when">6 Nov</span><h3>Confirmation on fresh prompts, plus speed</h3><p>Passkey at 8K, 16K and 32K went from <span class="num">0.40 / 0.20 / 0.07</span> to about <span class="num">1.00</span>, and perplexity was unchanged. Cost on a T4 GPU: +47% reading time for the snapshots, +15% for fusion. <span class="chip ok">done</span></p></li>
+  </ol>
+</section>
+
+<section id="act2">
+  <span class="eyebrow">Act 2 · finished</span>
+  <h2>Finding a second model that forgets</h2>
+  <div class="kid"><span class="tag">Like you're five</span>
+    To show the camera trick is not a fluke, we needed a second child who also forgets. That was harder than it sounds. Some children could not read long books at all; they just fell asleep. One child remembered everything, so there was nothing to fix. We wanted one who stays awake and reads well but still forgets.</div>
+  <div class="wrap"><table>
+    <thead><tr><th>model</th><th>what happened on long text</th><th>usable?</th></tr></thead>
+    <tbody>
+      <tr><td>RWKV-7 7.2B (g0)</td><td>Remembers to 32K, then breaks down completely (even the cheat sheet fails)</td><td><span class="chip no">no</span></td></tr>
+      <tr><td>DeltaNet 2.7B, Mamba-2 1.3B / 2.7B</td><td>Fall apart past their short training length</td><td><span class="chip no">no</span></td></tr>
+      <tr><td>Mamba-Codestral 7B</td><td>10 out of 10 everywhere, all the way to 256K. Nothing to rescue.</td><td><span class="chip no">no</span></td></tr>
+      <tr><td><strong>RWKV-7 G1j 7.2B</strong></td><td>Stays fluent to 128K but forgets the passkey at 96–128K</td><td><span class="chip ok">yes</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>On RWKV-7 G1j 7.2B at 128K, the cheat sheet lifts passkey from <span class="num">0.20</span> to <span class="num">0.75</span> (fixes 11 prompts, breaks none, p = 0.001). The fake photo drops it to <span class="num">0.00</span>, which tells us wrong photos hurt this model badly. A layer probe showed the fix needs layers 0–7 and 16–31 to work together; layers 8–15 can be skipped.</p>
+</section>
+
+<section id="act3">
+  <span class="eyebrow">Act 3 · in progress</span>
+  <h2>Moving the pager to the 7B model</h2>
+  <ol class="timeline">
+    <li><span class="when">Step 0–1 · 11 Nov</span><h3>Plumbing and gate check</h3><p>The pager reproduces the cheat sheet exactly. It finds the right photo in its top 4 out of 63, and the gate transfers from the 1.3B model. <span class="chip ok">go</span></p></li>
+    <li><span class="when">Step 2 · 11 Nov</span><h3>The real test: passkey at 128K, 20 prompts</h3><p>The pager almost always puts the right photo in its top 4, but the answers barely improve. <span class="chip no">not good enough yet</span></p></li>
+  </ol>
+  <div class="chart" role="img" aria-label="Passkey accuracy at 128K on RWKV-7 G1j 7.2B, 20 prompts">
+    <span class="ctitle">Step 2 · passkey at 128K, 20 prompts</span>
+    <div class="bar base"><span class="lab">base (no pager)</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="v">0.20</span></div>
+    <div class="bar oracle"><span class="lab">oracle (cheat sheet)</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="v">0.75</span></div>
+    <div class="bar"><span class="lab">pager, no gate, γ0.25</span><span class="track"><span class="fill" style="width:30%"></span></span><span class="v">0.30</span></div>
+    <div class="bar"><span class="lab">pager, gate q0.9, γ0.6</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="v">0.35</span></div>
+    <div class="bar"><span class="lab">pager, gate q0.97</span><span class="track"><span class="fill" style="width:25%"></span></span><span class="v">0.25</span></div>
+    <div class="bar ctrl"><span class="lab">fake photo, no gate</span><span class="track"><span class="fill" style="width:5%"></span></span><span class="v">0.05</span></div>
+    <div class="bar ctrl"><span class="lab">fake photo, gate q0.97</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="v">0.20</span></div>
+    <div class="axis"><span></span><span class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></span><span></span></div>
+  </div>
+  <div class="kid"><span class="tag">Like you're five</span>
+    The child finds the right photo nearly every time, so finding it is not the problem. The problem is how they look at it. They stare at four photos at once and blur them together. And the "only peek when needed" rule lets them peek with just a quarter of their attention. The cheat sheet works because it is one sharp photo, looked at fully.</div>
+
+  <h3>Step 2b · which part of the looking is broken? <span class="chip ok">fixed</span></h3>
+  <div class="kid"><span class="tag">Answer</span>
+    The "only peek when needed" rule was too fussy. It decided for every tiny piece of the brain separately, so the peek came out blurry. We changed it so each part of the brain (each <em>head</em>) decides once, when it hears the question, and then looks properly at <em>one</em> photo. Passkey at 128K went from <span class="num">0.20</span> to <span class="num">0.65</span>, against <span class="num">0.75</span> for the cheat sheet. It fixed 9 prompts and broke none (p = 0.004). The fake-photo check stayed close to base (<span class="num">0.15</span>).</div>
+  <div class="chart" role="img" aria-label="Step 2b passkey accuracy at 128K, 20 prompts">
+    <span class="ctitle">Step 2b · same 20 prompts</span>
+    <div class="bar base"><span class="lab">base</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="v">0.20</span></div>
+    <div class="bar oracle"><span class="lab">oracle</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="v">0.75</span></div>
+    <div class="bar"><span class="lab">step 2 pager</span><span class="track"><span class="fill" style="width:35%"></span></span><span class="v">0.35</span></div>
+    <div class="bar"><span class="lab">one photo, no gate</span><span class="track"><span class="fill" style="width:5%"></span></span><span class="v">0.05</span></div>
+    <div class="bar"><span class="lab">one photo, per-head gate</span><span class="track"><span class="fill" style="width:65%"></span></span><span class="v">0.65</span></div>
+    <div class="bar ctrl"><span class="lab">fake photo, per-head gate</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="v">0.15</span></div>
+    <div class="axis"><span></span><span class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></span><span></span></div>
+  </div>
+  <div class="wrap"><table>
+    <thead><tr><th>test in step 2b</th><th>plain words</th><th>what it told us</th></tr></thead>
+    <tbody>
+      <tr><td>forced anchor</td><td>Hand over the right photo from our own collection (taken at the next 2K mark, not right at the needle)</td><td>Our 2K-spaced photos are good enough</td></tr>
+      <tr><td>forced + gate</td><td>Same photo, but with the old "only peek when needed" rule</td><td>The old gate threw most of the photo away</td></tr>
+      <tr><td>top-1</td><td>Pick one best photo instead of blending four</td><td>Helps, but only with a gate</td></tr>
+      <tr><td>sharper blend</td><td>Still four photos, but lean much harder on the best one</td><td>Not as good as just one</td></tr>
+      <tr><td>per-head gate</td><td>Decide once per head to look or not, instead of for every tiny piece</td><td>The winner</td></tr>
+      <tr><td>fake photo</td><td>Every new idea, run again without the needle</td><td>The winner does no harm</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="step3">
+  <span class="eyebrow">Steps 3–5 · finished (12 Nov)</span>
+  <h2>Checking the fix from every side</h2>
+  <p>We picked the fix on the same 20 prompts we measured it on. That is like a student who saw the exam before writing it, so we needed new prompts. We also checked harder tasks, ordinary writing, and speed. Six Kaggle jobs ran these, two at a time.</p>
+
+  <h3>Step 3c · 20 brand-new prompts <span class="chip ok">holds up</span></h3>
+  <div class="chart" role="img" aria-label="Fresh prompts passkey 128K">
+    <span class="ctitle">Passkey at 128K · 20 fresh prompts</span>
+    <div class="bar base"><span class="lab">base</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="v">0.15</span></div>
+    <div class="bar oracle"><span class="lab">oracle</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="v">0.90</span></div>
+    <div class="bar"><span class="lab">pager, per-head gate q0.9</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="v">0.75</span></div>
+    <div class="bar"><span class="lab">pager, per-head gate q0.97</span><span class="track"><span class="fill" style="width:55%"></span></span><span class="v">0.55</span></div>
+    <div class="bar ctrl"><span class="lab">fake photo, q0.9</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="v">0.20</span></div>
+    <div class="axis"><span></span><span class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></span><span></span></div>
+  </div>
+  <p>The pager fixed 12 prompts and broke none (p = 0.0005). Over all 40 prompts together it scores <span class="num">0.70</span> against base <span class="num">0.175</span>, about 85% of what the cheat sheet gets. The fake photo stays near base, so the gain really comes from the needle's memory.</p>
+
+  <h3>Step 4 · breadth (harder and different tasks)</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>cell</th><th>result</th><th>plain words</th></tr></thead>
+    <tbody>
+      <tr><td>photo every 4K instead of 2K</td><td class="n">0.60 vs 0.65</td><td>Half as many photos, half the memory (480 MB), almost the same score. <span class="chip ok">good</span></td></tr>
+      <tr><td>passkey at 96K</td><td class="n">base 0.95</td><td>The model already remembers at 96K. Nothing to fix (no <em>headroom</em>).</td></tr>
+      <tr><td>multikey, 4 numbers, 64K</td><td class="n">base 0.80, oracle 0.25</td><td>Even the cheat sheet hurts: the model gets stuck repeating. The pager with q0.97 stays at base. <span class="chip no">limitation</span></td></tr>
+      <tr><td>multikey, 8 numbers, 64K</td><td class="n">base 0.65, oracle 0.15</td><td>Same story as with 4: the cheat sheet hurts, and no pager version beats base or its fake photo. <span class="chip no">limitation</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Step 3 · does it spoil ordinary writing? <span class="chip no">yes, a bit</span></h3>
+  <div class="kid"><span class="tag">Like you're five</span>
+    We let the child read two normal storybooks with the camera trick switched on all the time, and measured how surprised they were by each next word. With the pager they were 6–9% more surprised: the peeking was getting in the way of normal reading. The reason: the "only peek when needed" rule decides once per <em>chunk</em> of text. A short question is a small chunk, but when reading a book we feed 1,024 words at a time. In such a big chunk there is almost always one word that looks like a reason to peek, so the rule said "peek" about half the time.</div>
+  <p>PG19 perplexity at 128K went from <span class="num">9.235 → 10.072</span> (+9.1%) and <span class="num">9.902 → 10.504</span> (+6.1%). About 47% of token-heads were fused. That is not acceptable for a paper; on the 1.3B model the cost was −0.2%.</p>
+
+  <h3>Step 5 · speed and memory at 128K</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>what</th><th>base</th><th>with anchors</th><th>anchors + fusion</th></tr></thead>
+    <tbody>
+      <tr><td>reading the 128K prompt (prefill)</td><td class="n">101 s</td><td class="n">196 s (+94%)</td><td class="n">223 s (+122%)</td></tr>
+      <tr><td>writing one token (decode)</td><td class="n">122 ms</td><td class="n">–</td><td class="n">159 ms (+30%)</td></tr>
+      <tr><td>photo memory</td><td class="n">0</td><td class="n" colspan="2">960 MB (+768 MB of extra copies we never use and can drop)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Slower than on the 1.3B model (+47% / +15%), because the 7B state is much bigger to copy. Dropping the unused copies and taking a photo every 4K would roughly halve the cost.</p>
+</section>
+
+<section id="step3d">
+  <span class="eyebrow">Step 3d · finished (12 Nov)</span>
+  <h2>The windowed gate: a fair "peek" rule for any chunk size</h2>
+  <div class="kid"><span class="tag">Like you're five</span>
+    The old rule asked "is there <em>any</em> word in this whole chunk that wants a peek?" The new rule asks, for each word: "did a word in the <em>last 16 (or 64) words</em> want a peek?" So a word deep in a long chunk does not get a peek just because something far away in the chunk asked for one. The answer is now the same whether we feed the text 20 words or 1,024 words at a time.</div>
+  <div class="diagram wrap">
+    <svg viewBox="0 0 640 150" role="img" aria-label="Old gate opens for the whole chunk if one token clears the threshold; the windowed gate only opens for tokens within W positions after a high score.">
+      <text x="10" y="18" class="soft">old per-chunk gate: one high score → the whole chunk peeks</text>
+      <rect x="10" y="26" width="600" height="20" rx="3" fill="var(--bad)" opacity="0.35"/>
+      <rect x="300" y="26" width="6" height="20" fill="var(--amber)"/>
+      <text x="10" y="84" class="soft">windowed gate (W = 16 or 64): only the next W tokens peek</text>
+      <rect x="10" y="92" width="600" height="20" rx="3" fill="var(--blue-wash)" stroke="var(--rule)"/>
+      <rect x="300" y="92" width="64" height="20" fill="var(--good)" opacity="0.55"/>
+      <rect x="300" y="92" width="6" height="20" fill="var(--amber)"/>
+      <text x="300" y="134" fill="var(--amber)">▲ a token whose margin score clears the threshold</text>
+    </svg>
+  </div>
+  <p>Its thresholds are set on two separate PG19 books, not the ones we test perplexity on, at quantiles 0.97 and 0.99 of the windowed score. Three Kaggle jobs tested it: perplexity on the two test books, and passkey at 128K on the original 20 and the fresh 20 prompts, each with its fake-photo check.</p>
+  <div class="kid"><span class="tag">Answer · half a win</span>
+    Normal reading is fixed: with the new rule the child is no more surprised than without the camera (even a tiny bit less). But the new rule is stricter, so when the question comes the child peeks too little, and only finds secrets that were hidden near the end of the book. Recall falls back from 0.70 to about 0.33. So each rule is good at one job: the old rule for questions, the new rule for normal reading.</div>
+  <div class="wrap"><table>
+    <thead><tr><th>gate</th><th>writing (perplexity change)</th><th>passkey 128K, 40 prompts</th><th>fake photo</th></tr></thead>
+    <tbody>
+      <tr><td>none (base)</td><td class="n">0</td><td class="n">0.175</td><td class="n">–</td></tr>
+      <tr><td>per-head q0.9 (step 2b)</td><td class="n">+7.6% <span class="chip no">bad</span></td><td class="n">0.70 <span class="chip ok">good</span></td><td class="n">≈ base</td></tr>
+      <tr><td>windowed W64 q0.97</td><td class="n">+0.4%</td><td class="n">0.35</td><td class="n">≈ base</td></tr>
+      <tr><td><strong>windowed W64 q0.99</strong></td><td class="n"><strong>−0.3%</strong> <span class="chip ok">good</span></td><td class="n">0.33 <span class="chip mix">half</span></td><td class="n">≈ base</td></tr>
+      <tr><td>windowed W16 q0.97</td><td class="n">+0.45%</td><td class="n">0.35</td><td class="n">≈ base</td></tr>
+      <tr><td>cheat sheet (oracle)</td><td class="n">–</td><td class="n">0.825</td><td class="n">–</td></tr>
+    </tbody>
+  </table></div>
+  <p>Why: the windowed thresholds are a <em>maximum</em> over 64 tokens, so they sit much higher (0.74 instead of 0.35). On the question the new gate opens for only 8–10% of token-heads, against 43% for the per-head gate. Far needles need the fuller look. The windowed gate is still safe and significant (+6/−0 over base, +7/−0 over its fake photo), so it is the cautious setting.</p>
+
+  <h3>Step 3e · combining both <span class="chip ok">works</span></h3>
+  <div class="kid"><span class="tag">Like you're five</span>
+    A chat app always knows when the person starts asking their question. So: use the careful new rule while reading the book, and switch to the old peek-properly rule only when the question starts. Reading stays unspoiled, and the question still gets the full look. It worked even better than hoped: the child now also finds secrets hidden right at the start of the book, which nothing found before. The fake-photo check stays at base.</div>
+  <div class="chart" role="img" aria-label="Turn-aware gate, passkey 128K, 40 prompts">
+    <span class="ctitle">Passkey at 128K · all 40 prompts · turn-aware gate</span>
+    <div class="bar base"><span class="lab">base</span><span class="track"><span class="fill" style="width:17.5%"></span></span><span class="v">0.175</span></div>
+    <div class="bar oracle"><span class="lab">oracle (cheat sheet)</span><span class="track"><span class="fill" style="width:82.5%"></span></span><span class="v">0.825</span></div>
+    <div class="bar"><span class="lab">turn-aware gate (q0.9)</span><span class="track"><span class="fill" style="width:77.5%"></span></span><span class="v">0.775</span></div>
+    <div class="bar"><span class="lab">per-head gate only</span><span class="track"><span class="fill" style="width:70%"></span></span><span class="v">0.70</span></div>
+    <div class="bar"><span class="lab">windowed gate only</span><span class="track"><span class="fill" style="width:27.5%"></span></span><span class="v">0.275</span></div>
+    <div class="bar ctrl"><span class="lab">fake photo, turn-aware</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="v">0.15</span></div>
+    <div class="axis"><span></span><span class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></span><span></span></div>
+  </div>
+  <p><strong>The result for the paper.</strong> Passkey at 128K goes from 0.175 to 0.775, about 94% of the cheat sheet. That is 25 prompts fixed and none broken (p = 6×10⁻⁸). The fake photo stays at 0.15, and writing quality is unchanged (−0.3%). Against the cheat sheet the difference is just luck-sized (7 prompts one way, 5 the other). The one honest caveat: the pager is told where the question starts.</p>
+</section>
+
+<section id="ledger">
+  <span class="eyebrow">The full record</span>
+  <h2>Every experiment so far, passed or failed</h2>
+  <p>Every run in the raw-data index (<span class="num">DATA.md</span>), in order. "Failed" here means the idea did not work or the model was not usable. A failed run still taught us something, and that lesson is in the "what happened" column. Words you may not know (trigger, sink, MQAR, distractor…) are in the glossary.</p>
+  <div class="tally" id="tally"></div>
+  <div class="wrap"><table class="ledger">
+    <thead><tr><th>#, date</th><th>experiment</th><th>what we did</th><th>what happened</th><th>verdict</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">Act 1 · Gated DeltaNet 1.3B (and our own small models)</td></tr>
+      <tr><td>1 · 18 Oct</td><td>Pilot on tiny models</td><td>Trained small recurrent models ourselves. Tried 4 photo-timing rules (fixed, drift, forget, surprise) on passkey and MQAR.</td><td>Passkey at 16K went from 0.48 to about 0.75; MQAR with 128 pairs from 0.64 to 0.77. With 512 or 2,048 pairs nothing helped. Small γ did not hurt writing.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>2 · 18 Oct</td><td>Pilot round 2</td><td>Side tests: a faster batched path, a decay variant, memory tiers.</td><td>Only the printed log was kept; it did not change the plan.</td><td><span class="chip todo">info</span></td></tr>
+      <tr><td>3 · 2 Nov</td><td>Baseline 1.3B (no pager)</td><td>Measured how the real model does on its own: passkey, multikey, vartrack, perplexity, speed.</td><td>Passkey 1.00 at 2K but 0.20 at 16K: it really forgets. Its writing stays fine (perplexity flat), so it is a good test model.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>4 · 3 Nov</td><td>How it forgets (probe)</td><td>Measured, layer by layer, how much memory is lost by fading (decay) and by being written over (overwrite).</td><td>Mostly fading. The needle is still faintly there in the long-memory layers at 16K, but the middle layers lose their copy.</td><td><span class="chip todo">info</span></td></tr>
+      <tr><td>5 · 3 Nov</td><td>Oracle anchor 1.3B</td><td>Fused the perfect photo at several γ, with a "photo from just before the needle" control.</td><td>16K: 0.23 → 0.97 at γ0.25, never breaking an answer. γ ≥ 1 hurts; replacing the memory destroys it. So add the photo gently.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>6 · 3 Nov</td><td>Which layers matter (1.3B)</td><td>Fused the perfect photo into only some layer groups.</td><td>Middle + long layers (17 of 24) are as good as all 24. The 7 "local" layers can be skipped.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>7 · 3–4 Nov</td><td>First real pager</td><td>Real photos every 1K tokens, chosen by routing, with 3 timing rules, plus the fake-photo check and perplexity.</td><td>Fixed timing 0.97 at 16K = oracle; forget 0.95; drift only 0.53. But always-on fusion made writing 3.4% worse.</td><td><span class="chip mix">mixed</span></td></tr>
+      <tr><td>8 · 4 Nov</td><td>Fixing perplexity, try 1</td><td>Smaller γ, or a gate that fuses only when a photo matches strongly.</td><td>γ0.1 loses the far needles. The strong-match gate switches off exactly on the question. Both failed.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>9 · 4 Nov</td><td>Fixing perplexity, try 2: margin gate</td><td>Fuse only where an old photo fits better than recent text.</td><td>Recall 1.00 at 8K and 16K, perplexity −0.2% (no harm). Became the standard gate.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>10 · 4 Nov</td><td>Multikey and vartrack</td><td>The pager on harder tasks: 4 named numbers, and a chain of variables.</td><td>Multikey 16K: 0 → 0.20 (significant), but 70% of answers were a wrong neighbour's number. Vartrack: no net gain. The model mixes up facts even at short length.</td><td><span class="chip mix">mixed</span></td></tr>
+      <tr><td>11 · 4 Nov</td><td>kc: pick by best single match</td><td>Routing by the single best-matching word; a "delta" readout that only reads what a photo's own stretch wrote.</td><td>Top-1 by single match lost half the passkeys (0.47). The delta readout was free on passkey and a small, not significant help on vartrack.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>12 · 5 Nov</td><td>kc2: contrastive routing</td><td>Score each photo by how much it stands out from the other photos (z-score).</td><td>Worse on multikey and vartrack. But it uncovered the "sink": the very first photo steals first place in most layers.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>13 · 5 Nov</td><td>kc3: ignore the first photo</td><td>Never let the first anchor be chosen ("_nf").</td><td>Top-1 routing back to 1.00 on passkey; small gain on vartrack. Became the default routing (mean_nf).</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>14 · 5 Nov</td><td>kc4: route on key words</td><td>Route only on the question's content words, even the exact key word (cheating version).</td><td>Still no multikey gain; vartrack worse. Routing ideas exhausted after 17 variants; multikey called a limitation.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>15 · 5 Nov</td><td>Smart timing with fewer photos</td><td>Photos every 1K / 2K / 4K / 8K tokens; does smart timing beat a timer when photos are scarce?</td><td>No: the timer (fixed spacing) wins. What matters is how soon after the needle a photo is taken. One per 2K is nearly lossless.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>16 · 6 Nov</td><td>Confirmation, fresh prompts</td><td>The final 1.3B setup on 40 new prompts per cell at 8K, 16K, 32K, with 1 photo per 1K and per 2K.</td><td>Passkey 0.40 / 0.20 / 0.07 → 1.00 / 0.95 / 1.00. First significant multikey+vartrack gains. Perplexity unchanged.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>17 · 6 Nov</td><td>Speed 1.3B</td><td>Timed reading and writing with and without the pager, 4K–32K.</td><td>Photos +47% reading time, fusion +15% more, writing 64 → 98 ms per token. Photo memory 135 MB at 32K.</td><td><span class="chip todo">info</span></td></tr>
+
+      <tr class="grp"><td colspan="5">Act 2 · finding a second model</td></tr>
+      <tr><td>18 · 6 Nov</td><td>RWKV-7 g0 7.2B smoke test</td><td>Checked that our code runs the model correctly on Kaggle.</td><td>Code correct. But the model is perfect on passkey up to 16K: no room to help there.</td><td><span class="chip mix">mixed</span></td></tr>
+      <tr><td>19 · 6 Nov</td><td>g0 headroom</td><td>Base model only, passkey / multikey / vartrack to 64K.</td><td>Perfect to 32K, then total breakdown at 64K ("the sky is blue"). Vartrack is a format failure.</td><td><span class="chip todo">info</span></td></tr>
+      <tr><td>20 · 6 Nov</td><td>g0 oracle</td><td>Perfect photo at 32K–64K.</td><td>Cannot rescue the breakdown (0.00 at 48K, 64K). Tiny gain at 32–40K. Model rejected.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>21 · 6 Nov</td><td>Screen round 1</td><td>DeltaNet 2.7B, RWKV-7 G1j 1.5B and 2.9B.</td><td>DeltaNet collapses past 4K. Both G1j models remember everything to 48K.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>22 · 6 Nov</td><td>Screen round 2, tries 1–2</td><td>First attempts at Mamba-2.</td><td>Technical failures (out of memory; a number-format mismatch). Fixed in try 3.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>23 · 6 Nov</td><td>Screen round 2</td><td>Mamba-2 1.3B, 2.7B and Mamba-Codestral 7B.</td><td>Both Mamba-2 collapse past 2K. Codestral remembers everything.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>24 · 6 Nov</td><td>Round 3: longer and more needles</td><td>G1j 1.5B / 2.9B / 7.2B up to 128K and up to 16 needles.</td><td>Found real forgetting while still fluent: multikey at 64K, passkey at 96–128K. The window exists.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>25 · 6 Nov</td><td>Round 3: Codestral long</td><td>Same sweep on Codestral.</td><td>10/10 everywhere to 128K. Nothing to fix.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>26 · 6 Nov</td><td>Round 4: small G1j oracle, 20 prompts</td><td>Perfect photo on the 1.5B and 2.9B in their forgetting window.</td><td>Gains shrank with more prompts; only one cell significant. Fake photo hurts badly. Small models dropped.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>27 · 6 Nov</td><td>Round 4: G1j 7.2B oracle</td><td>Perfect photo at 32K multikey, 96K and 128K passkey.</td><td>Passkey 128K: 0.20 → 0.70 at γ0.4. Fake photo 0.00. First clean rescue on a 7B model.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>28 · 6 Nov</td><td>7.2B oracle confirmation</td><td>Same, 20 prompts, several γ.</td><td>0.20 → 0.75 at γ0.6 (+11/−0, p = 0.001). Both halves of the layers needed.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>29 · 6 Nov</td><td>Codestral at 256K</td><td>Pushed Codestral to 256K tokens.</td><td>Still 10/10. Fusion harmless on it. No forgetting to rescue.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>30 · 6 Nov</td><td>Round 5: layer probe 7.2B</td><td>Perfect photo in one quarter of layers at a time, and all-but-one quarter.</td><td>Layers 8–15 can be skipped; 0–7, 16–23, 24–31 all needed together. Page 24 of 32 layers.</td><td><span class="chip ok">pass</span></td></tr>
+
+      <tr class="grp"><td colspan="5">Act 3 · the pager on RWKV-7 G1j 7.2B</td></tr>
+      <tr><td>31 · 11 Nov</td><td>Steps 0–1: self-test + gate calibration</td><td>Checked the pager reproduces the oracle; set gate thresholds on normal books.</td><td>Exact match; right photo in top 4 of 63 every time; the question clears the gate 2.5–10× more often than normal text.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>32 · 11 Nov</td><td>Step 2: real pager at 128K</td><td>The 1.3B recipe (top-4, token-head gate) on 20 prompts.</td><td>Best 0.35 against oracle 0.75. Routing perfect, but the answers barely improve.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>33 · 11 Nov</td><td>Step 2b: what is broken?</td><td>Forced photo, top-1, sharper blend, per-head gate, each with fake-photo check.</td><td>Per-head gate + one photo: 0.65 (+9/−0). The old gate was too fussy.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>34 · 12 Nov</td><td>Step 3c: fresh prompts</td><td>The fix on 20 new prompts.</td><td>0.75 vs base 0.15 (+12/−0, p = 0.0005); fake photo 0.20.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>35 · 12 Nov</td><td>Step 3: perplexity</td><td>Pager always on while reading 2 normal books of 128K.</td><td>+9.1% and +6.1% worse; the gate opened on 47% of token-heads.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>36 · 12 Nov</td><td>Step 4: photo every 4K</td><td>Half as many photos.</td><td>0.60 vs 0.65 at 2K: almost no loss, half the memory.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>37 · 12 Nov</td><td>Step 4: passkey 96K</td><td>Pager at 96K.</td><td>Base already 0.95: no room to help.</td><td><span class="chip todo">info</span></td></tr>
+      <tr><td>38 · 12 Nov</td><td>Step 4: multikey, 4 numbers, 64K</td><td>Pager on the harder task.</td><td>Oracle hurts (0.80 → 0.25, repetition); pager no better than its fake photo. Limitation.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>39 · 12 Nov</td><td>Step 4: multikey, 8 numbers, 64K</td><td>Same with 8 numbers.</td><td>Base 0.65; oracle 0.15 (−10). No pager version beats base or its fake photo. Limitation confirmed.</td><td><span class="chip no">fail</span></td></tr>
+      <tr><td>40 · 12 Nov</td><td>Step 5: speed 7B</td><td>Timed reading / writing at 32K–128K.</td><td>Reading +94% (photos), +122% (with fusion); writing +30%. 960 MB photos + 768 MB unused copies.</td><td><span class="chip todo">info</span></td></tr>
+      <tr><td>41 · 12 Nov</td><td>Step 3d: windowed gate</td><td>Peek only if a high score was in the last 16/64 tokens; 3 jobs (perplexity + 2 × passkey).</td><td>Writing fixed (W64 q0.99: −0.3%), but recall only 0.33 vs 0.70: rescues near needles only.</td><td><span class="chip mix">mixed</span></td></tr>
+      <tr><td>42 · 12 Nov</td><td>Step 3e: turn-aware gate</td><td>Windowed gate while reading the book, per-head gate on the question turn; 40 prompts with fake-photo checks.</td><td>0.775 vs base 0.175 (+25/−0), fake photo 0.15, writing unchanged; level with the oracle (0.825). Also rescues the farthest needles.</td><td><span class="chip ok">pass</span></td></tr>
+      <tr><td>43 · 13 Nov</td><td>Final speed run</td><td>Speed and memory with the careful gate, no unused copies, one photo per 2K and per 4K.</td><td>Photo memory 960 MB (2K) or 480 MB (4K) at 128K, down from 1.73 GB. Reading still about twice as slow either way: the cost is the per-chunk bookkeeping, not the photos. Writing +25–35%.</td><td><span class="chip todo">info</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="left">
+  <span class="eyebrow">What is left</span>
+  <h2>How many more experiments</h2>
+  <ol class="timeline">
+    <li><span class="when">Steps 2b, 3c, 3, 4, 5 · done</span><h3>Fix found and confirmed; two problems found</h3><p>Recall works on fresh prompts. Perplexity and speed need work. <span class="chip ok">done</span></p></li>
+    <li><span class="when">Step 3d · done</span><h3>Windowed gate</h3><p>Fixes writing quality, but halves the recall gain. Multikey with 8 numbers: limitation confirmed. <span class="chip mix">half a win</span></p></li>
+    <li><span class="when">Step 3e · done</span><h3>Turn-aware gate</h3><p>Careful gate while reading, full peek on the question: 0.775, writing unchanged. The paper's setup. <span class="chip ok">0.775 vs 0.175</span></p></li>
+    <li><span class="when">done · 13 Nov</span><h3>Final speed run</h3><p>Dropping the unused copies cuts photo memory to 960 MB (480 MB at one photo per 4K). Reading time is still about doubled; the cause is per-chunk bookkeeping code that a faster implementation can remove. <span class="chip ok">done</span></p></li>
+    <li class="next"><span class="when">no GPU needed</span><h3>Faster bookkeeping</h3><p>Compute the photo labels less often, or in one fused step, to cut the +100% reading time.</p></li>
+    <li class="next"><span class="when">next week's GPU hours</span><h3>More seeds, 4K spacing</h3><p>The turn-aware setup on another batch of fresh prompts and at one photo per 4K, so the headline rests on 60 prompts.</p></li>
+    <li class="next"><span class="when">then</span><h3>Write the paper section</h3><p>A "second model" section with the same tables as the 1.3B study: accuracy, McNemar against base and against the fake photo, routing hits, perplexity, cost, and the multikey limitation stated plainly.</p></li>
+  </ol>
+</section>
+
+<section id="qa">
+  <span class="eyebrow">Prepare</span>
+  <h2>Practice questions (tap to see an answer)</h2>
+  <div class="qa">
+    <details><summary>What is the one-sentence idea?</summary><p>A recurrent model forgets because its memory has a fixed size, so we save snapshots of that memory while it reads and, when a question comes, plug the best-matching snapshot back in, without retraining anything.</p></details>
+    <details><summary>Why not just use a Transformer?</summary><p>A Transformer keeps every token, so its memory and cost grow with the text. Recurrent models are cheap on long text. The pager keeps most of that cheapness and wins back some of the lost recall.</p></details>
+    <details><summary>How do you know the gain is not luck?</summary><p>Every condition runs on the same prompts, and we count prompts fixed versus broken with McNemar's test. On the fresh prompts the pager fixed 12 and broke 0 (p = 0.0005).</p></details>
+    <details><summary>How do you know the gain comes from the needle and not from the pager just shaking things up?</summary><p>The control: the same pager on the same text with the needle removed. It stays near base (0.20 vs 0.15). If the pager helped by accident, the control would rise too.</p></details>
+    <details><summary>Isn't the fix tuned to the test?</summary><p>It was picked on 20 prompts, so we tested it on 20 new ones from new random seeds. It did as well or better there (0.75 vs 0.65).</p></details>
+    <details><summary>What is the oracle and why is it not 1.00?</summary><p>The oracle fuses the exact memory right after the needle, the best a snapshot method can do. It is not perfect because the model still has to turn that memory into the right digits after 100K more tokens of distraction.</p></details>
+    <details><summary>What is the headline result on the 7B model?</summary><p>With the turn-aware gate, passkey at 128K goes from 0.175 to 0.775 on 40 prompts (+25/−0, p = 6×10⁻⁸), about 94% of the oracle, with the needle-free control at base and PG19 perplexity unchanged (−0.3%).</p></details>
+    <details><summary>Isn't knowing where the question starts cheating?</summary><p>It is side information, and we say so. But every chat system already has it: the user's last message is a separate turn. Without it, you must choose between the per-head gate (recall 0.70, perplexity +7.6%) and the windowed gate (recall 0.33, perplexity −0.3%).</p></details>
+    <details><summary>What does not work yet?</summary><p>The pager roughly doubles reading time on the 7B model (final speed run in progress), and on multikey even the oracle hurts, so several near-identical facts stay a limitation.</p></details>
+    <details><summary>Is the windowed gate a failure?</summary><p>No, it is the safe setting: it is significant over base and over its control, and does not harm ordinary text. It just rescues only needles near the end. It shows the cost of the full rescue is the gate opening more often.</p></details>
+    <details><summary>Why is the per-chunk gate a problem only for perplexity?</summary><p>In the passkey test the gate is decided on a short question. In the perplexity test we feed 1,024 tokens at a time, and in so many tokens one almost always clears the threshold, so the per-head gate opens for about half of everything.</p></details>
+    <details><summary>Why RWKV-7 G1j and not another model?</summary><p>Out of six candidates it was the only one that stays fluent to 128K but still forgets the passkey there, and whose oracle shows the memory can be recovered. The others either broke down on long text or never forgot.</p></details>
+  </div>
+</section>
+
+<section id="glossary">
+  <span class="eyebrow">Study glossary</span>
+  <h2>Every word, explained twice</h2>
+  <p>Each term has a "like you're five" line and the real meaning, and where we use it in this project. Type in the box to find a word.</p>
+  <div class="gsearch">
+    <input id="q" type="search" placeholder="Search a term, e.g. gate, McNemar, perplexity…" aria-label="Search the glossary" autocomplete="off">
+    <small id="count"></small>
+  </div>
+
+  <div class="ggroup">
+    <h3>1 · Text and reading</h3>
+    <article class="entry"><h4>token</h4><p class="k">A puzzle piece of text. A short word is one piece; a long word may be two or three.</p><p class="r">The unit a language model reads and writes. In English one token is roughly three quarters of a word.</p><p class="ex">All lengths are counted in tokens.</p></article>
+    <article class="entry"><h4>K <span class="aka">as in 2K, 64K, 128K</span></h4><p class="k">A short way to write "thousand".</p><p class="r">Here 1K = 1,024 tokens, so 2K = 2,048 and 128K = 131,072 tokens, about a 300-page book.</p><p class="ex">Main test length is 128K.</p></article>
+    <article class="entry"><h4>prompt</h4><p class="k">Everything we say to the model before it answers.</p><p class="r">The input text: here, the long filler with the needle inside, then the question.</p></article>
+    <article class="entry"><h4>context / context length</h4><p class="k">How much of the book the child has read when the question comes.</p><p class="r">The number of tokens the model has processed before answering.</p></article>
+    <article class="entry"><h4>training length</h4><p class="k">The longest books the child practised on at school.</p><p class="r">The sequence length used when the model was trained. Going past it is called length extrapolation, and models often get worse there.</p><p class="ex">Several candidate models fell apart past their training length (Act 2).</p></article>
+    <article class="entry"><h4>prefill</h4><p class="k">Reading the whole book before answering.</p><p class="r">Running the model over the full prompt to build its state, before any answer token is written.</p><p class="ex">Takes 101 s for 128K tokens on the 7B model without the pager.</p></article>
+    <article class="entry"><h4>block (1,024 tokens)</h4><p class="k">We hand the book over a chapter at a time instead of all at once.</p><p class="r">The prefill runs in chunks of 1,024 tokens to fit in GPU memory; the pager hooks run once per chunk.</p><p class="ex">The cause of the perplexity problem: the per-head gate decided once per 1,024-token chunk.</p></article>
+    <article class="entry"><h4>decode / generation</h4><p class="k">Writing the answer, one puzzle piece at a time.</p><p class="r">Producing output tokens one by one, each fed back in as input for the next.</p><p class="ex">We let the model write up to 12 tokens and check whether the first number is right.</p></article>
+    <article class="entry"><h4>question tokens</h4><p class="k">The words of the question itself.</p><p class="r">The final short part of the prompt that asks for the passkey; routing and the per-head gate are decided on these.</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>2 · Inside a language model</h3>
+    <article class="entry"><h4>language model</h4><p class="k">A machine that has read a huge library and plays "guess the next word" very well.</p><p class="r">A neural network that predicts the probability of the next token given the previous ones.</p></article>
+    <article class="entry"><h4>parameters / weights <span class="aka">1.3B, 7.2B</span></h4><p class="k">The knobs inside the machine that were set during school. "7.2B" means 7.2 billion knobs.</p><p class="r">The learned numbers of the network; the count is a rough measure of model size.</p><p class="ex">1.3B = Gated DeltaNet (Act 1); 7.2B = RWKV-7 G1j (Act 3).</p></article>
+    <article class="entry"><h4>layer</h4><p class="k">One floor of a tall building. The text goes up floor by floor, and each floor understands a bit more.</p><p class="r">One processing stage of the network; the output of one layer is the input of the next. RWKV-7 7.2B has 32 layers, numbered 0–31.</p></article>
+    <article class="entry"><h4>head</h4><p class="k">Each floor has many little readers working side by side, each with its own small notebook.</p><p class="r">A layer is split into several independent heads, each with its own query, key, value and its own state.</p></article>
+    <article class="entry"><h4>token-head</h4><p class="k">One little reader looking at one puzzle piece.</p><p class="r">One (token position, head) pair: the smallest unit at which our first gate decided to fuse or not.</p></article>
+    <article class="entry"><h4>state (S)</h4><p class="k">The child's one notebook page. It never gets bigger; new notes push out old ones.</p><p class="r">The fixed-size memory a recurrent model carries from token to token: per layer and head, a matrix that is updated at every step.</p><p class="ex">An anchor is a saved copy of this.</p></article>
+    <article class="entry"><h4>recurrent model / RNN</h4><p class="k">A reader who reads one word at a time and only keeps their notebook, never the book.</p><p class="r">A model that processes the sequence step by step and keeps a fixed-size state; cost per token stays constant however long the text gets.</p></article>
+    <article class="entry"><h4>state-space model (SSM) <span class="aka">also "linear attention", "linear RNN"</span></h4><p class="k">A family of notebook readers built with neat maths so they can read very fast.</p><p class="r">Modern recurrent architectures whose state update is linear, so they can be trained in parallel and run with constant memory. Mamba, DeltaNet and RWKV-7 belong here.</p><p class="ex">The "SSM" in vSSM-Pager.</p></article>
+    <article class="entry"><h4>Transformer / attention</h4><p class="k">A reader who keeps the whole book open and can glance at any page. Great memory, but the desk fills up with pages.</p><p class="r">The usual LLM design: attention compares each new token with every earlier token, and all earlier tokens are stored (the KV cache), so memory and cost grow with length.</p></article>
+    <article class="entry"><h4>KV cache</h4><p class="k">The pile of open pages on the Transformer's desk.</p><p class="r">The stored keys and values of all previous tokens in a Transformer. It grows linearly with context; recurrent models do not have one.</p></article>
+    <article class="entry"><h4>query, key, value <span class="aka">q, k, v (RWKV calls the query r, "receptance")</span></h4><p class="k">A key is a label on a drawer, a value is what is in the drawer, and a query is the question "which drawer do I want?"</p><p class="r">Vectors computed from each token. The state stores value-under-key associations; reading it with a query returns the values whose keys match.</p><p class="ex">We score anchors by comparing the question's query with keys saved in the anchor.</p></article>
+    <article class="entry"><h4>readout (S·q)</h4><p class="k">Asking the notebook page a question and reading off the answer.</p><p class="r">Multiplying a state matrix by a query vector, which returns what the state stored under matching keys.</p><p class="ex">Fusion reads an old anchor's state with the current query.</p></article>
+    <article class="entry"><h4>layer output (o)</h4><p class="k">What one floor tells the floor above it.</p><p class="r">The vector a layer's mixing step produces for each token, before it goes up to the next layer.</p><p class="ex">The pager adds its fused reading to this.</p></article>
+    <article class="entry"><h4>hook</h4><p class="k">A little clip we attach to each floor so we can whisper extra notes into what it says, without rebuilding the building.</p><p class="r">Code that runs after a layer and can change its output, used to add the pager to an existing model.</p></article>
+    <article class="entry"><h4>Gated DeltaNet</h4><p class="k">The first child we studied: a good reader who forgets after a few thousand words.</p><p class="r">A recurrent architecture that uses the delta rule (overwrite what is stored under a key) plus a gate that slowly forgets old memory.</p><p class="ex">1.3B version, Act 1.</p></article>
+    <article class="entry"><h4>delta rule</h4><p class="k">Before writing a new note about something, rub out the old note about the same thing.</p><p class="r">A state update that subtracts the old value stored under a key before writing the new one, instead of just adding.</p></article>
+    <article class="entry"><h4>RWKV-7 <span class="aka">g0 and G1j</span></h4><p class="k">The second child. "g0" and "G1j" are two versions of the same child from different school years.</p><p class="r">A recurrent architecture (RWKV version 7, "Goose"). g0 and G1j are two training releases of the 7.2B model; G1j stays fluent to 128K, g0 breaks down past 32K.</p><p class="ex">G1j 7.2B is our second model.</p></article>
+    <article class="entry"><h4>Mamba-2, Mamba-Codestral, DeltaNet</h4><p class="k">Other children we tried for the second model.</p><p class="r">Other recurrent architectures from the model search. Mamba-2 and DeltaNet failed past their training length; Mamba-Codestral 7B remembered everything, so there was nothing to fix.</p></article>
+    <article class="entry"><h4>probability, NLL, cross-entropy</h4><p class="k">How surprised the model is by the real next word. Not surprised = good guess.</p><p class="r">The model gives each possible next token a probability. NLL (negative log-likelihood) = −log of the probability of the true token; averaged over tokens it is the cross-entropy loss.</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>3 · The pager itself</h3>
+    <article class="entry"><h4>pager / paging</h4><p class="k">Keeping old notebook photos in a drawer and pulling one out when it is needed.</p><p class="r">Borrowed from computer operating systems: "paging" moves memory pages out to storage and brings them back on demand. Our pager does that for model states.</p></article>
+    <article class="entry"><h4>vSSM-Pager</h4><p class="k">The name of our camera trick.</p><p class="r">"Virtual memory for state-space models": a training-free add-on that stores state snapshots and fuses the relevant one back at question time.</p></article>
+    <article class="entry"><h4>anchor / snapshot</h4><p class="k">One photo of the notebook page.</p><p class="r">A saved copy of the state of each paged layer at one position in the text, plus a small key sketch for scoring.</p><p class="ex">63 anchors at 128K with 2K spacing.</p></article>
+    <article class="entry"><h4>spacing</h4><p class="k">How often the child takes a photo: every 2 pages or every 4.</p><p class="r">Tokens between anchors. 2K is the default; 4K halves anchor memory.</p><p class="ex">4K scored 0.60 vs 0.65 at 2K on the same prompts.</p></article>
+    <article class="entry"><h4>fixed spacing vs smart triggers</h4><p class="k">Taking photos on a timer, or only when something surprising happens.</p><p class="r">Anchors at fixed positions versus anchors fired on surprise (high loss) or state drift. On the 1.3B model the timer won.</p></article>
+    <article class="entry"><h4>key sketch</h4><p class="k">A few sticky labels on each photo that say what is in it, so we can sort photos without studying each one.</p><p class="r">A small set (16 per head) of keys written during the anchor's segment, stored with the anchor and used to score it against the question.</p></article>
+    <article class="entry"><h4>W copies / delta readout</h4><p class="k">Extra photos of only the newest notes. We kept them but never use them.</p><p class="r">The per-anchor change in state over its own segment. Stored "just in case"; the state readout does not need it, so dropping it saves 768 MB at 128K.</p></article>
+    <article class="entry"><h4>paged layers</h4><p class="k">The floors where we let the child use photos.</p><p class="r">The layers that collect anchors and fuse them: 0–7 and 16–31 on RWKV-7 (found by the layer probe).</p></article>
+    <article class="entry"><h4>router score</h4><p class="k">"How well does this photo's label match my question?"</p><p class="r">Cosine similarity between the (normalised) query and the anchor's sketch keys, taking the best-matching key.</p></article>
+    <article class="entry"><h4>cosine similarity</h4><p class="k">Do two arrows point the same way? 1 = same way, 0 = sideways, −1 = opposite.</p><p class="r">The dot product of two vectors divided by their lengths; a direction match that ignores size.</p></article>
+    <article class="entry"><h4>routing</h4><p class="k">Picking which photo to look at.</p><p class="r">Ranking anchors by router score (averaged over question tokens and heads, "mean" routing) and keeping the top k.</p></article>
+    <article class="entry"><h4>top-k, top-4, top-1</h4><p class="k">Keep the best 4 photos, or only the single best one.</p><p class="r">How many highest-scoring anchors are kept. Step 2 used 4 blended together; the fix uses 1.</p></article>
+    <article class="entry"><h4>_nf <span class="aka">"no first"</span></h4><p class="k">Ignore the very first photo, because it matches everything (it is mostly the instructions).</p><p class="r">Routing leaves out the prompt's first anchor, which otherwise ranks first in most layers.</p></article>
+    <article class="entry"><h4>rank / rank-1</h4><p class="k">Where the right photo ends up in the line: first place = rank 1.</p><p class="r">Position of the needle's anchor in the routing order. "Rank-1 in 100% of layers" means routing chose it every time.</p><p class="ex">Step 2b showed routing is not the problem on passkey; on multikey it was rank 1 only 14% of the time.</p></article>
+    <article class="entry"><h4>softmax / blend weights</h4><p class="k">Sharing out 100 points of attention among the chosen photos, more points to better matches.</p><p class="r">A function that turns scores into weights that are positive and add up to 1.</p></article>
+    <article class="entry"><h4>temperature</h4><p class="k">How fair the sharing is. Low temperature: the best photo gets nearly all the points.</p><p class="r">Scores are divided by it before the softmax; smaller means sharper. Default 0.1; step 2b tried 0.02.</p></article>
+    <article class="entry"><h4>fusion</h4><p class="k">Mixing what the photo says into what the child was going to say anyway.</p><p class="r">Adding the anchor's readout (size-matched) to the layer output: o + γ · readout.</p></article>
+    <article class="entry"><h4>γ <span class="aka">gamma</span></h4><p class="k">How loud the photo's voice is compared with the child's own voice.</p><p class="r">The fusion weight. 0.6 in the main runs; 0.25 tried without a gate.</p></article>
+    <article class="entry"><h4>RMS match</h4><p class="k">Turning the photo's volume to match the child's normal speaking volume before mixing.</p><p class="r">Rescaling the readout to the same root-mean-square size as the layer output, so γ means the same thing everywhere.</p></article>
+    <article class="entry"><h4>forced anchor</h4><p class="k">We hand the child the right photo ourselves to see if it is good enough.</p><p class="r">A diagnostic that skips routing and fuses the anchor just after the needle.</p></article>
+    <article class="entry"><h4>always-on fusion</h4><p class="k">Letting the child peek while reading normal books, not only when a question is asked.</p><p class="r">Fusing at every block during prefill; the realistic setting for the perplexity test.</p></article>
+    <article class="entry"><h4>training-free</h4><p class="k">We never send the child back to school; we just give them a camera.</p><p class="r">No weights are changed; the pager is added around a frozen pretrained model.</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>4 · The gate (when to peek)</h3>
+    <article class="entry"><h4>gate</h4><p class="k">A rule that says "only peek if it really helps".</p><p class="r">A switch that keeps fusion off unless a score clears a threshold, so ordinary text is not disturbed.</p></article>
+    <article class="entry"><h4>margin score</h4><p class="k">"Does an old photo fit my question better than what I just read?"</p><p class="r">Best router score over the older anchors minus the best score over the recent context (newest anchor plus keys written since). Positive means the past fits better than the present.</p></article>
+    <article class="entry"><h4>threshold (θ, theta)</h4><p class="k">The bar the score has to jump over before the gate opens.</p><p class="r">The cutoff value; one per layer.</p></article>
+    <article class="entry"><h4>quantile <span class="aka">q0.9, q0.97, q0.99</span></h4><p class="k">If 100 children line up by height, the q0.9 height is the 90th child's height: only 10 are taller.</p><p class="r">The value below which a given share of the scores fall. A q0.97 threshold is cleared by only 3% of scores on normal text.</p><p class="ex">"head90" = per-head gate with the q0.9 threshold.</p></article>
+    <article class="entry"><h4>calibration</h4><p class="k">Watching the child read normal books first, to learn what "normal" scores look like.</p><p class="r">Measuring scores on needle-free PG19 text with γ = 0 (nothing changes) and taking quantiles to set thresholds.</p><p class="ex">The windowed gate is calibrated on books kept apart from the perplexity test books.</p></article>
+    <article class="entry"><h4>token-head gate</h4><p class="k">Every little reader decides separately for every word. Too fussy: the photo arrives in bits.</p><p class="r">Fuse a token-head only if its own margin score clears θ. The step-2 gate.</p></article>
+    <article class="entry"><h4>per-head gate</h4><p class="k">Each little reader decides once, when it hears the question, then commits.</p><p class="r">A head fuses for all tokens if any question token cleared θ for that head; the decision is locked while the answer is decoded.</p><p class="ex">The step-2b fix: 0.65 (old prompts), 0.75 (fresh). But it fuses about half of normal text in long blocks.</p></article>
+    <article class="entry"><h4>windowed gate <span class="aka">W16, W64</span></h4><p class="k">Each word may peek only if a word in the last 16 (or 64) words asked for it.</p><p class="r">A token-head fuses if the sliding maximum of its margin score over the last W tokens clears θ. Carried across blocks, so it does not depend on block length.</p><p class="ex">Step 3d, running now.</p></article>
+    <article class="entry"><h4>turn-aware gate</h4><p class="k">A careful peeking rule while reading, and a full-look rule once the question starts.</p><p class="r">The windowed gate during the prefill plus the per-head gate on the final user turn, whose start a chat system knows.</p><p class="ex">Step 3e, running now.</p></article>
+    <article class="entry"><h4>trade-off</h4><p class="k">Getting more of one good thing costs you some of another, like speed versus care.</p><p class="r">No single setting is best on both measures; here recall versus perplexity across the two gates.</p></article>
+    <article class="entry"><h4>sliding maximum</h4><p class="k">Looking back through a small window and remembering the tallest score in it.</p><p class="r">For each position, the max of the values in the last W positions.</p></article>
+    <article class="entry"><h4>fused share</h4><p class="k">How often the gate said "peek".</p><p class="r">The fraction of token-heads where fusion was on. Should be small on normal text.</p><p class="ex">47% with the per-head gate in the perplexity test: much too high.</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>5 · Tests and tasks</h3>
+    <article class="entry"><h4>passkey task</h4><p class="k">Hide a secret number in a giant boring book and ask for it at the end.</p><p class="r">A synthetic long-context test: a random 5-digit number is planted in filler text and asked for after it.</p></article>
+    <article class="entry"><h4>needle / haystack</h4><p class="k">The needle is the secret; the haystack is the boring book around it.</p><p class="r">The planted fact and the filler text.</p></article>
+    <article class="entry"><h4>depth</h4><p class="k">How far into the book the secret is hidden: 0.1 = near the start, 0.9 = near the end.</p><p class="r">Needle position as a fraction of the prompt. We use depths 0.1, 0.3, 0.5, 0.7, 0.9 with 4 prompts each = 20 prompts.</p></article>
+    <article class="entry"><h4>multikey (mk4, mk8)</h4><p class="k">Hide 4 or 8 secret numbers, each with a name, and ask for just one of them.</p><p class="r">A harder variant: several key-value needles; the model must pick the right one. Tests whether routing can tell similar memories apart.</p><p class="ex">mk4 at 64K: the oracle hurts (0.25). mk8 result pending.</p></article>
+    <article class="entry"><h4>pk96</h4><p class="k">The passkey game at 96K instead of 128K.</p><p class="r">Passkey at 96K tokens. The base model already scores 0.95 there.</p></article>
+    <article class="entry"><h4>accuracy</h4><p class="k">Out of all the questions, the share answered right. 0.75 = 75 out of 100.</p><p class="r">Share of prompts where the first number in the answer equals the passkey.</p></article>
+    <article class="entry"><h4>base</h4><p class="k">The child with no camera.</p><p class="r">The unmodified model, no pager.</p></article>
+    <article class="entry"><h4>oracle</h4><p class="k">The cheat sheet: the perfect photo, handed over by us.</p><p class="r">Fusing the exact state saved right after the needle; an upper bound for any snapshot method.</p></article>
+    <article class="entry"><h4>control <span class="aka">"fake photo", ctrl_</span></h4><p class="k">Same camera trick on the same book with the secret taken out.</p><p class="r">The pager run on the needle-free prompt. A gain here would mean the pager helps for reasons unrelated to memory; a big drop would mean it is harmful.</p></article>
+    <article class="entry"><h4>headroom</h4><p class="k">Room to get better. If you already score 95%, there is little left to win.</p><p class="r">The gap between base and the best possible; with no headroom a test cannot show a gain.</p></article>
+    <article class="entry"><h4>repetition</h4><p class="k">The child gets stuck saying the same thing over and over.</p><p class="r">A failure mode where generation loops; seen when the oracle is fused on multikey.</p></article>
+    <article class="entry"><h4>perplexity (PPL)</h4><p class="k">How surprised the reader is by each next word in a normal book. Lower is better.</p><p class="r">exp(average NLL per token). A rise of 1% or more with the pager on means it is spoiling ordinary text.</p><p class="ex">9.235 → 10.072 (+9.1%) with the per-head gate.</p></article>
+    <article class="entry"><h4>PG19</h4><p class="k">A big shelf of old storybooks.</p><p class="r">A dataset of books from Project Gutenberg published before 1919, standard for long-text perplexity.</p></article>
+    <article class="entry"><h4>by-position bins</h4><p class="k">Checking surprise separately for the start, middle and end of the book.</p><p class="r">Perplexity measured over token ranges (0–8K, 8–32K, …, 98–128K) to see where the pager helps or hurts.</p></article>
+    <article class="entry"><h4>throughput</h4><p class="k">How fast the reader reads.</p><p class="r">Tokens per second, or seconds per prefill, measured with and without the pager.</p></article>
+    <article class="entry"><h4>ms/token</h4><p class="k">How many thousandths of a second it takes to write each word of the answer.</p><p class="r">Decode latency per generated token.</p><p class="ex">122 → 159 ms with fusion at 128K.</p></article>
+    <article class="entry"><h4>probe / layer probe</h4><p class="k">Poking one part to see what it does.</p><p class="r">A small diagnostic experiment; the layer probe fused the oracle into different layer groups to find which ones matter.</p></article>
+    <article class="entry"><h4>diagnostic / ablation</h4><p class="k">Taking one piece away at a time to see which piece matters.</p><p class="r">Experiments that change one component (routing, gate, blend) to find the cause of a result. Step 2b was one.</p></article>
+    <article class="entry"><h4>screen / model search</h4><p class="k">Trying out several children to find one who fits the experiment.</p><p class="r">The Act 2 survey of candidate models.</p></article>
+    <article class="entry"><h4>port</h4><p class="k">Moving the camera trick from the first child to the second.</p><p class="r">Adapting the pager code to a new architecture (here RWKV-7).</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>6 · Statistics (was it luck?)</h3>
+    <article class="entry"><h4>seed</h4><p class="k">The starting number for a dice machine. Same seed, same dice rolls.</p><p class="r">The value that fixes the random choices (passkey number, filler) so a prompt can be rebuilt exactly.</p></article>
+    <article class="entry"><h4>fresh prompts / held-out</h4><p class="k">New exam questions the student has never seen.</p><p class="r">Prompts from new seeds, not used when the method was chosen.</p><p class="ex">Step 3c: 20 fresh prompts at 128K.</p></article>
+    <article class="entry"><h4>selection bias / tuning to the test</h4><p class="k">Picking the rule that happened to do best on the questions you already saw.</p><p class="r">A result looks better than it is because the method was chosen using the same data. Fresh prompts guard against it.</p></article>
+    <article class="entry"><h4>paired comparison</h4><p class="k">Same questions for both children, then compare question by question.</p><p class="r">Every condition runs on identical prompts, so differences are not due to easier or harder prompts.</p></article>
+    <article class="entry"><h4>McNemar test <span class="aka">"+12 / −0"</span></h4><p class="k">Count the questions the camera fixed and the ones it broke. 12 fixed and 0 broken is very unlikely by luck.</p><p class="r">A test for paired yes/no results that only looks at prompts where the two conditions disagree.</p></article>
+    <article class="entry"><h4>p-value</h4><p class="k">The chance of seeing a result this good if the camera did nothing. Tiny = probably real.</p><p class="r">Probability under the "no effect" hypothesis of a result at least this extreme. Below 0.05 is the usual bar for "significant".</p><p class="ex">p = 0.0005 on fresh prompts.</p></article>
+    <article class="entry"><h4>pooled</h4><p class="k">Adding the two batches of questions together.</p><p class="r">Results combined over both prompt sets (40 prompts).</p><p class="ex">Pooled: pager 0.70 vs base 0.175.</p></article>
+  </div>
+
+  <div class="ggroup">
+    <h3>7 · Computers and running jobs</h3>
+    <article class="entry"><h4>GPU</h4><p class="k">A super-fast maths chip, the engine that runs the model.</p><p class="r">Graphics processing unit; does the matrix maths of neural networks in parallel.</p></article>
+    <article class="entry"><h4>T4</h4><p class="k">A particular, fairly modest engine that is free to borrow.</p><p class="r">NVIDIA Tesla T4, a 16 GB GPU offered by Kaggle and Colab.</p></article>
+    <article class="entry"><h4>Kaggle / kernel</h4><p class="k">A website that lends you engines; a kernel is one job you hand it.</p><p class="r">Kaggle runs notebooks or scripts ("kernels") on free GPUs. At most 2 GPU jobs at once, with a weekly hour quota.</p></article>
+    <article class="entry"><h4>GPU hours</h4><p class="k">How long we are allowed to borrow the engines this week.</p><p class="r">Quota of GPU run time. About 15 left at the start of step 3d; about 7 of them are in use now.</p></article>
+    <article class="entry"><h4>Colab</h4><p class="k">Another website that lends engines.</p><p class="r">Google Colab; used for the 1.3B study.</p></article>
+    <article class="entry"><h4>MB / GB</h4><p class="k">Sizes of memory boxes. A GB is about a thousand MB.</p><p class="r">Megabytes and gigabytes (here 1 MB = 2<sup>20</sup> bytes).</p><p class="ex">Anchors: 960 MB at 128K.</p></article>
+    <article class="entry"><h4>raw data / code copy</h4><p class="k">Keeping every homework sheet and the exact pencil used for it.</p><p class="r">Each run's full output plus the exact code version, stored per run and listed in DATA.md, so every number can be checked.</p></article>
+  </div>
+  <div class="ggroup">
+    <h3>8 · Words from the experiment list</h3>
+    <article class="entry"><h4>pilot</h4><p class="k">A small practice run before the real thing.</p><p class="r">A first, cheap experiment on small models we trained ourselves, to see if the idea works at all.</p></article>
+    <article class="entry"><h4>MQAR</h4><p class="k">A memory game: learn many pairs like "apple → 7", then answer "apple?".</p><p class="r">Multi-query associative recall: a synthetic task with many key–value pairs and many queries. Used in the pilot.</p></article>
+    <article class="entry"><h4>vartrack <span class="aka">variable tracking</span></h4><p class="k">"A is 5. B is A. C is B. What is C?" You must follow the chain.</p><p class="r">A multi-hop task: a chain of variable assignments, plus a distractor chain, and the question asks for the final value.</p></article>
+    <article class="entry"><h4>distractor</h4><p class="k">A wrong answer that looks right, like a neighbour's secret number.</p><p class="r">Another needle's value given as the answer: a mis-binding error rather than forgetting.</p></article>
+    <article class="entry"><h4>binding</h4><p class="k">Remembering which number belongs to which name.</p><p class="r">Linking each value to its own key. The 1.3B model is weak at it even at short length, which limits multikey.</p></article>
+    <article class="entry"><h4>trigger <span class="aka">fixed, drift, forget, surprise</span></h4><p class="k">The rule for when to take a photo: on a timer, when the notebook changes a lot, when old notes are about to fade, or when something surprising is read.</p><p class="r">The anchor-placement policy. Fixed = every N tokens; drift = when the state changes a lot; forget = when predicted loss of old content is high; surprise = when next-token loss is high. Fixed won.</p></article>
+    <article class="entry"><h4>budget</h4><p class="k">How many photos you are allowed to take.</p><p class="r">The number of anchors per layer, set by the spacing (1 per 1K, 2K, 4K, 8K tokens).</p></article>
+    <article class="entry"><h4>gap</h4><p class="k">How long after the secret the next photo was taken.</p><p class="r">Tokens between the end of the needle and the first anchor after it. Recall drops sharply past about 2K on the 1.3B model.</p></article>
+    <article class="entry"><h4>decay vs overwrite</h4><p class="k">Two ways a note gets lost: it slowly fades, or a new note is written on top of it.</p><p class="r">Memory loss through the forget gate's decay versus through the delta rule's replacement of what is stored under a key.</p></article>
+    <article class="entry"><h4>local / middle / long-memory layers</h4><p class="k">Floors that only remember the last few words, floors that remember a while, and floors that remember long.</p><p class="r">Layer groups of the 1.3B model by how long their memory lasts (decay half-life). The local ones can be skipped by the pager.</p></article>
+    <article class="entry"><h4>pre-needle control</h4><p class="k">A photo taken just before the secret was written: same moment, no secret.</p><p class="r">The control used in the 1.3B oracle probe: the state right before the needle.</p></article>
+    <article class="entry"><h4>replace vs add</h4><p class="k">Throwing away the notebook for the photo, versus glancing at the photo.</p><p class="r">Substituting the anchor readout for the current one (destroys recall) versus adding it at weight γ (works).</p></article>
+    <article class="entry"><h4>absolute (confidence) gate</h4><p class="k">"Peek only if a photo matches the question really well." Sounded good, but questions match photos poorly.</p><p class="r">A gate on the best router score itself; failed because question tokens score lower against anchors than normal text.</p></article>
+    <article class="entry"><h4>kc, kc2, kc3, kc4</h4><p class="k">Four rounds of trying better ways to choose photos.</p><p class="r">Stage names for the routing experiments: key-conditioned, contrastive, no-first-anchor, content-word routing.</p></article>
+    <article class="entry"><h4>max routing</h4><p class="k">Pick the photo that matches one word of the question best.</p><p class="r">Routing on the single best token score, locked on the question, instead of the average over tokens.</p></article>
+    <article class="entry"><h4>z-score / contrastive routing</h4><p class="k">Score a photo by how much it stands out from the other photos.</p><p class="r">Standardise scores across anchors, (s − mean) / std, so a distinctive match beats a common one.</p></article>
+    <article class="entry"><h4>attention sink <span class="aka">"the sink"</span></h4><p class="k">The first photo is like a magnet: it pulls first place even when it holds nothing useful.</p><p class="r">The prompt's first anchor ranks first in most layers under some routings, wasting the top slot; fixed by leaving it out (_nf).</p></article>
+    <article class="entry"><h4>delta readout</h4><p class="k">Reading only the notes written since the last photo, not the whole page.</p><p class="r">Fusing W·q (the anchor's own segment's contribution) instead of S·q.</p></article>
+    <article class="entry"><h4>content words / stopwords</h4><p class="k">Words that carry meaning ("candle") versus glue words ("the", "is").</p><p class="r">kc4 routed only on the question's meaningful tokens; stopwords were masked out.</p></article>
+    <article class="entry"><h4>collapse vs forgetting</h4><p class="k">Collapse: the child falls asleep and talks nonsense. Forgetting: awake and sensible, but the secret is gone.</p><p class="r">Collapse = the whole state goes out of range past a length, and perplexity blows up; forgetting = fluent output with the specific fact lost. The pager can only fix forgetting.</p></article>
+    <article class="entry"><h4>length generalisation</h4><p class="k">Can the child read books much longer than the ones they practised on?</p><p class="r">Whether a model stays working past its training length.</p></article>
+    <article class="entry"><h4>smoke test</h4><p class="k">Switching the machine on to check nothing catches fire.</p><p class="r">A quick end-to-end check that code and model run correctly before real experiments.</p></article>
+    <article class="entry"><h4>self-test</h4><p class="k">The pager checking its own homework.</p><p class="r">Automatic checks: blockwise reading matches normal reading, γ = 0 changes nothing, anchors are where expected.</p></article>
+    <article class="entry"><h4>sufficiency / necessity</h4><p class="k">"Is this part enough on its own?" versus "Do we break without it?"</p><p class="r">The two layer-probe tests: fuse only one quarter, or all but one quarter.</p></article>
+    <article class="entry"><h4>out of memory (OOM)</h4><p class="k">The engine's desk is full; it cannot hold any more.</p><p class="r">The GPU ran out of memory; one of the failed Mamba-2 tries.</p></article>
+    <article class="entry"><h4>fp16 / fp32</h4><p class="k">Writing numbers with fewer or more digits. Fewer digits is faster but a bit less exact.</p><p class="r">16-bit and 32-bit floating-point numbers. Models run in fp16 here; tiny rounding differences can flip a borderline answer.</p></article>
+  </div>
+  <p id="none" class="hidden">No term matches that search.</p>
+</section>
+
+<hr>
+<footer>
+  Every number here comes from a logged run. The raw outputs and the exact code used for each run are kept in <span class="num">vssm_pager/kaggle_out_*</span> and indexed in <span class="num">DATA.md</span>. Results files: <span class="num">results_big_pager.md</span> (1.3B), <span class="num">results_screen.md</span> (model search), <span class="num">results_port_rwkv7.md</span> (7B port).
+</footer>
+
+</main>
+
+<script>
+(function () {
+  var input = document.getElementById("q"), count = document.getElementById("count"), none = document.getElementById("none");
+  var entries = Array.prototype.slice.call(document.querySelectorAll("#glossary .entry"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll("#glossary .ggroup"));
+  function run() {
+    var t = (input.value || "").trim().toLowerCase(), shown = 0;
+    entries.forEach(function (e) {
+      var hit = !t || e.textContent.toLowerCase().indexOf(t) !== -1;
+      e.classList.toggle("hidden", !hit);
+      if (hit) shown++;
+    });
+    groups.forEach(function (g) {
+      g.classList.toggle("hidden", !g.querySelector(".entry:not(.hidden)"));
+    });
+    none.classList.toggle("hidden", shown !== 0);
+    count.textContent = t ? shown + " of " + entries.length + " terms" : entries.length + " terms";
+  }
+  input.addEventListener("input", run);
+  run();
+  var tally = document.getElementById("tally");
+  if (tally) {
+    var kinds = [["ok", "passed"], ["no", "failed"], ["mix", "mixed"], ["todo", "info only"], ["run", "running / pending"]];
+    tally.innerHTML = kinds.map(function (k) {
+      var n = document.querySelectorAll("#ledger .chip." + k[0]).length;
+      return '<span class="chip ' + k[0] + '">' + n + " " + k[1] + "</span>";
+    }).join("");
+  }
+})();
+</script>

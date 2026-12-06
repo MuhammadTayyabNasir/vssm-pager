@@ -1,0 +1,10 @@
+﻿Field,Value
+Title,vSSM-Pager: Tiered Paging of Recurrent State Snapshots for Long-Context Recall in Gated DeltaNet
+Authors,<fill in>
+Target venue,"IEEE conference (IEEEtran, conference mode)"
+Keywords,linear attention; state space models; Gated DeltaNet; long-context recall; memory hierarchy; KV-cache offloading
+Backbone,"Gated DeltaNet (Yang, Kautz, Hatamizadeh, ICLR 2025, arXiv 2412.06464)"
+Model size,"2 layers, d_model 128, 2 heads x 64 dims; self-trained on MQAR (98.2% at 64 pairs)"
+Hardware,Free Google Colab NVIDIA T4 (16 GB)
+Code,"vssm-pager git repository (src/, scripts/, data/results.json)"
+Abstract,"Linear-recurrent models such as Gated DeltaNet keep a fixed-size state, so early facts are overwritten. vSSM-Pager saves state snapshots (anchors) during inference, stores them in GPU FP16 / CPU INT8-INT4 / disk tiers, and fuses the readouts of the most relevant anchors into the output. The backbone is frozen; only one scalar gate per layer is fitted. On a small two-layer model, paging raises 16K-gap passkey recall from 47.7% to 75.0% with 0.42 MB of anchors (38x less than the analytical KV cache of an equal-size attention model) and MQAR recall at 2x training length from 63.5% to 77.4%. Relative L2 drift is the best snapshot trigger; a forget-gate trigger is not, because delta-rule overwrite rather than decay removes most state energy. A batched path runs within 2.2x of unpaged throughput, and INT8/INT4 with disk spill costs at most 0.8 recall points. Single seed, small models."

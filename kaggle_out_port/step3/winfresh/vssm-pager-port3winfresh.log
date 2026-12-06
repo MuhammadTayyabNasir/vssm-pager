@@ -1,0 +1,306 @@
+[{"stream_name":"stdout","time":1.305182231,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.305614306,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.305909081,"data":"big_pager_rwkv7.py 5d3648e891081183\n"}
+,{"stream_name":"stdout","time":1.306175144,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.306469214,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.306552281,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":7.119219697,"data":"GPU 0: Tesla T4 (UUID: GPU-4a0f07fa-effe-77c8-4edf-8b90c29b5213)\n"}
+,{"stream_name":"stdout","time":7.119249417,"data":"GPU 1: Tesla T4 (UUID: GPU-981582bf-5c51-4a16-ea85-db0f2828587b)\n"}
+,{"stream_name":"stdout","time":112.828096966,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":151.466069367,"data":"\n"}
+,{"stream_name":"stdout","time":158.209782584,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":158.482668468,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c1:58:54,  6.74s/it]\n"}
+,{"stream_name":"stdout","time":158.626679485,"data":"Loading weights:  12%|█▏        | 130/1059 [00:07\u003c00:35, 25.98it/s]\n"}
+,{"stream_name":"stdout","time":158.921624958,"data":"Loading weights:  15%|█▌        | 162/1059 [00:07\u003c00:26, 33.74it/s]\n"}
+,{"stream_name":"stdout","time":159.187981962,"data":"Loading weights:  18%|█▊        | 195/1059 [00:07\u003c00:20, 41.87it/s]\n"}
+,{"stream_name":"stdout","time":159.465257793,"data":"Loading weights:  22%|██▏       | 228/1059 [00:07\u003c00:16, 51.52it/s]\n"}
+,{"stream_name":"stdout","time":159.793202184,"data":"Loading weights:  25%|██▍       | 261/1059 [00:07\u003c00:12, 61.60it/s]\n"}
+,{"stream_name":"stdout","time":159.902331789,"data":"Loading weights:  28%|██▊       | 294/1059 [00:08\u003c00:11, 69.47it/s]\n"}
+,{"stream_name":"stdout","time":160.376925493,"data":"Loading weights:  31%|███       | 328/1059 [00:08\u003c00:08, 90.62it/s]\n"}
+,{"stream_name":"stdout","time":162.383578463,"data":"Loading weights:  33%|███▎      | 348/1059 [00:08\u003c00:09, 73.56it/s]\n"}
+,{"stream_name":"stdout","time":163.659400483,"data":"Loading weights:  34%|███▍      | 363/1059 [00:10\u003c00:24, 28.62it/s]\n"}
+,{"stream_name":"stdout","time":165.621101905,"data":"Loading weights:  37%|███▋      | 393/1059 [00:12\u003c00:24, 26.67it/s]\n"}
+,{"stream_name":"stdout","time":166.954907258,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:28, 22.18it/s]\n"}
+,{"stream_name":"stdout","time":168.975149005,"data":"Loading weights:  43%|████▎     | 459/1059 [00:15\u003c00:26, 22.96it/s]\n"}
+,{"stream_name":"stdout","time":170.238349593,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:27, 20.32it/s]\n"}
+,{"stream_name":"stdout","time":172.235364637,"data":"Loading weights:  50%|████▉     | 525/1059 [00:18\u003c00:24, 21.84it/s]\n"}
+,{"stream_name":"stdout","time":173.539253969,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:20\u003c00:25, 19.86it/s]\n"}
+,{"stream_name":"stdout","time":174.020576092,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:22, 21.27it/s]\n"}
+,{"stream_name":"stdout","time":174.242501303,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:22\u003c00:16, 26.94it/s]\n"}
+,{"stream_name":"stdout","time":174.619930641,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:22\u003c00:11, 35.82it/s]\n"}
+,{"stream_name":"stdout","time":174.980523321,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:23\u003c00:08, 43.60it/s]\n"}
+,{"stream_name":"stdout","time":175.228006351,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:23\u003c00:06, 51.78it/s]\n"}
+,{"stream_name":"stdout","time":175.640770608,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:23\u003c00:04, 63.47it/s]\n"}
+,{"stream_name":"stdout","time":175.892665615,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:24\u003c00:03, 67.69it/s]\n"}
+,{"stream_name":"stdout","time":176.305277581,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:24\u003c00:02, 79.17it/s]\n"}
+,{"stream_name":"stdout","time":176.52023829,"data":"Loading weights:  81%|████████  | 855/1059 [00:24\u003c00:02, 79.40it/s]\n"}
+,{"stream_name":"stdout","time":176.948190461,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:25\u003c00:01, 92.95it/s]\n"}
+,{"stream_name":"stdout","time":177.101217431,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:25\u003c00:01, 87.48it/s]\n"}
+,{"stream_name":"stdout","time":177.303036748,"data":"Loading weights:  92%|█████████▏| 971/1059 [00:25\u003c00:00, 122.94it/s]\n"}
+,{"stream_name":"stdout","time":177.592115989,"data":"Loading weights:  93%|█████████▎| 988/1059 [00:25\u003c00:00, 114.48it/s]\n"}
+,{"stream_name":"stdout","time":177.779972447,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:26\u003c00:00, 113.31it/s]\n"}
+,{"stream_name":"stdout","time":177.780732323,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:26\u003c00:00, 127.20it/s]\n"}
+,{"stream_name":"stdout","time":177.780766513,"data":"Loading weights: 100%|██████████| 1059/1059 [00:26\u003c00:00, 40.24it/s] \n"}
+,{"stream_name":"stdout","time":178.553434914,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":178.553458599,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":178.5534805,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":179.723342432,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 166s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":179.72336608,"data":"\n"}
+,{"stream_name":"stdout","time":179.723370167,"data":"===== stage: win_calib =====\n"}
+,{"stream_name":"stdout","time":718.097583743,"data":"[win_calib] PG19 2 x 65536 (538s): mean thresholds w16:0.9: 0.527, w16:0.97: 0.630, w16:0.99: 0.694, w64:0.9: 0.584, w64:0.97: 0.682, w64:0.99: 0.738\n"}
+,{"stream_name":"stdout","time":718.108988438,"data":"\n"}
+,{"stream_name":"stdout","time":718.109011021,"data":"===== stage: diag =====\n"}
+,{"stream_name":"stdout","time":1185.357497568,"data":"    [1] d=0.1 i=4 want 24140 (442s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=0 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":1185.357538008,"data":"        base: ' the key that unlocks the door. It is also the'\n"}
+,{"stream_name":"stdout","time":1185.357553473,"data":"        oracle: ' 24140. The pass key is 24140.'\n"}
+,{"stream_name":"stdout","time":1185.357615261,"data":"        top1_head90: ' 123456. The sun is yellow. The sky'\n"}
+,{"stream_name":"stdout","time":1185.357621774,"data":"        w16_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1185.357634981,"data":"        w16_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1185.357638424,"data":"        w64_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1185.357641646,"data":"        w64_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1185.35764521,"data":"        ctrl_w16_0.97: ' the key that opens the door. It is the key that'\n"}
+,{"stream_name":"stdout","time":1185.357648466,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":1185.357651708,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":1185.357684404,"data":"        ctrl_w64_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":1622.287327724,"data":"    [2] d=0.1 i=5 want 17109 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=0 top1_head90=0 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":1622.287368973,"data":"        base: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":1622.287396511,"data":"        oracle: ' 17. The pass key is 17. The pass key is'\n"}
+,{"stream_name":"stdout","time":1622.287403611,"data":"        top1_head90: ' the key that opens the lock. The lock is the key'\n"}
+,{"stream_name":"stdout","time":1622.287407984,"data":"        w16_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287412058,"data":"        w16_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287416588,"data":"        w64_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287420997,"data":"        w64_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287425159,"data":"        ctrl_w16_0.97: ' the key that opens the door. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287429403,"data":"        ctrl_w16_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287433573,"data":"        ctrl_w64_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":1622.287437542,"data":"        ctrl_w64_0.99: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":2059.33341878,"data":"    [3] d=0.1 i=6 want 16684 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=0 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":2059.333456604,"data":"        base: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2059.333462071,"data":"        oracle: ' 16684. The pass key is 16684.'\n"}
+,{"stream_name":"stdout","time":2059.333466487,"data":"        top1_head90: ' 1234567890. The sun is yellow.'\n"}
+,{"stream_name":"stdout","time":2059.33347078,"data":"        w16_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":2059.333475131,"data":"        w16_0.99: ' the key that unlocks the door. It is the key'\n"}
+,{"stream_name":"stdout","time":2059.333479197,"data":"        w64_0.97: ' the key that opens the lock. It is the key that'\n"}
+,{"stream_name":"stdout","time":2059.333483671,"data":"        w64_0.99: ' the key that unlocks the door. It is a number'\n"}
+,{"stream_name":"stdout","time":2059.333498025,"data":"        ctrl_w16_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2059.333501701,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2059.333505136,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2059.333508473,"data":"        ctrl_w64_0.99: ' the key that unlocks the door. It is a number'\n"}
+,{"stream_name":"stdout","time":2495.403315104,"data":"    [4] d=0.1 i=7 want 64845 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=0 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":2495.403350693,"data":"        base: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.40335596,"data":"        oracle: ' 64845. The pass key is 64845.'\n"}
+,{"stream_name":"stdout","time":2495.403360483,"data":"        top1_head90: ' the key that opens the door. The pass key is the'\n"}
+,{"stream_name":"stdout","time":2495.403365111,"data":"        w16_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403369214,"data":"        w16_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403392463,"data":"        w64_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403398688,"data":"        w64_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403403057,"data":"        ctrl_w16_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403407102,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403411185,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2495.403415251,"data":"        ctrl_w64_0.99: ' the key that unlocks the door. It is a combination'\n"}
+,{"stream_name":"stdout","time":2941.349287005,"data":"    [5] d=0.3 i=4 want 46078 (423s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=0 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":2941.349321596,"data":"        base: ' the combination of the pass and the back. The pass is'\n"}
+,{"stream_name":"stdout","time":2941.349326865,"data":"        oracle: ' 46. The pass key is 46. The pass key is'\n"}
+,{"stream_name":"stdout","time":2941.34933116,"data":"        top1_head90: ' 46078. Here is the pass key: 4607'\n"}
+,{"stream_name":"stdout","time":2941.34933582,"data":"        w16_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":2941.349339998,"data":"        w16_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":2941.349344369,"data":"        w64_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":2941.349349424,"data":"        w64_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":2941.34935411,"data":"        ctrl_w16_0.97: ' 1234.\\nWhat is the pass key? The pass'\n"}
+,{"stream_name":"stdout","time":2941.34935855,"data":"        ctrl_w16_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":2941.349362878,"data":"        ctrl_w64_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":2941.349394557,"data":"        ctrl_w64_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3378.047340596,"data":"    [6] d=0.3 i=5 want 30264 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":3378.047405613,"data":"        base: ' 1234.\\nWhat is the pass key? The pass'\n"}
+,{"stream_name":"stdout","time":3378.047415771,"data":"        oracle: ' 30264. The pass key is 30264.'\n"}
+,{"stream_name":"stdout","time":3378.047421893,"data":"        top1_head90: ' 30264. The sky is blue. The sun is'\n"}
+,{"stream_name":"stdout","time":3378.047427324,"data":"        w16_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3378.047434454,"data":"        w16_0.99: ' 1234567890.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3378.047444174,"data":"        w64_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":3378.047448077,"data":"        w64_0.99: ' 1234567890.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3378.047451548,"data":"        ctrl_w16_0.97: ' 1234. Here we go. Here we go. Here'\n"}
+,{"stream_name":"stdout","time":3378.047458635,"data":"        ctrl_w16_0.99: ' 1234.\\nWhat is the pass key? The pass'\n"}
+,{"stream_name":"stdout","time":3378.047462163,"data":"        ctrl_w64_0.97: ' 1234.\\nWhat is the pass key? The pass'\n"}
+,{"stream_name":"stdout","time":3378.047465693,"data":"        ctrl_w64_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3815.813423553,"data":"    [7] d=0.3 i=6 want 67857 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":3815.813462861,"data":"        base: ' the combination of the pass and the back. The pass is'\n"}
+,{"stream_name":"stdout","time":3815.813469583,"data":"        oracle: ' 67857. The pass key is 67857.'\n"}
+,{"stream_name":"stdout","time":3815.813474495,"data":"        top1_head90: ' 67857. Here is the back again. Here is'\n"}
+,{"stream_name":"stdout","time":3815.813479599,"data":"        w16_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":3815.813484538,"data":"        w16_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":3815.813489547,"data":"        w64_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":3815.813494518,"data":"        w64_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":3815.813499707,"data":"        ctrl_w16_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3815.813516315,"data":"        ctrl_w16_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3815.813521707,"data":"        ctrl_w64_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":3815.813526721,"data":"        ctrl_w64_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4253.026825512,"data":"    [8] d=0.3 i=7 want 76310 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":4253.026874619,"data":"        base: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4253.026892935,"data":"        oracle: ' 76310. The pass key is 76310.'\n"}
+,{"stream_name":"stdout","time":4253.026897552,"data":"        top1_head90: ' 76310. The sky is blue. The sky is'\n"}
+,{"stream_name":"stdout","time":4253.02690152,"data":"        w16_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":4253.026905648,"data":"        w16_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":4253.026909896,"data":"        w64_0.97: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":4253.026918792,"data":"        w64_0.99: ' the combination of the sky and the sun. The sky is'\n"}
+,{"stream_name":"stdout","time":4253.026922896,"data":"        ctrl_w16_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4253.026926764,"data":"        ctrl_w16_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4253.026930939,"data":"        ctrl_w64_0.97: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4253.026934817,"data":"        ctrl_w64_0.99: ' 123456789.\\nWhat is the pass key'\n"}
+,{"stream_name":"stdout","time":4689.440821124,"data":"    [9] d=0.5 i=4 want 90860 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":4689.440867555,"data":"        base: ' the combination of the pass key and the pass key. The'\n"}
+,{"stream_name":"stdout","time":4689.440873803,"data":"        oracle: ' 90860. The pass key is 90860.'\n"}
+,{"stream_name":"stdout","time":4689.440878132,"data":"        top1_head90: ' 90860. Remember it. 90860 is the'\n"}
+,{"stream_name":"stdout","time":4689.440882491,"data":"        w16_0.97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":4689.44088698,"data":"        w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4689.44089124,"data":"        w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4689.440895397,"data":"        w64_0.99: ' the same as the pass phrase. The pass key is the'\n"}
+,{"stream_name":"stdout","time":4689.440899874,"data":"        ctrl_w16_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4689.440904103,"data":"        ctrl_w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4689.440920924,"data":"        ctrl_w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4689.440925616,"data":"        ctrl_w64_0.99: ' the same as the pass number. The pass number is the'\n"}
+,{"stream_name":"stdout","time":5126.679887675,"data":"    [10] d=0.5 i=5 want 14401 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":5126.679921832,"data":"        base: ' the combination of the pass key and the pass key. The'\n"}
+,{"stream_name":"stdout","time":5126.679927659,"data":"        oracle: ' 14401. The pass key is 14401.'\n"}
+,{"stream_name":"stdout","time":5126.679932635,"data":"        top1_head90: ' 14401. Remember it. 14401 is the'\n"}
+,{"stream_name":"stdout","time":5126.679938084,"data":"        w16_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.67994312,"data":"        w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.679964159,"data":"        w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.679968922,"data":"        w64_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.679972767,"data":"        ctrl_w16_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.679977667,"data":"        ctrl_w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.680004721,"data":"        ctrl_w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5126.680012487,"data":"        ctrl_w64_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954123294,"data":"    [11] d=0.5 i=6 want 99846 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=0 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":5563.954170406,"data":"        base: ' the combination of the pass key and the pass key. The'\n"}
+,{"stream_name":"stdout","time":5563.954178091,"data":"        oracle: ' 99846. The pass key is 99846.'\n"}
+,{"stream_name":"stdout","time":5563.954234394,"data":"        top1_head90: ' 9999. The sky is blue. The sun is yellow'\n"}
+,{"stream_name":"stdout","time":5563.954247606,"data":"        w16_0.97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":5563.954253415,"data":"        w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954259494,"data":"        w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954265039,"data":"        w64_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954270851,"data":"        ctrl_w16_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954275874,"data":"        ctrl_w16_0.99: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.95428091,"data":"        ctrl_w64_0.97: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":5563.954285924,"data":"        ctrl_w64_0.99: ' the same as the pass number. The pass number is the'\n"}
+,{"stream_name":"stdout","time":6001.195092164,"data":"    [12] d=0.5 i=7 want 28680 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=0 w16_0.99=0 w64_0.97=0 w64_0.99=0 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":6001.195126864,"data":"        base: ' the number of the key that you are looking for. The'\n"}
+,{"stream_name":"stdout","time":6001.195131928,"data":"        oracle: ' 28680. The pass key is 28680.'\n"}
+,{"stream_name":"stdout","time":6001.19513639,"data":"        top1_head90: ' 28680. Remember it. 28680 is the'\n"}
+,{"stream_name":"stdout","time":6001.195140942,"data":"        w16_0.97: ' 28690. Remember it. 28690 is the'\n"}
+,{"stream_name":"stdout","time":6001.195145296,"data":"        w16_0.99: ' the number of the key that we are looking for. The'\n"}
+,{"stream_name":"stdout","time":6001.1951496,"data":"        w64_0.97: ' the number of the key that will open the lock. The'\n"}
+,{"stream_name":"stdout","time":6001.195153893,"data":"        w64_0.99: ' the number of the key that will open the lock. The'\n"}
+,{"stream_name":"stdout","time":6001.195158277,"data":"        ctrl_w16_0.97: ' the same as the pass phrase. The pass key is the'\n"}
+,{"stream_name":"stdout","time":6001.195173662,"data":"        ctrl_w16_0.99: ' the number of the key that we are looking for. The'\n"}
+,{"stream_name":"stdout","time":6001.195177196,"data":"        ctrl_w64_0.97: ' the number of the key that we are looking for. The'\n"}
+,{"stream_name":"stdout","time":6001.195180695,"data":"        ctrl_w64_0.99: ' the number of the key that will open the lock. The'\n"}
+,{"stream_name":"stdout","time":6442.852299702,"data":"    [13] d=0.7 i=4 want 85502 (418s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=1 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=1 ctrl_w16_0.99=1 ctrl_w64_0.97=1 ctrl_w64_0.99=1\n"}
+,{"stream_name":"stdout","time":6442.852363857,"data":"        base: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852370464,"data":"        oracle: ' 85502. The pass key is 85502.'\n"}
+,{"stream_name":"stdout","time":6442.852375148,"data":"        top1_head90: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852380121,"data":"        w16_0.97: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852399187,"data":"        w16_0.99: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852405463,"data":"        w64_0.97: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852411478,"data":"        w64_0.99: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852418718,"data":"        ctrl_w16_0.97: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852421632,"data":"        ctrl_w16_0.99: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.85242457,"data":"        ctrl_w64_0.97: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6442.852427436,"data":"        ctrl_w64_0.99: ' 85502. Remember it. 85502 is the'\n"}
+,{"stream_name":"stdout","time":6879.898437936,"data":"    [14] d=0.7 i=5 want 84298 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":6879.898466946,"data":"        base: ' the key that opens the lock. The pass key is the'\n"}
+,{"stream_name":"stdout","time":6879.898470732,"data":"        oracle: ' 84298. The pass key is 84298.'\n"}
+,{"stream_name":"stdout","time":6879.898473772,"data":"        top1_head90: ' 84298. Remember it. 84298. Here'\n"}
+,{"stream_name":"stdout","time":6879.898476769,"data":"        w16_0.97: ' 84298. Remember it. 84298. Here'\n"}
+,{"stream_name":"stdout","time":6879.898479662,"data":"        w16_0.99: ' 84298. Remember it. 84298. It'\n"}
+,{"stream_name":"stdout","time":6879.898482548,"data":"        w64_0.97: ' 84298. Remember it. 84298. It'\n"}
+,{"stream_name":"stdout","time":6879.898485411,"data":"        w64_0.99: ' 84298. Remember it. 84298. It'\n"}
+,{"stream_name":"stdout","time":6879.898488353,"data":"        ctrl_w16_0.97: ' the same as the pass number. The pass number is the'\n"}
+,{"stream_name":"stdout","time":6879.898491377,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":6879.898494309,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":6879.898497222,"data":"        ctrl_w64_0.99: ' the key that opens the lock. The pass key is the'\n"}
+,{"stream_name":"stdout","time":7317.267156088,"data":"    [15] d=0.7 i=6 want 63544 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":7317.267202485,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7317.267207094,"data":"        oracle: ' 63544. The pass key is 63544.'\n"}
+,{"stream_name":"stdout","time":7317.267210267,"data":"        top1_head90: ' 63544. Remember it. 63544 is the'\n"}
+,{"stream_name":"stdout","time":7317.267213415,"data":"        w16_0.97: ' 63544. Remember it. 63544 is the'\n"}
+,{"stream_name":"stdout","time":7317.267216579,"data":"        w16_0.99: ' 63544. Remember it. 63544 is the'\n"}
+,{"stream_name":"stdout","time":7317.26722002,"data":"        w64_0.97: ' 63544. Remember it. 63544 is the'\n"}
+,{"stream_name":"stdout","time":7317.267324629,"data":"        w64_0.99: ' 63544. Remember it. 63544 is the'\n"}
+,{"stream_name":"stdout","time":7317.267336007,"data":"        ctrl_w16_0.97: ' the same as the pass key. The pass key is the'\n"}
+,{"stream_name":"stdout","time":7317.267345155,"data":"        ctrl_w16_0.99: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7317.267348789,"data":"        ctrl_w64_0.97: ' the same as the pass key. The pass key is the'\n"}
+,{"stream_name":"stdout","time":7317.267364619,"data":"        ctrl_w64_0.99: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7754.01635821,"data":"    [16] d=0.7 i=7 want 86179 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=0 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":7754.016410483,"data":"        base: ' the key that opens the lock. The pass key is the'\n"}
+,{"stream_name":"stdout","time":7754.016417153,"data":"        oracle: ' 86179. The pass key is 86179.'\n"}
+,{"stream_name":"stdout","time":7754.01642167,"data":"        top1_head90: ' 86179. The pass key is 86179.'\n"}
+,{"stream_name":"stdout","time":7754.016426013,"data":"        w16_0.97: ' 86179. Remember it. 86179 is the'\n"}
+,{"stream_name":"stdout","time":7754.016430054,"data":"        w16_0.99: ' 86179. The pass key is 86179.'\n"}
+,{"stream_name":"stdout","time":7754.016434068,"data":"        w64_0.97: ' 86179. Remember it. 86179 is the'\n"}
+,{"stream_name":"stdout","time":7754.016438088,"data":"        w64_0.99: ' 86179.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":7754.016442441,"data":"        ctrl_w16_0.97: ' the same as the pass key. The pass key is the'\n"}
+,{"stream_name":"stdout","time":7754.016446871,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":7754.016451343,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":7754.016455501,"data":"        ctrl_w64_0.99: ' the key that opens the lock. The pass key is the'\n"}
+,{"stream_name":"stdout","time":8191.573666965,"data":"    [17] d=0.9 i=4 want 87156 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=1 ctrl_w16_0.99=0 ctrl_w64_0.97=1 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":8191.573720715,"data":"        base: ' the key that opens the lock. The pass key is the'\n"}
+,{"stream_name":"stdout","time":8191.573726085,"data":"        oracle: ' 87156. The pass key is 87156.'\n"}
+,{"stream_name":"stdout","time":8191.5737303,"data":"        top1_head90: ' 87156. The pass key is 87156.'\n"}
+,{"stream_name":"stdout","time":8191.573734818,"data":"        w16_0.97: ' 87156.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":8191.573748534,"data":"        w16_0.99: ' 87156.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":8191.573752114,"data":"        w64_0.97: ' 87156.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":8191.57375618,"data":"        w64_0.99: ' 87156.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":8191.573759876,"data":"        ctrl_w16_0.97: ' 87156. The pass key is 87156.'\n"}
+,{"stream_name":"stdout","time":8191.57376345,"data":"        ctrl_w16_0.99: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":8191.573766576,"data":"        ctrl_w64_0.97: ' 87156. The pass key is 87156.'\n"}
+,{"stream_name":"stdout","time":8191.5737701,"data":"        ctrl_w64_0.99: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":8627.920411462,"data":"    [18] d=0.9 i=5 want 26492 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=1 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=1 ctrl_w16_0.99=1 ctrl_w64_0.97=1 ctrl_w64_0.99=1\n"}
+,{"stream_name":"stdout","time":8627.920456833,"data":"        base: ' 26492.\\nThe pass key is 26492'\n"}
+,{"stream_name":"stdout","time":8627.920462559,"data":"        oracle: ' 26492. The pass key is 26492.'\n"}
+,{"stream_name":"stdout","time":8627.920466914,"data":"        top1_head90: ' 26492. The pass key is 26492'\n"}
+,{"stream_name":"stdout","time":8627.920471088,"data":"        w16_0.97: ' 26492.\\n26492 is the pass key'\n"}
+,{"stream_name":"stdout","time":8627.920475424,"data":"        w16_0.99: ' 26492.\\nThe sky is blue. The sun'\n"}
+,{"stream_name":"stdout","time":8627.920479813,"data":"        w64_0.97: ' 26492.\\nThe sky is blue. The sun'\n"}
+,{"stream_name":"stdout","time":8627.920484073,"data":"        w64_0.99: ' 26492.\\nThe sky is blue. The sun'\n"}
+,{"stream_name":"stdout","time":8627.920488401,"data":"        ctrl_w16_0.97: ' 26492.\\nThe pass key is 26492'\n"}
+,{"stream_name":"stdout","time":8627.920492543,"data":"        ctrl_w16_0.99: ' 26492.\\nThe sky is blue. The sun'\n"}
+,{"stream_name":"stdout","time":8627.920496631,"data":"        ctrl_w64_0.97: ' 26492.\\nThe sky is blue. The sun'\n"}
+,{"stream_name":"stdout","time":8627.920501013,"data":"        ctrl_w64_0.99: ' 26492.\\nThe pass key is 26492'\n"}
+,{"stream_name":"stdout","time":9064.100514376,"data":"    [19] d=0.9 i=6 want 56075 (413s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=1 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=1 ctrl_w16_0.99=1 ctrl_w64_0.97=1 ctrl_w64_0.99=1\n"}
+,{"stream_name":"stdout","time":9064.100603199,"data":"        base: ' 56075.\\n56075 is the pass key'\n"}
+,{"stream_name":"stdout","time":9064.100609881,"data":"        oracle: ' 56075. The pass key is 56075.'\n"}
+,{"stream_name":"stdout","time":9064.100614383,"data":"        top1_head90: ' 56075. \u003c|endoftext|\u003eThe grass is green. The'\n"}
+,{"stream_name":"stdout","time":9064.100619569,"data":"        w16_0.97: ' 56075.\\n56075 is the pass key'\n"}
+,{"stream_name":"stdout","time":9064.100629298,"data":"        w16_0.99: ' 56075.\\n56075 is the pass key'\n"}
+,{"stream_name":"stdout","time":9064.100632558,"data":"        w64_0.97: ' 56075.\\n56075 is the pass key'\n"}
+,{"stream_name":"stdout","time":9064.100635569,"data":"        w64_0.99: ' 56075.\\nThe pass key is 56075'\n"}
+,{"stream_name":"stdout","time":9064.100638483,"data":"        ctrl_w16_0.97: ' 56075. The pass key is 56075.'\n"}
+,{"stream_name":"stdout","time":9064.100644203,"data":"        ctrl_w16_0.99: ' 56075.\\nThe pass key is 56075'\n"}
+,{"stream_name":"stdout","time":9064.1006549,"data":"        ctrl_w64_0.97: ' 56075.\\nThe pass key is 56075'\n"}
+,{"stream_name":"stdout","time":9064.100657558,"data":"        ctrl_w64_0.99: ' 56075.\\n56075 is the pass key'\n"}
+,{"stream_name":"stdout","time":9500.951192359,"data":"    [20] d=0.9 i=7 want 70356 (414s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under top1_head90): base=0 oracle=1 top1_head90=1 w16_0.97=1 w16_0.99=1 w64_0.97=1 w64_0.99=1 ctrl_w16_0.97=1 ctrl_w16_0.99=0 ctrl_w64_0.97=0 ctrl_w64_0.99=0\n"}
+,{"stream_name":"stdout","time":9500.951223613,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":9500.951229339,"data":"        oracle: ' 70356. The pass key is 70356.'\n"}
+,{"stream_name":"stdout","time":9500.951233585,"data":"        top1_head90: ' 70356. Remember it. 70356. The'\n"}
+,{"stream_name":"stdout","time":9500.951237698,"data":"        w16_0.97: ' 70356.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":9500.951241935,"data":"        w16_0.99: ' 70356.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":9500.95125585,"data":"        w64_0.97: ' 70356.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":9500.951260357,"data":"        w64_0.99: ' 70356.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":9500.951264683,"data":"        ctrl_w16_0.97: ' 70356.\\nThe pass key is 70356'\n"}
+,{"stream_name":"stdout","time":9500.951268974,"data":"        ctrl_w16_0.99: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":9500.951280316,"data":"        ctrl_w64_0.97: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":9500.951284759,"data":"        ctrl_w64_0.99: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":9501.220662912,"data":"[diag] passkey L=131072 spacing=2048 n=20 (8783s): base:0.15  oracle:0.90  top1_head90:0.75  w16_0.97:0.40  w16_0.99:0.40  w64_0.97:0.40  w64_0.99:0.40  ctrl_w16_0.97:0.25  ctrl_w16_0.99:0.15  ctrl_w64_0.97:0.20  ctrl_w64_0.99:0.15\n"}
+,{"stream_name":"stdout","time":9501.220682552,"data":"  vs base: oracle +15/-0 p=0.0001; top1_head90 +12/-0 p=0.0005; w16_0.97 +5/-0 p=0.0625; w16_0.99 +5/-0 p=0.0625; w64_0.97 +5/-0 p=0.0625; w64_0.99 +5/-0 p=0.0625; ctrl_w16_0.97 +2/-0 p=0.5000; ctrl_w16_0.99 +0/-0 p=1.0000; ctrl_w64_0.97 +1/-0 p=1.0000; ctrl_w64_0.99 +0/-0 p=1.0000\n"}
+,{"stream_name":"stdout","time":9501.220686809,"data":"  vs control: w16_0.97 +3/-0 p=0.2500; w16_0.99 +5/-0 p=0.0625; w64_0.97 +4/-0 p=0.1250; w64_0.99 +5/-0 p=0.0625\n"}
+,{"stream_name":"stdout","time":9501.220690121,"data":"  fused share {'top1_head90': 0.427734375, 'w16_0.97': 0.12603883605072463, 'w16_0.99': 0.09794214221014493, 'w64_0.97': 0.10336418704710144, 'w64_0.99': 0.08190104166666666, 'ctrl_w16_0.97': 0.11964164402173913, 'ctrl_w16_0.99': 0.09056980298913044, 'ctrl_w64_0.97': 0.09510303442028986, 'ctrl_w64_0.99': 0.07800045289855072}\n"}
+,{"stream_name":"stdout","time":9501.239216596,"data":"\n"}
+,{"stream_name":"stdout","time":9501.239234411,"data":"[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":9506.44145543,"data":"exit code 0 9499s\n"}
+,{"stream_name":"stderr","time":9508.478178116,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9508.478207852,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9508.736087552,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9508.736114945,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9509.508934296,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9510.438195761,"data":"[NbConvertApp] Writing 316691 bytes to __results__.html\n"}
+]

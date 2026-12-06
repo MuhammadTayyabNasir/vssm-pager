@@ -1,0 +1,27 @@
+11:11:51 push nq3x128c -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nq3x128c
+11:12:00 push oq3x128c -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4oq3x128c
+11:12:15 push nq3x128d -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4nq3x128d
+11:12:36 push oq3x128d -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4oq3x128d
+12:46:30 nq3x128d finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4nq3x128d has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=25 (5342s): base:0.00  nb_R4:0.04  graph:0.28  graph_auto:0.28  bm25_prf:0.20
+  diag: notes:491.20  coverage:0.48  nbclean_R4_has:0.08  graph_has:0.48  graph_auto_has:0.52  bm25_prf_has:0.24  auto_agent_prec:0.27
+  vs base: nb_R4 +1/-0 p=1.0000; graph +7/-0 p=0.0156; graph_auto +7/-0 p=0.0156; bm25_prf +5/-0 p=0.0625
+  vs nb_R4: graph +6/-0 p=0.0312; graph_auto +6/-0 p=0.0312; graph_auto_vs_graph +1/-1 p=1.0000; graph_auto_vs_bm25_prf +2/-0 p=0.5000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:10:40 oq3x128c finished (justtayyab): justtayyab/vssm-pager-r4oq3x128c has status "KernelWorkerStatus.COMPLETE"
+[teamup] qa3 128k n=25 (6789s): base:0.04  oprm8k:0.08
+  vs base: oprm8k +2/-1 p=1.0000
+  vs oprm: base +1/-2 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:36:54 nq3x128c finished (justtayyab): justtayyab/vssm-pager-r4nq3x128c has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=25 (5513s): base:0.04  nb_R4:0.04  graph:0.24  graph_auto:0.32  bm25_prf:0.12
+  diag: notes:486.80  coverage:0.45  nbclean_R4_has:0.04  graph_has:0.56  graph_auto_has:0.56  bm25_prf_has:0.32  auto_agent_prec:0.18
+  vs base: nb_R4 +0/-0 p=1.0000; graph +6/-1 p=0.1250; graph_auto +8/-1 p=0.0391; bm25_prf +3/-1 p=0.6250
+  vs nb_R4: graph +6/-1 p=0.1250; graph_auto +8/-1 p=0.0391; graph_auto_vs_graph +3/-1 p=0.6250; graph_auto_vs_bm25_prf +7/-2 p=0.1797
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:52:30 oq3x128d finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4oq3x128d has status "KernelWorkerStatus.COMPLETE"
+[teamup] qa3 128k n=25 (6459s): base:0.04  oprm8k:0.20
+  vs base: oprm8k +5/-1 p=0.2188
+  vs oprm: base +1/-5 p=0.2188
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

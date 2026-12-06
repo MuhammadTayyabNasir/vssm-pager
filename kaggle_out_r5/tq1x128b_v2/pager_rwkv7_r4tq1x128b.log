@@ -1,0 +1,114 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:04<1:26:44,  4.92s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:05<00:22, 40.13it/s]
+Loading weights:  21%|██        | 218/1059 [00:05<00:14, 57.95it/s]
+Loading weights:  25%|██▌       | 265/1059 [00:06<00:12, 65.01it/s]
+Loading weights:  28%|██▊       | 298/1059 [00:06<00:10, 75.97it/s]
+Loading weights:  31%|███       | 327/1059 [00:06<00:08, 87.08it/s]
+Loading weights:  33%|███▎      | 352/1059 [00:06<00:09, 76.23it/s]
+Loading weights:  35%|███▌      | 371/1059 [00:07<00:14, 47.76it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:08<00:11, 55.94it/s]
+Loading weights:  40%|████      | 426/1059 [00:08<00:10, 62.36it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:08<00:07, 77.46it/s]
+Loading weights:  45%|████▌     | 480/1059 [00:08<00:06, 88.39it/s]
+Loading weights:  47%|████▋     | 495/1059 [00:09<00:07, 75.87it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:09<00:06, 83.46it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:09<00:05, 94.19it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:10<00:05, 92.87it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:10<00:04, 98.33it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:10<00:04, 99.25it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:10<00:02, 124.00it/s]
+Loading weights:  67%|██████▋   | 711/1059 [00:10<00:02, 128.72it/s]
+Loading weights:  69%|██████▊   | 727/1059 [00:11<00:02, 118.66it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:11<00:02, 122.12it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:11<00:02, 108.14it/s]
+Loading weights:  79%|███████▉  | 836/1059 [00:11<00:01, 150.95it/s]
+Loading weights:  81%|████████  | 855/1059 [00:12<00:01, 123.83it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:12<00:01, 124.50it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:12<00:01, 118.40it/s]
+Loading weights:  90%|█████████ | 955/1059 [00:12<00:00, 142.56it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:13<00:00, 131.29it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:13<00:00, 140.15it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:13<00:00, 153.70it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:13<00:00, 78.31it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 154s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: teamup =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 121.95 examples/s]
+Generating qa1 split: 100 examples [00:00, 119.54 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 170.66 examples/s]
+Generating qa2 split: 100 examples [00:00, 167.45 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 173.91 examples/s]
+Generating qa3 split: 100 examples [00:00, 170.59 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 173.55 examples/s]
+Generating qa4 split: 100 examples [00:00, 170.25 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 167.03 examples/s]
+Generating qa5 split: 100 examples [00:00, 163.95 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 171.65 examples/s]
+Generating qa6 split: 100 examples [00:00, 168.39 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 184.21 examples/s]
+Generating qa7 split: 100 examples [00:00, 181.38 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 177.50 examples/s]
+Generating qa8 split: 100 examples [00:00, 175.34 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 176.61 examples/s]
+Generating qa9 split: 100 examples [00:00, 174.21 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 173.05 examples/s]
+Generating qa10 split: 100 examples [00:00, 170.82 examples/s]
+    [1] qa1 #25 len 128743 want 'garden' (634s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [2] qa1 #26 len 128425 want 'bedroom' (324s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [3] qa1 #27 len 128229 want 'office' (324s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [4] qa1 #28 len 128097 want 'office' (323s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [5] qa1 #29 len 126134 want 'garden' (319s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [6] qa1 #30 len 119851 want 'garden' (299s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [7] qa1 #31 len 125790 want 'bathroom' (320s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [8] qa1 #32 len 128601 want 'office' (328s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [9] qa1 #33 len 128358 want 'kitchen' (324s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=1 rewind_head90_top3=0
+    [10] qa1 #34 len 116012 want 'garden' (296s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [11] qa1 #35 len 117980 want 'kitchen' (297s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=1 rewind_head90_top3=1
+    [12] qa1 #36 len 126786 want 'kitchen' (321s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=1 rewind_head90_top3=0
+    [13] qa1 #37 len 126888 want 'garden' (321s): base=0 head90=1 head90_top3=1 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [14] qa1 #38 len 128573 want 'garden' (323s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [15] qa1 #39 len 126449 want 'bathroom' (320s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [16] qa1 #40 len 127142 want 'bedroom' (321s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [17] qa1 #41 len 125526 want 'kitchen' (315s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=1 rewind_head90_top3=1
+    [18] qa1 #42 len 127391 want 'office' (318s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [19] qa1 #43 len 126362 want 'bedroom' (316s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [20] qa1 #44 len 124116 want 'office' (312s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [21] qa1 #45 len 120593 want 'office' (303s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [22] qa1 #46 len 126721 want 'bathroom' (316s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [23] qa1 #47 len 126311 want 'bedroom' (316s): base=0 head90=0 head90_top3=0 oprm8k=0 team_head90=0 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [24] qa1 #48 len 123324 want 'office' (317s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=0 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+    [25] qa1 #49 len 128462 want 'bedroom' (320s): base=0 head90=0 head90_top3=0 oprm8k=1 team_head90=1 team_head90_top3=1 rewind8k=0 rewind_head90=0 rewind_head90_top3=0
+[teamup] qa1 128k n=25 (8226s): base:0.00  head90:0.04  head90_top3:0.04  oprm8k:0.40  team_head90:0.40  team_head90_top3:0.36  rewind8k:0.00  rewind_head90:0.16  rewind_head90_top3:0.08
+  any chunk/snapshot right: oprm8k:0.76  team_head90:0.72  team_head90_top3:0.68  rewind8k:0.16  rewind_head90:0.24  rewind_head90_top3:0.20
+  vs base: head90 +1/-0 p=1.0000; head90_top3 +1/-0 p=1.0000; oprm8k +10/-0 p=0.0020; team_head90 +10/-0 p=0.0020; team_head90_top3 +9/-0 p=0.0039; rewind8k +0/-0 p=1.0000; rewind_head90 +4/-0 p=0.1250; rewind_head90_top3 +2/-0 p=0.5000
+  vs oprm: base +0/-10 p=0.0020; head90 +1/-10 p=0.0117; head90_top3 +1/-10 p=0.0117; team_head90 +2/-2 p=1.0000; team_head90_top3 +2/-3 p=1.0000; rewind8k +0/-10 p=0.0020; rewind_head90 +1/-7 p=0.0703; rewind_head90_top3 +0/-8 p=0.0078
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

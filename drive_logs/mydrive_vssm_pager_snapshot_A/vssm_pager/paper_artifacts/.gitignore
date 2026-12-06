@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pt
+*.ckpt
+.ipynb_checkpoints/
+vssm_cold/
+# LaTeX build files (main.pdf is kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.synctex.gz

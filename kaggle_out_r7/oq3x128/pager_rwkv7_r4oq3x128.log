@@ -1,0 +1,206 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:50:03,  6.24s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:28, 31.80it/s]
+Loading weights:  20%|██        | 214/1059 [00:06<00:18, 46.60it/s]
+Loading weights:  24%|██▍       | 259/1059 [00:07<00:14, 56.52it/s]
+Loading weights:  28%|██▊       | 292/1059 [00:07<00:11, 66.09it/s]
+Loading weights:  30%|███       | 319/1059 [00:07<00:10, 72.06it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:08<00:10, 69.09it/s]
+Loading weights:  34%|███▍      | 358/1059 [00:08<00:10, 67.86it/s]
+Loading weights:  35%|███▌      | 371/1059 [00:10<00:24, 27.89it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:28, 23.75it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:30, 20.42it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:14<00:27, 21.55it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:28, 19.72it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:25, 21.05it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:19<00:24, 20.52it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:20<00:17, 26.29it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:20<00:13, 31.97it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:21<00:09, 41.47it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:21<00:07, 48.48it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:21<00:05, 62.63it/s]
+Loading weights:  70%|███████   | 744/1059 [00:21<00:04, 70.35it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:22<00:04, 60.69it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:22<00:03, 79.85it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:22<00:02, 83.15it/s]
+Loading weights:  81%|████████  | 855/1059 [00:23<00:02, 81.41it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:23<00:01, 92.47it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:23<00:01, 103.59it/s]
+Loading weights:  88%|████████▊ | 933/1059 [00:23<00:01, 103.13it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:23<00:00, 112.45it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:24<00:00, 113.49it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:24<00:00, 116.66it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:24<00:00, 135.95it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:24<00:00, 42.89it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 168s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: teamup =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 114.22 examples/s]
+Generating qa1 split: 100 examples [00:00, 112.25 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 160.59 examples/s]
+Generating qa2 split: 100 examples [00:00, 157.84 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 160.87 examples/s]
+Generating qa3 split: 100 examples [00:00, 158.97 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 194.16 examples/s]
+Generating qa4 split: 100 examples [00:00, 190.26 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 167.69 examples/s]
+Generating qa5 split: 100 examples [00:00, 164.81 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 175.94 examples/s]
+Generating qa6 split: 100 examples [00:00, 173.69 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 186.73 examples/s]
+Generating qa7 split: 100 examples [00:00, 184.16 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 188.84 examples/s]
+Generating qa8 split: 100 examples [00:00, 186.21 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 193.69 examples/s]
+Generating qa9 split: 100 examples [00:00, 192.23 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 191.12 examples/s]
+Generating qa10 split: 100 examples [00:00, 189.75 examples/s]
+Traceback (most recent call last):
+  File "/kaggle/working/screen/big_pager_rwkv7.py", line 1767, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/big_pager_rwkv7.py", line 943, in stage_teamup
+    e, t = qa_ent(model, q, kst, mx)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/big_pager_rwkv7.py", line 864, in qa_ent
+    h, pkv, _ = R.run_segment(model, q, st)
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/big_rwkv7.py", line 222, in run_segment
+    out = model.model(input_ids=torch.tensor([ids], device="cuda:0"), use_cache=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/rwkv7/modeling_rwkv7.py", line 384, in forward
+    hidden_states, attentions, past_key_values, v_first = layer(
+                                                          ~~~~~^
+        hidden_states,
+        ^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/models/rwkv7/modeling_rwkv7.py", line 180, in forward
+    hidden_states, attentions, past_key_values, v_first = self.attn(
+                                                          ~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py", line 326, in forward
+    o, recurrent_state = fused_mul_recurrent_rwkv7(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        r=r,
+        ^^^^
+    ...<8 lines>...
+        cu_seqlens=cu_seqlens,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/working/screen/big_rwkv7.py", line 84, in fn
+    o, state = orig(**kw)
+               ~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/fla/ops/rwkv7/fused_recurrent.py", line 294, in fused_mul_recurrent_rwkv7
+    o, final_state = fused_recurrent_rwkv7_fwd(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        r,
+        ^^
+    ...<9 lines>...
+        cu_seqlens,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/fla/utils/decorators.py", line 152, in wrapper
+    return fn(*processed_args, **processed_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/fla/ops/rwkv7/fused_recurrent.py", line 162, in fused_recurrent_rwkv7_fwd
+    fused_recurrent_rwkv7_fwd_kernel[grid](
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        r,
+        ^^
+    ...<17 lines>...
+        IS_DECODE=IS_DECODE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/triton/runtime/autotuner.py", line 459, in run
+    return self.fn.run(*args, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/triton/runtime/autotuner.py", line 252, in run
+    ret = self.fn.run(
+        *args,
+        **kwargs,
+        **config.all_kwargs(),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/triton/runtime/jit.py", line 744, in run
+    kernel.run(grid_0, grid_1, grid_2, stream, kernel.function, kernel.packed_metadata, launch_metadata,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               knobs.runtime.launch_enter_hook, knobs.runtime.launch_exit_hook, *bound_args.values())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/triton/backends/nvidia/driver.py", line 713, in __call__
+    self.launch(gridX, gridY, gridZ, stream, function, self.launch_cooperative_grid, self.launch_pdl,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                global_scratch, profile_scratch, *args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Pointer argument (at 7) cannot be accessed from Triton (cpu tensor?)
+
+[main] done. failed stages: teamup. log: pager_rwkv7_out/pager_rwkv7.jsonl

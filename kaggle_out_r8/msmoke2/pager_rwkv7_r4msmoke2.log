@@ -1,0 +1,82 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:56,  7.71s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:35, 25.73it/s]
+Loading weights:  19%|█▉        | 199/1059 [00:08<00:23, 35.84it/s]
+Loading weights:  22%|██▏       | 235/1059 [00:08<00:19, 42.19it/s]
+Loading weights:  25%|██▍       | 262/1059 [00:08<00:16, 48.28it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:09<00:12, 61.84it/s]
+Loading weights:  31%|███       | 327/1059 [00:09<00:10, 71.88it/s]
+Loading weights:  33%|███▎      | 347/1059 [00:09<00:11, 61.28it/s]
+Loading weights:  34%|███▍      | 362/1059 [00:11<00:23, 29.48it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:25, 26.12it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:27, 22.68it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:26, 22.67it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:27, 20.88it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.36it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.20it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:22, 20.70it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 19.81it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:17, 23.19it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:12, 30.75it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:26<00:08, 37.70it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:26<00:06, 48.11it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:27<00:05, 52.03it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:27<00:03, 68.62it/s]
+Loading weights:  80%|███████▉  | 843/1059 [00:27<00:02, 75.59it/s]
+Loading weights:  81%|████████  | 857/1059 [00:27<00:02, 67.62it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:28<00:02, 80.70it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:28<00:01, 85.44it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:28<00:01, 82.22it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:29<00:00, 92.29it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:29<00:00, 82.12it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:29<00:00, 102.16it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:29<00:00, 35.60it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 190s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mab =====
+
+Generating Accurate_Retrieval split:   0%|          | 0/22 [00:00<?, ? examples/s]
+Generating Accurate_Retrieval split: 100%|██████████| 22/22 [00:00<00:00, 65.42 examples/s]
+Generating Accurate_Retrieval split: 100%|██████████| 22/22 [00:00<00:00, 64.18 examples/s]
+
+Generating Test_Time_Learning split:   0%|          | 0/6 [00:00<?, ? examples/s]
+Generating Test_Time_Learning split: 100%|██████████| 6/6 [00:00<00:00, 188.84 examples/s]
+
+Generating Long_Range_Understanding split:   0%|          | 0/110 [00:00<?, ? examples/s]
+Generating Long_Range_Understanding split: 100%|██████████| 110/110 [00:00<00:00, 241.15 examples/s]
+Generating Long_Range_Understanding split: 100%|██████████| 110/110 [00:00<00:00, 235.65 examples/s]
+
+Generating Conflict_Resolution split:   0%|          | 0/8 [00:00<?, ? examples/s]
+Generating Conflict_Resolution split: 100%|██████████| 8/8 [00:00<00:00, 566.49 examples/s]
+[mab] row 0: source='factconsolidation_mh_6k' context chars=26157 questions=100
+[mab] row 1: source='factconsolidation_mh_32k' context chars=136565 questions=100
+[mab] row 2: source='factconsolidation_mh_64k' context chars=273473 questions=100
+[mab] row 3: source='factconsolidation_mh_262k' context chars=1118123 questions=100
+[mab] row 4: source='factconsolidation_sh_6k' context chars=26157 questions=100
+[mab] row 5: source='factconsolidation_sh_32k' context chars=136565 questions=100
+[mab] row 6: source='factconsolidation_sh_64k' context chars=273473 questions=100
+[mab] row 7: source='factconsolidation_sh_262k' context chars=1118123 questions=100
+[mab] using rows [0, 1]
+[mab] row 0 (factconsolidation_mh_6k): 6993 tokens
+    [1] row 0 q0 want ['Belgium'] (48.8s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [2] row 0 q1 want ['Rodez'] (15.4s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [3] row 0 q2 want ['Italy'] (15.8s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [4] row 0 q3 want ['Russellville'] (15.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+[mab] row 1 (factconsolidation_mh_32k): 34000 tokens (truncated)
+    [5] row 1 q0 want ['Taipei'] (19.2s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [6] row 1 q1 want ['Oceania'] (18.5s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [7] row 1 q2 want ['Champa'] (18.8s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+    [8] row 1 q3 want ['Sergio Mattarella'] (18.7s) base=0 nb_R4=0 nbclean_R4=0 graph_auto=0 bm25=0 bm25_prf=0 oprm8k=0
+[mab] ['mh'] n=8 (614s): base:0.000  nb_R4:0.000  nbclean_R4:0.000  graph_auto:0.000  bm25:0.000  bm25_prf:0.000  oprm8k:0.000
+  diag: notes:4012.500  any_note_has:1.000  nbclean_R4_has:0.000  graph_auto_has:0.125  bm25_has:0.125  bm25_prf_has:0.125  oprm8k_any:0.000
+  vs base: nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+  vs graph_auto (graph wins/loses): base +0/-0 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R4 +0/-0 p=1.0000; bm25 +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000; oprm8k +0/-0 p=1.0000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

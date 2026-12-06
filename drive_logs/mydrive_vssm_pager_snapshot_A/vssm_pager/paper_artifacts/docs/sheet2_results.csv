@@ -1,0 +1,30 @@
+﻿Experiment,Setting,Metric,Vanilla,Fixed,L2 drift,Surprise,Forget gate,Hybrid,Notes
+MQAR,"128 pairs (2x train), learned decay",Recall %,63.5,74.0,77.4,74.0,58.7,74.0,"budget 16/layer, R=128"
+MQAR,"512 pairs, learned decay",Recall %,6.4,8.4,7.7,8.4,9.0,8.4,
+MQAR,"2048 pairs (32x), learned decay",Recall %,~1,~1,~1,~1,~1,~1,paging does not fix extrapolation
+Passkey,"4K gap, learned decay",Recall %,91.0,96.1,96.9,96.5,96.1,96.1,
+Passkey,"16K gap, learned decay",Recall %,47.7,69.5,75.0,70.3,69.9,71.1,"16,511 tokens"
+MQAR,"128 pairs, forced decay",Recall %,39.3,50.6,53.6,50.6,44.7,50.6,alpha<=0.99
+Passkey,"1K gap, forced decay",Recall %,0.0,10.9,7.0,10.9,11.7,10.9,
+Passkey,"4K gap, forced decay",Recall %,0.4,2.7,6.6,6.2,5.9,4.7,
+
+Tier config,Path,Recall %,Tok/s (K),Hits hot/warm/cold,H2D MB,Disk MB
+FP16 all GPU,batched,75.4,184.8,22/0/0,0.0,0.0
+FP16 all GPU,per-block,75.0,14.0,951/0/0,0.0,0.0
+8 hot / INT8 RAM,batched,75.0,152.9,0/22/0,0.18,0.0
+8 hot / INT8 RAM,per-block,75.0,23.9,950/2/0,0.01,0.0
+4/8 INT8 + disk,batched,75.0,114.8,0/1/22,0.18,0.21
+4/8 INT8 + disk,per-block,75.0,21.5,826/124/1,1.01,0.01
+4/8 INT4 + disk,batched,74.6,107.9,0/1/21,0.09,0.12
+4/8 INT4 + disk,per-block,74.2,20.7,825/126/1,0.52,0.01
+1/1 INT8 + disk,batched,75.0,103.4,0/0/22,0.18,0.22
+1/1 INT8 + disk,per-block,75.0,7.7,11/35/905,7.58,8.77
+
+Other,Value
+Memory: drift anchors (grid) vs analytical KV cache,0.42 MB vs 16.12 MB (38x)
+Throughput T=8192: unpaged / batched / per-block / exact,375K / 169K / 24.3K / 1.9K tok/s
+Peak VRAM batched vs per-block,~360 MB vs 93 MB
+WikiText-2 PPL vanilla / gamma 0.1 / gamma 0.3,168.94 / 168.66 / 170.27
+Overwrite share (learned / forced decay),82-100% / 58-97% (7 of 8 heads)
+"Fitted fusion gates (layer 0, layer 1)","learned decay 0.82, 0.15; forced decay 0.77, 0.85"
+Transformer recall / throughput,not measured

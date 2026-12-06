@@ -1,0 +1,221 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\input{results_macros}
+
+\newcommand{\vssm}{vSSM-Pager}
+\newcommand{\Sm}{\mathbf{S}}
+\newcommand{\kv}{\mathbf{k}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\qv}{\mathbf{q}}
+
+\begin{document}
+
+\title{vSSM-Pager: Tiered Paging of Recurrent State Snapshots for Long-Context Recall in Gated DeltaNet}
+
+\author{\IEEEauthorblockN{Author Name}
+\IEEEauthorblockA{\textit{Department} \\
+\textit{Institution}\\
+City, Country \\
+email}
+}
+
+\maketitle
+
+\begin{abstract}
+Linear-recurrent language models such as Gated DeltaNet keep a fixed-size state, so facts written early in a long input are eventually overwritten or decayed away. We present \vssm{}, an inference-time method that saves copies of the recurrent state (``anchors'') while a sequence is processed, keeps them in a three-tier store (GPU FP16, CPU INT8/INT4, disk), and fuses the readouts of the most relevant anchors into the live output. The backbone stays frozen; the only fitted parameters are one scalar fusion gate per layer. We compare five snapshot triggers at an equal anchor budget, including a forget-gate trigger with a retention guarantee. On a small two-layer Gated DeltaNet, paging raises multi-key passkey recall at a 16K-token gap from \PKVanilla\% to \PKDrift\% with \PKDriftMB{}~MB of anchors, \KVRatio$\times$ less than the analytical KV cache of an attention model with the same dimensions, and raises MQAR recall at twice the training length from \MQVanilla\% to \MQDrift\%. A simple relative-drift trigger beats the forget-gate trigger. An energy decomposition explains why: in our models, delta-rule overwrite, not decay, removes most of the state. A batched implementation (one chunked scan per layer plus an affine prefix scan for block-boundary states) runs within \SlowdownBatched$\times$ of unpaged throughput, and INT8/INT4 storage with disk spill costs at most one point of recall. All experiments use small self-trained models and a single seed on a free T4 GPU; we state these limits explicitly.
+\end{abstract}
+
+\begin{IEEEkeywords}
+linear attention, state space models, Gated DeltaNet, long-context recall, memory hierarchy, KV-cache offloading
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+
+Attention stores every past token, so its memory grows linearly with context: for a 16K-token input, even a two-layer model with 128-dimensional heads needs \KVMB~MB of keys and values in FP16. Linear-recurrent models avoid this by compressing the past into a matrix-valued state of fixed size~\cite{katharopoulos2020transformers,gu2023mamba,dao2024ssd,yang2024gla}. Gated DeltaNet~\cite{yang2025gated} combines the delta rule~\cite{schlag2021fast,yang2024deltanet} with a data-dependent decay gate and is now a common building block in production hybrids~\cite{kimi2025linear}. A fixed state has a price. Once the number of stored associations exceeds what the state can hold, new writes overwrite old ones, and recall at long range collapses~\cite{arora2023zoology,chen2024stuffed}.
+
+Most remedies change the model: larger or sparser states~\cite{cabannes2026sdm,shen2025statex}, hierarchies of states fixed by the architecture~\cite{guo2026loglinear}, hybrid attention layers~\cite{ren2024samba,he2025eviction,fang2025ahn}, or attention over stored chunk states trained end to end~\cite{xu2026dart}. All of these need training at scale. We ask a narrower systems question: \emph{can we keep a trained recurrent model as it is and give it a cheap external memory of its own past states?}
+
+The idea is simple. While a sequence is processed, we copy the recurrent state at selected points. Each copy (an \emph{anchor}) is a $d_v\times d_k$ matrix per head, a fixed-size payload regardless of how many tokens it summarizes. When a later query arrives, a router picks a few anchors and adds their readouts $\Sm_i\qv_t$ to the live output. Because anchor payloads are large but few, they behave like pages in a virtual-memory system: the router metadata stays on the GPU, and payloads can live in quantized CPU memory or on disk, as in KV-cache offloading systems~\cite{sheng2023flexgen,kwon2023vllm,sun2024shadowkv}.
+
+Two design questions follow: \emph{when} to snapshot, and \emph{how} to run paged inference fast. Our contributions are:
+\begin{enumerate}
+\item \textbf{A training-free state-paging method for Gated DeltaNet} (Section~\ref{sec:method}) with key-sketch routing and RMS-matched readout fusion. The backbone is frozen; two scalar gates are fitted in 60 steps.
+\item \textbf{A budget-matched study of five snapshot triggers} (fixed interval, relative L2 drift, delta-rule surprise, forget gate, and a hybrid). The forget-gate trigger comes with a retention lemma. It does \emph{not} win, and a per-head energy decomposition shows why: overwrite, not decay, dominates forgetting in the models we trained, even when decay is forced.
+\item \textbf{A batched paged inference path} (Section~\ref{sec:system}) that replaces per-block kernel calls with one chunked scan per layer and an affine prefix scan for block-boundary states. It is \SpeedupBatchedBlock$\times$ faster than per-block execution and \SpeedupBatchedExact$\times$ faster than a per-token loop.
+\item \textbf{A tier stress test} showing that INT8/INT4 anchors with disk spill keep recall within one point of FP16, and that fetching once per layer keeps throughput above \TierMinBatTPS{} tokens/s with a single GPU-resident anchor.
+\end{enumerate}
+We also report what did not work: no policy helps at 32$\times$ the training length, and a forced-decay model gains little.
+
+% =====================================================================
+\section{Related Work}
+
+\textbf{Recurrent backbones and state capacity.} Linear attention~\cite{katharopoulos2020transformers} and selective SSMs~\cite{gu2023mamba,dao2024ssd} trade exact recall for constant memory. DeltaNet~\cite{schlag2021fast,yang2024deltanet} replaces additive writes with error-correcting ones; Gated DeltaNet~\cite{yang2025gated} adds a decay gate; Kimi Delta Attention~\cite{kimi2025linear} and Gated DeltaNet-2~\cite{hatamizadeh2026gdn2} refine the gating to channel-wise erase and write gates. Gated Slot Attention~\cite{zhang2024gsa} and Gated KalmaNet~\cite{peng2025gka} change the memory update itself. Studies of state collapse and length generalization~\cite{chen2024stuffed,buitrago2025length,benkish2024decimamba} show that recurrent models fail beyond their training length and that training interventions help. Sparse Delta Memory~\cite{cabannes2026sdm} and StateX~\cite{shen2025statex} enlarge the state, with training or post-training. Recall with Reasoning~\cite{ma2025rwr} distils chain-of-thought summaries into Mamba. All of these modify weights; \vssm{} leaves them fixed and is complementary.
+
+\textbf{Multiple states and chunk memories.} The two works closest to ours keep more than one state. DART~\cite{xu2026dart} treats Mamba-2 chunk states as a compressed KV cache and trains attention over them. Log-Linear Attention~\cite{guo2026loglinear} keeps a logarithmic number of states arranged by a Fenwick-tree partition, also trained end to end. OPRM~\cite{benkish2025oprm} is training-free but works on the input side: it processes chunks independently and selects the most relevant one. \vssm{} differs in three ways: (i) snapshots are placed by content-dependent triggers rather than a fixed partition; (ii) no backbone weights are trained; (iii) anchors are paged across a GPU/CPU/disk hierarchy with quantization. Our ``fixed'' policy uses DART-like uniform spacing but is not a reimplementation of DART.
+
+\textbf{Token memories and hybrids.} LoLA~\cite{mcdermott2025lola} adds a training-free sparse cache of hard-to-store \emph{tokens} to linear attention; we store \emph{states}, whose size does not depend on how many tokens they cover. Hybrid models interleave attention or token eviction with recurrence~\cite{ren2024samba,he2025eviction,fang2025ahn}, and Titans~\cite{behrouz2024titans} learns a neural long-term memory. Retrieval memories for Transformers, including Landmark Attention~\cite{mohtashami2023landmark}, LongMem~\cite{wang2023longmem}, InfLLM~\cite{xiao2024infllm} and Neurocache~\cite{safaya2024neurocache}, retrieve past token blocks or their key-value pairs.
+
+\textbf{KV offloading and quantization.} FlexGen~\cite{sheng2023flexgen} offloads tensors across GPU, CPU and disk; vLLM~\cite{kwon2023vllm} pages the KV cache; ShadowKV~\cite{sun2024shadowkv}, KVSwap~\cite{zhang2025kvswap}, InstInfer~\cite{pan2024instinfer} and HGCA~\cite{deng2025hgca} move KV data to CPU, disk or storage devices; KIVI~\cite{liu2024kivi} quantizes it to 2 bits. MemGPT~\cite{packer2023memgpt} applies the virtual-memory metaphor at the agent level. We borrow these systems ideas but apply them to recurrent-state snapshots, where every page has the same size and the number of pages is set by a budget, not by the context length.
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Gated DeltaNet}
+Each head keeps a state $\Sm_t\in\mathbb{R}^{d_v\times d_k}$ and updates it with
+\begin{equation}
+\Sm_t = \alpha_t\Sm_{t-1} + \beta_t\left(\vv_t - \alpha_t\Sm_{t-1}\kv_t\right)\kv_t^{\top},\qquad \mathbf{o}_t = \Sm_t\qv_t,
+\label{eq:gdn}
+\end{equation}
+where $\alpha_t\in(0,1]$ is the forget gate, $\beta_t\in(0,1)$ the write strength, and $\kv_t,\qv_t$ are L2-normalized~\cite{yang2025gated}. The bracket is the delta-rule error: the part of $\vv_t$ that the decayed state does not already predict for key $\kv_t$.
+
+\subsection{Anchors and fusion}
+Paging works on read blocks of $R$ tokens. After block $b$, a trigger (Section~\ref{sec:triggers}) decides whether to save a snapshot $\Sm_{i}$ of the state at a block boundary. An anchor stored after block $b$ is visible only to blocks $b'>b$, so paging stays causal. For each query token $t$ of a block, the layer output becomes
+\begin{equation}
+\mathbf{y}_t = \Sm_t\qv_t + \gamma\sum_{i\in\mathcal{T}_b} g_{t,i}\,\mathrm{RM}\!\left(\Sm_i\qv_t;\ \Sm_t\qv_t\right),
+\label{eq:fusion}
+\end{equation}
+where $\mathcal{T}_b$ is the set of the top-$k$ anchors chosen for block $b$ ($k=4$), $g_{t,i}$ are per-token softmax weights, and $\mathrm{RM}(\mathbf{r};\mathbf{y})=\mathbf{r}\cdot\mathrm{rms}(\mathbf{y})/\mathrm{rms}(\mathbf{r})$ rescales a retrieved readout to the magnitude of the live one. RMS matching matters because an old state can have a very different norm from the current one. The scalar $\gamma=\sigma(w)$ is one learned gate per layer; we fit only these two scalars, with every other weight frozen, for 60 steps on MQAR sequences (Section~\ref{sec:setup}). With $\gamma=0$, paged inference reproduces the unpaged model; our test suite checks this to floating-point tolerance.
+
+\subsection{Routing with key sketches}
+Payloads may sit on CPU or disk, so routing must not touch them. When anchor $i$ is created, we store a small sketch: for each head, the $m=8$ keys of its segment with the largest write magnitude $\beta_t\lVert\vv_t-\alpha_t\Sm_{t-1}\kv_t\rVert$. These are the keys whose associations the snapshot most likely holds. A block scores anchor $i$ by the max-similarity between its queries and the sketch, averaged over tokens and heads, and takes the top $k$ anchors. Weights $g_{t,i}$ are a softmax over the per-token max-similarities with temperature 0.1. Sketches are FP16 and stay on the GPU; they count toward the reported memory.
+
+\subsection{Snapshot triggers}
+\label{sec:triggers}
+Every trigger has one scalar level. A larger level means fewer snapshots, so a single log-space bisection per layer matches every policy to the same anchor budget on a calibration sequence.
+\begin{itemize}
+\item \textbf{Fixed}: snapshot every $\ell$ tokens (uniform spacing).
+\item \textbf{L2 drift}: snapshot when $\lVert\Sm_t-\Sm_{\text{ref}}\rVert_F/\lVert\Sm_{\text{ref}}\rVert_F>\ell$ (head mean), where $\Sm_{\text{ref}}$ is the last snapshot.
+\item \textbf{Surprise}: accumulate the normalized delta-rule error $\lVert\vv_t-\alpha_t\Sm_{t-1}\kv_t\rVert/\lVert\vv_t\rVert$ and fire when the sum passes $\ell$.
+\item \textbf{Forget gate} (``save before you forget''): accumulate $\sum\log\alpha_j$ since the last snapshot per head; when the next block would push the minimum over heads below $\log\tau=-\ell$, snapshot the state \emph{before} that block.
+\item \textbf{Hybrid}: forget OR surprise, with half of each layer's budget given to each.
+\end{itemize}
+
+\begin{lemma}[Decay retention]
+With per-token snapshots, the forget-gate trigger guarantees that for every token $s$ and head, some anchor at position $p\ge s$ (or the live state) holds $s$ with cumulative decay $\prod_{j=s+1}^{p}\alpha_j\ge\tau$. With block-boundary snapshots the bound is $\min(\tau,\delta)$, where $\delta$ is the smallest single-block decay.
+\end{lemma}
+\begin{proof}[Proof sketch]
+Token $s$ lies in a segment starting at $u\le s$ that is closed by snapshot $p$ with $\sum_{j=u+1}^{p}\log\alpha_j\ge\log\tau$; dropping the non-positive terms $j\le s$ only increases the sum. In block mode, a segment reset by a crossing block contains only that block, whose sum is at least $\log\delta$.
+\end{proof}
+The lemma covers decay only. Delta-rule overwrites erase content without any change in $\alpha_t$; the surprise and drift triggers see them, the forget trigger does not. Section~\ref{sec:diag} measures which mechanism actually dominates.
+
+% =====================================================================
+\section{System Design and Implementation}
+\label{sec:system}
+
+\subsection{Three-tier anchor store}
+Anchors are stored in a tiered store with LRU eviction between levels: a \emph{hot} tier of FP16 tensors on the GPU, a \emph{warm} tier of group-wise absmax INT8 or INT4 tensors (group size 64) in pinned CPU memory, and a \emph{cold} tier of files on local disk. When an anchor is selected, it is promoted to the hot tier; the anchors ranked just below the top $k$ are prefetched. Router sketches never leave the GPU. Each anchor is $H d_v d_k$ values per layer (16~KB in FP16 for our models), so the store's size depends on the budget, not on the context length.
+
+\subsection{Three execution paths}
+\textbf{Exact.} A per-token loop that materializes every state. It supports token-level snapshots and serves as the reference.
+
+\textbf{Per-block.} One call to the chunked Gated DeltaNet kernel of the FLA library~\cite{fla2024} per read block, carrying the state across calls. Snapshots exist only at block ends, and the surprise signal is measured against the block-start state. On a T4, each call costs about 1.2~ms of launch and host overhead, which limits throughput to \BlkFixedTPS{} tokens/s at $R=128$.
+
+\textbf{Batched.} The per-block path is serial only because each block needs the state at its start. We remove that dependency. Over one block, (\ref{eq:gdn}) is affine in the initial state: $\Sm_{\text{end}}=\Sm_{\text{start}}\mathbf{M}_b+\mathbf{N}_b$, with $\mathbf{M}_b\in\mathbb{R}^{d_k\times d_k}$. Each row of $\Sm$ evolves independently under the same right-multiplication, so a single chunked call with stacked values $[\vv;\mathbf{0}]$ and stacked initial state $[\mathbf{0};\mathbf{I}]$ returns $\mathbf{N}_b$ (top rows) and $\mathbf{M}_b$ (bottom rows) for all blocks at once. A Hillis--Steele scan~\cite{hillis1986data,martin2018parallelizing} then composes the pairs $(\mathbf{M}_b,\mathbf{N}_b)$ in $\lceil\log_2 n_b\rceil$ steps to give every block-boundary state. The outputs $\Sm_t\qv_t$ come from one ordinary whole-sequence kernel call. At run time we compare the scanned final state with the kernel's own final state and fall back to the per-block path if they disagree.
+
+Given all boundary states, the triggers run in one CPU pass over block-level signals (the drift trigger uses a Gram matrix of boundary states), and routing for all blocks is one masked matrix product: block $b$ may only select anchors decided before $b$. The union of selected payloads is fetched from the store once per layer, not once per block. This last point is what makes the deep-tier configurations fast (Table~\ref{tab:tiers}).
+
+\subsection{Forgetting diagnostic}
+\label{sec:diagdef}
+To see why one trigger beats another, we split the state energy removed at each step. With $\lVert\kv_t\rVert=1$, (\ref{eq:gdn}) removes $(1-\alpha_t^2)\lVert\Sm_{t-1}\rVert_F^2$ by decay and $(2\beta_t-\beta_t^2)\lVert\alpha_t\Sm_{t-1}\kv_t\rVert^2$ by the delta-rule erase. Summing over a sequence gives each head's overwrite share.
+
+\subsection{Implementation}
+The code is about 2{,}500 lines of PyTorch: model and pager core, triggers, tiered store, benchmarks, and a staged experiment runner with resumable checkpoints and JSON logs. It runs on a free Colab T4 (16~GB, sm75) with FLA's Triton kernels.
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Models.} Gated DeltaNet LMs with 2 layers, $d_{\text{model}}=128$, 2 heads of dimension 64, short convolution and SwiGLU MLP. The default (``learned decay'') model uses a slow decay initialization; the ``forced decay'' variant uses the Mamba-2 initialization and caps $\alpha_t\le0.99$, so it cannot learn to stop decaying. Both are trained on MQAR~\cite{arora2023zoology} with up to 64 key--value pairs (curriculum over the first 30\% of steps, AdamW, lr $3\times10^{-3}$, 20K steps), and both reach \TrainRecall\% recall at 64 pairs.
+
+\textbf{Tasks.} \emph{MQAR}-$n$: $n$ key--value pairs followed by 64 queries (24 sequences), evaluated at $n=128$, 512 and 2048, that is 2$\times$ to 32$\times$ the training length. \emph{Passkey}-$g$: a multi-key variant of passkey retrieval~\cite{mohtashami2023landmark,hsieh2024ruler}. It writes 48 key--value pairs, inserts $g$ random filler tokens, then asks 16 queries (16 sequences); at $g=16$K the sequence has \PKSeqLen{} tokens. \emph{Language modeling}: a separate 4-layer, 256-dimensional model trained on WikiText-2~\cite{merity2016wikitext} and evaluated with fixed $\gamma\in\{0.1,0.3\}$.
+
+\textbf{Paging.} Unless stated, $R=128$, a budget of 16 anchors per layer, top-$k=4$, and the batched path. Throughput is measured at batch size 1 on a T4, after warm-up.
+
+\textbf{Baselines.} Vanilla GDN (no paging), and the five triggers at the same budget. We did not train an attention model; its KV-cache size is computed analytically for the same layer and head dimensions, and its recall and speed are \emph{not measured}.
+
+% =====================================================================
+\section{Results}
+
+\input{tables/table1_main}
+
+\subsection{Paging recovers long-gap recall}
+Table~\ref{tab:main} gives the headline numbers. At a 16K gap the unpaged model answers \PKVanilla\% of queries; with L2-drift paging it answers \PKDrift--75.4\%. The anchors and sketches take \PKDriftMB--0.53~MB depending on the run, against \KVMB~MB for the KV cache of an equally sized attention model (\KVRatio$\times$ at the grid budget). On MQAR at twice the training length, recall rises from \MQVanilla\% to \MQDrift\%. Fig.~\ref{fig:pareto} places these points on a memory--recall plane: every trigger sits well above the vanilla line, and drift sits highest at each memory level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_pareto.pdf}
+\caption{Passkey recall at a 16K gap versus total anchor memory (all tiers plus router sketches), at budgets of 8 and 16 anchors per layer. Hollow and cross markers: the drift policy stored in FP16 on the GPU, or in INT8/INT4 with disk spill. The dotted line marks the analytical KV-cache size of an attention model with the same dimensions; its recall was not measured.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Which trigger?}
+\input{tables/table2_policies}
+Table~\ref{tab:policies} compares the triggers at an equal budget. In the learned-decay model, drift is best or tied on three of four columns and leads fixed spacing by 3.4 points on MQ-128 and 5.5 points on PK-16K. Surprise and hybrid track fixed spacing. The forget-gate trigger falls \emph{below vanilla} on MQ-128 (58.7\% vs.\ \MQVanilla\%). At 512 pairs every policy is within a few points of vanilla, and at 2048 pairs (not shown) every configuration, paged or not, is near 1\%. Paging extends the useful range by a constant factor; it does not fix extrapolation.
+
+\subsection{Why the forget gate fails: overwrite dominates}
+\label{sec:diag}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_forgetting.pdf}
+\caption{Share of removed state energy due to delta-rule overwrite (blue) and decay (orange), per layer and head (L$x$H$y$). (a) Default model: the gates learn $\alpha_t\approx1$, so overwrite removes 82--100\% of the energy. (b) Forced decay ($\alpha_t\le0.99$): decay grows but overwrite still dominates in seven of eight heads; the exception (L0H0, passkey) is a head that wipes filler with $\alpha_t\approx0.14$.}
+\label{fig:forgetting}
+\end{figure*}
+The forget trigger rests on the assumption that the decay gate tells us when content is lost. Fig.~\ref{fig:forgetting}a shows that this is false for our trained model: the gates converge to $\alpha_t\approx1$ and delta-rule overwrite removes \SlowLOneOverwrite--100\% of the state energy. The trigger therefore sees almost no signal and places anchors poorly. To give the hypothesis a fair test we trained the forced-decay variant. Decay's share grows (Fig.~\ref{fig:forgetting}b), but overwrite still removes \DecayOverwriteLo--\DecayOverwriteHi\% in seven of eight heads. The one decay-dominated head ($\alpha_t\approx0.14$) wipes the filler region, which is exactly where nothing should be saved. In this regime fixed, surprise and hybrid gain 11 points on MQ-128, drift gains 14 (53.6\% vs.\ 39.3\%) and the forget trigger only 5, and passkey recall stays near zero for every policy: the forced-decay model has largely lost the facts before any snapshot could hold them. The forget trigger is best only on PK-1K, by 0.8 points, which is within noise.
+
+\subsection{Batched execution}
+At $T=8192$ with a fixed policy, the unpaged model runs at \VanTPS{} tokens/s. The batched paged path reaches \BatFixedTPS{} (\SlowdownBatched$\times$ slower), versus \BlkFixedTPS{} for per-block and \ExaFixedTPS{} for the exact loop. The forget trigger, which needs a CPU pass over per-token gates, runs at \BatForgetTPS. The price is memory: batched execution materializes all boundary states and peaks at about 360~MB of VRAM versus 93~MB for per-block.
+
+\subsection{Tiering and quantization}
+\input{tables/table3_tiers}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_tiers.pdf}
+\caption{Throughput on the 16K-gap passkey workload as the GPU tier shrinks. Batched execution fetches each selected anchor once per layer; per-block execution refetches on every LRU miss. Numbers above bars: recall (\%).}
+\label{fig:tiers}
+\end{figure}
+Table~\ref{tab:tiers} and Fig.~\ref{fig:tiers} shrink the GPU tier from all anchors to one. Recall stays between 74.2\% and 75.4\% in every configuration: INT8 costs 0.4 points and INT4 0.8 points against FP16 (\TierHotAcc\%), within noise. Throughput is a different story. The batched path selects all anchors once per layer, so it moves at most 0.4~MB per sequence and stays above \TierMinBatTPS{} tokens/s even with one hot and one warm slot. The per-block path refetches on every miss: with one hot and one warm slot it reads \TierMinBlkPCIe~MB over PCIe and \TierMinBlkDisk~MB from disk per sequence and drops to \TierMinBlkTPS{} tokens/s. With all anchors on the GPU, per-block is slower than the 8-hot configuration (14.0K vs.\ 23.9K); we attribute this to run-to-run variance in kernel and host overhead and did not investigate it further.
+
+\subsection{Language modeling}
+Paging must not hurt ordinary text. On WikiText-2, $\gamma=0.1$ leaves perplexity unchanged (\PPLVanilla{} vanilla vs.\ \PPLFixedLow{} fixed; 174.55 vs.\ 174.21 at the second context length). A larger $\gamma=0.3$ costs about 0.8\% (\PPLFixedHigh). The fitted gates of the MQAR model are telling: layer 0 learns $\gamma\approx0.82$ but layer 1 only $\approx0.15$, so the deeper layer barely uses the retrieved readouts. Fusion that is training-free on the backbone is useful but not free of tuning.
+
+% =====================================================================
+\section{Limitations and Threats to Validity}
+\begin{itemize}
+\item \textbf{Scale.} All models are tiny (2 layers, 128 dimensions) and trained by us on synthetic recall. We have not shown that the results hold for pretrained billion-parameter models, where states are larger and gates behave differently.
+\item \textbf{Statistics.} Every number is a single seed. With 256 passkey queries, the binomial standard error at 70\% recall is about 2.9 points, so differences below 2--3 points (most of Table~\ref{tab:policies} outside the drift and forget columns) are not significant.
+\item \textbf{No attention baseline.} The KV-cache comparison is a size calculation, not a measured accuracy--memory trade-off. We also did not reimplement DART, Log-Linear Attention or LoLA; our ``fixed'' policy only mimics uniform spacing.
+\item \textbf{Extrapolation.} Paging fails at 32$\times$ the training length, and passkey recall in the forced-decay model stays near zero.
+\item \textbf{Diagnostic scope.} The overwrite-dominance finding is measured on two small models. Models trained on natural text, or with channel-wise gates~\cite{kimi2025linear,hatamizadeh2026gdn2}, may forget differently, and the forget trigger may do better there.
+\item \textbf{Cost.} The batched path needs about 4$\times$ more peak VRAM than per-block execution, and the fusion gates still need a short fitting step.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+\vssm{} gives a frozen Gated DeltaNet model an external, tiered memory of its own past states. On small models it recovers much of the long-gap recall that a fixed state loses, at a fraction of the memory of a KV cache, and a batched implementation keeps the overhead near 2$\times$. The trigger study gives a clear negative result: placing snapshots by decay is the wrong signal when the delta rule does most of the forgetting, and a simple drift measure works better. The next steps are to repeat the study on pretrained models with several seeds, to compare against an attention model and against trained multi-state methods, to use the fixed-size payloads for asynchronous prefetch during decoding, and to test channel-wise gated variants where decay may matter more.
+
+\section*{Code and Data Availability}
+Code, logs, the result file behind every table and figure, and the figure scripts are available at \url{https://github.com/<user>/vssm-pager}.
+
+\section*{Acknowledgment}
+Experiments ran on free Google Colab T4 GPUs. AI-assisted tools were used for code development and for drafting and editing the manuscript; all results were produced by the released code, and the authors checked every number and reference.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

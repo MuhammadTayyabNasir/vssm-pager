@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Headline result on the 16K-gap passkey task (sequence length 16,511 tokens, 48 key--value pairs, 16 queries per sequence) and on MQAR at twice the training length (128 pairs). Paged rows use 16 anchors per layer and read block $R=128$.}
+\label{tab:main}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Configuration & Storage & \makecell{Passkey\\16K (\%)} & \makecell{MQAR\\128 (\%)} & \makecell{Memory\\(MB)} & Tok/s \\
+\midrule
+Vanilla GDN (no paging) & -- & 47.7 & 63.5 & 0.03$^a$ & 375K$^b$ \\
+vSSM-Pager, L2 drift & FP16 GPU & 75.4 & 77.4 & 0.53 & 185K \\
+vSSM-Pager, L2 drift & INT8 RAM+disk & 75.0 & -- & 0.36 & 115K \\
+vSSM-Pager, L2 drift & INT4 RAM+disk & 74.6 & -- & 0.26 & 108K \\
+Transformer KV cache$^c$ & FP16 GPU & n/m & n/m & 16.12 & n/m \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\begin{flushleft}\scriptsize $^a$One recurrent state (all layers). $^b$Unpaged forward at $T=8192$; the paged rows are measured on the passkey workload itself (batch 1). $^c$Analytical KV-cache size for an attention model with the same layer and head dimensions; no attention model was trained (n/m: not measured). MQAR was not repeated under the offload tiers (--).\end{flushleft}
+\end{table}

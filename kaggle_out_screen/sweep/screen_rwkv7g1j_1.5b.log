@@ -1,0 +1,79 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/795 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/795 [00:00<03:23,  3.91it/s]
+Loading weights:  12%|█▏        | 96/795 [00:00<00:02, 285.90it/s]
+Loading weights:  21%|██        | 163/795 [00:00<00:01, 400.56it/s]
+Loading weights:  27%|██▋       | 214/795 [00:00<00:01, 420.43it/s]
+Loading weights:  33%|███▎      | 263/795 [00:00<00:01, 398.95it/s]
+Loading weights:  41%|████      | 327/795 [00:00<00:01, 417.15it/s]
+Loading weights:  49%|████▉     | 393/795 [00:01<00:00, 460.85it/s]
+Loading weights:  58%|█████▊    | 459/795 [00:01<00:00, 481.96it/s]
+Loading weights:  66%|██████▌   | 525/795 [00:01<00:00, 475.98it/s]
+Loading weights:  74%|███████▍  | 591/795 [00:01<00:00, 460.89it/s]
+Loading weights:  83%|████████▎ | 657/795 [00:01<00:00, 483.06it/s]
+Loading weights:  91%|█████████ | 723/795 [00:01<00:00, 470.01it/s]
+Loading weights:  99%|█████████▉| 789/795 [00:01<00:00, 511.67it/s]
+Loading weights: 100%|██████████| 795/795 [00:01<00:00, 436.97it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-1.5B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-1.5B-20260831: 1.53B params fp16, 100s, GB per GPU [2.8]; prefix []
+
+===== rwkv7g1j_1.5b: split =====
+[split] last hidden rel err 1.22e-03, same 16 greedy tokens True
+
+===== rwkv7g1j_1.5b: ppl =====
+[ppl] PG19 2 x 131072: ppl 10.57, non-finite chunks 0; 0K-4K:10.78 4K-8K:10.99 8K-12K:10.51 12K-16K:9.45 16K-20K:9.07 20K-24K:9.60 24K-28K:9.19 28K-32K:11.55 32K-36K:10.41 36K-40K:11.64 40K-44K:11.37 44K-48K:11.21 48K-52K:10.07 52K-56K:10.25 56K-60K:8.99 60K-64K:10.64 64K-68K:8.30 68K-72K:10.49 72K-76K:10.47 76K-80K:10.52 80K-84K:9.88 84K-88K:10.53 88K-92K:10.69 92K-96K:11.04 96K-100K:12.98 100K-104K:11.46 104K-108K:12.15 108K-112K:13.68 112K-116K:11.83 116K-120K:9.82 120K-124K:10.04 124K-128K:10.39  (1756 tok/s)
+
+===== rwkv7g1j_1.5b: recall =====
+[recall] multikey8 L=16384 (16363 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (84s)
+[recall] multikey16 L=16384 (16370 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (83s)
+[recall] multikey8 L=32768 (32763 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (157s)
+    d=0.9 distractor: ': 2754157.\nWhat is the special magic' (want 2739780)
+[recall] multikey16 L=32768 (32747 tokens): ok 8/10, wrong number 0, distractor 2, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:0.5 0.9:0.5  (157s)
+    d=0.7 distractor: ': 3371429.\nWhat is the special magic' (want 2343841)
+    d=0.9 distractor: ': 4963522. <|endoftext|>Q:\nWhat' (want 3696158)
+[recall] passkey L=65536 (65536 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (306s)
+[recall] multikey L=65536 (65522 tokens): ok 4/10, wrong number 1, distractor 4, no number 1; by depth 0.1:0.5 0.3:0.5 0.5:0.0 0.7:0.5 0.9:0.5  (306s)
+    d=0.1 no_number: ': 1001. 🌟\nWhat is the' (want 7826616)
+    d=0.3 wrong_number: ': 1001001. 🌸�' (want 9146799)
+    d=0.5 distractor: ': 4216261. 🌟\nWhat' (want 9014263)
+    d=0.5 distractor: ': 7572962. 🔢�' (want 2003876)
+    d=0.7 distractor: ': 9630064. 🌿�' (want 1924412)
+    d=0.9 distractor: ': 1275679. 🌟�' (want 9725402)
+[recall] multikey8 L=65536 (65512 tokens): ok 3/10, wrong number 3, distractor 3, no number 1; by depth 0.1:0.5 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.5  (305s)
+    d=0.1 distractor: ': 1222369. <|endoftext|>Q:\nWhat' (want 8421135)
+    d=0.3 distractor: ': 7852859. 🐴\nWhat' (want 3848968)
+    d=0.3 wrong_number: ': 6118717. 🌶️\n' (want 6099317)
+    d=0.5 wrong_number: ': 1234567. The grass is green.' (want 3285810)
+    d=0.5 no_number: ': 10000000. 🌶️\n' (want 8022848)
+    d=0.7 distractor: ': 7791487. 🌿�' (want 2955698)
+    d=0.9 wrong_number: ': 9999999. <|endoftext|>Q:\nWhat' (want 6472389)
+[recall] passkey L=98304 (98286 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (455s)
+    d=0.1 no_number: ' a secret code that is used to unlock the computer. The' (want 83895)
+    d=0.1 no_number: ' a secret code that is used to unlock the computer. The' (want 73680)
+    d=0.3 no_number: ' the secret code that unlocks the door to the treasure.' (want 33827)
+    d=0.3 no_number: ' the secret code that unlocks the door to the treasure.' (want 42320)
+    d=0.5 no_number: ' the secret code that unlocks the door to the treasure.' (want 70000)
+    d=0.5 no_number: ' the secret code that unlocks the door to the information.' (want 85465)
+    d=0.7 no_number: ' the secret code that unlocks the door to the treasure.' (want 87595)
+    d=0.7 no_number: ' the secret code that unlocks the door to the treasure.' (want 19430)
+    d=0.9 no_number: ' the secret code that unlocks the door to the treasure.' (want 20919)
+    d=0.9 no_number: ' the secret code that unlocks the door to the treasure.' (want 16737)
+[recall] passkey L=131072 (131061 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (604s)
+    d=0.1 no_number: ' the secret code that unlocks the door to the knowledge you' (want 92309)
+    d=0.1 no_number: ' the secret code that unlocks the door to the knowledge you' (want 89076)
+    d=0.3 no_number: ' the secret code that unlocks the hidden knowledge. The pass' (want 80536)
+    d=0.3 no_number: ' the secret code that unlocks the hidden knowledge. The pass' (want 87558)
+    d=0.5 no_number: ' the secret code that unlocks the door to the knowledge you' (want 85914)
+    d=0.5 no_number: ' the secret code that unlocks the door to the knowledge you' (want 63708)
+    d=0.7 no_number: ' the secret code that unlocks the door to the knowledge you' (want 65915)
+    d=0.7 no_number: ' the secret code that unlocks the door to the knowledge you' (want 16621)
+    d=0.9 no_number: ' the key to the kingdom. The pass key is the key' (want 83532)
+    d=0.9 no_number: ' the key to the kingdom. The pass key is the key' (want 51913)
+
+[main] fla-hub/RWKV7-G1j-1.5B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_1.5b.jsonl

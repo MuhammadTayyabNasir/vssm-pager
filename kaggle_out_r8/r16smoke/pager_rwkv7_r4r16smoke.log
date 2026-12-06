@@ -1,0 +1,101 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:17:43,  7.81s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:36, 25.36it/s]
+Loading weights:  19%|█▊        | 196/1059 [00:08<00:25, 33.89it/s]
+Loading weights:  22%|██▏       | 229/1059 [00:08<00:20, 39.71it/s]
+Loading weights:  26%|██▋       | 278/1059 [00:09<00:13, 56.15it/s]
+Loading weights:  29%|██▉       | 305/1059 [00:09<00:12, 61.83it/s]
+Loading weights:  31%|███       | 327/1059 [00:09<00:10, 67.45it/s]
+Loading weights:  33%|███▎      | 345/1059 [00:10<00:12, 59.12it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:11<00:24, 28.28it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:26, 25.45it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:27, 22.96it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:27, 21.94it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.28it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:25, 21.05it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.47it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:23, 20.34it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 20.41it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:20, 19.89it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:28<00:18, 20.28it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:16, 20.03it/s]
+Loading weights:  69%|██████▊   | 726/1059 [00:29<00:16, 20.24it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:31<00:15, 20.15it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:33<00:13, 19.46it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:34<00:11, 20.30it/s]
+Loading weights:  81%|████████  | 855/1059 [00:36<00:10, 19.72it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:38<00:08, 20.43it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:39<00:07, 19.64it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:41<00:05, 20.33it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:43<00:03, 19.66it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:44<00:01, 20.38it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:45<00:00, 23.27it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:45<00:00, 23.21it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 191s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: notes =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 1555.00 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 7375.90 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 8389.45 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 8326.33 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 8527.61 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 7978.66 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 8093.05 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 7957.62 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 8029.37 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 9068.96 examples/s]
+    [1] qa1 #0 want 'bathroom' (356s) notes=14 cov=0.00 base=1 nb_R4=1 graph_auto=0 bm25_prf=0
+    [2] qa1 #1 want 'kitchen' (15s) notes=12 cov=0.36 base=0 nb_R4=0 graph_auto=1 bm25_prf=1
+[notes] qa1 4k n=2 (371s): base:0.50  nb_R4:0.50  graph_auto:0.50  bm25_prf:0.50
+  diag: notes:13.00  coverage:0.18  nbclean_R4_has:0.50  graph_auto_has:0.50  bm25_prf_has:0.50  auto_agent_prec:0.13
+  vs base: nb_R4 +0/-0 p=1.0000; graph_auto +1/-1 p=1.0000; bm25_prf +1/-1 p=1.0000
+  vs nb_R4: graph_auto +1/-1 p=1.0000; graph_auto_vs_bm25_prf +0/-0 p=1.0000
+    [1] qa4 #0 want 'bedroom' (15s) notes=14 cov=0.50 base=0 nb_R4=1 graph_auto=0 bm25_prf=0
+    [2] qa4 #1 want 'kitchen' (14s) notes=12 cov=0.00 base=1 nb_R4=1 graph_auto=1 bm25_prf=1
+[notes] qa4 4k n=2 (30s): base:0.50  nb_R4:1.00  graph_auto:0.50  bm25_prf:0.50
+  diag: notes:13.00  coverage:0.25  nbclean_R4_has:0.50  graph_auto_has:0.50  bm25_prf_has:0.50  auto_agent_prec:0.00
+  vs base: nb_R4 +1/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000
+  vs nb_R4: graph_auto +0/-1 p=1.0000; graph_auto_vs_bm25_prf +0/-0 p=1.0000
+
+===== stage: teamup =====
+    [1] qa1 #0 len 3769 want 'bathroom' (16s): base=1 oprm8k=1
+    [2] qa1 #1 len 3189 want 'kitchen' (8s): base=0 oprm8k=0
+[teamup] qa1 4k n=2 (24s): base:0.50  oprm8k:0.50
+  any chunk/snapshot right: oprm8k:0.50
+  vs base: oprm8k +0/-0 p=1.0000
+  vs oprm: base +0/-0 p=1.0000
+    [1] qa4 #0 len 3752 want 'bedroom' (9s): base=0 oprm8k=0
+    [2] qa4 #1 len 3420 want 'kitchen' (12s): base=1 oprm8k=1
+[teamup] qa4 4k n=2 (21s): base:0.50  oprm8k:0.50
+  any chunk/snapshot right: oprm8k:0.50
+  vs base: oprm8k +0/-0 p=1.0000
+  vs oprm: base +0/-0 p=1.0000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

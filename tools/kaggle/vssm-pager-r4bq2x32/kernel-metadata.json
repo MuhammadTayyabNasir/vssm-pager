@@ -1,0 +1,15 @@
+{
+  "id": "muhammadmobeennasir/vssm-pager-r4bq2x32",
+  "title": "vssm-pager-r4bq2x32",
+  "code_file": "vssm_pager_r4bq2x32.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

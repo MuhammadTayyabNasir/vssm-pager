@@ -1,0 +1,26 @@
+
+===== stage: oracle =====
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/795 [00:00<?, ?it/s]
+Loading weights:   1%|          | 6/795 [00:00<00:13, 59.98it/s]
+Loading weights:   8%|▊         | 63/795 [00:00<00:02, 350.15it/s]
+Loading weights:  16%|█▌        | 129/795 [00:00<00:01, 394.60it/s]
+Loading weights:  25%|██▍       | 195/795 [00:00<00:01, 450.50it/s]
+Loading weights:  33%|███▎      | 261/795 [00:00<00:01, 434.59it/s]
+Loading weights:  41%|████      | 327/795 [00:00<00:01, 449.97it/s]
+Loading weights:  49%|████▉     | 393/795 [00:00<00:00, 458.51it/s]
+Loading weights:  58%|█████▊    | 459/795 [00:01<00:00, 491.29it/s]
+Loading weights:  66%|██████▌   | 525/795 [00:01<00:00, 529.14it/s]
+Loading weights:  73%|███████▎  | 579/795 [00:01<00:00, 526.63it/s]
+Loading weights:  80%|███████▉  | 633/795 [00:01<00:00, 502.28it/s]
+Loading weights:  87%|████████▋ | 690/795 [00:01<00:00, 479.38it/s]
+Loading weights:  95%|█████████▌| 756/795 [00:01<00:00, 487.09it/s]
+Loading weights: 100%|██████████| 795/795 [00:01<00:00, 484.80it/s]
+[load] fla-hub/RWKV7-G1j-1.5B-20260831 fp16, 24 RWKV-7 layers wrapped, 28s; weights GB per GPU {0: 2.85}; prefix []
+[oracle] multikey16 L=32768 (32744 tokens): base:0.90  post_g0.25:0.80  post_g0.5:0.10  post_g1:0.00  pre_g0.5:0.00  (n=10, 220s)
+[oracle] multikey L=65536 (65522 tokens): base:0.40  post_g0.25:0.70  post_g0.5:0.20  post_g1:0.00  pre_g0.5:0.00  (n=10, 344s)
+[oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.25:0.70  post_g0.5:0.10  post_g1:0.00  pre_g0.5:0.00  (n=10, 343s)
+
+[main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_1.5b/smoke_oracle.jsonl

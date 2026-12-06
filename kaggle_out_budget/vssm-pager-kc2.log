@@ -1,0 +1,334 @@
+[{"stream_name":"stdout","time":1.264710595,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.26505643,"data":"big_pager.py 501965ac2501a664\n"}
+,{"stream_name":"stdout","time":1.265271727,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.265334696,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":6.353710702,"data":"GPU 0: Tesla T4 (UUID: GPU-79b96328-6d93-482b-48f0-190c1705ecc1)\n"}
+,{"stream_name":"stdout","time":6.35374464,"data":"GPU 1: Tesla T4 (UUID: GPU-8baccab8-7226-a28a-4806-7413f278fdbc)\n"}
+,{"stream_name":"stdout","time":35.728496333,"data":"2.11.0+cu130 5.20.2 0.6.0 Tesla T4\n"}
+,{"stream_name":"stdout","time":40.679244748,"data":"[logger] Drive disabled; logging to /kaggle/working/vssm_pager/vssm_pager_big_out (not durable on Colab)\n"}
+,{"stream_name":"stdout","time":40.683799738,"data":"\n"}
+,{"stream_name":"stdout","time":40.683819781,"data":"===== stage: calibrate =====\n"}
+,{"stream_name":"stdout","time":179.750081587,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":242.603459865,"data":"[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}\n"}
+,{"stream_name":"stdout","time":323.742696623,"data":"[calibrate] it 0: tau=1.0000 -\u003e 1.00 anchors/layer; lam=100 -\u003e 6.29 (target 4)\n"}
+,{"stream_name":"stdout","time":325.978618047,"data":"[calibrate] it 1: tau=0.5000 -\u003e 8.53 anchors/layer; lam=1e+04 -\u003e 0.00 (target 4)\n"}
+,{"stream_name":"stdout","time":328.21072535,"data":"[calibrate] it 2: tau=0.7500 -\u003e 3.53 anchors/layer; lam=1e+03 -\u003e 0.65 (target 4)\n"}
+,{"stream_name":"stdout","time":330.443025113,"data":"[calibrate] it 3: tau=0.6250 -\u003e 5.82 anchors/layer; lam=316 -\u003e 2.35 (target 4)\n"}
+,{"stream_name":"stdout","time":332.709856184,"data":"[calibrate] it 4: tau=0.6875 -\u003e 4.24 anchors/layer; lam=178 -\u003e 4.47 (target 4)\n"}
+,{"stream_name":"stdout","time":334.964297422,"data":"[calibrate] it 5: tau=0.7188 -\u003e 3.94 anchors/layer; lam=237 -\u003e 3.12 (target 4)\n"}
+,{"stream_name":"stdout","time":334.971039875,"data":"[calibrate] drift tau=0.7188 (3.94), forget lam=178 (4.47), target 4\n"}
+,{"stream_name":"stdout","time":334.975712913,"data":"\n"}
+,{"stream_name":"stdout","time":334.975728294,"data":"===== stage: gate2_calib =====\n"}
+,{"stream_name":"stdout","time":344.521869397,"data":"[gate] thresholds (mean over layers): q0.9: 0.068; share of passkey-question token-heads above them: q0.9: 0.53\n"}
+,{"stream_name":"stdout","time":344.525873489,"data":"\n"}
+,{"stream_name":"stdout","time":344.525896901,"data":"===== stage: budget_calib =====\n"}
+,{"stream_name":"stdout","time":347.036393031,"data":"[budget_calib] it 0: b4: 1.00/6.29 (target 4)  b8: 1.00/6.29 (target 2)\n"}
+,{"stream_name":"stdout","time":349.54732129,"data":"[budget_calib] it 1: b4: 8.53/0.00 (target 4)  b8: 8.53/0.00 (target 2)\n"}
+,{"stream_name":"stdout","time":352.048151561,"data":"[budget_calib] it 2: b4: 3.53/0.65 (target 4)  b8: 3.53/0.65 (target 2)\n"}
+,{"stream_name":"stdout","time":352.055034725,"data":"[budget_calib] b4: tau=0.7500 (3.53), lam=100 (6.29), target 4  b8: tau=1.0000 (1.00), lam=1e+03 (0.65), target 2\n"}
+,{"stream_name":"stdout","time":352.059805483,"data":"\n"}
+,{"stream_name":"stdout","time":352.059822257,"data":"===== stage: budget =====\n"}
+,{"stream_name":"stdout","time":370.931824152,"data":"[budget] passkey L=4096 depth 0.1 done (19s)\n"}
+,{"stream_name":"stdout","time":389.898684588,"data":"[budget] passkey L=4096 depth 0.9 done (38s)\n"}
+,{"stream_name":"stdout","time":389.907348428,"data":"[budget] passkey L=4096: base:1.00  fixed4:1.00  fixed4_ctrl:1.00  drift4:1.00  drift4_ctrl:1.00  forget4:1.00  forget4_ctrl:1.00  fixed8:1.00  fixed8_ctrl:1.00  drift8:1.00  drift8_ctrl:1.00  forget8:1.00  forget8_ctrl:1.00  | distractor answers:   | anchors/layer, gap, hit: fixed4:4.0,484,0.50  drift4:3.6,776,1.00  forget4:6.4,225,0.68  fixed8:2.0,996,0.50  drift8:1.1,1595,1.00  forget8:0.6,1213,0.86  (38s)\n"}
+,{"stream_name":"stdout","time":389.918851825,"data":"\n"}
+,{"stream_name":"stdout","time":389.918873323,"data":"[main] done. failed stages: none. log: ./vssm_pager_big_out/pager_quick/pager_metrics.jsonl\n"}
+,{"stream_name":"stdout","time":393.392926259,"data":"[logger] Drive disabled; logging to /kaggle/working/vssm_pager/vssm_pager_big_out (not durable on Colab)\n"}
+,{"stream_name":"stdout","time":393.404983411,"data":"\n"}
+,{"stream_name":"stdout","time":393.405006127,"data":"===== stage: selftest =====\n"}
+,{"stream_name":"stdout","time":405.391881526,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":452.282874274,"data":"[load] linear-moe-hub/Gated-Deltanet-1.3B fp16, 24 GDN layers wrapped; kernels {'chunk_gated_delta_rule': 'fla ok (rel out 8.8e-04, state 6.4e-04)', 'fused_recurrent_gated_delta_rule': 'fla ok (rel out 1.8e-04, state 2.0e-07)'}\n"}
+,{"stream_name":"stdout","time":461.353846577,"data":"[selftest] {'blockwise_state_rel_err': 0.0016914285952225327, 'fixed_anchors_per_layer': 4.0, 'expected': 4, 'drift_anchors': 13.0, 'forget_anchors': 10.0, 'base_same_as_unblocked': True, 'gamma0_noop': True, 'fixed_answer': '89341. The pass key is ', 'answer': '89341', 'first_layer_top': [2048, 1024, 3922, 3072], 'needle_span': [1184, 1209, 3922], 'passed': True}\n"}
+,{"stream_name":"stdout","time":461.360630865,"data":"\n"}
+,{"stream_name":"stdout","time":461.360659655,"data":"===== stage: calibrate =====\n"}
+,{"stream_name":"stdout","time":461.363653588,"data":"\n"}
+,{"stream_name":"stdout","time":461.363668711,"data":"===== stage: gate2_calib =====\n"}
+,{"stream_name":"stdout","time":461.366651353,"data":"\n"}
+,{"stream_name":"stdout","time":461.3666691,"data":"===== stage: budget_calib =====\n"}
+,{"stream_name":"stdout","time":473.447377203,"data":"[budget_calib] it 0: b4: 1.00/26.18 (target 15)  b8: 1.00/26.18 (target 7)  b16: 1.00/26.18 (target 3)  b32: 1.00/26.18 (target 1)\n"}
+,{"stream_name":"stdout","time":485.317601491,"data":"[budget_calib] it 1: b4: 28.00/0.12 (target 15)  b8: 28.00/0.12 (target 7)  b16: 28.00/0.12 (target 3)  b32: 28.00/0.12 (target 1)\n"}
+,{"stream_name":"stdout","time":497.007261704,"data":"[budget_calib] it 2: b4: 9.47/3.41 (target 15)  b8: 9.47/3.41 (target 7)  b16: 9.47/3.41 (target 3)  b32: 9.47/3.41 (target 1)\n"}
+,{"stream_name":"stdout","time":508.720342245,"data":"[budget_calib] it 3: b4: 20.41/10.41 (target 15)  b8: 1.88/10.41 (target 7)  b16: 1.88/0.76 (target 3)  b32: 1.88/0.76 (target 1)\n"}
+,{"stream_name":"stdout","time":520.547846546,"data":"[budget_calib] it 4: b4: 12.35/18.88 (target 15)  b8: 4.65/6.29 (target 7)  b16: 4.65/1.71 (target 3)  b32: 1.41/1.71 (target 1)\n"}
+,{"stream_name":"stdout","time":532.590530118,"data":"[budget_calib] it 5: b4: 15.82/12.82 (target 15)  b8: 9.06/8.24 (target 7)  b16: 2.41/2.41 (target 3)  b32: 1.18/1.41 (target 1)\n"}
+,{"stream_name":"stdout","time":544.352430852,"data":"[budget_calib] it 6: b4: 13.47/15.65 (target 15)  b8: 6.24/6.88 (target 7)  b16: 3.29/3.00 (target 3)  b32: 1.12/1.06 (target 1)\n"}
+,{"stream_name":"stdout","time":556.030135539,"data":"[budget_calib] it 7: b4: 14.41/13.24 (target 15)  b8: 6.88/7.24 (target 7)  b16: 2.59/3.24 (target 3)  b32: 1.06/1.06 (target 1)\n"}
+,{"stream_name":"stdout","time":567.70964288,"data":"[budget_calib] it 8: b4: 15.35/15.65 (target 15)  b8: 7.59/7.18 (target 7)  b16: 2.82/3.06 (target 3)  b32: 1.06/0.76 (target 1)\n"}
+,{"stream_name":"stdout","time":579.48102222,"data":"[budget_calib] it 9: b4: 15.00/15.59 (target 15)  b8: 7.24/7.12 (target 7)  b16: 2.94/3.06 (target 3)  b32: 1.06/1.00 (target 1)\n"}
+,{"stream_name":"stdout","time":591.36164932,"data":"[budget_calib] it 10: b4: 15.24/13.88 (target 15)  b8: 7.12/7.00 (target 7)  b16: 3.18/3.00 (target 3)  b32: 1.06/1.06 (target 1)\n"}
+,{"stream_name":"stdout","time":603.14959286,"data":"[budget_calib] it 11: b4: 15.24/15.47 (target 15)  b8: 6.94/7.06 (target 7)  b16: 3.06/3.00 (target 3)  b32: 1.06/1.00 (target 1)\n"}
+,{"stream_name":"stdout","time":614.907160911,"data":"[budget_calib] it 12: b4: 15.12/15.06 (target 15)  b8: 7.06/7.06 (target 7)  b16: 2.94/3.00 (target 3)  b32: 1.00/1.06 (target 1)\n"}
+,{"stream_name":"stdout","time":626.672727099,"data":"[budget_calib] it 13: b4: 15.00/14.29 (target 15)  b8: 7.00/7.06 (target 7)  b16: 3.06/3.00 (target 3)  b32: 1.06/1.00 (target 1)\n"}
+,{"stream_name":"stdout","time":626.681956377,"data":"[budget_calib] b4: tau=0.6620 (15.00), lam=218 (15.06), target 15  b8: tau=0.7885 (7.00), lam=483 (7.00), target 7  b16: tau=0.8296 (3.06), lam=1.14e+03 (3.00), target 3  b32: tau=0.9998 (1.00), lam=2.98e+03 (1.00), target 1\n"}
+,{"stream_name":"stdout","time":626.693495198,"data":"\n"}
+,{"stream_name":"stdout","time":626.693528826,"data":"===== stage: budget =====\n"}
+,{"stream_name":"stdout","time":938.300397332,"data":"[budget] passkey L=8192 depth 0.1 done (312s)\n"}
+,{"stream_name":"stdout","time":1249.419389086,"data":"[budget] passkey L=8192 depth 0.3 done (623s)\n"}
+,{"stream_name":"stdout","time":1560.70224985,"data":"[budget] passkey L=8192 depth 0.5 done (934s)\n"}
+,{"stream_name":"stdout","time":1874.976036499,"data":"[budget] passkey L=8192 depth 0.7 done (1248s)\n"}
+,{"stream_name":"stdout","time":2189.834642399,"data":"[budget] passkey L=8192 depth 0.9 done (1563s)\n"}
+,{"stream_name":"stdout","time":2189.849447582,"data":"[budget] passkey L=8192: base:0.55  fixed4:1.00  fixed4_ctrl:0.90  drift4:0.47  drift4_ctrl:0.85  forget4:1.00  forget4_ctrl:0.60  fixed8:1.00  fixed8_ctrl:0.78  drift8:0.60  drift8_ctrl:0.85  forget8:0.93  forget8_ctrl:0.70  fixed16:0.55  fixed16_ctrl:0.55  drift16:0.60  drift16_ctrl:0.82  forget16:0.68  forget16_ctrl:0.70  fixed32:0.55  fixed32_ctrl:0.55  drift32:0.55  drift32_ctrl:0.55  forget32:0.53  forget32_ctrl:0.60  | distractor answers:   | anchors/layer, gap, hit: fixed4:7.0,356,0.77  drift4:8.9,1059,0.90  forget4:7.1,756,0.88  fixed8:3.0,931,0.60  drift8:5.1,1897,0.98  forget8:3.4,957,0.74  fixed16:1.0,1711,0.60  drift16:3.6,2282,0.98  forget16:1.5,1939,0.80  fixed32:0.0,-1,0.00  drift32:1.1,1021,1.00  forget32:0.4,2748,0.80  (1563s)\n"}
+,{"stream_name":"stdout","time":2625.682840143,"data":"[budget] passkey L=16384 depth 0.1 done (436s)\n"}
+,{"stream_name":"stdout","time":3060.195476937,"data":"[budget] passkey L=16384 depth 0.3 done (870s)\n"}
+,{"stream_name":"stdout","time":3487.732796809,"data":"[budget] passkey L=16384 depth 0.5 done (1298s)\n"}
+,{"stream_name":"stdout","time":3914.573469775,"data":"[budget] passkey L=16384 depth 0.7 done (1725s)\n"}
+,{"stream_name":"stdout","time":4338.672795748,"data":"[budget] passkey L=16384 depth 0.9 done (2149s)\n"}
+,{"stream_name":"stdout","time":4338.690938526,"data":"[budget] passkey L=16384: base:0.25  fixed4:1.00  fixed4_ctrl:0.25  drift4:0.40  drift4_ctrl:0.42  forget4:1.00  forget4_ctrl:0.23  fixed8:0.88  fixed8_ctrl:0.38  drift8:0.40  drift8_ctrl:0.40  forget8:0.80  forget8_ctrl:0.33  fixed16:0.65  fixed16_ctrl:0.38  drift16:0.38  drift16_ctrl:0.42  forget16:0.35  forget16_ctrl:0.40  fixed32:0.25  fixed32_ctrl:0.25  drift32:0.25  drift32_ctrl:0.25  forget32:0.23  forget32_ctrl:0.20  | distractor answers:   | anchors/layer, gap, hit: fixed4:15.0,311,0.96  drift4:16.2,1445,0.91  forget4:14.9,1488,0.95  fixed8:7.0,721,0.78  drift8:8.3,2105,0.94  forget8:7.1,1491,0.90  fixed16:3.0,1877,0.60  drift16:5.8,3606,0.95  forget16:3.0,2157,0.78  fixed32:1.0,3439,0.60  drift32:1.1,3135,1.00  forget32:1.1,4526,0.86  (2149s)\n"}
+,{"stream_name":"stdout","time":4763.972916572,"data":"[budget] multikey L=16384 depth 0.1 done (425s)\n"}
+,{"stream_name":"stdout","time":5188.445143379,"data":"[budget] multikey L=16384 depth 0.3 done (850s)\n"}
+,{"stream_name":"stdout","time":5611.447574663,"data":"[budget] multikey L=16384 depth 0.5 done (1273s)\n"}
+,{"stream_name":"stdout","time":6033.816957329,"data":"[budget] multikey L=16384 depth 0.7 done (1695s)\n"}
+,{"stream_name":"stdout","time":6457.711635155,"data":"[budget] multikey L=16384 depth 0.9 done (2119s)\n"}
+,{"stream_name":"stdout","time":6457.729452834,"data":"[budget] multikey L=16384: base:0.00  fixed4:0.15  fixed4_ctrl:0.03  drift4:0.07  drift4_ctrl:0.00  forget4:0.15  forget4_ctrl:0.03  fixed8:0.17  fixed8_ctrl:0.03  drift8:0.00  drift8_ctrl:0.03  forget8:0.20  forget8_ctrl:0.00  fixed16:0.12  fixed16_ctrl:0.00  drift16:0.00  drift16_ctrl:0.00  forget16:0.05  forget16_ctrl:0.03  fixed32:0.00  fixed32_ctrl:0.00  drift32:0.00  drift32_ctrl:0.00  forget32:0.00  forget32_ctrl:0.00  | distractor answers: base:0.33  fixed4:0.75  fixed4_ctrl:0.82  drift4:0.38  drift4_ctrl:0.35  forget4:0.62  forget4_ctrl:0.75  fixed8:0.60  fixed8_ctrl:0.72  drift8:0.33  drift8_ctrl:0.30  forget8:0.53  forget8_ctrl:0.62  fixed16:0.42  fixed16_ctrl:0.45  drift16:0.38  drift16_ctrl:0.38  forget16:0.30  forget16_ctrl:0.35  fixed32:0.33  fixed32_ctrl:0.33  drift32:0.33  drift32_ctrl:0.38  forget32:0.33  forget32_ctrl:0.33  | anchors/layer, gap, hit: fixed4:15.0,325,0.99  drift4:17.3,1456,0.93  forget4:15.1,1523,0.94  fixed8:7.0,735,0.79  drift8:8.2,2496,0.97  forget8:7.2,1432,0.92  fixed16:3.0,1889,0.60  drift16:4.8,3658,0.94  forget16:3.0,1982,0.78  fixed32:1.0,3452,0.60  drift32:1.2,5668,1.00  forget32:1.1,4615,0.88  (2119s)\n"}
+,{"stream_name":"stdout","time":6880.836946939,"data":"[budget] vartrack L=16384 depth 0.1 done (423s)\n"}
+,{"stream_name":"stdout","time":7303.232950501,"data":"[budget] vartrack L=16384 depth 0.3 done (846s)\n"}
+,{"stream_name":"stdout","time":7724.446144894,"data":"[budget] vartrack L=16384 depth 0.5 done (1267s)\n"}
+,{"stream_name":"stdout","time":8145.894681055,"data":"[budget] vartrack L=16384 depth 0.7 done (1688s)\n"}
+,{"stream_name":"stdout","time":8566.577902191,"data":"[budget] vartrack L=16384 depth 0.9 done (2109s)\n"}
+,{"stream_name":"stdout","time":8566.596154185,"data":"[budget] vartrack L=16384: base:0.23  fixed4:0.30  fixed4_ctrl:0.03  drift4:0.10  drift4_ctrl:0.03  forget4:0.28  forget4_ctrl:0.03  fixed8:0.28  fixed8_ctrl:0.03  drift8:0.07  drift8_ctrl:0.05  forget8:0.23  forget8_ctrl:0.03  fixed16:0.20  fixed16_ctrl:0.03  drift16:0.15  drift16_ctrl:0.15  forget16:0.12  forget16_ctrl:0.05  fixed32:0.23  fixed32_ctrl:0.23  drift32:0.20  drift32_ctrl:0.20  forget32:0.23  forget32_ctrl:0.23  | distractor answers: base:0.03  fixed4:0.68  fixed4_ctrl:0.80  drift4:0.03  drift4_ctrl:0.03  forget4:0.50  forget4_ctrl:0.70  fixed8:0.47  fixed8_ctrl:0.55  drift8_ctrl:0.03  forget8:0.23  forget8_ctrl:0.30  fixed16:0.10  fixed16_ctrl:0.17  drift16:0.03  drift16_ctrl:0.03  fixed32:0.03  fixed32_ctrl:0.03  drift32:0.03  drift32_ctrl:0.03  forget32:0.03  forget32_ctrl:0.03  | anchors/layer, gap, hit: fixed4:15.0,342,0.70  drift4:16.1,1820,0.79  forget4:14.6,1474,0.65  fixed8:7.0,752,0.72  drift8:8.4,2904,0.91  forget8:7.0,1429,0.73  fixed16:3.0,1904,0.60  drift16:5.3,3087,0.92  forget16:3.0,2055,0.74  fixed32:1.0,3464,0.60  drift32:1.2,5514,0.97  forget32:1.0,4215,0.86  (2109s)\n"}
+,{"stream_name":"stdout","time":8566.627864177,"data":"\n"}
+,{"stream_name":"stdout","time":8566.627879598,"data":"===== stage: summary =====\n"}
+,{"stream_name":"stdout","time":8566.642226907,"data":"# vSSM-Pager (training-free) on Gated DeltaNet 1.3B\n"}
+,{"stream_name":"stdout","time":8566.642240502,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642245013,"data":"Calibration (needle-free haystack): drift tau = 0.6622 (15.0 anchors/layer), forget lam = 218 (15.1); target 15 (= fixed).\n"}
+,{"stream_name":"stdout","time":8566.642267005,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642271148,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642274757,"data":"## multikey (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.642279252,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642282835,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.642286587,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.642290298,"data":"| base | 0.17 [d 0.45] | 0.00 [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.642294217,"data":"| mean4_state | 0.17 (+2/-2, p=1.000) [d 0.70] | 0.20 (+8/-0, p=0.008) [d 0.72] |\n"}
+,{"stream_name":"stdout","time":8566.642306492,"data":"| mean4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.85] | 0.05 (+2/-0, p=0.500) [d 0.85] |\n"}
+,{"stream_name":"stdout","time":8566.642311275,"data":"| max1_state | 0.15 (+4/-5, p=1.000) [d 0.40] | 0.03 (+1/-0, p=1.000) [d 0.15] |\n"}
+,{"stream_name":"stdout","time":8566.642315384,"data":"| max1_state_ctrl | 0.05 (+0/-5, p=0.062) [d 0.50] | 0.03 (+1/-0, p=1.000) [d 0.25] |\n"}
+,{"stream_name":"stdout","time":8566.642319414,"data":"| max1_delta | 0.15 (+5/-6, p=1.000) [d 0.40] | 0.03 (+1/-0, p=1.000) [d 0.12] |\n"}
+,{"stream_name":"stdout","time":8566.642323352,"data":"| max1_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.47] | 0.00 (+0/-0, p=1.000) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.642334832,"data":"| mean4_delta | 0.17 (+1/-1, p=1.000) [d 0.68] | 0.12 (+5/-0, p=0.062) [d 0.78] |\n"}
+,{"stream_name":"stdout","time":8566.642339047,"data":"| mean4_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.88] | 0.03 (+1/-0, p=1.000) [d 0.93] |\n"}
+,{"stream_name":"stdout","time":8566.642342365,"data":"| max2_delta | 0.17 (+2/-2, p=1.000) [d 0.47] | 0.15 (+6/-0, p=0.031) [d 0.40] |\n"}
+,{"stream_name":"stdout","time":8566.642346202,"data":"| max2_delta_ctrl | 0.10 (+0/-3, p=0.250) [d 0.55] | 0.00 (+0/-0, p=1.000) [d 0.55] |\n"}
+,{"stream_name":"stdout","time":8566.642357228,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642484356,"data":"Route hit (first anchor after the target needle in the top-k): 8K mean4_state 0.96, max1_state 0.30, max1_delta 0.30, mean4_delta 0.94, max2_delta 0.56; 16K mean4_state 0.90, max1_state 0.16, max1_delta 0.17, mean4_delta 0.89, max2_delta 0.40\n"}
+,{"stream_name":"stdout","time":8566.642522744,"data":"- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; mean4_state 0.00/0.00/0.50/0.25/0.12; mean4_state_ctrl 0.00/0.00/0.00/0.12/0.00; max1_state 0.25/0.12/0.12/0.25/0.00; max1_state_ctrl 0.00/0.00/0.12/0.12/0.00; max1_delta 0.12/0.12/0.38/0.12/0.00; max1_delta_ctrl 0.00/0.00/0.12/0.00/0.12; mean4_delta 0.00/0.00/0.38/0.25/0.25; mean4_delta_ctrl 0.00/0.00/0.12/0.00/0.00; max2_delta 0.00/0.00/0.50/0.25/0.12; max2_delta_ctrl 0.00/0.00/0.12/0.25/0.12\n"}
+,{"stream_name":"stdout","time":8566.642582792,"data":"- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; mean4_state 0.25/0.25/0.12/0.25/0.12; mean4_state_ctrl 0.00/0.00/0.00/0.12/0.12; max1_state 0.00/0.00/0.00/0.00/0.12; max1_state_ctrl 0.00/0.00/0.00/0.00/0.12; max1_delta 0.00/0.12/0.00/0.00/0.00; max1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; mean4_delta 0.00/0.00/0.12/0.25/0.25; mean4_delta_ctrl 0.00/0.00/0.00/0.12/0.00; max2_delta 0.12/0.00/0.12/0.25/0.25; max2_delta_ctrl 0.00/0.00/0.00/0.00/0.00\n"}
+,{"stream_name":"stdout","time":8566.642630192,"data":"\n"}
+,{"stream_name":"stdout","time":8566.64266226,"data":"## passkey (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.642667585,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642671232,"data":"| condition | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.642679407,"data":"|---|---|\n"}
+,{"stream_name":"stdout","time":8566.642683703,"data":"| base | 0.25 |\n"}
+,{"stream_name":"stdout","time":8566.642687425,"data":"| mean4_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.642712287,"data":"| mean4_state_ctrl | 0.28 (+1/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.64273708,"data":"| max1_state | 0.47 (+9/-0, p=0.004) |\n"}
+,{"stream_name":"stdout","time":8566.642741283,"data":"| max1_state_ctrl | 0.30 (+2/-0, p=0.500) |\n"}
+,{"stream_name":"stdout","time":8566.642745227,"data":"| max1_delta | 0.60 (+14/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.642749132,"data":"| max1_delta_ctrl | 0.30 (+2/-0, p=0.500) |\n"}
+,{"stream_name":"stdout","time":8566.642769805,"data":"| mean4_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.642773712,"data":"| mean4_delta_ctrl | 0.28 (+1/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.642777632,"data":"| max2_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.642781491,"data":"| max2_delta_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.642785296,"data":"\n"}
+,{"stream_name":"stdout","time":8566.64278894,"data":"Route hit (first anchor after the target needle in the top-k): 16K mean4_state 0.95, max1_state 0.44, max1_delta 0.43, mean4_delta 0.96, max2_delta 0.98\n"}
+,{"stream_name":"stdout","time":8566.642793255,"data":"- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; mean4_state 1.00/1.00/1.00/1.00/1.00; mean4_state_ctrl 0.00/0.00/0.00/0.38/1.00; max1_state 0.00/0.00/0.38/1.00/1.00; max1_state_ctrl 0.00/0.00/0.00/0.50/1.00; max1_delta 0.12/0.38/0.50/1.00/1.00; max1_delta_ctrl 0.00/0.00/0.00/0.50/1.00; mean4_delta 1.00/1.00/1.00/1.00/1.00; mean4_delta_ctrl 0.00/0.00/0.00/0.38/1.00; max2_delta 1.00/1.00/1.00/1.00/1.00; max2_delta_ctrl 0.00/0.00/0.00/0.25/1.00\n"}
+,{"stream_name":"stdout","time":8566.642798594,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642802216,"data":"## vartrack (kc): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.642806577,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642810233,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.642814108,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.642818559,"data":"| base | 0.33 [d 0.10] | 0.23 [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.64282233,"data":"| mean4_state | 0.30 (+7/-8, p=1.000) [d 0.65] | 0.20 (+6/-7, p=1.000) [d 0.75] |\n"}
+,{"stream_name":"stdout","time":8566.642826242,"data":"| mean4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.95] | 0.03 (+0/-8, p=0.008) [d 0.93] |\n"}
+,{"stream_name":"stdout","time":8566.642830197,"data":"| max1_state | 0.25 (+4/-7, p=0.549) [d 0.38] | 0.17 (+3/-5, p=0.727) [d 0.12] |\n"}
+,{"stream_name":"stdout","time":8566.642834507,"data":"| max1_state_ctrl | 0.03 (+0/-12, p=0.000) [d 0.68] | 0.05 (+0/-7, p=0.016) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.642838544,"data":"| max1_delta | 0.12 (+2/-10, p=0.039) [d 0.07] | 0.12 (+1/-5, p=0.219) [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.642842539,"data":"| max1_delta_ctrl | 0.12 (+2/-10, p=0.039) [d 0.15] | 0.12 (+1/-5, p=0.219) [d 0.05] |\n"}
+,{"stream_name":"stdout","time":8566.642850878,"data":"| mean4_delta | 0.38 (+9/-7, p=0.804) [d 0.53] | 0.30 (+8/-5, p=0.581) [d 0.65] |\n"}
+,{"stream_name":"stdout","time":8566.642855185,"data":"| mean4_delta_ctrl | 0.00 (+0/-13, p=0.000) [d 0.95] | 0.03 (+0/-8, p=0.008) [d 0.90] |\n"}
+,{"stream_name":"stdout","time":8566.642859448,"data":"| max2_delta | 0.25 (+5/-8, p=0.581) [d 0.17] | 0.07 (+0/-6, p=0.031) [d 0.07] |\n"}
+,{"stream_name":"stdout","time":8566.642863335,"data":"| max2_delta_ctrl | 0.07 (+0/-10, p=0.002) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.15] |\n"}
+,{"stream_name":"stdout","time":8566.642867383,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642871119,"data":"Route hit (first anchor after the target needle in the top-k): 8K mean4_state 0.68, max1_state 0.17, max1_delta 0.17, mean4_delta 0.76, max2_delta 0.40; 16K mean4_state 0.51, max1_state 0.05, max1_delta 0.04, mean4_delta 0.76, max2_delta 0.17\n"}
+,{"stream_name":"stdout","time":8566.642894881,"data":"- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; mean4_state 0.75/0.12/0.00/0.12/0.50; mean4_state_ctrl 0.00/0.00/0.00/0.00/0.00; max1_state 0.38/0.12/0.25/0.12/0.38; max1_state_ctrl 0.00/0.00/0.00/0.12/0.00; max1_delta 0.12/0.00/0.00/0.00/0.50; max1_delta_ctrl 0.00/0.00/0.00/0.25/0.38; mean4_delta 0.50/0.50/0.12/0.25/0.50; mean4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; max2_delta 0.50/0.00/0.00/0.12/0.62; max2_delta_ctrl 0.00/0.00/0.00/0.12/0.25\n"}
+,{"stream_name":"stdout","time":8566.642900512,"data":"- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; mean4_state 0.38/0.25/0.00/0.12/0.25; mean4_state_ctrl 0.00/0.00/0.00/0.00/0.12; max1_state 0.00/0.25/0.12/0.12/0.38; max1_state_ctrl 0.00/0.00/0.00/0.00/0.25; max1_delta 0.00/0.00/0.00/0.00/0.62; max1_delta_ctrl 0.00/0.00/0.00/0.00/0.62; mean4_delta 0.50/0.25/0.00/0.25/0.50; mean4_delta_ctrl 0.00/0.00/0.00/0.00/0.12; max2_delta 0.00/0.00/0.00/0.00/0.38; max2_delta_ctrl 0.00/0.00/0.00/0.00/0.38\n"}
+,{"stream_name":"stdout","time":8566.642905635,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642908988,"data":"## multikey (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.642913317,"data":"\n"}
+,{"stream_name":"stdout","time":8566.642916875,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.642920323,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.642924108,"data":"| base | 0.17 [d 0.45] | 0.00 [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.64292795,"data":"| z1_state | 0.20 (+2/-1, p=1.000) [d 0.42] | 0.05 (+2/-0, p=0.500) [d 0.30] |\n"}
+,{"stream_name":"stdout","time":8566.6429311,"data":"| z1_state_ctrl | 0.07 (+0/-4, p=0.125) [d 0.47] | 0.07 (+3/-0, p=0.250) [d 0.25] |\n"}
+,{"stream_name":"stdout","time":8566.642935093,"data":"| z1_delta | 0.12 (+2/-4, p=0.688) [d 0.45] | 0.07 (+3/-0, p=0.250) [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.642939,"data":"| z1_delta_ctrl | 0.10 (+1/-4, p=0.375) [d 0.45] | 0.05 (+2/-0, p=0.500) [d 0.40] |\n"}
+,{"stream_name":"stdout","time":8566.642942922,"data":"| z2_delta | 0.07 (+0/-4, p=0.125) [d 0.50] | 0.05 (+2/-0, p=0.500) [d 0.38] |\n"}
+,{"stream_name":"stdout","time":8566.642946552,"data":"| z2_delta_ctrl | 0.07 (+0/-4, p=0.125) [d 0.62] | 0.00 (+0/-0, p=1.000) [d 0.57] |\n"}
+,{"stream_name":"stdout","time":8566.6429502,"data":"| z4_delta | 0.17 (+1/-1, p=1.000) [d 0.65] | 0.07 (+3/-0, p=0.250) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.64295401,"data":"| z4_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.82] | 0.03 (+1/-0, p=1.000) [d 0.93] |\n"}
+,{"stream_name":"stdout","time":8566.64295781,"data":"\n"}
+,{"stream_name":"stdout","time":8566.64297077,"data":"Route hit (first anchor after the target needle in the top-k): 8K z1_state 0.23, z1_delta 0.23, z2_delta 0.56, z4_delta 0.99; 16K z1_state 0.04, z1_delta 0.04, z2_delta 0.39, z4_delta 0.87\n"}
+,{"stream_name":"stdout","time":8566.642980727,"data":"- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; z1_state 0.25/0.00/0.12/0.25/0.38; z1_state_ctrl 0.00/0.00/0.00/0.12/0.25; z1_delta 0.12/0.00/0.00/0.25/0.25; z1_delta_ctrl 0.00/0.00/0.00/0.25/0.25; z2_delta 0.00/0.00/0.25/0.12/0.00; z2_delta_ctrl 0.00/0.00/0.12/0.12/0.12; z4_delta 0.00/0.00/0.38/0.25/0.25; z4_delta_ctrl 0.00/0.00/0.12/0.00/0.00\n"}
+,{"stream_name":"stdout","time":8566.642986199,"data":"- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; z1_state 0.00/0.00/0.00/0.00/0.25; z1_state_ctrl 0.00/0.00/0.00/0.12/0.25; z1_delta 0.00/0.00/0.00/0.00/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.12; z2_delta 0.00/0.00/0.00/0.00/0.25; z2_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z4_delta 0.00/0.00/0.00/0.12/0.25; z4_delta_ctrl 0.00/0.00/0.00/0.12/0.00\n"}
+,{"stream_name":"stdout","time":8566.643036837,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643042385,"data":"## passkey (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.643047046,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643050832,"data":"| condition | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.643054962,"data":"|---|---|\n"}
+,{"stream_name":"stdout","time":8566.643058773,"data":"| base | 0.25 |\n"}
+,{"stream_name":"stdout","time":8566.643062453,"data":"| z1_state | 0.38 (+5/-0, p=0.062) |\n"}
+,{"stream_name":"stdout","time":8566.643073602,"data":"| z1_state_ctrl | 0.30 (+2/-0, p=0.500) |\n"}
+,{"stream_name":"stdout","time":8566.643077193,"data":"| z1_delta | 0.47 (+9/-0, p=0.004) |\n"}
+,{"stream_name":"stdout","time":8566.643081099,"data":"| z1_delta_ctrl | 0.30 (+2/-0, p=0.500) |\n"}
+,{"stream_name":"stdout","time":8566.643084115,"data":"| z2_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.643087188,"data":"| z2_delta_ctrl | 0.35 (+4/-0, p=0.125) |\n"}
+,{"stream_name":"stdout","time":8566.643096983,"data":"| z4_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.643130605,"data":"| z4_delta_ctrl | 0.35 (+4/-0, p=0.125) |\n"}
+,{"stream_name":"stdout","time":8566.643161514,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643195452,"data":"Route hit (first anchor after the target needle in the top-k): 16K z1_state 0.32, z1_delta 0.31, z2_delta 1.00, z4_delta 1.00\n"}
+,{"stream_name":"stdout","time":8566.643246064,"data":"- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; z1_state 0.00/0.00/0.00/0.88/1.00; z1_state_ctrl 0.00/0.00/0.00/0.50/1.00; z1_delta 0.00/0.00/0.38/1.00/1.00; z1_delta_ctrl 0.00/0.00/0.00/0.50/1.00; z2_delta 1.00/1.00/1.00/1.00/1.00; z2_delta_ctrl 0.00/0.00/0.00/0.75/1.00; z4_delta 1.00/1.00/1.00/1.00/1.00; z4_delta_ctrl 0.00/0.00/0.00/0.75/1.00\n"}
+,{"stream_name":"stdout","time":8566.643793737,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643807047,"data":"## vartrack (kc2): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.643812126,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643815901,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.643819729,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.643823499,"data":"| base | 0.33 [d 0.10] | 0.23 [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.643827481,"data":"| z1_state | 0.30 (+6/-7, p=1.000) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.20] |\n"}
+,{"stream_name":"stdout","time":8566.643831478,"data":"| z1_state_ctrl | 0.12 (+0/-8, p=0.008) [d 0.35] | 0.12 (+0/-4, p=0.125) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.643842136,"data":"| z1_delta | 0.25 (+6/-9, p=0.607) [d 0.35] | 0.07 (+0/-6, p=0.031) [d 0.20] |\n"}
+,{"stream_name":"stdout","time":8566.643846318,"data":"| z1_delta_ctrl | 0.07 (+0/-10, p=0.002) [d 0.38] | 0.12 (+0/-4, p=0.125) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.643850318,"data":"| z2_delta | 0.23 (+6/-10, p=0.454) [d 0.38] | 0.05 (+1/-8, p=0.039) [d 0.10] |\n"}
+,{"stream_name":"stdout","time":8566.643854258,"data":"| z2_delta_ctrl | 0.05 (+0/-11, p=0.001) [d 0.47] | 0.03 (+0/-8, p=0.008) [d 0.25] |\n"}
+,{"stream_name":"stdout","time":8566.643858246,"data":"| z4_delta | 0.30 (+7/-8, p=1.000) [d 0.42] | 0.17 (+3/-5, p=0.727) [d 0.25] |\n"}
+,{"stream_name":"stdout","time":8566.643862089,"data":"| z4_delta_ctrl | 0.03 (+0/-12, p=0.000) [d 0.85] | 0.03 (+0/-8, p=0.008) [d 0.62] |\n"}
+,{"stream_name":"stdout","time":8566.643865991,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643869691,"data":"Route hit (first anchor after the target needle in the top-k): 8K z1_state 0.21, z1_delta 0.21, z2_delta 0.49, z4_delta 0.86; 16K z1_state 0.02, z1_delta 0.02, z2_delta 0.30, z4_delta 0.70\n"}
+,{"stream_name":"stdout","time":8566.643874221,"data":"- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; z1_state 0.75/0.00/0.00/0.25/0.50; z1_state_ctrl 0.00/0.00/0.00/0.25/0.38; z1_delta 0.75/0.00/0.00/0.12/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.25; z2_delta 0.62/0.12/0.00/0.12/0.25; z2_delta_ctrl 0.00/0.00/0.00/0.12/0.12; z4_delta 0.50/0.38/0.00/0.25/0.38; z4_delta_ctrl 0.00/0.00/0.00/0.00/0.12\n"}
+,{"stream_name":"stdout","time":8566.643879506,"data":"- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; z1_state 0.00/0.00/0.00/0.00/0.38; z1_state_ctrl 0.00/0.00/0.00/0.12/0.50; z1_delta 0.00/0.00/0.00/0.00/0.38; z1_delta_ctrl 0.00/0.00/0.00/0.12/0.50; z2_delta 0.00/0.12/0.00/0.00/0.12; z2_delta_ctrl 0.00/0.00/0.00/0.00/0.12; z4_delta 0.00/0.25/0.00/0.12/0.50; z4_delta_ctrl 0.00/0.00/0.00/0.00/0.12\n"}
+,{"stream_name":"stdout","time":8566.643883676,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643887102,"data":"## multikey (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.643890993,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643894532,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.643898521,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.643902995,"data":"| base | 0.17 [d 0.45] | 0.00 [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.643906488,"data":"| mean_nf4_state | 0.17 (+2/-2, p=1.000) [d 0.68] | 0.15 (+6/-0, p=0.031) [d 0.75] |\n"}
+,{"stream_name":"stdout","time":8566.643910476,"data":"| mean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.82] |\n"}
+,{"stream_name":"stdout","time":8566.643914388,"data":"| mean_nf4_delta | 0.15 (+1/-2, p=1.000) [d 0.72] | 0.12 (+5/-0, p=0.062) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.643918049,"data":"| mean_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.88] | 0.00 (+0/-0, p=1.000) [d 0.95] |\n"}
+,{"stream_name":"stdout","time":8566.643922106,"data":"| max_nf1_delta | 0.17 (+3/-3, p=1.000) [d 0.40] | 0.07 (+3/-0, p=0.250) [d 0.30] |\n"}
+,{"stream_name":"stdout","time":8566.643926511,"data":"| max_nf1_delta_ctrl | 0.10 (+0/-3, p=0.250) [d 0.53] | 0.00 (+0/-0, p=1.000) [d 0.35] |\n"}
+,{"stream_name":"stdout","time":8566.64393051,"data":"| z_nf1_delta | 0.12 (+3/-5, p=0.727) [d 0.40] | 0.00 (+0/-0, p=1.000) [d 0.25] |\n"}
+,{"stream_name":"stdout","time":8566.643934442,"data":"| z_nf1_delta_ctrl | 0.03 (+0/-6, p=0.031) [d 0.53] | 0.00 (+0/-0, p=1.000) [d 0.53] |\n"}
+,{"stream_name":"stdout","time":8566.643942162,"data":"| z_nf4_delta | 0.20 (+2/-1, p=1.000) [d 0.72] | 0.12 (+5/-0, p=0.062) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.643946324,"data":"| z_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.88] | 0.00 (+0/-0, p=1.000) [d 0.95] |\n"}
+,{"stream_name":"stdout","time":8566.643950484,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643954596,"data":"Route hit (first anchor after the target needle in the top-k): 8K mean_nf4_state 0.79, mean_nf4_delta 0.77, max_nf1_delta 0.31, z_nf1_delta 0.30, z_nf4_delta 0.80; 16K mean_nf4_state 0.99, mean_nf4_delta 0.95, max_nf1_delta 0.30, z_nf1_delta 0.36, z_nf4_delta 0.99\n"}
+,{"stream_name":"stdout","time":8566.64395932,"data":"- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; mean_nf4_state 0.00/0.00/0.50/0.25/0.12; mean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; mean_nf4_delta 0.00/0.00/0.38/0.25/0.12; mean_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00; max_nf1_delta 0.00/0.00/0.62/0.25/0.00; max_nf1_delta_ctrl 0.00/0.00/0.25/0.12/0.12; z_nf1_delta 0.00/0.12/0.25/0.12/0.12; z_nf1_delta_ctrl 0.00/0.00/0.12/0.00/0.00; z_nf4_delta 0.00/0.00/0.50/0.25/0.25; z_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00\n"}
+,{"stream_name":"stdout","time":8566.643965525,"data":"- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; mean_nf4_state 0.12/0.25/0.00/0.25/0.12; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; mean_nf4_delta 0.00/0.00/0.12/0.25/0.25; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; max_nf1_delta 0.12/0.00/0.12/0.00/0.12; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z_nf1_delta 0.00/0.00/0.00/0.00/0.00; z_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.00; z_nf4_delta 0.00/0.00/0.12/0.25/0.25; z_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00\n"}
+,{"stream_name":"stdout","time":8566.643971079,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643974667,"data":"## passkey (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.643978928,"data":"\n"}
+,{"stream_name":"stdout","time":8566.643982634,"data":"| condition | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.643986359,"data":"|---|---|\n"}
+,{"stream_name":"stdout","time":8566.643990039,"data":"| base | 0.25 |\n"}
+,{"stream_name":"stdout","time":8566.643993712,"data":"| mean_nf4_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.643997588,"data":"| mean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644001365,"data":"| mean_nf4_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644005141,"data":"| mean_nf4_delta_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644017474,"data":"| max_nf1_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644021449,"data":"| max_nf1_delta_ctrl | 0.17 (+0/-3, p=0.250) |\n"}
+,{"stream_name":"stdout","time":8566.644025277,"data":"| z_nf1_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.64402909,"data":"| z_nf1_delta_ctrl | 0.40 (+6/-0, p=0.031) |\n"}
+,{"stream_name":"stdout","time":8566.644032854,"data":"| z_nf4_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644036579,"data":"| z_nf4_delta_ctrl | 0.33 (+3/-0, p=0.250) |\n"}
+,{"stream_name":"stdout","time":8566.64404031,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644043889,"data":"Route hit (first anchor after the target needle in the top-k): 16K mean_nf4_state 0.96, mean_nf4_delta 0.96, max_nf1_delta 0.98, z_nf1_delta 1.00, z_nf4_delta 1.00\n"}
+,{"stream_name":"stdout","time":8566.644048202,"data":"- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; mean_nf4_state 1.00/1.00/1.00/1.00/1.00; mean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; mean_nf4_delta 1.00/1.00/1.00/1.00/1.00; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/1.00; max_nf1_delta 1.00/1.00/1.00/1.00/1.00; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.88; z_nf1_delta 1.00/1.00/1.00/1.00/1.00; z_nf1_delta_ctrl 0.00/0.00/0.00/1.00/1.00; z_nf4_delta 1.00/1.00/1.00/1.00/1.00; z_nf4_delta_ctrl 0.00/0.00/0.00/0.62/1.00\n"}
+,{"stream_name":"stdout","time":8566.644057223,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644061115,"data":"## vartrack (kc3): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.64406577,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644069272,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.64407299,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.644076551,"data":"| base | 0.33 [d 0.10] | 0.23 [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.644080346,"data":"| mean_nf4_state | 0.38 (+7/-5, p=0.774) [d 0.50] | 0.33 (+9/-5, p=0.424) [d 0.65] |\n"}
+,{"stream_name":"stdout","time":8566.644084385,"data":"| mean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.644088263,"data":"| mean_nf4_delta | 0.35 (+7/-6, p=1.000) [d 0.53] | 0.35 (+9/-4, p=0.267) [d 0.65] |\n"}
+,{"stream_name":"stdout","time":8566.644092257,"data":"| mean_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.644096137,"data":"| max_nf1_delta | 0.25 (+1/-4, p=0.375) [d 0.03] | 0.15 (+1/-4, p=0.375) |\n"}
+,{"stream_name":"stdout","time":8566.644101552,"data":"| max_nf1_delta_ctrl | 0.23 (+1/-5, p=0.219) [d 0.05] | 0.07 (+0/-6, p=0.031) [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.644105579,"data":"| z_nf1_delta | 0.20 (+2/-7, p=0.180) [d 0.15] | 0.10 (+2/-7, p=0.180) [d 0.05] |\n"}
+,{"stream_name":"stdout","time":8566.644109616,"data":"| z_nf1_delta_ctrl | 0.15 (+0/-7, p=0.016) [d 0.30] | 0.07 (+0/-6, p=0.031) [d 0.15] |\n"}
+,{"stream_name":"stdout","time":8566.644113504,"data":"| z_nf4_delta | 0.30 (+5/-6, p=1.000) [d 0.45] | 0.33 (+7/-3, p=0.344) [d 0.38] |\n"}
+,{"stream_name":"stdout","time":8566.644117344,"data":"| z_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.70] |\n"}
+,{"stream_name":"stdout","time":8566.644121337,"data":"\n"}
+,{"stream_name":"stdout","time":8566.6441249,"data":"Route hit (first anchor after the target needle in the top-k): 8K mean_nf4_state 0.66, mean_nf4_delta 0.73, max_nf1_delta 0.20, z_nf1_delta 0.27, z_nf4_delta 0.75; 16K mean_nf4_state 0.72, mean_nf4_delta 0.81, max_nf1_delta 0.13, z_nf1_delta 0.28, z_nf4_delta 0.85\n"}
+,{"stream_name":"stdout","time":8566.644129467,"data":"- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; mean_nf4_state 0.38/0.38/0.12/0.38/0.62; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; mean_nf4_delta 0.00/0.62/0.25/0.25/0.62; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38; max_nf1_delta 0.00/0.00/0.12/0.38/0.75; max_nf1_delta_ctrl 0.00/0.00/0.00/0.50/0.62; z_nf1_delta 0.00/0.12/0.12/0.25/0.50; z_nf1_delta_ctrl 0.00/0.00/0.00/0.25/0.50; z_nf4_delta 0.00/0.50/0.12/0.25/0.62; z_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38\n"}
+,{"stream_name":"stdout","time":8566.644134261,"data":"- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; mean_nf4_state 0.62/0.25/0.00/0.38/0.38; mean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; mean_nf4_delta 0.50/0.38/0.00/0.38/0.50; mean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25; max_nf1_delta 0.00/0.00/0.00/0.00/0.75; max_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.38; z_nf1_delta 0.00/0.25/0.00/0.00/0.25; z_nf1_delta_ctrl 0.00/0.00/0.00/0.00/0.38; z_nf4_delta 0.38/0.38/0.00/0.38/0.50; z_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25\n"}
+,{"stream_name":"stdout","time":8566.644139433,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644147012,"data":"## multikey (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.644151432,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644155032,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.644158774,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.644162434,"data":"| base | 0.17 [d 0.45] | 0.00 [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.644166244,"data":"| rmean_nf4_state | 0.15 (+2/-3, p=1.000) [d 0.62] | 0.15 (+6/-0, p=0.031) [d 0.70] |\n"}
+,{"stream_name":"stdout","time":8566.644170212,"data":"| rmean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.644174877,"data":"| rmax_nf1_state | 0.17 (+3/-3, p=1.000) [d 0.60] | 0.17 (+7/-0, p=0.016) [d 0.38] |\n"}
+,{"stream_name":"stdout","time":8566.644179024,"data":"| rmax_nf1_state_ctrl | 0.05 (+0/-5, p=0.062) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.45] |\n"}
+,{"stream_name":"stdout","time":8566.6441835,"data":"| rmean_nf4_delta | 0.20 (+3/-2, p=1.000) [d 0.65] | 0.10 (+4/-0, p=0.125) [d 0.78] |\n"}
+,{"stream_name":"stdout","time":8566.644187399,"data":"| rmean_nf4_delta_ctrl | 0.05 (+0/-5, p=0.062) [d 0.82] | 0.00 (+0/-0, p=1.000) [d 0.90] |\n"}
+,{"stream_name":"stdout","time":8566.644191456,"data":"| omean_nf4_state | 0.15 (+2/-3, p=1.000) [d 0.65] | 0.15 (+6/-0, p=0.031) [d 0.70] |\n"}
+,{"stream_name":"stdout","time":8566.644195441,"data":"| omean_nf4_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.82] | 0.03 (+1/-0, p=1.000) [d 0.80] |\n"}
+,{"stream_name":"stdout","time":8566.644199367,"data":"| omax_nf1_state | 0.17 (+3/-3, p=1.000) [d 0.60] | 0.20 (+8/-0, p=0.008) [d 0.33] |\n"}
+,{"stream_name":"stdout","time":8566.644203375,"data":"| omax_nf1_state_ctrl | 0.03 (+0/-6, p=0.031) [d 0.80] | 0.03 (+1/-0, p=1.000) [d 0.50] |\n"}
+,{"stream_name":"stdout","time":8566.644207415,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644210985,"data":"Route hit (first anchor after the target needle in the top-k): 8K rmean_nf4_state 0.79, rmax_nf1_state 0.46, rmean_nf4_delta 0.79, omean_nf4_state 0.79, omax_nf1_state 0.47; 16K rmean_nf4_state 0.98, rmax_nf1_state 0.47, rmean_nf4_delta 0.98, omean_nf4_state 0.97, omax_nf1_state 0.50\n"}
+,{"stream_name":"stdout","time":8566.644215811,"data":"- 8K by depth: base 0.00/0.00/0.25/0.25/0.38; rmean_nf4_state 0.00/0.00/0.50/0.12/0.12; rmean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; rmax_nf1_state 0.00/0.12/0.50/0.25/0.00; rmax_nf1_state_ctrl 0.00/0.00/0.25/0.00/0.00; rmean_nf4_delta 0.00/0.00/0.50/0.25/0.25; rmean_nf4_delta_ctrl 0.00/0.00/0.25/0.00/0.00; omean_nf4_state 0.00/0.00/0.50/0.12/0.12; omean_nf4_state_ctrl 0.00/0.00/0.12/0.00/0.00; omax_nf1_state 0.00/0.12/0.50/0.25/0.00; omax_nf1_state_ctrl 0.00/0.00/0.12/0.00/0.00\n"}
+,{"stream_name":"stdout","time":8566.644221172,"data":"- 16K by depth: base 0.00/0.00/0.00/0.00/0.00; rmean_nf4_state 0.12/0.25/0.00/0.25/0.12; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmax_nf1_state 0.12/0.25/0.12/0.12/0.25; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmean_nf4_delta 0.00/0.00/0.00/0.25/0.25; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.00; omean_nf4_state 0.12/0.25/0.00/0.25/0.12; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; omax_nf1_state 0.12/0.38/0.12/0.12/0.25; omax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12\n"}
+,{"stream_name":"stdout","time":8566.644226697,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644230857,"data":"## passkey (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.644235224,"data":"\n"}
+,{"stream_name":"stdout","time":8566.64424189,"data":"| condition | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.644245612,"data":"|---|---|\n"}
+,{"stream_name":"stdout","time":8566.644249465,"data":"| base | 0.25 |\n"}
+,{"stream_name":"stdout","time":8566.644253021,"data":"| rmean_nf4_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.64425696,"data":"| rmean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644260814,"data":"| rmax_nf1_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644264015,"data":"| rmax_nf1_state_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644267299,"data":"| rmean_nf4_delta | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644278114,"data":"| rmean_nf4_delta_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644282945,"data":"| omean_nf4_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644308146,"data":"| omean_nf4_state_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644312061,"data":"| omax_nf1_state | 1.00 (+30/-0, p=0.000) |\n"}
+,{"stream_name":"stdout","time":8566.644315696,"data":"| omax_nf1_state_ctrl | 0.25 (+0/-0, p=1.000) |\n"}
+,{"stream_name":"stdout","time":8566.644319519,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644323002,"data":"Route hit (first anchor after the target needle in the top-k): 16K rmean_nf4_state 0.98, rmax_nf1_state 0.97, rmean_nf4_delta 0.98, omean_nf4_state 0.99, omax_nf1_state 0.98\n"}
+,{"stream_name":"stdout","time":8566.644327279,"data":"- 16K by depth: base 0.00/0.00/0.00/0.25/1.00; rmean_nf4_state 1.00/1.00/1.00/1.00/1.00; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; rmax_nf1_state 1.00/1.00/1.00/1.00/1.00; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.25/1.00; rmean_nf4_delta 1.00/1.00/1.00/1.00/1.00; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/1.00; omean_nf4_state 1.00/1.00/1.00/1.00/1.00; omean_nf4_state_ctrl 0.00/0.00/0.00/0.25/1.00; omax_nf1_state 1.00/1.00/1.00/1.00/1.00; omax_nf1_state_ctrl 0.00/0.00/0.00/0.25/1.00\n"}
+,{"stream_name":"stdout","time":8566.644332538,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644336164,"data":"## vartrack (kc4): gamma 0.5, gate2 gate q0.9, question fusion; ctrl = anchors from the prompt without the queried needle(s); [d] = share answering a distractor\n"}
+,{"stream_name":"stdout","time":8566.644340158,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644343242,"data":"| condition | 8K (n=40) | 16K (n=40) |\n"}
+,{"stream_name":"stdout","time":8566.644346414,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":8566.644349549,"data":"| base | 0.33 [d 0.10] | 0.23 [d 0.03] |\n"}
+,{"stream_name":"stdout","time":8566.6443528,"data":"| rmean_nf4_state | 0.33 (+5/-5, p=1.000) [d 0.47] | 0.17 (+2/-4, p=0.688) [d 0.10] |\n"}
+,{"stream_name":"stdout","time":8566.644357712,"data":"| rmean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.57] |\n"}
+,{"stream_name":"stdout","time":8566.644365141,"data":"| rmax_nf1_state | 0.28 (+4/-6, p=0.754) [d 0.33] | 0.15 (+2/-5, p=0.453) [d 0.12] |\n"}
+,{"stream_name":"stdout","time":8566.644367972,"data":"| rmax_nf1_state_ctrl | 0.05 (+0/-11, p=0.001) [d 0.65] | 0.03 (+0/-8, p=0.008) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.644370174,"data":"| rmean_nf4_delta | 0.28 (+2/-4, p=0.688) [d 0.33] | 0.12 (+0/-4, p=0.125) [d 0.07] |\n"}
+,{"stream_name":"stdout","time":8566.644372432,"data":"| rmean_nf4_delta_ctrl | 0.12 (+0/-8, p=0.008) [d 0.62] | 0.05 (+0/-7, p=0.016) [d 0.50] |\n"}
+,{"stream_name":"stdout","time":8566.644375685,"data":"| omean_nf4_state | 0.33 (+5/-5, p=1.000) [d 0.50] | 0.15 (+2/-5, p=0.453) [d 0.10] |\n"}
+,{"stream_name":"stdout","time":8566.644378059,"data":"| omean_nf4_state_ctrl | 0.00 (+0/-13, p=0.000) [d 0.88] | 0.03 (+0/-8, p=0.008) [d 0.57] |\n"}
+,{"stream_name":"stdout","time":8566.644383842,"data":"| omax_nf1_state | 0.28 (+4/-6, p=0.754) [d 0.35] | 0.17 (+2/-4, p=0.688) [d 0.12] |\n"}
+,{"stream_name":"stdout","time":8566.644386164,"data":"| omax_nf1_state_ctrl | 0.05 (+0/-11, p=0.001) [d 0.65] | 0.03 (+0/-8, p=0.008) [d 0.17] |\n"}
+,{"stream_name":"stdout","time":8566.644388406,"data":"\n"}
+,{"stream_name":"stdout","time":8566.644390554,"data":"Route hit (first anchor after the target needle in the top-k): 8K rmean_nf4_state 0.67, rmax_nf1_state 0.21, rmean_nf4_delta 0.67, omean_nf4_state 0.68, omax_nf1_state 0.21; 16K rmean_nf4_state 0.50, rmax_nf1_state 0.12, rmean_nf4_delta 0.49, omean_nf4_state 0.50, omax_nf1_state 0.11\n"}
+,{"stream_name":"stdout","time":8566.644393139,"data":"- 8K by depth: base 0.00/0.00/0.25/0.62/0.75; rmean_nf4_state 0.38/0.25/0.00/0.38/0.62; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; rmax_nf1_state 0.12/0.25/0.25/0.25/0.50; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.12/0.12; rmean_nf4_delta 0.00/0.25/0.12/0.38/0.62; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.25/0.38; omean_nf4_state 0.38/0.25/0.00/0.38/0.62; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.00; omax_nf1_state 0.12/0.25/0.25/0.25/0.50; omax_nf1_state_ctrl 0.00/0.00/0.00/0.12/0.12\n"}
+,{"stream_name":"stdout","time":8566.644396047,"data":"- 16K by depth: base 0.00/0.00/0.00/0.38/0.75; rmean_nf4_state 0.00/0.12/0.00/0.25/0.50; rmean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmax_nf1_state 0.00/0.12/0.00/0.25/0.38; rmax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12; rmean_nf4_delta 0.00/0.00/0.00/0.00/0.62; rmean_nf4_delta_ctrl 0.00/0.00/0.00/0.00/0.25; omean_nf4_state 0.00/0.12/0.00/0.25/0.38; omean_nf4_state_ctrl 0.00/0.00/0.00/0.00/0.12; omax_nf1_state 0.00/0.12/0.00/0.25/0.50; omax_nf1_state_ctrl 0.00/0.00/0.00/0.00/0.12\n"}
+,{"stream_name":"stdout","time":8566.650383995,"data":"\n"}
+,{"stream_name":"stdout","time":8566.650397443,"data":"[main] done. failed stages: none. log: ./vssm_pager_big_out/pager/pager_metrics.jsonl\n"}
+,{"stream_name":"stdout","time":8568.188884777,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":8570.098815677,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8570.098840095,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8570.311405818,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8570.311425457,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8571.047148607,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8571.934436037,"data":"[NbConvertApp] Writing 285142 bytes to __results__.html\n"}
+]

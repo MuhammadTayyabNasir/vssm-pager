@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/5JtTHpZsrAf8f5BaQxJk+gZAMNg</id>
+  <title>arXiv Query: search_query=au:Behrouz AND ti:caching&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-01T09:03:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:Behrouz+AND+ti:caching&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.24281v1</id>
+    <title>Memory Caching: RNNs with Growing Memory</title>
+    <updated>2026-02-27T18:53:41Z</updated>
+    <link href="https://arxiv.org/abs/2602.24281v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.24281v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformers have been established as the de-facto backbones for most recent advances in sequence modeling, mainly due to their growing memory capacity that scales with the context length. While plausible for retrieval tasks, it causes quadratic complexity and so has motivated recent studies to explore viable subquadratic recurrent alternatives. Despite showing promising preliminary results in diverse domains, such recurrent architectures underperform Transformers in recall-intensive tasks, often attributed to their fixed-size memory. In this paper, we introduce Memory Caching (MC), a simple yet effective technique that enhances recurrent models by caching checkpoints of their memory states (a.k.a. hidden states). Memory Caching allows the effective memory capacity of RNNs to grow with sequence length, offering a flexible trade-off that interpolates between the fixed memory (i.e., $O(L)$ complexity) of RNNs and the growing memory (i.e., $O(L^2)$ complexity) of Transformers. We propose four variants of MC, including gated aggregation and sparse selective mechanisms, and discuss their implications on both linear and deep memory modules. Our experimental results on language modeling, and long-context understanding tasks show that MC enhances the performance of recurrent models, supporting its effectiveness. The results of in-context recall tasks indicate that while Transformers achieve the best accuracy, our MC variants show competitive performance, close the gap with Transformers, and performs better than state-of-the-art recurrent models.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-27T18:53:41Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ali Behrouz</name>
+    </author>
+    <author>
+      <name>Zeman Li</name>
+    </author>
+    <author>
+      <name>Yuan Deng</name>
+    </author>
+    <author>
+      <name>Peilin Zhong</name>
+    </author>
+    <author>
+      <name>Meisam Razaviyayn</name>
+    </author>
+    <author>
+      <name>Vahab Mirrokni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1701.05125v2</id>
+    <title>Caching Meets Millimeter Wave Communications for Enhanced Mobility Management in 5G Networks</title>
+    <updated>2017-03-22T14:04:49Z</updated>
+    <link href="https://arxiv.org/abs/1701.05125v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1701.05125v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the most promising approaches to overcome the uncertainty and dynamic channel variations of millimeter wave (mmW) communications is to deploy dual-mode base stations that integrate both mmW and microwave ($μ$W) frequencies. If properly designed, such dual-mode base stations can enhance mobility and handover in highly mobile wireless environments. In this paper, a novel approach for analyzing and managing mobility in joint $μ$W-mmW networks is proposed. The proposed approach leverages device-level caching along with the capabilities of dual-mode base stations to minimize handover failures, reduce inter-frequency measurement energy consumption, and provide seamless mobility in emerging dense heterogeneous networks. First, fundamental results on the caching capabilities, including caching probability and cache duration are derived for the proposed dual-mode network scenario. Second, the average achievable rate of caching is derived for mobile users. Third, the proposed cache-enabled mobility management problem is formulated as a dynamic matching game between mobile user equipments (MUEs) and small base stations (SBSs). The goal of this game is to find a distributed handover mechanism that subject to the network constraints on HOFs and limited cache sizes, allows each MUE to choose between executing an HO to a target SBS, being connected to the macrocell base station (MBS), or perform a transparent HO by using the cached content. The formulated matching game allows capturing the dynamics of the mobility management problem caused by HOFs. To solve this dynamic matching problem, a novel algorithm is proposed and its convergence to a two-sided dynamically stable HO policy is proved. Numerical results corroborate the analytical derivations and show that the proposed solution will provides significant reductions in both the HOF and energy consumption by MUEs.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-01-18T15:59:42Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Omid Semiari</name>
+    </author>
+    <author>
+      <name>Walid Saad</name>
+    </author>
+    <author>
+      <name>Mehdi Bennis</name>
+    </author>
+    <author>
+      <name>Behrouz Maham</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,49 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:00<05:51,  3.01it/s]
+Loading weights:   9%|▉         | 96/1059 [00:00<00:03, 287.05it/s]
+Loading weights:  14%|█▍        | 152/1059 [00:00<00:02, 331.48it/s]
+Loading weights:  19%|█▉        | 201/1059 [00:00<00:02, 306.20it/s]
+Loading weights:  23%|██▎       | 242/1059 [00:00<00:02, 278.02it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:01<00:02, 288.08it/s]
+Loading weights:  33%|███▎      | 348/1059 [00:01<00:02, 336.70it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:01<00:02, 270.62it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:01<00:02, 280.67it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:01<00:01, 268.49it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:02<00:01, 308.77it/s]
+Loading weights:  59%|█████▉    | 625/1059 [00:02<00:01, 283.47it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:02<00:01, 284.43it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:02<00:00, 306.19it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:02<00:00, 295.86it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:03<00:00, 305.17it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:03<00:00, 309.46it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:03<00:00, 315.17it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:03<00:00, 298.67it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-2.9B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-2.9B-20260831: 2.95B params fp16, 121s, 5.5 GB; prefix []
+
+===== rwkv7g1j_2.9b: split =====
+[split] last hidden rel err 1.46e-03, same 16 greedy tokens True
+
+===== rwkv7g1j_2.9b: ppl =====
+[ppl] PG19 2 x 49152: ppl 11.32, non-finite chunks 0; 0K-4K:11.83 4K-8K:11.83 8K-12K:11.86 12K-16K:10.92 16K-20K:10.90 20K-24K:11.85 24K-28K:10.96 28K-32K:10.89 32K-36K:11.69 36K-40K:10.53 40K-44K:11.18 44K-48K:11.46  (1069 tok/s)
+
+===== rwkv7g1j_2.9b: recall =====
+[recall] passkey L=4096 (4086 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (43s)
+[recall] passkey L=8192 (8186 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)
+[recall] multikey L=8192 (8173 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)
+[recall] passkey L=16384 (16361 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (137s)
+[recall] multikey L=16384 (16371 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (137s)
+[recall] passkey L=32768 (32761 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (262s)
+[recall] multikey L=32768 (32750 tokens): ok 8/10, wrong number 0, distractor 2, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:0.0 0.7:1.0 0.9:1.0  (265s)
+    d=0.5 distractor: ' 6761644.<|endoftext|>The problem involves finding the number' (want 8528810)
+    d=0.5 distractor: ': 9088459.<|endoftext|>The problem involves finding the' (want 5306537)
+[recall] passkey L=49152 (49136 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (401s)
+
+[main] fla-hub/RWKV7-G1j-2.9B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_2.9b.jsonl

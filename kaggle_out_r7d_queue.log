@@ -1,0 +1,17 @@
+18:15:20 bsmoke finished: justtayyab/vssm-pager-r4bsmoke has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 4k n=2 (337s): graph_auto:0.00  graph_rand:0.00  bm25:0.50  bm25_prf:0.50
+  diag: notes:11.00  coverage:0.25  graph_auto_has:0.50  graph_rand_has:0.50  bm25_has:0.50  bm25_prf_has:0.50  auto_agent_prec:0.17
+  vs base: 
+  vs nb_R4: graph_auto_vs_graph_rand +0/-0 p=1.0000; graph_auto_vs_bm25 +0/-1 p=1.0000; graph_auto_vs_bm25_prf +0/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4bq2x32
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4bq3x32
+19:15:47 bq2x32 finished: muhammadmobeennasir/vssm-pager-r4bq2x32 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 32k n=50 (3223s): graph_auto:0.22  graph_rand:0.18  bm25:0.06  bm25_prf:0.10
+  diag: notes:120.20  coverage:0.46  graph_auto_has:0.46  graph_rand_has:0.42  bm25_has:0.12  bm25_prf_has:0.24  auto_agent_prec:0.20
+  vs base: 
+  vs nb_R4: graph_auto_vs_graph_rand +4/-2 p=0.6875; graph_auto_vs_bm25 +10/-2 p=0.0386; graph_auto_vs_bm25_prf +9/-3 p=0.1460
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+19:33:49 bq3x32 finished: muhammadmobeennasir/vssm-pager-r4bq3x32 has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+grep: kaggle_out_r7/bq3x32/pager_rwkv7_r4bq3x32.log: No such file or directory
+ALLDONE

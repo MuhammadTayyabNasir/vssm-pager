@@ -1,0 +1,1 @@
+justtayyab/vssm-pager-rwkv7 has status "KernelWorkerStatus.COMPLETE"

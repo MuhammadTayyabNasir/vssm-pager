@@ -1,0 +1,304 @@
+[{"stream_name":"stdout","time":1.594445477,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.594881668,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.595167659,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.595468677,"data":"big_rwkv7.py 22c83644bd646480\n"}
+,{"stream_name":"stdout","time":1.5955607760000001,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.595729597,"data":"screen_models.py c74c0cd27bb1ac22\n"}
+,{"stream_name":"stdout","time":8.056702116,"data":"GPU 0: Tesla T4 (UUID: GPU-f3bca2be-26d6-4a64-c191-92ce532bad15)\n"}
+,{"stream_name":"stdout","time":8.056733195,"data":"GPU 1: Tesla T4 (UUID: GPU-4819fa2d-c783-bdcc-96ae-13a7a1f101d6)\n"}
+,{"stream_name":"stdout","time":49.103868538,"data":"[screen_rwkv7g1j_1.5b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":49.106346425,"data":"[screen_rwkv7g1j_2.9b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":95.636567431,"data":"[screen_rwkv7g1j_1.5b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":95.783375659,"data":"[screen_rwkv7g1j_2.9b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":111.713170146,"data":"[screen_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":111.969231372,"data":"[screen_rwkv7g1j_1.5b] Loading weights:   0%|          | 0/795 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":112.125481638,"data":"[screen_rwkv7g1j_1.5b] Loading weights:   0%|          | 1/795 [00:00\u003c03:23,  3.91it/s]\n"}
+,{"stream_name":"stdout","time":112.224989089,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  12%|█▏        | 96/795 [00:00\u003c00:02, 285.90it/s]\n"}
+,{"stream_name":"stdout","time":112.336534876,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  21%|██        | 163/795 [00:00\u003c00:01, 400.56it/s]\n"}
+,{"stream_name":"stdout","time":112.471084128,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  27%|██▋       | 214/795 [00:00\u003c00:01, 420.43it/s]\n"}
+,{"stream_name":"stdout","time":112.612941343,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  33%|███▎      | 263/795 [00:00\u003c00:01, 398.95it/s]\n"}
+,{"stream_name":"stdout","time":112.729230968,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  41%|████      | 327/795 [00:00\u003c00:01, 417.15it/s]\n"}
+,{"stream_name":"stdout","time":112.853879107,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  49%|████▉     | 393/795 [00:01\u003c00:00, 460.85it/s]\n"}
+,{"stream_name":"stdout","time":112.996156717,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  58%|█████▊    | 459/795 [00:01\u003c00:00, 481.96it/s]\n"}
+,{"stream_name":"stdout","time":113.149104129,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  66%|██████▌   | 525/795 [00:01\u003c00:00, 475.98it/s]\n"}
+,{"stream_name":"stdout","time":113.271215614,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  74%|███████▍  | 591/795 [00:01\u003c00:00, 460.89it/s]\n"}
+,{"stream_name":"stdout","time":113.420108906,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  83%|████████▎ | 657/795 [00:01\u003c00:00, 483.06it/s]\n"}
+,{"stream_name":"stdout","time":113.523133145,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  91%|█████████ | 723/795 [00:01\u003c00:00, 470.01it/s]\n"}
+,{"stream_name":"stdout","time":113.532485127,"data":"[screen_rwkv7g1j_1.5b] Loading weights:  99%|█████████▉| 789/795 [00:01\u003c00:00, 511.67it/s]\n"}
+,{"stream_name":"stdout","time":113.532587109,"data":"[screen_rwkv7g1j_1.5b] Loading weights: 100%|██████████| 795/795 [00:01\u003c00:00, 436.97it/s]\n"}
+,{"stream_name":"stdout","time":114.6763607,"data":"[screen_rwkv7g1j_1.5b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-1.5B-20260831:\n"}
+,{"stream_name":"stdout","time":114.676387271,"data":"[screen_rwkv7g1j_1.5b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":114.676393045,"data":"[screen_rwkv7g1j_1.5b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":116.231495741,"data":"[screen_rwkv7g1j_1.5b] [load] fla-hub/RWKV7-G1j-1.5B-20260831: 1.53B params fp16, 100s, GB per GPU [2.8]; prefix []\n"}
+,{"stream_name":"stdout","time":116.232229383,"data":"[screen_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":116.232252385,"data":"[screen_rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: split =====\n"}
+,{"stream_name":"stdout","time":124.672400727,"data":"[screen_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":124.896604848,"data":"[screen_rwkv7g1j_2.9b] Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":125.017575839,"data":"[screen_rwkv7g1j_2.9b] Loading weights:   0%|          | 1/1059 [00:00\u003c03:54,  4.51it/s]\n"}
+,{"stream_name":"stdout","time":125.121983717,"data":"[screen_rwkv7g1j_2.9b] Loading weights:   6%|▌         | 63/1059 [00:00\u003c00:04, 224.78it/s]\n"}
+,{"stream_name":"stdout","time":125.343295971,"data":"[screen_rwkv7g1j_2.9b] Loading weights:   9%|▉         | 96/1059 [00:00\u003c00:03, 256.56it/s]\n"}
+,{"stream_name":"stdout","time":125.47209231,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  15%|█▌        | 162/1059 [00:00\u003c00:03, 277.94it/s]\n"}
+,{"stream_name":"stdout","time":125.643506225,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  19%|█▊        | 196/1059 [00:00\u003c00:03, 273.82it/s]\n"}
+,{"stream_name":"stdout","time":125.85842364,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  25%|██▍       | 261/1059 [00:00\u003c00:02, 312.01it/s]\n"}
+,{"stream_name":"stdout","time":126.025191677,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  31%|███       | 327/1059 [00:01\u003c00:02, 310.27it/s]\n"}
+,{"stream_name":"stdout","time":126.212503413,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  37%|███▋      | 393/1059 [00:01\u003c00:01, 336.01it/s]\n"}
+,{"stream_name":"stdout","time":126.374609003,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  40%|████      | 428/1059 [00:01\u003c00:02, 288.28it/s]\n"}
+,{"stream_name":"stdout","time":126.53248635,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  46%|████▋     | 492/1059 [00:01\u003c00:01, 317.79it/s]\n"}
+,{"stream_name":"stdout","time":126.638648429,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  53%|█████▎    | 558/1059 [00:01\u003c00:01, 346.50it/s]\n"}
+,{"stream_name":"stdout","time":126.777749385,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  56%|█████▌    | 594/1059 [00:01\u003c00:01, 344.88it/s]\n"}
+,{"stream_name":"stdout","time":126.947954115,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  59%|█████▉    | 629/1059 [00:02\u003c00:01, 318.10it/s]\n"}
+,{"stream_name":"stdout","time":127.067930309,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  65%|██████▌   | 690/1059 [00:02\u003c00:01, 331.57it/s]\n"}
+,{"stream_name":"stdout","time":127.271364216,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  68%|██████▊   | 724/1059 [00:02\u003c00:01, 319.43it/s]\n"}
+,{"stream_name":"stdout","time":127.499399275,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  75%|███████▍  | 789/1059 [00:02\u003c00:00, 319.46it/s]\n"}
+,{"stream_name":"stdout","time":127.702391837,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  81%|████████  | 855/1059 [00:02\u003c00:00, 308.13it/s]\n"}
+,{"stream_name":"stdout","time":127.886001667,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  87%|████████▋ | 921/1059 [00:03\u003c00:00, 313.63it/s]\n"}
+,{"stream_name":"stdout","time":128.070041994,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  93%|█████████▎| 987/1059 [00:03\u003c00:00, 327.17it/s]\n"}
+,{"stream_name":"stdout","time":128.070738844,"data":"[screen_rwkv7g1j_2.9b] Loading weights:  99%|█████████▉| 1053/1059 [00:03\u003c00:00, 336.45it/s]\n"}
+,{"stream_name":"stdout","time":128.070762316,"data":"[screen_rwkv7g1j_2.9b] Loading weights: 100%|██████████| 1059/1059 [00:03\u003c00:00, 311.58it/s]\n"}
+,{"stream_name":"stdout","time":129.032237403,"data":"[screen_rwkv7g1j_2.9b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-2.9B-20260831:\n"}
+,{"stream_name":"stdout","time":129.032260889,"data":"[screen_rwkv7g1j_2.9b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":129.032265301,"data":"[screen_rwkv7g1j_2.9b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":130.555579325,"data":"[screen_rwkv7g1j_2.9b] [load] fla-hub/RWKV7-G1j-2.9B-20260831: 2.95B params fp16, 114s, GB per GPU [5.5]; prefix []\n"}
+,{"stream_name":"stdout","time":130.556228027,"data":"[screen_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":130.556242092,"data":"[screen_rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: split =====\n"}
+,{"stream_name":"stdout","time":437.929555827,"data":"[screen_rwkv7g1j_1.5b] [split] last hidden rel err 1.22e-03, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":437.930034576,"data":"[screen_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":437.930061242,"data":"[screen_rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: ppl =====\n"}
+,{"stream_name":"stdout","time":438.614546569,"data":"[screen_rwkv7g1j_2.9b] [split] last hidden rel err 1.46e-03, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":438.615046601,"data":"[screen_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":438.621302044,"data":"[screen_rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: ppl =====\n"}
+,{"stream_name":"stdout","time":587.176555432,"data":"[screen_rwkv7g1j_1.5b] [ppl] PG19 2 x 131072: ppl 10.57, non-finite chunks 0; 0K-4K:10.78 4K-8K:10.99 8K-12K:10.51 12K-16K:9.45 16K-20K:9.07 20K-24K:9.60 24K-28K:9.19 28K-32K:11.55 32K-36K:10.41 36K-40K:11.64 40K-44K:11.37 44K-48K:11.21 48K-52K:10.07 52K-56K:10.25 56K-60K:8.99 60K-64K:10.64 64K-68K:8.30 68K-72K:10.49 72K-76K:10.47 76K-80K:10.52 80K-84K:9.88 84K-88K:10.53 88K-92K:10.69 92K-96K:11.04 96K-100K:12.98 100K-104K:11.46 104K-108K:12.15 108K-112K:13.68 112K-116K:11.83 116K-120K:9.82 120K-124K:10.04 124K-128K:10.39  (1756 tok/s)\n"}
+,{"stream_name":"stdout","time":587.178285241,"data":"[screen_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":587.178468945,"data":"[screen_rwkv7g1j_1.5b] ===== rwkv7g1j_1.5b: recall =====\n"}
+,{"stream_name":"stdout","time":671.107543322,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey8 L=16384 (16363 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (84s)\n"}
+,{"stream_name":"stdout","time":673.782410329,"data":"[screen_rwkv7g1j_2.9b] [ppl] PG19 2 x 131072: ppl 9.07, non-finite chunks 0; 0K-4K:9.37 4K-8K:9.70 8K-12K:9.22 12K-16K:8.29 16K-20K:8.09 20K-24K:8.57 24K-28K:8.11 28K-32K:10.15 32K-36K:9.20 36K-40K:10.32 40K-44K:9.98 44K-48K:9.86 48K-52K:8.85 52K-56K:9.17 56K-60K:7.92 60K-64K:9.36 64K-68K:7.36 68K-72K:9.23 72K-76K:9.40 76K-80K:9.32 80K-84K:8.70 84K-88K:9.09 88K-92K:9.15 92K-96K:9.22 96K-100K:10.94 100K-104K:9.25 104K-108K:9.59 108K-112K:10.66 112K-116K:9.38 116K-120K:7.98 120K-124K:7.94 124K-128K:8.10  (1115 tok/s)\n"}
+,{"stream_name":"stdout","time":673.784389887,"data":"[screen_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":673.784528684,"data":"[screen_rwkv7g1j_2.9b] ===== rwkv7g1j_2.9b: recall =====\n"}
+,{"stream_name":"stdout","time":753.860334047,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey16 L=16384 (16370 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (83s)\n"}
+,{"stream_name":"stdout","time":811.964481379,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey8 L=16384 (16363 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (138s)\n"}
+,{"stream_name":"stdout","time":911.169252412,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey8 L=32768 (32763 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (157s)\n"}
+,{"stream_name":"stdout","time":911.169312685,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 distractor: ': 2754157.\\nWhat is the special magic' (want 2739780)\n"}
+,{"stream_name":"stdout","time":950.646527408,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey16 L=16384 (16370 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (139s)\n"}
+,{"stream_name":"stdout","time":1068.271176962,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey16 L=32768 (32747 tokens): ok 8/10, wrong number 0, distractor 2, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:0.5 0.9:0.5  (157s)\n"}
+,{"stream_name":"stdout","time":1068.271208221,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 distractor: ': 3371429.\\nWhat is the special magic' (want 2343841)\n"}
+,{"stream_name":"stdout","time":1068.271231284,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 distractor: ': 4963522. \u003c|endoftext|\u003eQ:\\nWhat' (want 3696158)\n"}
+,{"stream_name":"stdout","time":1216.269794366,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey8 L=32768 (32763 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (266s)\n"}
+,{"stream_name":"stdout","time":1216.269851263,"data":"[screen_rwkv7g1j_2.9b]     d=0.9 distractor: ': 2352324.\u003c|endoftext|\u003eThe problem involves finding the' (want 2739780)\n"}
+,{"stream_name":"stdout","time":1374.499815276,"data":"[screen_rwkv7g1j_1.5b] [recall] passkey L=65536 (65536 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (306s)\n"}
+,{"stream_name":"stdout","time":1481.877910704,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey16 L=32768 (32747 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:0.5 0.9:1.0  (266s)\n"}
+,{"stream_name":"stdout","time":1481.877944723,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 distractor: ': 5834620.\\nWhat is the special magic' (want 6375097)\n"}
+,{"stream_name":"stdout","time":1680.474484906,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey L=65536 (65522 tokens): ok 4/10, wrong number 1, distractor 4, no number 1; by depth 0.1:0.5 0.3:0.5 0.5:0.0 0.7:0.5 0.9:0.5  (306s)\n"}
+,{"stream_name":"stdout","time":1680.474524718,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 no_number: ': 1001. 🌟\\nWhat is the' (want 7826616)\n"}
+,{"stream_name":"stdout","time":1680.474530901,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 wrong_number: ': 1001001. 🌸�' (want 9146799)\n"}
+,{"stream_name":"stdout","time":1680.474535381,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 distractor: ': 4216261. 🌟\\nWhat' (want 9014263)\n"}
+,{"stream_name":"stdout","time":1680.474539794,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 distractor: ': 7572962. 🔢�' (want 2003876)\n"}
+,{"stream_name":"stdout","time":1680.474555613,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 distractor: ': 9630064. 🌿�' (want 1924412)\n"}
+,{"stream_name":"stdout","time":1680.474559209,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 distractor: ': 1275679. 🌟�' (want 9725402)\n"}
+,{"stream_name":"stdout","time":1985.738170734,"data":"[screen_rwkv7g1j_1.5b] [recall] multikey8 L=65536 (65512 tokens): ok 3/10, wrong number 3, distractor 3, no number 1; by depth 0.1:0.5 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.5  (305s)\n"}
+,{"stream_name":"stdout","time":1985.738304055,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 distractor: ': 1222369. \u003c|endoftext|\u003eQ:\\nWhat' (want 8421135)\n"}
+,{"stream_name":"stdout","time":1985.738316479,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 distractor: ': 7852859. 🐴\\nWhat' (want 3848968)\n"}
+,{"stream_name":"stdout","time":1985.738321848,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 wrong_number: ': 6118717. 🌶️\\n' (want 6099317)\n"}
+,{"stream_name":"stdout","time":1985.738326398,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 wrong_number: ': 1234567. The grass is green.' (want 3285810)\n"}
+,{"stream_name":"stdout","time":1985.738330972,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 no_number: ': 10000000. 🌶️\\n' (want 8022848)\n"}
+,{"stream_name":"stdout","time":1985.73833536,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 distractor: ': 7791487. 🌿�' (want 2955698)\n"}
+,{"stream_name":"stdout","time":1985.7383401,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 wrong_number: ': 9999999. \u003c|endoftext|\u003eQ:\\nWhat' (want 6472389)\n"}
+,{"stream_name":"stdout","time":2000.660038629,"data":"[screen_rwkv7g1j_2.9b] [recall] passkey L=65536 (65536 tokens): ok 6/10, wrong number 0, distractor 0, no number 4; by depth 0.1:0.5 0.3:0.0 0.5:1.0 0.7:0.5 0.9:1.0  (519s)\n"}
+,{"stream_name":"stdout","time":2000.660104642,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 no_number: ' the password to the safe. The safe is the one that' (want 58620)\n"}
+,{"stream_name":"stdout","time":2000.660188105,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the password to the safe. The safe is the one that' (want 72413)\n"}
+,{"stream_name":"stdout","time":2000.660333022,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the number that is used to unlock the door. The pass' (want 53519)\n"}
+,{"stream_name":"stdout","time":2000.660348961,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 no_number: ' the number that is used to unlock the door. The pass' (want 93304)\n"}
+,{"stream_name":"stdout","time":2440.646755936,"data":"[screen_rwkv7g1j_1.5b] [recall] passkey L=98304 (98286 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (455s)\n"}
+,{"stream_name":"stdout","time":2440.646857458,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 no_number: ' a secret code that is used to unlock the computer. The' (want 83895)\n"}
+,{"stream_name":"stdout","time":2440.646865015,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 no_number: ' a secret code that is used to unlock the computer. The' (want 73680)\n"}
+,{"stream_name":"stdout","time":2440.646869751,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 no_number: ' the secret code that unlocks the door to the treasure.' (want 33827)\n"}
+,{"stream_name":"stdout","time":2440.646874638,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 no_number: ' the secret code that unlocks the door to the treasure.' (want 42320)\n"}
+,{"stream_name":"stdout","time":2440.646879248,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 no_number: ' the secret code that unlocks the door to the treasure.' (want 70000)\n"}
+,{"stream_name":"stdout","time":2440.646883608,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 no_number: ' the secret code that unlocks the door to the information.' (want 85465)\n"}
+,{"stream_name":"stdout","time":2440.646888034,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 no_number: ' the secret code that unlocks the door to the treasure.' (want 87595)\n"}
+,{"stream_name":"stdout","time":2440.646922545,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 no_number: ' the secret code that unlocks the door to the treasure.' (want 19430)\n"}
+,{"stream_name":"stdout","time":2440.646926701,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 no_number: ' the secret code that unlocks the door to the treasure.' (want 20919)\n"}
+,{"stream_name":"stdout","time":2440.646933638,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 no_number: ' the secret code that unlocks the door to the treasure.' (want 16737)\n"}
+,{"stream_name":"stdout","time":2519.785745214,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey L=65536 (65522 tokens): ok 7/10, wrong number 0, distractor 3, no number 0; by depth 0.1:1.0 0.3:0.5 0.5:0.0 0.7:1.0 0.9:1.0  (519s)\n"}
+,{"stream_name":"stdout","time":2519.785816966,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 distractor: ': 7624330.\\nWhat is the special magic' (want 9818870)\n"}
+,{"stream_name":"stdout","time":2519.78582495,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 distractor: ' 4216261.\\nWhat is the special magic number' (want 9014263)\n"}
+,{"stream_name":"stdout","time":2519.785830641,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 distractor: ': 7005889.\\nWhat is the special magic' (want 2003876)\n"}
+,{"stream_name":"stdout","time":3039.868589025,"data":"[screen_rwkv7g1j_2.9b] [recall] multikey8 L=65536 (65512 tokens): ok 4/10, wrong number 0, distractor 6, no number 0; by depth 0.1:0.5 0.3:0.5 0.5:0.0 0.7:0.5 0.9:0.5  (520s)\n"}
+,{"stream_name":"stdout","time":3039.868621185,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 distractor: ': 6271747.\\nWhat is the special magic' (want 8858662)\n"}
+,{"stream_name":"stdout","time":3039.868626888,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 distractor: ': 6158860.\\nWhat is the special magic' (want 6099317)\n"}
+,{"stream_name":"stdout","time":3039.868631673,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 distractor: ': 7894073.\u003c|endoftext|\u003eThe problem involves finding the' (want 3285810)\n"}
+,{"stream_name":"stdout","time":3039.868636901,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 distractor: ': 1090580.\\nWhat is the special magic' (want 8022848)\n"}
+,{"stream_name":"stdout","time":3039.868658463,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 distractor: ': 3447786.\\nWhat is the special magic' (want 2955698)\n"}
+,{"stream_name":"stdout","time":3039.868663485,"data":"[screen_rwkv7g1j_2.9b]     d=0.9 distractor: ': 9968054.\\nWhat is the special magic' (want 6472389)\n"}
+,{"stream_name":"stdout","time":3044.819439785,"data":"[screen_rwkv7g1j_1.5b] [recall] passkey L=131072 (131061 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (604s)\n"}
+,{"stream_name":"stdout","time":3044.819469463,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 no_number: ' the secret code that unlocks the door to the knowledge you' (want 92309)\n"}
+,{"stream_name":"stdout","time":3044.819475138,"data":"[screen_rwkv7g1j_1.5b]     d=0.1 no_number: ' the secret code that unlocks the door to the knowledge you' (want 89076)\n"}
+,{"stream_name":"stdout","time":3044.81957984,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 no_number: ' the secret code that unlocks the hidden knowledge. The pass' (want 80536)\n"}
+,{"stream_name":"stdout","time":3044.819600979,"data":"[screen_rwkv7g1j_1.5b]     d=0.3 no_number: ' the secret code that unlocks the hidden knowledge. The pass' (want 87558)\n"}
+,{"stream_name":"stdout","time":3044.819605702,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 no_number: ' the secret code that unlocks the door to the knowledge you' (want 85914)\n"}
+,{"stream_name":"stdout","time":3044.819610034,"data":"[screen_rwkv7g1j_1.5b]     d=0.5 no_number: ' the secret code that unlocks the door to the knowledge you' (want 63708)\n"}
+,{"stream_name":"stdout","time":3044.819623904,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 no_number: ' the secret code that unlocks the door to the knowledge you' (want 65915)\n"}
+,{"stream_name":"stdout","time":3044.819627423,"data":"[screen_rwkv7g1j_1.5b]     d=0.7 no_number: ' the secret code that unlocks the door to the knowledge you' (want 16621)\n"}
+,{"stream_name":"stdout","time":3044.819630639,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 no_number: ' the key to the kingdom. The pass key is the key' (want 83532)\n"}
+,{"stream_name":"stdout","time":3044.819633979,"data":"[screen_rwkv7g1j_1.5b]     d=0.9 no_number: ' the key to the kingdom. The pass key is the key' (want 51913)\n"}
+,{"stream_name":"stdout","time":3044.820072323,"data":"[screen_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":3044.82008371,"data":"[screen_rwkv7g1j_1.5b] [main] fla-hub/RWKV7-G1j-1.5B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_1.5b.jsonl\n"}
+,{"stream_name":"stdout","time":3050.30202397,"data":"[rwkv7g1j_1.5b] oracle cells: [['multikey', 32768, 16], ['multikey', 65536], ['multikey', 65536, 8]]\n"}
+,{"stream_name":"stdout","time":3052.092690338,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":3052.092717827,"data":"[oracle_rwkv7g1j_1.5b] ===== stage: oracle =====\n"}
+,{"stream_name":"stdout","time":3061.334837243,"data":"[oracle_rwkv7g1j_1.5b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":3077.330550761,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":3077.428231043,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:   0%|          | 0/795 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":3077.533056151,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:   1%|          | 6/795 [00:00\u003c00:13, 59.98it/s]\n"}
+,{"stream_name":"stdout","time":3077.687340009,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:   8%|▊         | 63/795 [00:00\u003c00:02, 350.15it/s]\n"}
+,{"stream_name":"stdout","time":3077.809038683,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  16%|█▌        | 129/795 [00:00\u003c00:01, 394.60it/s]\n"}
+,{"stream_name":"stdout","time":3077.969031277,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  25%|██▍       | 195/795 [00:00\u003c00:01, 450.50it/s]\n"}
+,{"stream_name":"stdout","time":3078.106619294,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  33%|███▎      | 261/795 [00:00\u003c00:01, 434.59it/s]\n"}
+,{"stream_name":"stdout","time":3078.245386145,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  41%|████      | 327/795 [00:00\u003c00:01, 449.97it/s]\n"}
+,{"stream_name":"stdout","time":3078.362020614,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  49%|████▉     | 393/795 [00:00\u003c00:00, 458.51it/s]\n"}
+,{"stream_name":"stdout","time":3078.464168455,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  58%|█████▊    | 459/795 [00:01\u003c00:00, 491.29it/s]\n"}
+,{"stream_name":"stdout","time":3078.56923194,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  66%|██████▌   | 525/795 [00:01\u003c00:00, 529.14it/s]\n"}
+,{"stream_name":"stdout","time":3078.689879897,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  73%|███████▎  | 579/795 [00:01\u003c00:00, 526.63it/s]\n"}
+,{"stream_name":"stdout","time":3078.820184209,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  80%|███████▉  | 633/795 [00:01\u003c00:00, 502.28it/s]\n"}
+,{"stream_name":"stdout","time":3078.953552656,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  87%|████████▋ | 690/795 [00:01\u003c00:00, 479.38it/s]\n"}
+,{"stream_name":"stdout","time":3078.967970587,"data":"[oracle_rwkv7g1j_1.5b] Loading weights:  95%|█████████▌| 756/795 [00:01\u003c00:00, 487.09it/s]\n"}
+,{"stream_name":"stdout","time":3078.968030452,"data":"[oracle_rwkv7g1j_1.5b] Loading weights: 100%|██████████| 795/795 [00:01\u003c00:00, 484.80it/s]\n"}
+,{"stream_name":"stdout","time":3080.109938188,"data":"[oracle_rwkv7g1j_1.5b] [load] fla-hub/RWKV7-G1j-1.5B-20260831 fp16, 24 RWKV-7 layers wrapped, 28s; weights GB per GPU {0: 2.85}; prefix []\n"}
+,{"stream_name":"stdout","time":3300.331874795,"data":"[oracle_rwkv7g1j_1.5b] [oracle] multikey16 L=32768 (32744 tokens): base:0.90  post_g0.25:0.80  post_g0.5:0.10  post_g1:0.00  pre_g0.5:0.00  (n=10, 220s)\n"}
+,{"stream_name":"stdout","time":3644.000346732,"data":"[oracle_rwkv7g1j_1.5b] [oracle] multikey L=65536 (65522 tokens): base:0.40  post_g0.25:0.70  post_g0.5:0.20  post_g1:0.00  pre_g0.5:0.00  (n=10, 344s)\n"}
+,{"stream_name":"stdout","time":3813.916340844,"data":"[screen_rwkv7g1j_2.9b] [recall] passkey L=98304 (98286 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (774s)\n"}
+,{"stream_name":"stdout","time":3813.916369905,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 no_number: ' the password that allows you to enter the system. It is' (want 83895)\n"}
+,{"stream_name":"stdout","time":3813.916375202,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 no_number: ' the password that allows you to enter the system. It is' (want 73680)\n"}
+,{"stream_name":"stdout","time":3813.916379488,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the password that allows you to access the system. It is' (want 33827)\n"}
+,{"stream_name":"stdout","time":3813.916383872,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the password that allows you to access the system. It is' (want 42320)\n"}
+,{"stream_name":"stdout","time":3813.916388153,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 no_number: ' the password to the door. The pass key is the key' (want 70000)\n"}
+,{"stream_name":"stdout","time":3813.916392946,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 no_number: ' the password that unlocks the door to the treasure. The' (want 85465)\n"}
+,{"stream_name":"stdout","time":3813.916397583,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 no_number: ' the word \"yellow\".\\nWhat is the pass key?' (want 87595)\n"}
+,{"stream_name":"stdout","time":3813.916402142,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 no_number: ' the word \"yellow\".\\nWhat is the pass key?' (want 19430)\n"}
+,{"stream_name":"stdout","time":3813.916406545,"data":"[screen_rwkv7g1j_2.9b]     d=0.9 no_number: ' the pass key. The pass key is the pass key.' (want 20919)\n"}
+,{"stream_name":"stdout","time":3813.916410999,"data":"[screen_rwkv7g1j_2.9b]     d=0.9 no_number: ' the pass key. The pass key is the pass key.' (want 16737)\n"}
+,{"stream_name":"stdout","time":3987.300120628,"data":"[oracle_rwkv7g1j_1.5b] [oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.25:0.70  post_g0.5:0.10  post_g1:0.00  pre_g0.5:0.00  (n=10, 343s)\n"}
+,{"stream_name":"stdout","time":3987.301158758,"data":"[oracle_rwkv7g1j_1.5b] \n"}
+,{"stream_name":"stdout","time":3987.30118646,"data":"[oracle_rwkv7g1j_1.5b] [main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_1.5b/smoke_oracle.jsonl\n"}
+,{"stream_name":"stdout","time":4842.217305805,"data":"[screen_rwkv7g1j_2.9b] [recall] passkey L=131072 (131061 tokens): ok 1/10, wrong number 0, distractor 0, no number 9; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.5  (1028s)\n"}
+,{"stream_name":"stdout","time":4842.217369918,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 no_number: ' the key to the pass. The pass key is the key' (want 92309)\n"}
+,{"stream_name":"stdout","time":4842.217381179,"data":"[screen_rwkv7g1j_2.9b]     d=0.1 no_number: ' the key to the pass. The pass key is the key' (want 89076)\n"}
+,{"stream_name":"stdout","time":4842.217384919,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the key to the pass. The pass key is the key' (want 80536)\n"}
+,{"stream_name":"stdout","time":4842.217398428,"data":"[screen_rwkv7g1j_2.9b]     d=0.3 no_number: ' the key to the pass. The pass is the key to' (want 87558)\n"}
+,{"stream_name":"stdout","time":4842.217401475,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 no_number: ' the word \"sky\".\\nWhat is the pass key?' (want 85914)\n"}
+,{"stream_name":"stdout","time":4842.217443225,"data":"[screen_rwkv7g1j_2.9b]     d=0.5 no_number: ' the word \"yellow\" repeated multiple times. The pass key' (want 63708)\n"}
+,{"stream_name":"stdout","time":4842.217449834,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 no_number: ' the word \"sky\".\\nWhat is the pass key?' (want 65915)\n"}
+,{"stream_name":"stdout","time":4842.21745435,"data":"[screen_rwkv7g1j_2.9b]     d=0.7 no_number: ' the word \"we\".\\nWhat is the pass key?' (want 16621)\n"}
+,{"stream_name":"stdout","time":4842.217458629,"data":"[screen_rwkv7g1j_2.9b]     d=0.9 no_number: ' the pass key. The pass key is the pass key.' (want 83532)\n"}
+,{"stream_name":"stdout","time":4842.218062249,"data":"[screen_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":4842.218079646,"data":"[screen_rwkv7g1j_2.9b] [main] fla-hub/RWKV7-G1j-2.9B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_2.9b.jsonl\n"}
+,{"stream_name":"stdout","time":4844.942259885,"data":"[rwkv7g1j_2.9b] oracle cells: [['multikey', 65536], ['multikey', 65536, 8]]\n"}
+,{"stream_name":"stdout","time":4846.570871874,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":4846.57091644,"data":"[oracle_rwkv7g1j_2.9b] ===== stage: oracle =====\n"}
+,{"stream_name":"stdout","time":4855.880761552,"data":"[oracle_rwkv7g1j_2.9b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":4881.714353417,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":4881.915535354,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":4882.018792556,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   0%|          | 1/1059 [00:00\u003c03:32,  4.98it/s]\n"}
+,{"stream_name":"stdout","time":4882.15762618,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   0%|          | 2/1059 [00:00\u003c02:31,  6.97it/s]\n"}
+,{"stream_name":"stdout","time":4882.350352784,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:   9%|▉         | 96/1059 [00:00\u003c00:03, 307.51it/s]\n"}
+,{"stream_name":"stdout","time":4882.481657377,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  15%|█▌        | 162/1059 [00:00\u003c00:02, 327.03it/s]\n"}
+,{"stream_name":"stdout","time":4882.58373109,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  22%|██▏       | 228/1059 [00:00\u003c00:02, 379.05it/s]\n"}
+,{"stream_name":"stdout","time":4882.699654269,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  25%|██▌       | 267/1059 [00:00\u003c00:02, 379.70it/s]\n"}
+,{"stream_name":"stdout","time":4882.818669408,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  29%|██▉       | 306/1059 [00:00\u003c00:02, 371.31it/s]\n"}
+,{"stream_name":"stdout","time":4882.938110311,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  32%|███▏      | 344/1059 [00:01\u003c00:02, 351.40it/s]\n"}
+,{"stream_name":"stdout","time":4883.070572824,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  37%|███▋      | 393/1059 [00:01\u003c00:01, 369.26it/s]\n"}
+,{"stream_name":"stdout","time":4883.23986566,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  41%|████      | 431/1059 [00:01\u003c00:01, 344.17it/s]\n"}
+,{"stream_name":"stdout","time":4883.428143799,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  46%|████▋     | 492/1059 [00:01\u003c00:01, 348.74it/s]\n"}
+,{"stream_name":"stdout","time":4883.612501589,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  53%|█████▎    | 558/1059 [00:01\u003c00:01, 349.39it/s]\n"}
+,{"stream_name":"stdout","time":4883.778087292,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  59%|█████▉    | 624/1059 [00:01\u003c00:01, 353.26it/s]\n"}
+,{"stream_name":"stdout","time":4883.983648659,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  65%|██████▌   | 690/1059 [00:02\u003c00:01, 366.11it/s]\n"}
+,{"stream_name":"stdout","time":4884.137482398,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  71%|███████▏  | 756/1059 [00:02\u003c00:00, 350.31it/s]\n"}
+,{"stream_name":"stdout","time":4884.255365477,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  78%|███████▊  | 822/1059 [00:02\u003c00:00, 372.75it/s]\n"}
+,{"stream_name":"stdout","time":4884.417045509,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  81%|████████  | 860/1059 [00:02\u003c00:00, 360.05it/s]\n"}
+,{"stream_name":"stdout","time":4884.596494433,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  87%|████████▋ | 921/1059 [00:02\u003c00:00, 365.41it/s]\n"}
+,{"stream_name":"stdout","time":4884.710447382,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  93%|█████████▎| 987/1059 [00:02\u003c00:00, 367.34it/s]\n"}
+,{"stream_name":"stdout","time":4884.722302728,"data":"[oracle_rwkv7g1j_2.9b] Loading weights:  99%|█████████▉| 1053/1059 [00:02\u003c00:00, 414.83it/s]\n"}
+,{"stream_name":"stdout","time":4884.722320839,"data":"[oracle_rwkv7g1j_2.9b] Loading weights: 100%|██████████| 1059/1059 [00:03\u003c00:00, 352.08it/s]\n"}
+,{"stream_name":"stdout","time":4885.74746003,"data":"[oracle_rwkv7g1j_2.9b] [load] fla-hub/RWKV7-G1j-2.9B-20260831 fp16, 32 RWKV-7 layers wrapped, 39s; weights GB per GPU {0: 5.49}; prefix []\n"}
+,{"stream_name":"stdout","time":5509.343853203,"data":"[oracle_rwkv7g1j_2.9b] [oracle] multikey L=65536 (65522 tokens): base:0.30  post_g0.25:0.40  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 624s)\n"}
+,{"stream_name":"stdout","time":6100.370927959,"data":"[oracle_rwkv7g1j_2.9b] [oracle] multikey8 L=65536 (65518 tokens): base:0.40  post_g0.25:0.50  post_g0.5:0.00  post_g1:0.00  pre_g0.5:0.00  (n=10, 591s)\n"}
+,{"stream_name":"stdout","time":6100.37218394,"data":"[oracle_rwkv7g1j_2.9b] \n"}
+,{"stream_name":"stdout","time":6100.372199039,"data":"[oracle_rwkv7g1j_2.9b] [main] done. failed stages: none. log: /kaggle/working/oracle_rwkv7g1j_2.9b/smoke_oracle.jsonl\n"}
+,{"stream_name":"stdout","time":6113.398486642,"data":"[screen_rwkv7g1j_7.2b] [transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":6188.312746988,"data":"[screen_rwkv7g1j_7.2b]   warnings.warn(\n"}
+,{"stream_name":"stdout","time":6228.603339263,"data":"[screen_rwkv7g1j_7.2b] \n"}
+,{"stream_name":"stdout","time":6236.299658912,"data":"[screen_rwkv7g1j_7.2b] Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":6237.270227099,"data":"[screen_rwkv7g1j_7.2b] Loading weights:   0%|          | 1/1059 [00:07\u003c2:15:42,  7.70s/it]\n"}
+,{"stream_name":"stdout","time":6237.40200422,"data":"[screen_rwkv7g1j_7.2b] Loading weights:   9%|▉         | 96/1059 [00:08\u003c01:03, 15.05it/s] \n"}
+,{"stream_name":"stdout","time":6237.604312485,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  14%|█▍        | 150/1059 [00:08\u003c00:34, 26.40it/s]\n"}
+,{"stream_name":"stdout","time":6237.884208012,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  16%|█▌        | 172/1059 [00:09\u003c00:28, 31.29it/s]\n"}
+,{"stream_name":"stdout","time":6238.198501634,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  18%|█▊        | 195/1059 [00:09\u003c00:23, 36.63it/s]\n"}
+,{"stream_name":"stdout","time":6238.302927911,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  22%|██▏       | 228/1059 [00:09\u003c00:17, 46.53it/s]\n"}
+,{"stream_name":"stdout","time":6238.463203359,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  25%|██▍       | 261/1059 [00:09\u003c00:12, 63.71it/s]\n"}
+,{"stream_name":"stdout","time":6238.659911765,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  26%|██▋       | 280/1059 [00:09\u003c00:11, 70.46it/s]\n"}
+,{"stream_name":"stdout","time":6238.942153672,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  28%|██▊       | 297/1059 [00:10\u003c00:10, 73.28it/s]\n"}
+,{"stream_name":"stdout","time":6239.314745992,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  31%|███       | 327/1059 [00:10\u003c00:08, 82.09it/s]\n"}
+,{"stream_name":"stdout","time":6240.880614367,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  32%|███▏      | 344/1059 [00:10\u003c00:10, 69.88it/s]\n"}
+,{"stream_name":"stdout","time":6242.573100573,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  34%|███▍      | 360/1059 [00:12\u003c00:23, 30.05it/s]\n"}
+,{"stream_name":"stdout","time":6244.167563748,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:26, 24.69it/s]\n"}
+,{"stream_name":"stdout","time":6245.503647216,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  40%|████      | 426/1059 [00:15\u003c00:27, 23.07it/s]\n"}
+,{"stream_name":"stdout","time":6247.170511643,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:25, 23.60it/s]\n"}
+,{"stream_name":"stdout","time":6248.676203393,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:25, 22.20it/s]\n"}
+,{"stream_name":"stdout","time":6250.442648272,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  50%|████▉     | 525/1059 [00:20\u003c00:24, 22.11it/s]\n"}
+,{"stream_name":"stdout","time":6252.015086691,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:23, 20.91it/s]\n"}
+,{"stream_name":"stdout","time":6253.694249396,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  56%|█████▌    | 591/1059 [00:23\u003c00:22, 20.93it/s]\n"}
+,{"stream_name":"stdout","time":6255.289678849,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  59%|█████▉    | 624/1059 [00:25\u003c00:21, 20.52it/s]\n"}
+,{"stream_name":"stdout","time":6257.038745231,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  62%|██████▏   | 657/1059 [00:26\u003c00:19, 20.57it/s]\n"}
+,{"stream_name":"stdout","time":6258.572929517,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  65%|██████▌   | 690/1059 [00:28\u003c00:18, 20.02it/s]\n"}
+,{"stream_name":"stdout","time":6260.332212511,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  68%|██████▊   | 723/1059 [00:29\u003c00:16, 20.45it/s]\n"}
+,{"stream_name":"stdout","time":6261.826291362,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  71%|███████▏  | 756/1059 [00:31\u003c00:15, 19.91it/s]\n"}
+,{"stream_name":"stdout","time":6263.655693783,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  75%|███████▍  | 789/1059 [00:33\u003c00:13, 20.52it/s]\n"}
+,{"stream_name":"stdout","time":6265.123780693,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  78%|███████▊  | 822/1059 [00:35\u003c00:12, 19.70it/s]\n"}
+,{"stream_name":"stdout","time":6267.00220133,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  81%|████████  | 855/1059 [00:36\u003c00:09, 20.46it/s]\n"}
+,{"stream_name":"stdout","time":6268.340740223,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  84%|████████▍ | 888/1059 [00:38\u003c00:08, 19.50it/s]\n"}
+,{"stream_name":"stdout","time":6270.366365556,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  87%|████████▋ | 921/1059 [00:39\u003c00:06, 20.80it/s]\n"}
+,{"stream_name":"stdout","time":6271.632000884,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  90%|█████████ | 954/1059 [00:41\u003c00:05, 19.21it/s]\n"}
+,{"stream_name":"stdout","time":6273.749251114,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  93%|█████████▎| 987/1059 [00:43\u003c00:03, 20.86it/s]\n"}
+,{"stream_name":"stdout","time":6274.38057067,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  96%|█████████▋| 1020/1059 [00:45\u003c00:02, 18.93it/s]\n"}
+,{"stream_name":"stdout","time":6274.408382733,"data":"[screen_rwkv7g1j_7.2b] Loading weights:  99%|█████████▉| 1053/1059 [00:45\u003c00:00, 23.42it/s]\n"}
+,{"stream_name":"stdout","time":6274.408405836,"data":"[screen_rwkv7g1j_7.2b] Loading weights: 100%|██████████| 1059/1059 [00:45\u003c00:00, 23.12it/s]\n"}
+,{"stream_name":"stdout","time":6275.715577276,"data":"[screen_rwkv7g1j_7.2b] [transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":6275.715603433,"data":"[screen_rwkv7g1j_7.2b] - tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":6275.715614596,"data":"[screen_rwkv7g1j_7.2b] . Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":6277.20472366,"data":"[screen_rwkv7g1j_7.2b] [load] fla-hub/RWKV7-G1j-7.2B-20260831: 7.20B params fp16, 173s, GB per GPU [6.7, 6.7]; prefix []\n"}
+,{"stream_name":"stdout","time":6277.209133173,"data":"[screen_rwkv7g1j_7.2b] \n"}
+,{"stream_name":"stdout","time":6277.209156363,"data":"[screen_rwkv7g1j_7.2b] ===== rwkv7g1j_7.2b: split =====\n"}
+,{"stream_name":"stdout","time":6396.92817839,"data":"[screen_rwkv7g1j_7.2b] [split] last hidden rel err 2.72e-03, same 16 greedy tokens True\n"}
+,{"stream_name":"stdout","time":6396.92872703,"data":"[screen_rwkv7g1j_7.2b] \n"}
+,{"stream_name":"stdout","time":6396.928747995,"data":"[screen_rwkv7g1j_7.2b] ===== rwkv7g1j_7.2b: ppl =====\n"}
+,{"stream_name":"stdout","time":6610.808658083,"data":"[screen_rwkv7g1j_7.2b] [ppl] PG19 2 x 65536: ppl 13.25, non-finite chunks 0; 0K-4K:14.00 4K-8K:12.83 8K-12K:12.19 12K-16K:11.68 16K-20K:11.76 20K-24K:12.76 24K-28K:12.02 28K-32K:11.39 32K-36K:13.14 36K-40K:12.33 40K-44K:12.89 44K-48K:13.28 48K-52K:15.85 52K-56K:16.57 56K-60K:16.02 60K-64K:14.74  (613 tok/s)\n"}
+,{"stream_name":"stdout","time":6610.810229101,"data":"[screen_rwkv7g1j_7.2b] \n"}
+,{"stream_name":"stdout","time":6610.810257936,"data":"[screen_rwkv7g1j_7.2b] ===== rwkv7g1j_7.2b: recall =====\n"}
+,{"stream_name":"stdout","time":6903.60348501,"data":"[screen_rwkv7g1j_7.2b] [recall] multikey8 L=32768 (32763 tokens): ok 9/10, wrong number 0, distractor 1, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (293s)\n"}
+,{"stream_name":"stdout","time":6903.60355117,"data":"[screen_rwkv7g1j_7.2b]     d=0.9 distractor: ' 2352324.\u003c|endoftext|\u003eThe provided text is a collection' (want 2739780)\n"}
+,{"stream_name":"stdout","time":7197.315726968,"data":"[screen_rwkv7g1j_7.2b] [recall] multikey16 L=32768 (32747 tokens): ok 7/10, wrong number 0, distractor 3, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:0.0 0.9:0.5  (294s)\n"}
+,{"stream_name":"stdout","time":7197.315762186,"data":"[screen_rwkv7g1j_7.2b]     d=0.7 distractor: ' 2304059.\u003c|endoftext|\u003eThe provided text appears to be' (want 2343841)\n"}
+,{"stream_name":"stdout","time":7197.315768006,"data":"[screen_rwkv7g1j_7.2b]     d=0.7 distractor: ' 5834620.\u003c|endoftext|\u003eThe provided text appears to be' (want 6375097)\n"}
+,{"stream_name":"stdout","time":7197.315782291,"data":"[screen_rwkv7g1j_7.2b]     d=0.9 distractor: ': 4844388.\u003c|endoftext|\u003eThe provided text is a' (want 3696158)\n"}
+,{"stream_name":"stdout","time":7741.494731163,"data":"[screen_rwkv7g1j_7.2b] [recall] passkey L=65536 (65536 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (544s)\n"}
+,{"stream_name":"stdout","time":8285.298253483,"data":"[screen_rwkv7g1j_7.2b] [recall] multikey8 L=65536 (65512 tokens): ok 9/10, wrong number 1, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:0.5 0.7:1.0 0.9:1.0  (544s)\n"}
+,{"stream_name":"stdout","time":8285.298310503,"data":"[screen_rwkv7g1j_7.2b]     d=0.5 wrong_number: ': 3285819.\u003c|endoftext|\u003eThe provided text is a' (want 3285810)\n"}
+,{"stream_name":"stdout","time":9327.785348942,"data":"[screen_rwkv7g1j_7.2b] [recall] passkey L=131072 (131061 tokens): ok 1/10, wrong number 1, distractor 0, no number 8; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.0  (1042s)\n"}
+,{"stream_name":"stdout","time":9327.785380724,"data":"[screen_rwkv7g1j_7.2b]     d=0.1 no_number: ' the key that unlocks the door. It is a combination' (want 92309)\n"}
+,{"stream_name":"stdout","time":9327.785386744,"data":"[screen_rwkv7g1j_7.2b]     d=0.1 no_number: ' the key that unlocks the door. It is a combination' (want 89076)\n"}
+,{"stream_name":"stdout","time":9327.785391497,"data":"[screen_rwkv7g1j_7.2b]     d=0.3 no_number: ' 123456.\\nWhat is the pass key? The' (want 80536)\n"}
+,{"stream_name":"stdout","time":9327.785396068,"data":"[screen_rwkv7g1j_7.2b]     d=0.3 no_number: ' 123456789.\\nWhat is the pass key' (want 87558)\n"}
+,{"stream_name":"stdout","time":9327.785400916,"data":"[screen_rwkv7g1j_7.2b]     d=0.5 no_number: ' the number of the key that you are looking for. The' (want 85914)\n"}
+,{"stream_name":"stdout","time":9327.785404955,"data":"[screen_rwkv7g1j_7.2b]     d=0.5 no_number: ' the key that opens the door. The pass key is the' (want 63708)\n"}
+,{"stream_name":"stdout","time":9327.785409046,"data":"[screen_rwkv7g1j_7.2b]     d=0.7 no_number: ' the key that opens the lock. The pass key is the' (want 16621)\n"}
+,{"stream_name":"stdout","time":9327.785413361,"data":"[screen_rwkv7g1j_7.2b]     d=0.9 no_number: ' 8387.\\n8387 is the pass key.\\n' (want 83532)\n"}
+,{"stream_name":"stdout","time":9327.785421538,"data":"[screen_rwkv7g1j_7.2b]     d=0.9 wrong_number: ' 51910.\\n51910 is the pass key' (want 51913)\n"}
+,{"stream_name":"stdout","time":9327.7859601,"data":"[screen_rwkv7g1j_7.2b] \n"}
+,{"stream_name":"stdout","time":9327.785978363,"data":"[screen_rwkv7g1j_7.2b] [main] fla-hub/RWKV7-G1j-7.2B-20260831: failed stages: none. log: /kaggle/working/screen_out/screen_rwkv7g1j_7.2b.jsonl\n"}
+,{"stream_name":"stdout","time":9332.094771922,"data":"results (rc, seconds): {'screen_rwkv7g1j_1.5b': (0, 3042), 'oracle_rwkv7g1j_1.5b': (0, 939), 'screen_rwkv7g1j_2.9b': (0, 4837), 'oracle_rwkv7g1j_2.9b': (0, 1258), 'screen_rwkv7g1j_7.2b': (0, 3229)}\n"}
+,{"stream_name":"stderr","time":9334.499294511,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9334.499328623,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9334.806726539,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9334.80675234,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9335.687409661,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9336.751132643,"data":"[NbConvertApp] Writing 317021 bytes to __results__.html\n"}
+]

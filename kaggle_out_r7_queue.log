@@ -1,0 +1,25 @@
+13:35:08 nq3x32 finished: COMPLETE
+[notes] qa3 32k n=50 (3454s): base:0.04  nb_R2:0.04  nb_R4:0.16  nbclean_R2:0.08  nbclean_R4:0.12  hops:0.12  graph:0.38  oracle_lex:0.42
+  diag: notes:120.16  coverage:0.44  nbclean_R4_has:0.20  hops_has:0.12  graph_has:0.72
+  vs base: nb_R2 +1/-1 p=1.0000; nb_R4 +7/-1 p=0.0703; nbclean_R2 +4/-2 p=0.6875; nbclean_R4 +6/-2 p=0.2891; hops +6/-2 p=0.2891; graph +18/-1 p=0.0001; oracle_lex +20/-1 p=0.0000
+  vs nb_R4: hops +4/-6 p=0.7539; graph +12/-1 p=0.0034
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:28:00 nq1x32 finished: COMPLETE
+[notes] qa1 32k n=50 (3156s): base:0.24  nb_R2:0.36  nb_R4:0.42  nbclean_R2:0.30  nbclean_R4:0.38  hops:0.30  graph:0.42  oracle_lex:0.88
+  diag: notes:120.76  coverage:0.57  nbclean_R4_has:0.42  hops_has:0.30  graph_has:0.52
+  vs base: nb_R2 +10/-4 p=0.1796; nb_R4 +12/-3 p=0.0352; nbclean_R2 +11/-8 p=0.6476; nbclean_R4 +15/-8 p=0.2100; hops +11/-8 p=0.6476; graph +17/-8 p=0.1078; oracle_lex +32/-0 p=0.0000
+  vs nb_R4: hops +3/-9 p=0.1460; graph +5/-5 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:34:14 nq3x32 finished: COMPLETE
+[notes] qa3 32k n=50 (3454s): base:0.04  nb_R2:0.04  nb_R4:0.16  nbclean_R2:0.08  nbclean_R4:0.12  hops:0.12  graph:0.38  oracle_lex:0.42
+  diag: notes:120.16  coverage:0.44  nbclean_R4_has:0.20  hops_has:0.12  graph_has:0.72
+  vs base: nb_R2 +1/-1 p=1.0000; nb_R4 +7/-1 p=0.0703; nbclean_R2 +4/-2 p=0.6875; nbclean_R4 +6/-2 p=0.2891; hops +6/-2 p=0.2891; graph +18/-1 p=0.0001; oracle_lex +20/-1 p=0.0000
+  vs nb_R4: hops +4/-6 p=0.7539; graph +12/-1 p=0.0034
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+15:30:24 nq2x128 finished: COMPLETE
+[notes] qa2 128k n=25 (5407s): base:0.04  nb_R2:0.04  nb_R4:0.08  nbclean_R2:0.08  nbclean_R4:0.08  hops:0.12  graph:0.24  oracle_lex:0.44
+  diag: notes:486.32  coverage:0.48  nbclean_R4_has:0.12  hops_has:0.16  graph_has:0.44
+  vs base: nb_R2 +0/-0 p=1.0000; nb_R4 +1/-0 p=1.0000; nbclean_R2 +2/-1 p=1.0000; nbclean_R4 +2/-1 p=1.0000; hops +3/-1 p=0.6250; graph +6/-1 p=0.1250; oracle_lex +11/-1 p=0.0063
+  vs nb_R4: hops +2/-1 p=1.0000; graph +5/-1 p=0.2188
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

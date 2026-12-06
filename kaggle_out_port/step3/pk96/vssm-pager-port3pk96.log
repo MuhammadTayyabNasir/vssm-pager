@@ -1,0 +1,225 @@
+[{"stream_name":"stdout","time":1.492385841,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.4927852640000001,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.493067471,"data":"big_pager_rwkv7.py a4ea36f29622aede\n"}
+,{"stream_name":"stdout","time":1.493290516,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.49351428,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.493568548,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":7.594452494,"data":"GPU 0: Tesla T4 (UUID: GPU-87a7d7f6-88f6-8244-3d14-130de46b1970)\n"}
+,{"stream_name":"stdout","time":7.59448277,"data":"GPU 1: Tesla T4 (UUID: GPU-2c5ab2ab-74d0-9985-c880-e8108911ddb3)\n"}
+,{"stream_name":"stdout","time":115.047277243,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":152.919167658,"data":"\n"}
+,{"stream_name":"stdout","time":159.428126032,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":159.546877985,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c1:54:45,  6.51s/it]\n"}
+,{"stream_name":"stdout","time":160.040824029,"data":"Loading weights:  14%|█▍        | 146/1059 [00:06\u003c00:29, 31.17it/s]\n"}
+,{"stream_name":"stdout","time":160.543071459,"data":"Loading weights:  21%|██        | 219/1059 [00:07\u003c00:18, 46.46it/s]\n"}
+,{"stream_name":"stdout","time":160.889225869,"data":"Loading weights:  25%|██▌       | 265/1059 [00:07\u003c00:14, 53.68it/s]\n"}
+,{"stream_name":"stdout","time":161.389471199,"data":"Loading weights:  28%|██▊       | 297/1059 [00:07\u003c00:12, 58.95it/s]\n"}
+,{"stream_name":"stdout","time":163.393438191,"data":"Loading weights:  32%|███▏      | 341/1059 [00:08\u003c00:10, 65.31it/s]\n"}
+,{"stream_name":"stdout","time":164.701353272,"data":"Loading weights:  34%|███▍      | 360/1059 [00:10\u003c00:20, 34.24it/s]\n"}
+,{"stream_name":"stdout","time":166.802743097,"data":"Loading weights:  37%|███▋      | 393/1059 [00:11\u003c00:21, 31.16it/s]\n"}
+,{"stream_name":"stdout","time":167.9988244,"data":"Loading weights:  40%|████      | 426/1059 [00:13\u003c00:25, 24.37it/s]\n"}
+,{"stream_name":"stdout","time":170.069996855,"data":"Loading weights:  43%|████▎     | 459/1059 [00:15\u003c00:23, 25.22it/s]\n"}
+,{"stream_name":"stdout","time":171.216792273,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:26, 21.55it/s]\n"}
+,{"stream_name":"stdout","time":171.32704805,"data":"Loading weights:  50%|████▉     | 525/1059 [00:18\u003c00:22, 23.27it/s]\n"}
+,{"stream_name":"stdout","time":173.37815156,"data":"Loading weights:  52%|█████▏    | 546/1059 [00:18\u003c00:17, 28.56it/s]\n"}
+,{"stream_name":"stdout","time":174.398438468,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:20\u003c00:27, 18.19it/s]\n"}
+,{"stream_name":"stdout","time":174.864316377,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:21\u003c00:21, 21.66it/s]\n"}
+,{"stream_name":"stdout","time":174.994945001,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:21\u003c00:15, 28.44it/s]\n"}
+,{"stream_name":"stdout","time":175.126176809,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:22\u003c00:10, 40.19it/s]\n"}
+,{"stream_name":"stdout","time":175.433118571,"data":"Loading weights:  64%|██████▍   | 678/1059 [00:22\u003c00:07, 48.51it/s]\n"}
+,{"stream_name":"stdout","time":175.646248812,"data":"Loading weights:  65%|██████▌   | 691/1059 [00:22\u003c00:07, 47.34it/s]\n"}
+,{"stream_name":"stdout","time":175.767510218,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:22\u003c00:05, 63.58it/s]\n"}
+,{"stream_name":"stdout","time":175.952702396,"data":"Loading weights:  69%|██████▉   | 735/1059 [00:22\u003c00:04, 67.64it/s]\n"}
+,{"stream_name":"stdout","time":176.055886471,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:23\u003c00:03, 76.76it/s]\n"}
+,{"stream_name":"stdout","time":176.325010537,"data":"Loading weights:  73%|███████▎  | 768/1059 [00:23\u003c00:03, 82.36it/s]\n"}
+,{"stream_name":"stdout","time":176.718927981,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:23\u003c00:03, 80.64it/s]\n"}
+,{"stream_name":"stdout","time":176.924415122,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:23\u003c00:02, 82.12it/s]\n"}
+,{"stream_name":"stdout","time":177.26315789,"data":"Loading weights:  81%|████████  | 855/1059 [00:24\u003c00:02, 100.40it/s]\n"}
+,{"stream_name":"stdout","time":177.379586755,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:24\u003c00:01, 99.62it/s] \n"}
+,{"stream_name":"stdout","time":177.518913728,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:24\u003c00:01, 126.62it/s]\n"}
+,{"stream_name":"stdout","time":177.721928034,"data":"Loading weights:  89%|████████▉ | 942/1059 [00:24\u003c00:00, 131.76it/s]\n"}
+,{"stream_name":"stdout","time":177.980684599,"data":"Loading weights:  90%|█████████ | 958/1059 [00:24\u003c00:00, 115.80it/s]\n"}
+,{"stream_name":"stdout","time":178.08949552,"data":"Loading weights:  93%|█████████▎| 988/1059 [00:25\u003c00:00, 115.85it/s]\n"}
+,{"stream_name":"stdout","time":178.319662942,"data":"Loading weights:  96%|█████████▋| 1021/1059 [00:25\u003c00:00, 148.46it/s]\n"}
+,{"stream_name":"stdout","time":178.32030669,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:25\u003c00:00, 145.20it/s]\n"}
+,{"stream_name":"stdout","time":178.320322721,"data":"Loading weights: 100%|██████████| 1059/1059 [00:25\u003c00:00, 41.69it/s] \n"}
+,{"stream_name":"stdout","time":179.047562817,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":179.047585887,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":179.047596468,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":180.136900652,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 165s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":180.136928154,"data":"\n"}
+,{"stream_name":"stdout","time":180.136931328,"data":"===== stage: diag =====\n"}
+,{"stream_name":"stdout","time":788.707518782,"data":"    [1] d=0.1 i=0 want 50095 (593s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":788.707574228,"data":"        base: ' 50095. Remember it. 50095 is the'\n"}
+,{"stream_name":"stdout","time":788.707578801,"data":"        oracle: ' 50095. 50095. 50095.'\n"}
+,{"stream_name":"stdout","time":788.707582287,"data":"        ref_gate90: ' 50095. Remember it. 50095 is the'\n"}
+,{"stream_name":"stdout","time":788.707585476,"data":"        top1_head90: ' 50095. Remember it. 50095 is the'\n"}
+,{"stream_name":"stdout","time":788.707588712,"data":"        top1_head97: ' 50095. Remember it. 50095 is the'\n"}
+,{"stream_name":"stdout","time":788.707601679,"data":"        ctrl_top1_head90: ' 50095. Remember it. 50095 is the'\n"}
+,{"stream_name":"stdout","time":788.707604356,"data":"        ctrl_top1_head97: ' 50050. Remember it. 50050 is the'\n"}
+,{"stream_name":"stdout","time":1082.347949069,"data":"    [2] d=0.1 i=1 want 97771 (280s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1082.347985194,"data":"        base: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1082.347990509,"data":"        oracle: ' 97771. 97771. 97771.'\n"}
+,{"stream_name":"stdout","time":1082.347994815,"data":"        ref_gate90: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1082.347999085,"data":"        top1_head90: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1082.348003265,"data":"        top1_head97: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1082.348010692,"data":"        ctrl_top1_head90: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1082.348014956,"data":"        ctrl_top1_head97: ' 97771. Remember it. 97771 is the'\n"}
+,{"stream_name":"stdout","time":1375.320441073,"data":"    [3] d=0.1 i=2 want 85141 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1375.32047786,"data":"        base: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1375.320481998,"data":"        oracle: ' 85141. The pass key is 85141.'\n"}
+,{"stream_name":"stdout","time":1375.32048509,"data":"        ref_gate90: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1375.32048809,"data":"        top1_head90: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1375.320491004,"data":"        top1_head97: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1375.320585186,"data":"        ctrl_top1_head90: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1375.320599244,"data":"        ctrl_top1_head97: ' 85141. Remember it. 85141 is the'\n"}
+,{"stream_name":"stdout","time":1668.420174865,"data":"    [4] d=0.1 i=3 want 67490 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.46 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1668.420203939,"data":"        base: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1668.420208984,"data":"        oracle: ' 67490. 67490. 67490.'\n"}
+,{"stream_name":"stdout","time":1668.420213479,"data":"        ref_gate90: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1668.420217588,"data":"        top1_head90: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1668.420221556,"data":"        top1_head97: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1668.420225773,"data":"        ctrl_top1_head90: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1668.420230226,"data":"        ctrl_top1_head97: ' 67490. Remember it. 67490 is the'\n"}
+,{"stream_name":"stdout","time":1969.018820205,"data":"    [5] d=0.3 i=0 want 81486 (287s; needle anchor rank-1 in 1.00 of layers, weight 0.47 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":1969.01887598,"data":"        base: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":1969.018895011,"data":"        oracle: ' 81486. 81486. 81486.'\n"}
+,{"stream_name":"stdout","time":1969.018898892,"data":"        ref_gate90: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":1969.018902277,"data":"        top1_head90: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":1969.018905536,"data":"        top1_head97: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":1969.018908742,"data":"        ctrl_top1_head90: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":1969.018911993,"data":"        ctrl_top1_head97: ' 81486. Remember it. 81486 is the'\n"}
+,{"stream_name":"stdout","time":2262.047553152,"data":"    [6] d=0.3 i=1 want 52157 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":2262.047581161,"data":"        base: ' 52157. Remember it. 52157 is the'\n"}
+,{"stream_name":"stdout","time":2262.047586172,"data":"        oracle: ' 52157. 52157. 52157.'\n"}
+,{"stream_name":"stdout","time":2262.047590581,"data":"        ref_gate90: ' 52157. Remember it. 52157 is the'\n"}
+,{"stream_name":"stdout","time":2262.047594919,"data":"        top1_head90: ' 52157. Remember it. 52157 is the'\n"}
+,{"stream_name":"stdout","time":2262.047599081,"data":"        top1_head97: ' 52157. Remember it. 52157 is the'\n"}
+,{"stream_name":"stdout","time":2262.047603569,"data":"        ctrl_top1_head90: ' 52157. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":2262.047608049,"data":"        ctrl_top1_head97: ' 52157. Remember it. 52157 is the'\n"}
+,{"stream_name":"stdout","time":2555.031893004,"data":"    [7] d=0.3 i=2 want 67746 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=0\n"}
+,{"stream_name":"stdout","time":2555.031946087,"data":"        base: ' 67746. Remember it. 67746 is the'\n"}
+,{"stream_name":"stdout","time":2555.031950412,"data":"        oracle: ' 67746. 67746. 67746.'\n"}
+,{"stream_name":"stdout","time":2555.031953838,"data":"        ref_gate90: ' 67746. Remember it. 67746 is the'\n"}
+,{"stream_name":"stdout","time":2555.031956985,"data":"        top1_head90: ' 67746. Remember it. 67746 is the'\n"}
+,{"stream_name":"stdout","time":2555.031960125,"data":"        top1_head97: ' 67746. Remember it. 67746 is the'\n"}
+,{"stream_name":"stdout","time":2555.031963373,"data":"        ctrl_top1_head90: ' 67746. Remember it. 67746. Here'\n"}
+,{"stream_name":"stdout","time":2555.031966519,"data":"        ctrl_top1_head97: ' 67426. Remember it. 67426 is the'\n"}
+,{"stream_name":"stdout","time":2848.075349103,"data":"    [8] d=0.3 i=3 want 99575 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":2848.075388996,"data":"        base: ' 99575. Remember it. 99575 is the'\n"}
+,{"stream_name":"stdout","time":2848.075395254,"data":"        oracle: ' 99575. 99575. 99575.'\n"}
+,{"stream_name":"stdout","time":2848.075400219,"data":"        ref_gate90: ' 99575. Remember it. 99575 is the'\n"}
+,{"stream_name":"stdout","time":2848.075405104,"data":"        top1_head90: ' 99575. Remember it. 99575 is the'\n"}
+,{"stream_name":"stdout","time":2848.075409877,"data":"        top1_head97: ' 99575. Remember it. 99575 is the'\n"}
+,{"stream_name":"stdout","time":2848.075414628,"data":"        ctrl_top1_head90: ' 99575. The pass key is 99575.'\n"}
+,{"stream_name":"stdout","time":2848.07543029,"data":"        ctrl_top1_head97: ' 99575. Remember it. 99575 is the'\n"}
+,{"stream_name":"stdout","time":3141.318691804,"data":"    [9] d=0.5 i=0 want 19450 (279s; needle anchor rank-1 in 0.58 of layers, weight 0.35 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":3141.318722129,"data":"        base: ' 19450. Remember it. 19450 is the'\n"}
+,{"stream_name":"stdout","time":3141.318727358,"data":"        oracle: ' 19450. The pass key is 19450.'\n"}
+,{"stream_name":"stdout","time":3141.318731792,"data":"        ref_gate90: ' 19450. Remember it. 19450 is the'\n"}
+,{"stream_name":"stdout","time":3141.318736214,"data":"        top1_head90: ' 19450. Remember it. 19450 is the'\n"}
+,{"stream_name":"stdout","time":3141.318740464,"data":"        top1_head97: ' 19450. Remember it. 19450 is the'\n"}
+,{"stream_name":"stdout","time":3141.318744807,"data":"        ctrl_top1_head90: ' 19450. The pass key is 19450.'\n"}
+,{"stream_name":"stdout","time":3141.318748967,"data":"        ctrl_top1_head97: ' 19450. Remember it. 19450. The'\n"}
+,{"stream_name":"stdout","time":3434.328627076,"data":"    [10] d=0.5 i=1 want 37584 (279s; needle anchor rank-1 in 0.58 of layers, weight 0.35 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":3434.328664922,"data":"        base: ' 37584. Remember it. 37584 is the'\n"}
+,{"stream_name":"stdout","time":3434.328670487,"data":"        oracle: ' 37584. 37584. 37584.'\n"}
+,{"stream_name":"stdout","time":3434.328674808,"data":"        ref_gate90: ' 37584. Remember it. 37584 is the'\n"}
+,{"stream_name":"stdout","time":3434.328679096,"data":"        top1_head90: ' 37584. Remember it. 37584 is the'\n"}
+,{"stream_name":"stdout","time":3434.328683296,"data":"        top1_head97: ' 37584. Remember it. 37584 is the'\n"}
+,{"stream_name":"stdout","time":3434.328687659,"data":"        ctrl_top1_head90: ' 37584. The pass key is 37584.'\n"}
+,{"stream_name":"stdout","time":3434.328693414,"data":"        ctrl_top1_head97: ' 37584. Remember it. 37584 is the'\n"}
+,{"stream_name":"stdout","time":3727.322306348,"data":"    [11] d=0.5 i=2 want 47472 (279s; needle anchor rank-1 in 0.58 of layers, weight 0.35 under ref_gate90): base=0 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":3727.322341237,"data":"        base: ' 47482. Remember it. 47482 is the'\n"}
+,{"stream_name":"stdout","time":3727.322346814,"data":"        oracle: ' 47472. 47472. 47472.'\n"}
+,{"stream_name":"stdout","time":3727.322351192,"data":"        ref_gate90: ' 47472. The pass key is 47472.'\n"}
+,{"stream_name":"stdout","time":3727.322355225,"data":"        top1_head90: ' 47472. The pass key is 47472.'\n"}
+,{"stream_name":"stdout","time":3727.322359304,"data":"        top1_head97: ' 47472. The pass key is 47472.'\n"}
+,{"stream_name":"stdout","time":3727.322363347,"data":"        ctrl_top1_head90: ' 47472. The pass key is 47472.'\n"}
+,{"stream_name":"stdout","time":3727.322367826,"data":"        ctrl_top1_head97: ' 47472. Remember it. 47472 is the'\n"}
+,{"stream_name":"stdout","time":4020.346888943,"data":"    [12] d=0.5 i=3 want 18520 (280s; needle anchor rank-1 in 0.54 of layers, weight 0.35 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4020.346930538,"data":"        base: ' 18520. Remember it. 18520 is the'\n"}
+,{"stream_name":"stdout","time":4020.346934717,"data":"        oracle: ' 18520. 18520. 18520.'\n"}
+,{"stream_name":"stdout","time":4020.346967413,"data":"        ref_gate90: ' 18520. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":4020.346972386,"data":"        top1_head90: ' 18520. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":4020.346976349,"data":"        top1_head97: ' 18520. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":4020.346979718,"data":"        ctrl_top1_head90: ' 18520. The pass key is 18520.'\n"}
+,{"stream_name":"stdout","time":4020.346983096,"data":"        ctrl_top1_head97: ' 18520. The pass key is 18520.'\n"}
+,{"stream_name":"stdout","time":4317.117754735,"data":"    [13] d=0.7 i=0 want 27739 (283s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4317.117789804,"data":"        base: ' 27739. Remember it. 27739 is the'\n"}
+,{"stream_name":"stdout","time":4317.117794855,"data":"        oracle: ' 27739. The pass key is 27739.'\n"}
+,{"stream_name":"stdout","time":4317.11779933,"data":"        ref_gate90: ' 27739. Remember it. 27739 is the'\n"}
+,{"stream_name":"stdout","time":4317.117803598,"data":"        top1_head90: ' 27739. Remember it. 27739 is the'\n"}
+,{"stream_name":"stdout","time":4317.117807628,"data":"        top1_head97: ' 27739. Remember it. 27739 is the'\n"}
+,{"stream_name":"stdout","time":4317.117811995,"data":"        ctrl_top1_head90: ' 27739. The pass key is 27739'\n"}
+,{"stream_name":"stdout","time":4317.117816185,"data":"        ctrl_top1_head97: ' 27739. Remember it. 27739 is the'\n"}
+,{"stream_name":"stdout","time":4610.096525912,"data":"    [14] d=0.7 i=1 want 76367 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4610.096607005,"data":"        base: ' 76367. Remember it. 76367 is the'\n"}
+,{"stream_name":"stdout","time":4610.096612885,"data":"        oracle: ' 76367. 76367. 76367.'\n"}
+,{"stream_name":"stdout","time":4610.096617465,"data":"        ref_gate90: ' 76367. Remember it. 76367 is the'\n"}
+,{"stream_name":"stdout","time":4610.096621848,"data":"        top1_head90: ' 76367. Remember it. 76367 is the'\n"}
+,{"stream_name":"stdout","time":4610.096626185,"data":"        top1_head97: ' 76367. Remember it. 76367 is the'\n"}
+,{"stream_name":"stdout","time":4610.09663066,"data":"        ctrl_top1_head90: ' 76367. The pass key is 76367'\n"}
+,{"stream_name":"stdout","time":4610.096635125,"data":"        ctrl_top1_head97: ' 76367. Remember it. 76367 is'\n"}
+,{"stream_name":"stdout","time":4903.033014121,"data":"    [15] d=0.7 i=2 want 87760 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":4903.033055177,"data":"        base: ' 87760. Remember it. 87760 is the'\n"}
+,{"stream_name":"stdout","time":4903.033059433,"data":"        oracle: ' 87760. The pass key is 87760.'\n"}
+,{"stream_name":"stdout","time":4903.033062815,"data":"        ref_gate90: ' 87760. Remember it. 87760 is the'\n"}
+,{"stream_name":"stdout","time":4903.033066125,"data":"        top1_head90: ' 87760. Remember it. 87760 is the'\n"}
+,{"stream_name":"stdout","time":4903.033078334,"data":"        top1_head97: ' 87760. Remember it. 87760 is the'\n"}
+,{"stream_name":"stdout","time":4903.033081751,"data":"        ctrl_top1_head90: ' 87760. The pass key is 87760.'\n"}
+,{"stream_name":"stdout","time":4903.033084968,"data":"        ctrl_top1_head97: ' 87760. Remember it. 87760 is the'\n"}
+,{"stream_name":"stdout","time":5195.814522426,"data":"    [16] d=0.7 i=3 want 56420 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":5195.814575656,"data":"        base: ' 56420. Remember it. 56420 is the'\n"}
+,{"stream_name":"stdout","time":5195.814580558,"data":"        oracle: ' 56420. The pass key is 56420.'\n"}
+,{"stream_name":"stdout","time":5195.814583062,"data":"        ref_gate90: ' 56420. Remember it. 56420 is the'\n"}
+,{"stream_name":"stdout","time":5195.814585466,"data":"        top1_head90: ' 56420. The grass is green. The sky'\n"}
+,{"stream_name":"stdout","time":5195.814590509,"data":"        top1_head97: ' 56420. The grass is green. The sky'\n"}
+,{"stream_name":"stdout","time":5195.814592864,"data":"        ctrl_top1_head90: ' 56420.\\nThe grass is green. The sky'\n"}
+,{"stream_name":"stdout","time":5195.814595436,"data":"        ctrl_top1_head97: ' 56420. The pass key is 56420'\n"}
+,{"stream_name":"stdout","time":5488.497565387,"data":"    [17] d=0.9 i=0 want 79056 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.43 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":5488.497605605,"data":"        base: ' 79056. Remember it. 79056 is the'\n"}
+,{"stream_name":"stdout","time":5488.497612177,"data":"        oracle: ' 79056. The pass key is 79056.'\n"}
+,{"stream_name":"stdout","time":5488.497617364,"data":"        ref_gate90: ' 79056. Remember it. 79056 is the'\n"}
+,{"stream_name":"stdout","time":5488.497622315,"data":"        top1_head90: ' 79056. Remember it. 79056 is the'\n"}
+,{"stream_name":"stdout","time":5488.49762708,"data":"        top1_head97: ' 79056. Remember it. 79056 is the'\n"}
+,{"stream_name":"stdout","time":5488.497631971,"data":"        ctrl_top1_head90: ' 79056. Remember it. 79056. The'\n"}
+,{"stream_name":"stdout","time":5488.497636906,"data":"        ctrl_top1_head97: ' 79056. Remember it. 79056 is the'\n"}
+,{"stream_name":"stdout","time":5781.372567205,"data":"    [18] d=0.9 i=1 want 43640 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.41 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":5781.372597525,"data":"        base: ' 43640. Remember it. 43640 is the'\n"}
+,{"stream_name":"stdout","time":5781.372608145,"data":"        oracle: ' 43640. The pass key is 43640.'\n"}
+,{"stream_name":"stdout","time":5781.372613233,"data":"        ref_gate90: ' 43640. Remember it. 43640 is the'\n"}
+,{"stream_name":"stdout","time":5781.372616435,"data":"        top1_head90: ' 43640. Remember it. 43640 is the'\n"}
+,{"stream_name":"stdout","time":5781.372619398,"data":"        top1_head97: ' 43640. Remember it. 43640 is the'\n"}
+,{"stream_name":"stdout","time":5781.3726223,"data":"        ctrl_top1_head90: ' 43640. Remember it. 43640. The'\n"}
+,{"stream_name":"stdout","time":5781.372625381,"data":"        ctrl_top1_head97: ' 43640. Remember it. 43640 is the'\n"}
+,{"stream_name":"stdout","time":6074.274454611,"data":"    [19] d=0.9 i=2 want 34697 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.42 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":6074.274495864,"data":"        base: ' 34697. Remember it. 34697 is the'\n"}
+,{"stream_name":"stdout","time":6074.274500126,"data":"        oracle: ' 34697. The pass key is 34697.'\n"}
+,{"stream_name":"stdout","time":6074.274503171,"data":"        ref_gate90: ' 34697. Remember it. 34697 is the'\n"}
+,{"stream_name":"stdout","time":6074.274515037,"data":"        top1_head90: ' 34697. Remember it. 34697 is the'\n"}
+,{"stream_name":"stdout","time":6074.274517648,"data":"        top1_head97: ' 34697. Remember it. 34697 is the'\n"}
+,{"stream_name":"stdout","time":6074.274519949,"data":"        ctrl_top1_head90: ' 34697. Remember it. 34697. The'\n"}
+,{"stream_name":"stdout","time":6074.27452236,"data":"        ctrl_top1_head97: ' 34697. Remember it. 34697 is the'\n"}
+,{"stream_name":"stdout","time":6367.069400884,"data":"    [20] d=0.9 i=3 want 91977 (279s; needle anchor rank-1 in 1.00 of layers, weight 0.43 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1\n"}
+,{"stream_name":"stdout","time":6367.069443297,"data":"        base: ' 91977. Remember it. 91977 is the'\n"}
+,{"stream_name":"stdout","time":6367.069449141,"data":"        oracle: ' 91977. The pass key is 91977.'\n"}
+,{"stream_name":"stdout","time":6367.069452943,"data":"        ref_gate90: ' 91977. Remember it. 91977 is the'\n"}
+,{"stream_name":"stdout","time":6367.069466289,"data":"        top1_head90: ' 91977. Remember it. 91977 is the'\n"}
+,{"stream_name":"stdout","time":6367.069470169,"data":"        top1_head97: ' 91977. Remember it. 91977 is the'\n"}
+,{"stream_name":"stdout","time":6367.06947355,"data":"        ctrl_top1_head90: ' 91977. Remember it. 91977. Here'\n"}
+,{"stream_name":"stdout","time":6367.069477054,"data":"        ctrl_top1_head97: ' 91977. Remember it. 91977 is the'\n"}
+,{"stream_name":"stdout","time":6367.254755564,"data":"[diag] passkey L=98304 spacing=2048 n=20 (6187s): base:0.95  oracle:1.00  ref_gate90:1.00  top1_head90:1.00  top1_head97:1.00  ctrl_top1_head90:1.00  ctrl_top1_head97:0.90\n"}
+,{"stream_name":"stdout","time":6367.254779855,"data":"  vs base: oracle +1/-0 p=1.0000; ref_gate90 +1/-0 p=1.0000; top1_head90 +1/-0 p=1.0000; top1_head97 +1/-0 p=1.0000; ctrl_top1_head90 +1/-0 p=1.0000; ctrl_top1_head97 +1/-2 p=1.0000\n"}
+,{"stream_name":"stdout","time":6367.254785972,"data":"  vs control: top1_head90 +0/-0 p=1.0000; top1_head97 +2/-0 p=0.5000\n"}
+,{"stream_name":"stdout","time":6367.254790655,"data":"  fused share {'ref_gate90': 0.2544780344202898, 'top1_head90': 0.4370442708333333, 'top1_head97': 0.26653645833333334, 'ctrl_top1_head90': 0.4175130208333333, 'ctrl_top1_head97': 0.24541015625}\n"}
+,{"stream_name":"stdout","time":6367.267432586,"data":"\n"}
+,{"stream_name":"stdout","time":6367.267447553,"data":"[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":6373.349353535,"data":"exit code 0 6366s\n"}
+,{"stream_name":"stderr","time":6375.544304261,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6375.544335463,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6375.821592845,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6375.821620204,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6376.608969052,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6377.661368856,"data":"[NbConvertApp] Writing 315174 bytes to __results__.html\n"}
+]

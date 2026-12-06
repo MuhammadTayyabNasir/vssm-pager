@@ -1,0 +1,17 @@
+{
+  "id": "justtayyab/vssm-pager-port3winorig",
+  "title": "vssm-pager-port3winorig",
+  "code_file": "vssm_pager_port3winorig.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "justtayyab/vssm-pager-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

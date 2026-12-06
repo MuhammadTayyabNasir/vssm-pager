@@ -1,0 +1,237 @@
+12:01:43 mg3x128 finished (justtayyab): justtayyab/vssm-pager-r4mg3x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 128k n=100 (1701s): mf2_graph:0.15(n=100)  mfr_graph:0.14(n=100)  gold:0.97(n=100)  gold_m1:0.87(n=100)  gold_mans:0.14(n=100)  gold_d:0.42(n=100)  gold_d_m1:0.27(n=100)  qonly:0.03(n=100)
+  diag: mf2_graph_stored:26003.77  mf2_graph_notes:488.14  mf2_graph_coverage:0.19  mf2_graph_has:0.27  mfr_graph_stored:26015.36  mfr_graph_notes:488.14  mfr_graph_coverage:0.21  mfr_graph_has:0.27  chain_ok:1.00  chain_mf2_graph:0.00  chain_mfr_graph:0.01
+  pairs: gold_vs_gold_m1 +11/-1 p=0.0063; gold_vs_gold_mans +83/-0 p=0.0000; gold_d_vs_gold_d_m1 +16/-1 p=0.0003; gold_vs_gold_d +55/-0 p=0.0000; mf2_graph_vs_mfr_graph +12/-11 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+12:01:55 push r17dsmoke -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4r17dsmoke
+12:48:31 r17dsmoke finished (justtayyab): justtayyab/vssm-pager-r4r17dsmoke has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 4k n=3 (340s): sg16:0.33(n=3)  sgfill:0.33(n=3)  sb_m16:0.33(n=3)  sb_fill:0.00(n=3)  qonly:0.00(n=3)
+  diag: chain_ok:1.00  sg16_tokens:60.33  sg16_has:1.00  sgfill_tokens:257.00  sgfill_has:1.00  sb_m16_tokens:58.00  sb_m16_has:0.00  sb_fill_tokens:799.00  sb_fill_has:1.00  chain_sg16:0.67  chain_sgfill:1.00  chain_sb_m16:0.00  chain_sb_fill:0.67
+  pairs: sg16_vs_sb_m16 +1/-1 p=1.0000; sgfill_vs_sb_fill +1/-0 p=1.0000; sgfill_vs_sg16 +1/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+12:48:35 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:48:38 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:48:42 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:48:46 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:51:29 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:51:33 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:51:37 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:51:41 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:54:23 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:54:26 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:54:30 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:54:34 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:57:19 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:57:23 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:57:28 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+12:57:32 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:00:16 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:00:20 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:00:25 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:00:29 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:03:13 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:03:17 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:03:22 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:03:26 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:06:10 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:06:14 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:06:19 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:06:23 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:09:11 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:09:18 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:09:24 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:09:29 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:12:13 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:12:18 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:12:23 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:12:29 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:15:14 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:15:19 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:15:24 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:15:29 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:18:13 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:18:17 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:18:21 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:18:26 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:21:11 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:21:16 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:21:21 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:21:25 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:24:09 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:24:14 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:24:19 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:24:24 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:27:09 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:27:14 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:27:19 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:27:23 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:30:12 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:30:17 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:30:22 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:30:26 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:33:11 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:33:16 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:33:20 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:33:27 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:36:12 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:36:17 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:36:21 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:36:26 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:39:10 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:39:14 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:39:18 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:39:23 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:42:07 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:42:11 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:42:16 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:42:20 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:45:04 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:45:08 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:45:13 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:45:18 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:48:12 pq3para finished (justtayyab): justtayyab/vssm-pager-r4pq3para has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=50 (10294s): graph_auto:0.22  bm25_prf:0.12  sent_bm25prf:0.24  gold:0.96  qonly:0.02
+  diag: notes:487.28  coverage:0.47  graph_auto_has:0.46  bm25_prf_has:0.28  sent_bm25prf_has:0.68  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto_vs_bm25_prf +7/-2 p=0.1797; graph_auto_vs_sent_bm25prf +5/-6 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:48:31 rc2x128a finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4rc2x128a has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 128k n=50 (10807s): graph_auto:0.24  bm25_prf:0.06  ga_noseed:0.18  ga_direct:0.08  mf_graph:0.04  sent_bm25prf:0.42  gold:1.00
+  diag: notes:488.52  coverage:0.46  graph_auto_has:0.32  bm25_prf_has:0.08  ga_noseed_has:0.26  ga_direct_has:0.08  mf_graph_has:0.04  sent_bm25prf_has:0.98  auto_agent_prec:0.27
+  vs base: 
+  vs nb_R4: graph_auto_vs_bm25_prf +10/-1 p=0.0117; graph_auto_vs_ga_noseed +5/-2 p=0.4531; graph_auto_vs_ga_direct +8/-0 p=0.0078; graph_auto_vs_mf_graph +12/-2 p=0.0129; graph_auto_vs_sent_bm25prf +8/-17 p=0.1078
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:48:39 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:48:44 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:48:48 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:48:53 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:48:57 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:49:02 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:49:07 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:49:11 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:51:49 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:51:54 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:51:59 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:52:04 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:52:08 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:52:14 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:52:18 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:52:23 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:16 rc2x128b finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4rc2x128b has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 128k n=50 (10347s): graph_auto:0.12  bm25_prf:0.14  ga_noseed:0.18  ga_direct:0.02  mf_graph:0.06  sent_bm25prf:0.46  gold:1.00
+  diag: notes:485.40  coverage:0.52  graph_auto_has:0.34  bm25_prf_has:0.24  ga_noseed_has:0.36  ga_direct_has:0.08  mf_graph_has:0.06  sent_bm25prf_has:0.82  auto_agent_prec:0.21
+  vs base: 
+  vs nb_R4: graph_auto_vs_bm25_prf +5/-6 p=1.0000; graph_auto_vs_ga_noseed +2/-5 p=0.4531; graph_auto_vs_ga_direct +5/-0 p=0.0625; graph_auto_vs_mf_graph +6/-3 p=0.5078; graph_auto_vs_sent_bm25prf +2/-19 p=0.0002
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:55:21 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:25 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:30 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:35 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:39 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:44 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:49 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:55:54 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:29 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:34 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:39 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:43 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:48 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:52 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:58:56 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+13:59:01 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:36 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:40 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:45 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:50 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:54 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:01:59 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:02:04 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:02:08 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:04:43 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:04:48 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:04:52 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:04:57 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:05:01 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:05:06 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:05:10 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:05:15 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:07:50 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:07:55 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:00 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:05 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:09 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:14 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:19 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:08:24 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:10:58 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:04 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:08 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:13 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:17 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:21 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:25 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:11:31 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:07 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:11 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:16 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:20 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:24 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:29 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:33 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:14:38 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:12 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:17 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:21 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:26 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:30 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:35 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:39 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:17:43 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:18 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:23 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:28 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:33 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:38 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:43 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:48 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:20:53 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:27 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:32 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:36 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:41 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:45 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:49 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:53 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:23:58 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:33 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:38 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:43 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:49 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:54 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:26:59 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:27:04 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:27:10 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:29:45 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:29:50 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:29:55 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:30:00 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:30:05 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:30:11 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:30:16 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:30:22 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:32:58 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:03 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:08 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:14 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:19 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:25 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:30 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:33:35 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:10 push sg3x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:14 push sg3x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:19 push mg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:24 push mg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:28 push pq3dist -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:44 push pq3dist -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:48 push sg2x128 -> justtayyab: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+14:36:53 push sg2x128 -> muhammadmobeennasir: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.

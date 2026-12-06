@@ -1,0 +1,138 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:52:48,  6.40s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:06<00:29, 31.36it/s]
+Loading weights:  21%|██        | 225/1059 [00:07<00:17, 47.64it/s]
+Loading weights:  26%|██▌       | 275/1059 [00:07<00:13, 56.21it/s]
+Loading weights:  29%|██▉       | 310/1059 [00:07<00:11, 63.73it/s]
+Loading weights:  32%|███▏      | 337/1059 [00:08<00:10, 69.81it/s]
+Loading weights:  34%|███▍      | 359/1059 [00:08<00:11, 61.40it/s]
+Loading weights:  35%|███▌      | 375/1059 [00:10<00:20, 33.44it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:28, 23.55it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:28, 22.18it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:28, 21.17it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:27, 20.94it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:26, 20.48it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:20<00:24, 20.38it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:21<00:23, 20.09it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:23<00:21, 20.36it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:20, 20.01it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:18, 20.24it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:28<00:16, 20.01it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:29<00:12, 24.25it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:29<00:08, 31.13it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:30<00:06, 36.95it/s]
+Loading weights:  81%|████████  | 855/1059 [00:30<00:04, 44.24it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:31<00:03, 44.25it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:32<00:03, 38.22it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:34<00:03, 28.98it/s]
+Loading weights:  90%|█████████ | 958/1059 [00:34<00:03, 29.25it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:35<00:02, 27.10it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:35<00:01, 37.39it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:35<00:00, 48.71it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:35<00:00, 29.43it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 172s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: notes =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 116.02 examples/s]
+Generating qa1 split: 100 examples [00:00, 113.90 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 165.71 examples/s]
+Generating qa2 split: 100 examples [00:00, 162.64 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 156.42 examples/s]
+Generating qa3 split: 100 examples [00:00, 153.18 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 156.02 examples/s]
+Generating qa4 split: 100 examples [00:00, 153.30 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 153.62 examples/s]
+Generating qa5 split: 100 examples [00:00, 151.17 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 155.30 examples/s]
+Generating qa6 split: 100 examples [00:00, 152.43 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 155.64 examples/s]
+Generating qa7 split: 100 examples [00:00, 152.83 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 158.55 examples/s]
+Generating qa8 split: 100 examples [00:00, 155.79 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 148.59 examples/s]
+Generating qa9 split: 100 examples [00:00, 146.02 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 154.60 examples/s]
+Generating qa10 split: 100 examples [00:00, 151.92 examples/s]
+    [1] qa3 #0 want 'kitchen' (517s) notes=494 cov=0.42 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [2] qa3 #1 want 'bathroom' (178s) notes=464 cov=0.35 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [3] qa3 #2 want 'kitchen' (190s) notes=486 cov=0.59 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [4] qa3 #3 want 'garden' (189s) notes=482 cov=0.70 graph_auto=1 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [5] qa3 #4 want 'kitchen' (191s) notes=498 cov=0.42 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [6] qa3 #5 want 'office' (191s) notes=498 cov=0.45 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [7] qa3 #6 want 'garden' (187s) notes=490 cov=0.40 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [8] qa3 #7 want 'office' (179s) notes=468 cov=0.44 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [9] qa3 #8 want 'hallway' (194s) notes=496 cov=0.42 graph_auto=0 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [10] qa3 #9 want 'kitchen' (193s) notes=494 cov=0.83 graph_auto=0 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [11] qa3 #10 want 'kitchen' (189s) notes=482 cov=0.37 graph_auto=1 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=1
+    [12] qa3 #11 want 'garden' (189s) notes=494 cov=0.53 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [13] qa3 #12 want 'hallway' (193s) notes=494 cov=0.43 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=0 qonly=0
+    [14] qa3 #13 want 'bedroom' (186s) notes=488 cov=0.48 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [15] qa3 #14 want 'bedroom' (186s) notes=486 cov=0.46 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [16] qa3 #15 want 'kitchen' (189s) notes=494 cov=0.44 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [17] qa3 #16 want 'bedroom' (188s) notes=492 cov=0.64 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [18] qa3 #17 want 'bathroom' (195s) notes=502 cov=0.54 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [19] qa3 #18 want 'garden' (192s) notes=500 cov=0.45 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [20] qa3 #19 want 'bathroom' (190s) notes=486 cov=0.43 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [21] qa3 #20 want 'kitchen' (191s) notes=498 cov=0.31 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [22] qa3 #21 want 'kitchen' (188s) notes=492 cov=0.52 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [23] qa3 #22 want 'bedroom' (184s) notes=482 cov=0.39 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [24] qa3 #23 want 'hallway' (187s) notes=490 cov=0.47 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [25] qa3 #24 want 'bedroom' (185s) notes=472 cov=0.62 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [26] qa3 #25 want 'bathroom' (186s) notes=486 cov=0.47 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [27] qa3 #26 want 'bathroom' (191s) notes=498 cov=0.39 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [28] qa3 #27 want 'office' (191s) notes=498 cov=0.45 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [29] qa3 #28 want 'bedroom' (190s) notes=496 cov=0.51 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [30] qa3 #29 want 'kitchen' (188s) notes=492 cov=0.53 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [31] qa3 #30 want 'hallway' (185s) notes=484 cov=0.38 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [32] qa3 #31 want 'kitchen' (177s) notes=462 cov=0.38 graph_auto=1 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [33] qa3 #32 want 'office' (190s) notes=498 cov=0.39 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [34] qa3 #33 want 'bedroom' (175s) notes=456 cov=0.53 graph_auto=0 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [35] qa3 #34 want 'hallway' (190s) notes=498 cov=0.34 graph_auto=1 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [36] qa3 #35 want 'hallway' (189s) notes=496 cov=0.49 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [37] qa3 #36 want 'office' (183s) notes=480 cov=0.53 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [38] qa3 #37 want 'garden' (170s) notes=444 cov=0.50 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [39] qa3 #38 want 'office' (187s) notes=490 cov=0.60 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [40] qa3 #39 want 'garden' (187s) notes=488 cov=0.38 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [41] qa3 #40 want 'hallway' (180s) notes=470 cov=0.43 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [42] qa3 #41 want 'kitchen' (186s) notes=486 cov=0.36 graph_auto=1 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [43] qa3 #42 want 'garden' (179s) notes=468 cov=0.58 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [44] qa3 #43 want 'bedroom' (189s) notes=494 cov=0.59 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [45] qa3 #44 want 'kitchen' (186s) notes=488 cov=0.44 graph_auto=1 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [46] qa3 #45 want 'garden' (189s) notes=496 cov=0.44 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [47] qa3 #46 want 'office' (188s) notes=492 cov=0.39 graph_auto=0 bm25_prf=0 sent_bm25prf=1 gold=1 qonly=0
+    [48] qa3 #47 want 'office' (191s) notes=500 cov=0.43 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [49] qa3 #48 want 'bathroom' (188s) notes=492 cov=0.43 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=0 qonly=0
+    [50] qa3 #49 want 'bathroom' (188s) notes=492 cov=0.40 graph_auto=1 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+[notes] qa3 128k n=50 (9686s): graph_auto:0.14  bm25_prf:0.10  sent_bm25prf:0.24  gold:0.96  qonly:0.02
+  diag: notes:487.32  coverage:0.47  graph_auto_has:0.12  bm25_prf_has:0.10  sent_bm25prf_has:0.74  auto_agent_prec:0.00
+  vs base: 
+  vs nb_R4: graph_auto_vs_bm25_prf +5/-3 p=0.7266; graph_auto_vs_sent_bm25prf +5/-10 p=0.3018
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

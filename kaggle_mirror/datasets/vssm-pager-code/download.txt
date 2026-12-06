@@ -1,0 +1,6 @@
+Dataset URL: https://www.kaggle.com/datasets/justtayyab/vssm-pager-code
+License(s): CC0-1.0
+Downloading vssm-pager-code.zip to kaggle_mirror/datasets/vssm-pager-code
+  0%|          | 0.00/108k [00:00<?, ?B/s]100%|██████████| 108k/108k [00:00<00:00, 171kB/s]100%|██████████| 108k/108k [00:00<00:00, 171kB/s]
+
+Downloaded metadata to kaggle_mirror/datasets/vssm-pager-code\dataset-metadata.json

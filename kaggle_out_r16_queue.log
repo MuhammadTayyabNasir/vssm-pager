@@ -1,0 +1,21 @@
+14:00:28 push r16smoke -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4r16smoke
+14:13:34 r16smoke finished (justtayyab): justtayyab/vssm-pager-r4r16smoke has status "KernelWorkerStatus.COMPLETE"
+[notes] qa1 4k n=2 (371s): base:0.50  nb_R4:0.50  graph_auto:0.50  bm25_prf:0.50
+  diag: notes:13.00  coverage:0.18  nbclean_R4_has:0.50  graph_auto_has:0.50  bm25_prf_has:0.50  auto_agent_prec:0.13
+  vs base: nb_R4 +0/-0 p=1.0000; graph_auto +1/-1 p=1.0000; bm25_prf +1/-1 p=1.0000
+  vs nb_R4: graph_auto +1/-1 p=1.0000; graph_auto_vs_bm25_prf +0/-0 p=1.0000
+[notes] qa4 4k n=2 (30s): base:0.50  nb_R4:1.00  graph_auto:0.50  bm25_prf:0.50
+  diag: notes:13.00  coverage:0.25  nbclean_R4_has:0.50  graph_auto_has:0.50  bm25_prf_has:0.50  auto_agent_prec:0.00
+  vs base: nb_R4 +1/-0 p=1.0000; graph_auto +0/-0 p=1.0000; bm25_prf +0/-0 p=1.0000
+  vs nb_R4: graph_auto +0/-1 p=1.0000; graph_auto_vs_bm25_prf +0/-0 p=1.0000
+[teamup] qa1 4k n=2 (24s): base:0.50  oprm8k:0.50
+  vs base: oprm8k +0/-0 p=1.0000
+  vs oprm: base +0/-0 p=1.0000
+[teamup] qa4 4k n=2 (21s): base:0.50  oprm8k:0.50
+  vs base: oprm8k +0/-0 p=1.0000
+  vs oprm: base +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+14:13:40 push nq1x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nq1x128
+14:13:45 push oq1x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4oq1x128
+14:13:51 push nq4x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4nq4x128
+14:13:56 push oq4x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4oq4x128

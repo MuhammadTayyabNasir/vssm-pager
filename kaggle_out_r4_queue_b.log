@@ -1,0 +1,33 @@
+12:42:47 pushed babib
+12:44:54 babia finished: COMPLETE
+[babi] qa1 128k n=25 (15316s): base:0.08  head90:0.08  fbase:0.08  hyb_head90:0.04  hyb_head97:0.08  oprm8k:0.52  oprm32k:0.36
+  vs base: head90 +0/-0 p=1.0000; fbase +1/-1 p=1.0000; hyb_head90 +0/-1 p=1.0000; hyb_head97 +0/-0 p=1.0000; oprm8k +11/-0 p=0.0010; oprm32k +8/-1 p=0.0391
+  pairs: hyb_head90 vs fbase +1/-2 p=1.0000; hyb_head90 vs oprm8k +0/-12 p=0.0005; hyb_head90 vs oprm32k +1/-9 p=0.0215; hyb_head97 vs fbase +1/-1 p=1.0000; hyb_head97 vs oprm8k +0/-11 p=0.0010; hyb_head97 vs oprm32k +1/-8 p=0.0391
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:01:02 oprm finished: COMPLETE
+[oprm] passkey L=131072 n=40 (9476s): acc {'oprm8k': 1.0, 'oprm32k': 1.0}; needle chunk chosen {'oprm8k': 1.0, 'oprm32k': 1.0}; any chunk right {'oprm8k': 1.0, 'oprm32k': 1.0}
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:02:15 pushed fresh12
+15:54:33 fresh12 finished: COMPLETE
+[diag] passkey L=131072 spacing=2048 n=20 (9123s): base:0.15  hyb_head90:0.65  hyb_head97:0.35  ctrl_hyb_head90:0.20
+  vs base: hyb_head90 +10/-0 p=0.0020; hyb_head97 +4/-0 p=0.1250; ctrl_hyb_head90 +1/-0 p=1.0000
+  vs control: hyb_head90 +9/-0 p=0.0039
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+15:55:40 pushed sp4ka
+16:44:02 babib finished: COMPLETE
+[babi] qa1 128k n=25 (14100s): base:0.00  head90:0.04  fbase:0.08  hyb_head90:0.00  hyb_head97:0.04  oprm8k:0.40  oprm32k:0.20
+  vs base: head90 +1/-0 p=1.0000; fbase +2/-0 p=0.5000; hyb_head90 +0/-0 p=1.0000; hyb_head97 +1/-0 p=1.0000; oprm8k +10/-0 p=0.0020; oprm32k +5/-0 p=0.0625
+  pairs: hyb_head90 vs fbase +0/-2 p=0.5000; hyb_head90 vs oprm8k +0/-10 p=0.0020; hyb_head90 vs oprm32k +0/-5 p=0.0625; hyb_head97 vs fbase +0/-1 p=1.0000; hyb_head97 vs oprm8k +1/-10 p=0.0117; hyb_head97 vs oprm32k +1/-5 p=0.2188
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+16:45:38 pushed sp4kb
+19:25:47 sp4ka finished: COMPLETE
+[diag] passkey L=131072 spacing=4096 n=20 (8895s): base:0.15  hyb_head90:0.90  hyb_head97:0.60  ctrl_hyb_head90:0.30
+  vs base: hyb_head90 +15/-0 p=0.0001; hyb_head97 +9/-0 p=0.0039; ctrl_hyb_head90 +3/-0 p=0.2500
+  vs control: hyb_head90 +12/-0 p=0.0005
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+19:31:10 sp4kb finished: COMPLETE
+[diag] passkey L=131072 spacing=4096 n=20 (9606s): base:0.10  hyb_head90:0.90  hyb_head97:0.65  ctrl_hyb_head90:0.15
+  vs base: hyb_head90 +16/-0 p=0.0000; hyb_head97 +11/-0 p=0.0010; ctrl_hyb_head90 +1/-0 p=1.0000
+  vs control: hyb_head90 +15/-0 p=0.0001
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

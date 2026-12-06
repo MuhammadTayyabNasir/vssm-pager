@@ -1,0 +1,72 @@
+
+===== stage: env =====
+[env] {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'fla': '0.6.0', 'gpus': ['Tesla T4', 'Tesla T4'], 'gpu_gb': [14.56219482421875, 14.56219482421875]}
+
+===== stage: kernels =====
+[kernels] chunk_rwkv7 T=300: {'rel_out': 0.0005369398277252913, 'rel_state': 0.00021117796131875366, 'ok': True}
+[kernels] fused_recurrent_rwkv7 T=40: {'rel_out': 0.000385095743695274, 'rel_state': 1.6352693421595177e-07, 'ok': True}
+[kernels] fused_mul_recurrent_rwkv7 T=40: {'rel_out': 0.00033580418676137924, 'rel_state': 4.883151632384397e-05, 'ok': True}
+
+===== stage: fp16 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:04<1:13:08,  4.15s/it]
+Loading weights:   0%|          | 2/1059 [00:04<36:11,  2.05s/it]  
+Loading weights:  12%|█▏        | 129/1059 [00:05<00:19, 46.57it/s]
+Loading weights:  15%|█▌        | 162/1059 [00:05<00:15, 57.04it/s]
+Loading weights:  18%|█▊        | 195/1059 [00:05<00:13, 65.19it/s]
+Loading weights:  22%|██▏       | 228/1059 [00:05<00:11, 73.49it/s]
+Loading weights:  25%|██▍       | 262/1059 [00:06<00:08, 91.40it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:06<00:07, 104.82it/s]
+Loading weights:  31%|███       | 327/1059 [00:06<00:06, 109.22it/s]
+Loading weights:  33%|███▎      | 348/1059 [00:06<00:06, 110.68it/s]
+Loading weights:  34%|███▍      | 362/1059 [00:08<00:16, 41.53it/s] 
+Loading weights:  37%|███▋      | 393/1059 [00:09<00:20, 32.74it/s]
+Loading weights:  40%|████      | 426/1059 [00:10<00:22, 27.53it/s]
+Loading weights:  41%|████      | 432/1059 [00:11<00:22, 27.38it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:11<00:19, 30.63it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:12<00:13, 42.79it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:12<00:11, 48.45it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:12<00:07, 63.68it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:13<00:05, 82.34it/s]
+Loading weights:  58%|█████▊    | 612/1059 [00:13<00:04, 92.26it/s]
+Loading weights:  59%|█████▉    | 627/1059 [00:13<00:04, 91.70it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:13<00:04, 96.89it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:13<00:03, 103.70it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:14<00:03, 111.86it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:14<00:02, 141.98it/s]
+Loading weights:  73%|███████▎  | 775/1059 [00:15<00:06, 41.55it/s] 
+Loading weights:  75%|███████▍  | 789/1059 [00:16<00:08, 30.75it/s]
+Loading weights:  76%|███████▋  | 810/1059 [00:16<00:06, 40.40it/s]
+Loading weights:  78%|███████▊  | 824/1059 [00:18<00:11, 20.70it/s]
+Loading weights:  81%|████████  | 855/1059 [00:20<00:09, 21.45it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:20<00:06, 26.59it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:21<00:03, 36.46it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:21<00:02, 45.23it/s]
+Loading weights:  91%|█████████ | 963/1059 [00:21<00:02, 47.10it/s]
+Loading weights:  95%|█████████▌| 1008/1059 [00:21<00:00, 74.55it/s]
+Loading weights:  97%|█████████▋| 1022/1059 [00:22<00:00, 73.80it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:22<00:00, 97.24it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:22<00:00, 47.44it/s]
+[load] fla-hub/rwkv7-7.2B-g0 fp16, 32 RWKV-7 layers wrapped, 67s; weights GB per GPU {0: 6.71, 1: 6.71}; prefix []
+[fp16] PG19 4 x 8192: ppl 14.341, non-finite logit chunks 0, max |hidden| 175 (fp16 max 65504); by position 0-1024:20.67 1024-2048:13.90 2048-3072:12.61 3072-4096:12.53 4096-5120:14.10 5120-6144:14.20 6144-7168:14.00 7168-8192:14.05 | prefill 647 tok/s, peak GB {0: 9.28, 1: 9.53}
+
+===== stage: split =====
+[split] carry token shift True: last hidden rel err 5.31e-04, max state rel err 1.36e-03, same 16 greedy tokens True
+[split] carry token shift False: last hidden rel err 6.35e-02, max state rel err 1.62e+00, same 16 greedy tokens False
+
+===== stage: layout =====
+[layout] layer 0: state [1, 64, 64, 64]; readout rel err as [K,V] 2.69e-04, as [V,K] 1.05e+00
+[layout] layer 16: state [1, 64, 64, 64]; readout rel err as [K,V] 2.72e-04, as [V,K] 1.67e+00
+[layout] layer 31: state [1, 64, 64, 64]; readout rel err as [K,V] 1.79e-04, as [V,K] 1.00e+00
+
+===== stage: passkey =====
+[passkey] L=2048 (2036 tokens): base:1.00  (n=6, 50s)
+[passkey] L=4096 (4086 tokens): base:1.00  (n=6, 71s)
+[passkey] L=8192 (8186 tokens): base:1.00  post:1.00  pre:1.00  (n=6, 123s)
+[passkey] L=16384 (16361 tokens): base:1.00  post:1.00  pre:0.83  (n=6, 209s)
+
+[main] done. failed stages: none. log: rwkv7_out/smoke.jsonl

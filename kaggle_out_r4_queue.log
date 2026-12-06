@@ -1,0 +1,12 @@
+08:20:46 smoke finished: COMPLETE
+[throughput] L=131072 spacing=2048 keep_w=False: prefill 393s base, 125s anchors (-68%), 238s anchors+fusion (-39%); decode 173 -> 153 ms/token; anchors 960 MB (+0 MB W copies, not needed for the state readout)
+[babi] qa1 128k n=2 (942s): base:0.50  head90:0.50  fbase:0.50  hyb_head90:0.00  hyb_head97:0.50  oprm32k:0.50
+  vs base: head90 +0/-0 p=1.0000; fbase +0/-0 p=1.0000; hyb_head90 +0/-1 p=1.0000; hyb_head97 +0/-0 p=1.0000; oprm32k +0/-0 p=1.0000
+  pairs: hyb_head90 vs fbase +0/-1 p=1.0000; hyb_head90 vs oprm32k +0/-1 p=1.0000; hyb_head97 vs fbase +0/-0 p=1.0000; hyb_head97 vs oprm32k +0/-0 p=1.0000
+[oprm] passkey L=131072 n=1 (118s): acc {'oprm32k': 1.0}; needle chunk chosen {'oprm32k': 1.0}; any chunk right {'oprm32k': 1.0}
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+,{"stream_name":"stdout","time":1951.14467358,"data":"  vs base: head90 +0/-0 p=1.0000; fbase +0/-0 p=1.0000; hyb_head90 +0/-1 p=1.0000; hyb_head97 +0/-0 p=1.0000; oprm32k +0/-0 p=1.0000\n"}
+,{"stream_name":"stdout","time":1951.144677485,"data":"  pairs: hyb_head90 vs fbase +0/-1 p=1.0000; hyb_head90 vs oprm32k +0/-1 p=1.0000; hyb_head97 vs fbase +0/-0 p=1.0000; hyb_head97 vs oprm32k +0/-0 p=1.0000\n"}
+,{"stream_name":"stdout","time":2068.825954761,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+08:20:50 pushed babia
+10:18:14 pushed oprm

@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/578 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 25/578 [00:00<00:02, 239.06it/s]
+Loading weights:  11%|█         | 62/578 [00:00<00:01, 314.57it/s]
+Loading weights:  17%|█▋        | 97/578 [00:00<00:01, 318.25it/s]
+Loading weights:  23%|██▎       | 133/578 [00:00<00:01, 321.12it/s]
+Loading weights:  29%|██▉       | 168/578 [00:00<00:01, 325.28it/s]
+Loading weights:  35%|███▌      | 204/578 [00:00<00:01, 324.94it/s]
+Loading weights:  42%|████▏     | 243/578 [00:00<00:00, 343.57it/s]
+Loading weights:  48%|████▊     | 278/578 [00:00<00:00, 344.74it/s]
+Loading weights:  54%|█████▍    | 313/578 [00:00<00:00, 342.94it/s]
+Loading weights:  61%|██████    | 354/578 [00:01<00:00, 362.63it/s]
+Loading weights:  68%|██████▊   | 394/578 [00:01<00:00, 362.21it/s]
+Loading weights:  76%|███████▌  | 438/578 [00:01<00:00, 364.78it/s]
+Loading weights:  84%|████████▎ | 483/578 [00:01<00:00, 383.31it/s]
+Loading weights:  92%|█████████▏| 529/578 [00:01<00:00, 392.04it/s]
+Loading weights:  99%|█████████▉| 574/578 [00:01<00:00, 394.18it/s]
+Loading weights: 100%|██████████| 578/578 [00:01<00:00, 358.51it/s]
+[load] AntonV/mamba2-2.7b-hf: 2.70B params fp16, 69s, GB per GPU [5.0]; prefix []
+
+===== mamba2_2.7b: split =====
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+Traceback (most recent call last):
+  File "/kaggle/working/screen/screen_models.py", line 233, in main
+    STAGES[s](ctx)
+    ~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 129, in stage_split
+    g_full = decode(model, h_full, pkv, 16)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/screen_models.py", line 102, in decode
+    nxt = head(model, h[:, -1:]).argmax(-1)
+          ~~~~^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/screen/screen_models.py", line 85, in head
+    return model.lm_head(h.to(model.lm_head.weight.device))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: expected mat1 and mat2 to have the same dtype, but got: float != c10::Half
+
+[main] AntonV/mamba2-2.7b-hf: failed stages: split. log: /kaggle/working/screen_out/screen_mamba2_2.7b.jsonl

@@ -1,0 +1,107 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:11,  7.67s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:07<00:34, 26.26it/s]
+Loading weights:  21%|██        | 224/1059 [00:08<00:20, 40.62it/s]
+Loading weights:  26%|██▌       | 273/1059 [00:08<00:15, 50.30it/s]
+Loading weights:  29%|██▉       | 308/1059 [00:09<00:13, 56.75it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:09<00:12, 59.76it/s]
+Loading weights:  34%|███▍      | 361/1059 [00:11<00:22, 31.68it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:22, 30.15it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:26, 23.98it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:24, 24.48it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.24it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:23, 22.58it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:23, 20.88it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:21<00:16, 27.72it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:22<00:12, 34.78it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:22<00:09, 43.66it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:22<00:07, 49.71it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:22<00:05, 63.75it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:23<00:04, 67.29it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:23<00:03, 79.14it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:23<00:02, 81.81it/s]
+Loading weights:  81%|████████  | 855/1059 [00:24<00:02, 91.21it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:24<00:01, 94.02it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:24<00:01, 105.62it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:25<00:01, 102.33it/s]
+Loading weights:  93%|█████████▎| 988/1059 [00:25<00:00, 128.50it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:25<00:00, 118.24it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:25<00:00, 131.64it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:25<00:00, 41.04it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 164s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: throughput =====
+[throughput] L=131072 spacing=2048 keep_w=False: prefill 393s base, 125s anchors (-68%), 238s anchors+fusion (-39%); decode 173 -> 153 ms/token; anchors 960 MB (+0 MB W copies, not needed for the state readout)
+
+===== stage: babi =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 117.47 examples/s]
+Generating qa1 split: 100 examples [00:00, 115.19 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 170.79 examples/s]
+Generating qa2 split: 100 examples [00:00, 166.55 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 152.91 examples/s]
+Generating qa3 split: 100 examples [00:00, 150.16 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 155.89 examples/s]
+Generating qa4 split: 100 examples [00:00, 153.12 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 145.89 examples/s]
+Generating qa5 split: 100 examples [00:00, 143.47 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 156.42 examples/s]
+Generating qa6 split: 100 examples [00:00, 153.60 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 158.70 examples/s]
+Generating qa7 split: 100 examples [00:00, 155.57 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 158.04 examples/s]
+Generating qa8 split: 100 examples [00:00, 155.00 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 156.66 examples/s]
+Generating qa9 split: 100 examples [00:00, 153.84 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 160.85 examples/s]
+Generating qa10 split: 100 examples [00:00, 158.56 examples/s]
+    [1] qa1 #0 len 126259 want 'bathroom' (474s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm32k=0
+        base: ' house.\n\nQuestion: Where is the house?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: What is the name of the person'
+        fbase: ' house.\n\nQuestion: Where is the house?\nAnswer'
+        hyb_head90: ' country, living in a small village.\n\nQuestion: What'
+        hyb_head97: ' house.\n\nQuestion: What is the name of the house'
+        oprm32k: ' house.\n\nQuestion: What is Mary doing?\nAnswer'
+    [2] qa1 #1 len 125782 want 'kitchen' (468s): base=1 head90=1 fbase=1 hyb_head90=0 hyb_head97=1 oprm32k=1
+        base: ' kitchen.\n\nQuestion: Where is Sandra?\nAnswer:'
+        head90: ' kitchen.\n\nQuestion: What is the weather like?\n'
+        fbase: ' kitchen.\n\nQuestion: Where is Sandra?\nAnswer:'
+        hyb_head90: ' city of New York.\n\nQuestion: Where is the city'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is the medicine?\nAnswer'
+        oprm32k: ' kitchen.\n\nQuestion: What is Sandra doing?\nAnswer'
+[babi] qa1 128k n=2 (942s): base:0.50  head90:0.50  fbase:0.50  hyb_head90:0.00  hyb_head97:0.50  oprm32k:0.50
+  vs base: head90 +0/-0 p=1.0000; fbase +0/-0 p=1.0000; hyb_head90 +0/-1 p=1.0000; hyb_head97 +0/-0 p=1.0000; oprm32k +0/-0 p=1.0000
+  pairs: hyb_head90 vs fbase +0/-1 p=1.0000; hyb_head90 vs oprm32k +0/-1 p=1.0000; hyb_head97 vs fbase +0/-0 p=1.0000; hyb_head97 vs oprm32k +0/-0 p=1.0000
+
+===== stage: oprm =====
+    [1] d=0.5 i=8 want 17511 (118s): oprm32k=1 (needle chunk chosen 1, any chunk right 1)
+        oprm32k: ' 17511. Remember it. 17511 is the'
+[oprm] passkey L=131072 n=1 (118s): acc {'oprm32k': 1.0}; needle chunk chosen {'oprm32k': 1.0}; any chunk right {'oprm32k': 1.0}
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

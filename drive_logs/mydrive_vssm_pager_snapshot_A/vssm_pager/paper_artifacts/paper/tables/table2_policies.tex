@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Snapshot policies at an equal budget of 16 anchors per layer ($R=128$). Recall in \%. MQ-$n$: MQAR with $n$ pairs (training length 64); PK-$g$: passkey with a $g$-token filler gap. Best paged policy per column in bold.}
+\label{tab:policies}
+\setlength{\tabcolsep}{2.6pt}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr|rrr@{}}
+\toprule
+ & \multicolumn{4}{c|}{Learned decay (default init)} & \multicolumn{3}{c}{Forced decay ($\alpha_t\leq 0.99$)} \\
+Policy & MQ-128 & MQ-512 & PK-4K & PK-16K & MQ-128 & PK-1K & PK-4K \\
+\midrule
+Vanilla (no paging) & 63.5 & 6.4 & 91.0 & 47.7 & 39.3 & 0.0 & 0.4 \\
+\midrule
+Fixed & 74.0 & 8.4 & 96.1 & 69.5 & 50.6 & 10.9 & 2.7 \\
+L2 drift & \textbf{77.4} & 7.7 & \textbf{96.9} & \textbf{75.0} & \textbf{53.6} & 7.0 & \textbf{6.6} \\
+Surprise & 74.0 & 8.4 & 96.5 & 70.3 & 50.6 & 10.9 & 6.2 \\
+Forget gate & 58.7 & \textbf{9.0} & 96.1 & 69.9 & 44.7 & \textbf{11.7} & 5.9 \\
+Hybrid & 74.0 & 8.4 & 96.1 & 71.1 & 50.6 & 10.9 & 4.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

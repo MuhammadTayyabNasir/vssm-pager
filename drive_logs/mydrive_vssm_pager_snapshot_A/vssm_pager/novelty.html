@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why vSSM-Pager Is New</title>
+<meta name="description" content="A plain-English explanation of the vSSM-Pager idea, why it is new, and how it compares with the closest existing work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital@0;1&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">vSSM<span>-Pager</span></a>
+    <nav class="nav">
+      <a href="#story">The idea</a>
+      <a href="#new">What's new</a>
+      <a href="#rivals">Competitors</a>
+      <a href="#honest">Honest notes</a>
+      <a class="cta" href="index.html">← Technical details</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap narrow">
+    <div class="eyebrow">No background needed</div>
+    <h1>Our idea, explained like a <span>story</span></h1>
+    <p class="lead">You don't need to know anything about AI to follow this page. It explains what we built, why nobody had done it this way before, and who has done similar things.</p>
+  </div>
+</section>
+
+<!-- ================================================================ STORY -->
+<section id="story">
+  <div class="wrap">
+    <div class="eyebrow">The idea in five pictures</div>
+    <h2>A reader with a tiny whiteboard</h2>
+    <p class="muted narrow">An AI language model is a program that reads text one word at a time and answers questions about it. Some newer, very fast models read the way this person does:</p>
+
+    <div class="story">
+      <div class="card">
+        <div class="emoji">📖</div>
+        <h3>1. The reader</h3>
+        <p>Someone is reading a very long book. To remember things, they have only <b>one small whiteboard</b>. It never gets bigger, which is why this kind of reader is fast and cheap.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🧽</div>
+        <h3>2. The problem</h3>
+        <p>The board fills up. To write a new fact, the reader <b>wipes or writes over an old one</b>. Ask about something from page 3 when they are on page 300, and they often can't answer. In our test they got it right only <b>48%</b> of the time.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📸</div>
+        <h3>3. Our idea</h3>
+        <p>Every now and then, <b>take a photo of the whiteboard</b> before old notes disappear. The reader doesn't change at all; we only add a camera.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🗄️</div>
+        <h3>4. Where photos go</h3>
+        <p>A few recent photos sit on the <b>desk</b> (fastest). More go in a <b>cupboard</b>, shrunk to save space. The rest go to the <b>basement</b> (slow, but huge). Computers have the same three levels: GPU memory, normal memory and the hard disk.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🔎</div>
+        <h3>5. Answering</h3>
+        <p>When a question comes, each photo has a small <b>label</b> listing its most important notes. We read the labels, fetch the <b>4 best photos</b>, and let the reader look at them alongside the current board. Correct answers rose from <b>48% to 75%</b>.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <p><b>Why not just keep every page?</b> The other big family of AI models (called <i>Transformers</i>, like the ones behind ChatGPT) works like a reader who <b>photocopies every single page</b>. They remember everything, but the pile grows huge. For the same book, our photo collection was <b>38 times smaller</b> than that pile.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ WHAT'S NEW -->
+<section id="new">
+  <div class="wrap">
+    <div class="eyebrow">Why it is novel</div>
+    <h2>Four things that had not been done together</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag good">New 1</span>
+        <h3>No retraining of the reader</h3>
+        <p>Other people who keep old copies of memory <b>re-teach the whole model</b> to use them, which costs a lot of computing. We bolt the camera onto a finished model. Only two tiny "volume knobs" (how much to trust the photos) are tuned, in a short 60-step run.</p>
+      </div>
+      <div class="card">
+        <span class="tag good">New 2</span>
+        <h3>Smart timing for the photos</h3>
+        <p>Others take photos on a <b>fixed schedule</b>, say every 100 pages. We tested five rules for <i>when</i> to take one, and found that "take a photo when the board has <b>changed a lot</b> since the last one" works best: 75% vs 69.5% for a fixed schedule, with the same number of photos.</p>
+      </div>
+      <div class="card">
+        <span class="tag good">New 3</span>
+        <h3>Desk, cupboard, basement</h3>
+        <p>Nobody had stored these memory photos across the three storage levels before. Shrinking photos to a quarter of their size and sending them to the basement cost <b>less than 1%</b> accuracy, and stayed fast because we fetch each photo only once.</p>
+      </div>
+      <div class="card">
+        <span class="tag warn">New 4 · a surprise</span>
+        <h3>The obvious rule is wrong, and we found out why</h3>
+        <p>The natural guess was: "take a photo just <b>before notes fade away</b>." It didn't win. When we measured how the board actually loses information, about <b>82–100%</b> of the loss came from notes being <b>written over</b>, not slowly fading. A rule that watches fading misses most of the forgetting. This finding is useful to anyone designing these models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RIVALS -->
+<section id="rivals">
+  <div class="wrap">
+    <div class="eyebrow">Competitors</div>
+    <h2>Who did something similar, and how close are they?</h2>
+    <p class="muted narrow">The dots show how much each piece of work resembles ours, from 1 (barely related) to 5 (nearly the same idea). These are our own judgments from reading the papers, not measured numbers.</p>
+
+    <div class="compare">
+
+      <div class="card rival">
+        <div><span class="tag bad">Closest competitor</span></div>
+        <h3 style="margin:0">DART (2026)</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> 4 / 5 · very close</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>Keeps saved copies of the reader's memory and looks back at them to answer questions.</div>
+          <div class="diff"><b>How we differ</b>DART re-teaches the whole model; we don't. DART saves on a fixed schedule; we choose the moment. DART keeps everything in fast memory; we use desk, cupboard and basement.</div>
+        </div>
+        <p class="small muted" style="margin:0">Note: we copied DART's fixed-schedule timing as a baseline, but we did not rebuild DART itself, so there is no head-to-head score.</p>
+      </div>
+
+      <div class="card rival">
+        <h3 style="margin:0">Log-Linear Attention (2026)</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> 3 / 5 · similar goal</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>Keeps several memories of different ages instead of one.</div>
+          <div class="diff"><b>How we differ</b>Theirs is built into the model from the start, on a fixed pattern, and needs full training. Ours is added afterwards, uses smart timing, and stores photos off the fast chip.</div>
+        </div>
+      </div>
+
+      <div class="card rival">
+        <h3 style="margin:0">LoLA (2025)</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> 3 / 5 · same spirit</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>An add-on memory for the same kind of reader, with no retraining.</div>
+          <div class="diff"><b>How we differ</b>LoLA saves <b>individual difficult words</b>. We save <b>whole photos of the board</b>, and one photo can cover thousands of words at the same size.</div>
+        </div>
+      </div>
+
+      <div class="card rival">
+        <h3 style="margin:0">OPRM (2025)</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> 2 / 5</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>Helps the same kind of reader with long texts, without retraining.</div>
+          <div class="diff"><b>How we differ</b>OPRM cuts the book into pieces and reads each piece separately. We read the book once and keep photos.</div>
+        </div>
+      </div>
+
+      <div class="card rival">
+        <h3 style="margin:0">vLLM, FlexGen, ShadowKV and similar systems</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> 2 / 5 · same storage trick</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>The desk-cupboard-basement storage idea, and shrinking data to save space.</div>
+          <div class="diff"><b>How we differ</b>They manage the giant photocopy pile of Transformers. We apply the trick to a few small photos from a whiteboard-style reader. That's a different kind of model, and a pile that doesn't grow with the book.</div>
+        </div>
+      </div>
+
+      <div class="card rival">
+        <h3 style="margin:0">Bigger-whiteboard approaches (StateX, Sparse Delta Memory, Titans)</h3>
+        <div class="meter">Resemblance <span class="meter-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span> 1 / 5 · same problem, different fix</div>
+        <div class="same-diff">
+          <div class="same"><b>Same as us</b>They attack the same problem: the reader forgets.</div>
+          <div class="diff"><b>How we differ</b>They give the reader a bigger or smarter whiteboard, which means rebuilding and retraining it. We leave the whiteboard alone and add the camera. The two approaches could even be combined.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ HONEST -->
+<section id="honest">
+  <div class="wrap">
+    <div class="eyebrow">Being honest</div>
+    <h2>What is <i>not</i> new, and what we still need to prove</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Not new on its own</h3>
+        <ul class="check cross">
+          <li>Saving copies of a model's memory (DART did that first).</li>
+          <li>Desk / cupboard / basement storage (common in AI serving systems).</li>
+          <li>Shrinking stored data to save space.</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px">What is new is putting these together for this kind of model, without retraining it, choosing smartly <i>when</i> to save, and explaining <i>why</i> the obvious timing rule fails.</p>
+      </div>
+      <div class="card">
+        <h3>Still to prove</h3>
+        <ul class="check cross">
+          <li>We tested on <b>small practice models</b> we trained ourselves, not big real-world ones.</li>
+          <li>Each test was run <b>once</b>; small differences may be luck.</li>
+          <li>We did not run a Transformer for comparison; the "38× smaller" figure is a size calculation.</li>
+          <li>For text 32 times longer than the reader was trained on, the photos stop helping.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout good" style="margin-top:24px">
+      <p><b>In one sentence:</b> we give a fast, forgetful AI reader a cheap photo album of its own memory, kept partly in slow storage, with no retraining. The closest work (DART) also keeps old memories, but it retrains the model, saves on a fixed schedule and keeps everything in fast memory.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    vSSM-Pager · plain-language summary · <a href="index.html">technical overview</a>
+  </div>
+</footer>
+
+</body>
+</html>

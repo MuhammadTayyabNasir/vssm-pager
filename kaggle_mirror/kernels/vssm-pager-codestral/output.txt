@@ -1,0 +1,53 @@
+Downloading big_baseline.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__
+  0%|          | 0.00/47.4k [00:00<?, ?B/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 152kB/s]100%|██████████| 47.4k/47.4k [00:00<00:00, 150kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__/big_baseline.cpython-313.pyc
+Downloading big_probe.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__
+  0%|          | 0.00/47.7k [00:00<?, ?B/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 198kB/s]100%|██████████| 47.7k/47.7k [00:00<00:00, 189kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__/big_probe.cpython-313.pyc
+Downloading big_rwkv7.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__
+  0%|          | 0.00/49.9k [00:00<?, ?B/s]100%|██████████| 49.9k/49.9k [00:00<00:00, 121kB/s]100%|██████████| 49.9k/49.9k [00:00<00:00, 121kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__/big_rwkv7.cpython-313.pyc
+Downloading logger.cpython-313.pyc to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__
+  0%|          | 0.00/9.13k [00:00<?, ?B/s]100%|██████████| 9.13k/9.13k [00:00<00:00, 292kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/__pycache__/logger.cpython-313.pyc
+Downloading big_baseline.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/28.8k [00:00<?, ?B/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 131kB/s]100%|██████████| 28.8k/28.8k [00:00<00:00, 131kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/big_baseline.py
+Downloading big_mamba2.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/8.88k [00:00<?, ?B/s]100%|██████████| 8.88k/8.88k [00:00<00:00, 315kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/big_mamba2.py
+Downloading big_pager.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/79.2k [00:00<?, ?B/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 206kB/s]100%|██████████| 79.2k/79.2k [00:00<00:00, 204kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/big_pager.py
+Downloading big_probe.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/29.2k [00:00<?, ?B/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 132kB/s]100%|██████████| 29.2k/29.2k [00:00<00:00, 132kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/big_probe.py
+Downloading big_rwkv7.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/28.2k [00:00<?, ?B/s]100%|██████████| 28.2k/28.2k [00:00<00:00, 115kB/s]100%|██████████| 28.2k/28.2k [00:00<00:00, 115kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/big_rwkv7.py
+Downloading logger.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/4.71k [00:00<?, ?B/s]100%|██████████| 4.71k/4.71k [00:00<00:00, 1.59MB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/logger.py
+Downloading screen_models.py to kaggle_mirror/kernels/vssm-pager-codestral/output\screen
+  0%|          | 0.00/12.1k [00:00<?, ?B/s]100%|██████████| 12.1k/12.1k [00:00<00:00, 274kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen/screen_models.py
+Downloading screen_codestral_7b.log to kaggle_mirror/kernels/vssm-pager-codestral/output
+  0%|          | 0.00/6.44k [00:00<?, ?B/s]100%|██████████| 6.44k/6.44k [00:00<00:00, 414kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen_codestral_7b.log
+Downloading screen_codestral_7b.jsonl to kaggle_mirror/kernels/vssm-pager-codestral/output\screen_out
+  0%|          | 0.00/12.3k [00:00<?, ?B/s]100%|██████████| 12.3k/12.3k [00:00<00:00, 711kB/s]
+
+Output file downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\screen_out/screen_codestral_7b.jsonl
+Kernel log downloaded to kaggle_mirror/kernels/vssm-pager-codestral/output\vssm-pager-codestral.log 

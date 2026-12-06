@@ -1,0 +1,51 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:05<1:38:46,  5.60s/it]
+Loading weights:  14%|█▍        | 150/1059 [00:05<00:24, 37.14it/s]
+Loading weights:  22%|██▏       | 231/1059 [00:06<00:15, 51.79it/s]
+Loading weights:  26%|██▋       | 280/1059 [00:06<00:11, 67.18it/s]
+Loading weights:  30%|███       | 322/1059 [00:06<00:09, 78.24it/s]
+Loading weights:  34%|███▎      | 355/1059 [00:07<00:10, 66.59it/s]
+Loading weights:  36%|███▌      | 378/1059 [00:09<00:17, 39.70it/s]
+Loading weights:  37%|███▋      | 394/1059 [00:11<00:24, 26.74it/s]
+Loading weights:  40%|████      | 426/1059 [00:12<00:26, 24.12it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:14<00:25, 23.21it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:26, 21.31it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:17<00:24, 21.46it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:18<00:21, 23.66it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:19<00:18, 25.78it/s]
+Loading weights:  56%|█████▌    | 595/1059 [00:19<00:17, 26.14it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:21<00:17, 24.19it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:21<00:12, 32.03it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:21<00:09, 40.34it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:22<00:06, 51.30it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:22<00:05, 58.00it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:22<00:03, 70.01it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:23<00:03, 72.47it/s]
+Loading weights:  81%|████████  | 855/1059 [00:23<00:02, 88.07it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:23<00:02, 81.58it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:24<00:01, 97.82it/s]
+Loading weights:  89%|████████▉ | 942/1059 [00:24<00:01, 108.28it/s]
+Loading weights:  90%|█████████ | 957/1059 [00:24<00:01, 89.61it/s] 
+Loading weights:  93%|█████████▎| 987/1059 [00:24<00:00, 115.86it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:24<00:00, 117.01it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:25<00:00, 124.08it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:25<00:00, 42.08it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 172s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: ppl =====
+[ppl] doc 0 (131072 tokens; base 479s, pager 229s; fused share 0.4871): ppl base 9.235 pager 10.072 (+9.06%) | by position 0-8192: 7.95->8.07; 8192-32768: 8.39->9.06; 32768-65536: 9.79->10.98; 65536-98304: 9.43->10.56; 98304-131072: 9.53->10.08
+[ppl] doc 1 (131072 tokens; base 196s, pager 228s; fused share 0.4642): ppl base 9.902 pager 10.504 (+6.08%) | by position 0-8192: 9.52->9.77; 8192-32768: 7.74->8.46; 32768-65536: 8.74->9.21; 65536-98304: 9.51->10.35; 98304-131072: 14.19->14.56
+
+===== stage: throughput =====
+[throughput] L=32768: prefill 25s base, 50s anchors (+96%), 52s anchors+fusion (+105%); decode 177 -> 151 ms/token; anchors 240 MB (+192 MB W copies, not needed for the state readout)
+[throughput] L=65536: prefill 51s base, 98s anchors (+93%), 107s anchors+fusion (+111%); decode 121 -> 155 ms/token; anchors 480 MB (+384 MB W copies, not needed for the state readout)
+[throughput] L=131072: prefill 101s base, 196s anchors (+94%), 223s anchors+fusion (+122%); decode 122 -> 159 ms/token; anchors 960 MB (+768 MB W copies, not needed for the state readout)
+
+[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl

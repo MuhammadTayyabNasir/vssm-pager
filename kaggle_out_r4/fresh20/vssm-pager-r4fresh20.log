@@ -1,0 +1,165 @@
+[{"stream_name":"stdout","time":1.006913491,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.007615014,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.009300151,"data":"big_pager_rwkv7.py a03f3637d6a30e8c\n"}
+,{"stream_name":"stdout","time":1.009507435,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.009742831,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.009947514,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":7.062056904,"data":"GPU 0: Tesla T4 (UUID: GPU-1ca9c537-4e59-39cb-12fb-4ef9e3ffd921)\n"}
+,{"stream_name":"stdout","time":7.062093148,"data":"GPU 1: Tesla T4 (UUID: GPU-9517a7c1-cc14-1885-5144-d7f5eb16149b)\n"}
+,{"stream_name":"stdout","time":116.517696236,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":156.568636987,"data":"\n"}
+,{"stream_name":"stdout","time":162.98073984,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":163.116761869,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c1:53:03,  6.41s/it]\n"}
+,{"stream_name":"stdout","time":163.634011887,"data":"Loading weights:  14%|█▎        | 143/1059 [00:06\u003c00:29, 30.86it/s]\n"}
+,{"stream_name":"stdout","time":163.934100481,"data":"Loading weights:  19%|█▉        | 205/1059 [00:07\u003c00:19, 43.12it/s]\n"}
+,{"stream_name":"stdout","time":164.211359901,"data":"Loading weights:  23%|██▎       | 245/1059 [00:07\u003c00:15, 52.38it/s]\n"}
+,{"stream_name":"stdout","time":164.56226765,"data":"Loading weights:  26%|██▌       | 274/1059 [00:07\u003c00:13, 58.60it/s]\n"}
+,{"stream_name":"stdout","time":165.086395493,"data":"Loading weights:  28%|██▊       | 297/1059 [00:07\u003c00:12, 59.80it/s]\n"}
+,{"stream_name":"stdout","time":167.108418412,"data":"Loading weights:  32%|███▏      | 341/1059 [00:08\u003c00:10, 66.44it/s]\n"}
+,{"stream_name":"stdout","time":168.205033135,"data":"Loading weights:  34%|███▍      | 360/1059 [00:10\u003c00:21, 32.10it/s]\n"}
+,{"stream_name":"stdout","time":170.033794028,"data":"Loading weights:  37%|███▋      | 393/1059 [00:11\u003c00:21, 31.46it/s]\n"}
+,{"stream_name":"stdout","time":171.212110903,"data":"Loading weights:  40%|████      | 426/1059 [00:13\u003c00:24, 25.68it/s]\n"}
+,{"stream_name":"stdout","time":172.924524574,"data":"Loading weights:  43%|████▎     | 459/1059 [00:14\u003c00:22, 26.34it/s]\n"}
+,{"stream_name":"stdout","time":174.096221961,"data":"Loading weights:  46%|████▋     | 492/1059 [00:16\u003c00:23, 23.72it/s]\n"}
+,{"stream_name":"stdout","time":176.182467091,"data":"Loading weights:  50%|████▉     | 525/1059 [00:17\u003c00:21, 24.90it/s]\n"}
+,{"stream_name":"stdout","time":177.436750326,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:19\u003c00:23, 21.23it/s]\n"}
+,{"stream_name":"stdout","time":179.527051136,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:20\u003c00:20, 22.54it/s]\n"}
+,{"stream_name":"stdout","time":180.124466348,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:22\u003c00:21, 19.97it/s]\n"}
+,{"stream_name":"stdout","time":180.630996926,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:23\u003c00:16, 24.71it/s]\n"}
+,{"stream_name":"stdout","time":180.735026182,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:24\u003c00:12, 30.39it/s]\n"}
+,{"stream_name":"stdout","time":180.903103274,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:24\u003c00:08, 41.67it/s]\n"}
+,{"stream_name":"stdout","time":181.306152477,"data":"Loading weights:  70%|███████   | 744/1059 [00:24\u003c00:06, 48.62it/s]\n"}
+,{"stream_name":"stdout","time":181.451106223,"data":"Loading weights:  71%|███████▏  | 757/1059 [00:24\u003c00:06, 44.98it/s]\n"}
+,{"stream_name":"stdout","time":181.580767979,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:24\u003c00:04, 63.05it/s]\n"}
+,{"stream_name":"stdout","time":181.995389577,"data":"Loading weights:  76%|███████▋  | 810/1059 [00:25\u003c00:03, 74.48it/s]\n"}
+,{"stream_name":"stdout","time":182.102671202,"data":"Loading weights:  78%|███████▊  | 825/1059 [00:25\u003c00:03, 61.22it/s]\n"}
+,{"stream_name":"stdout","time":182.25171923,"data":"Loading weights:  81%|████████  | 855/1059 [00:25\u003c00:02, 85.93it/s]\n"}
+,{"stream_name":"stdout","time":182.569565736,"data":"Loading weights:  83%|████████▎ | 876/1059 [00:25\u003c00:01, 96.37it/s]\n"}
+,{"stream_name":"stdout","time":182.827017293,"data":"Loading weights:  84%|████████▍ | 892/1059 [00:26\u003c00:02, 79.54it/s]\n"}
+,{"stream_name":"stdout","time":183.156679863,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:26\u003c00:01, 89.25it/s]\n"}
+,{"stream_name":"stdout","time":183.309662086,"data":"Loading weights:  90%|█████████ | 954/1059 [00:26\u003c00:01, 93.03it/s]\n"}
+,{"stream_name":"stdout","time":183.638922909,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:26\u003c00:00, 116.09it/s]\n"}
+,{"stream_name":"stdout","time":183.767306971,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:27\u003c00:00, 110.29it/s]\n"}
+,{"stream_name":"stdout","time":183.767925153,"data":"Loading weights: 100%|█████████▉| 1054/1059 [00:27\u003c00:00, 136.46it/s]\n"}
+,{"stream_name":"stdout","time":183.767941263,"data":"Loading weights: 100%|██████████| 1059/1059 [00:27\u003c00:00, 38.93it/s] \n"}
+,{"stream_name":"stdout","time":184.501368534,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":184.50139109,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":184.50139734,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":185.607432957,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 171s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":185.607466215,"data":"\n"}
+,{"stream_name":"stdout","time":185.607471814,"data":"===== stage: diag =====\n"}
+,{"stream_name":"stdout","time":961.660181857,"data":"    [1] d=0.1 i=20 want 32401 (766s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":961.660236901,"data":"        base: ' 1234. The pass key is 1234. The pass'\n"}
+,{"stream_name":"stdout","time":961.660241649,"data":"        hyb_head90: ' 32401. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":961.660244867,"data":"        hyb_head97: ' 32401. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":961.660248129,"data":"        ctrl_hyb_head90: ' 123456789. The pass key is 1234'\n"}
+,{"stream_name":"stdout","time":1421.870091174,"data":"    [2] d=0.1 i=21 want 36943 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":1421.870125273,"data":"        base: ' a number that is used to unlock a door. It is'\n"}
+,{"stream_name":"stdout","time":1421.870144643,"data":"        hyb_head90: ' 36. The pass key is 36. The pass key is'\n"}
+,{"stream_name":"stdout","time":1421.870150626,"data":"        hyb_head97: ' 5678. The pass key is 5678. The pass'\n"}
+,{"stream_name":"stdout","time":1421.870185836,"data":"        ctrl_hyb_head90: ' 1234567890. The pass key is 1234'\n"}
+,{"stream_name":"stdout","time":1880.962299769,"data":"    [3] d=0.1 i=22 want 93075 (451s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":1880.962331557,"data":"        base: ' a number that is used to unlock a door. It is'\n"}
+,{"stream_name":"stdout","time":1880.962336878,"data":"        hyb_head90: ' 93075. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":1880.962341063,"data":"        hyb_head97: ' 93075. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":1880.9623451,"data":"        ctrl_hyb_head90: ' 1234567890. The pass key is 1234'\n"}
+,{"stream_name":"stdout","time":2340.720343356,"data":"    [4] d=0.1 i=23 want 87237 (451s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":2340.720380861,"data":"        base: ' 1234. The pass key is 1234. The pass'\n"}
+,{"stream_name":"stdout","time":2340.720386629,"data":"        hyb_head90: ' 87237. The sun is yellow. The sky is'\n"}
+,{"stream_name":"stdout","time":2340.720391137,"data":"        hyb_head97: ' 123456. The pass key is 123456.'\n"}
+,{"stream_name":"stdout","time":2340.720395677,"data":"        ctrl_hyb_head90: ' 123456789. The pass key is 1234'\n"}
+,{"stream_name":"stdout","time":2812.27131051,"data":"    [5] d=0.3 i=20 want 73996 (463s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":2812.271352404,"data":"        base: ' the same as the sky. The pass key is the same'\n"}
+,{"stream_name":"stdout","time":2812.271357194,"data":"        hyb_head90: ' 736984. The pass key is 736984.'\n"}
+,{"stream_name":"stdout","time":2812.271360228,"data":"        hyb_head97: ' 73. What is the pass key? The pass key is'\n"}
+,{"stream_name":"stdout","time":2812.27136316,"data":"        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":3269.02186047,"data":"    [6] d=0.3 i=21 want 47996 (449s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":3269.021910906,"data":"        base: ' the same as the sky. The pass key is the same'\n"}
+,{"stream_name":"stdout","time":3269.021916202,"data":"        hyb_head90: ' 123456.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":3269.021920706,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":3269.021927952,"data":"        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":3728.381790608,"data":"    [7] d=0.3 i=22 want 26663 (451s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":3728.381828718,"data":"        base: ' the number of the key. The pass key is the number'\n"}
+,{"stream_name":"stdout","time":3728.381834922,"data":"        hyb_head90: ' 26663. The pass key is 26663.'\n"}
+,{"stream_name":"stdout","time":3728.381842835,"data":"        hyb_head97: ' 26663. The pass key is 26663.'\n"}
+,{"stream_name":"stdout","time":3728.381873376,"data":"        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4188.104702594,"data":"    [8] d=0.3 i=23 want 52543 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":4188.104789232,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":4188.104795742,"data":"        hyb_head90: ' 123456.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":4188.104800704,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":4188.104805142,"data":"        ctrl_hyb_head90: ' the same as the sky. The sky is blue. The'\n"}
+,{"stream_name":"stdout","time":4647.858849762,"data":"    [9] d=0.5 i=20 want 28910 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":4647.85888497,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":4647.858911049,"data":"        hyb_head90: ' 28910. The pass key is 28910.'\n"}
+,{"stream_name":"stdout","time":4647.858915969,"data":"        hyb_head97: ' 28910. The pass key is 28910.'\n"}
+,{"stream_name":"stdout","time":4647.858926186,"data":"        ctrl_hyb_head90: ' the key to the door. The pass key is the key'\n"}
+,{"stream_name":"stdout","time":5108.59440631,"data":"    [10] d=0.5 i=21 want 55264 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":5108.594453589,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":5108.594459236,"data":"        hyb_head90: ' 55264. The pass key is 55264.'\n"}
+,{"stream_name":"stdout","time":5108.594463574,"data":"        hyb_head97: ' 55264. The pass key is 55264.'\n"}
+,{"stream_name":"stdout","time":5108.594467966,"data":"        ctrl_hyb_head90: ' the same as the pass phrase. The pass phrase is the'\n"}
+,{"stream_name":"stdout","time":5569.447285622,"data":"    [11] d=0.5 i=22 want 66520 (453s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":5569.447322531,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":5569.447328279,"data":"        hyb_head90: ' 66520. The pass key is 66520.'\n"}
+,{"stream_name":"stdout","time":5569.447332349,"data":"        hyb_head97: ' 66520. The pass key is 66520.'\n"}
+,{"stream_name":"stdout","time":5569.447336424,"data":"        ctrl_hyb_head90: ' the number of the sun. The sun is the number of'\n"}
+,{"stream_name":"stdout","time":6030.416282075,"data":"    [12] d=0.5 i=23 want 72950 (453s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":6030.416317532,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6030.416323419,"data":"        hyb_head90: ' 72950. Remember it. 72950 is the'\n"}
+,{"stream_name":"stdout","time":6030.41632799,"data":"        hyb_head97: ' 728950. The pass key is 728950.'\n"}
+,{"stream_name":"stdout","time":6030.416332574,"data":"        ctrl_hyb_head90: ' the number of the sun. The sun is the number of'\n"}
+,{"stream_name":"stdout","time":6494.265407079,"data":"    [13] d=0.7 i=20 want 55128 (456s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":6494.265463161,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6494.265467507,"data":"        hyb_head90: ' 55128. The pass key is 55128.'\n"}
+,{"stream_name":"stdout","time":6494.265470297,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6494.265472957,"data":"        ctrl_hyb_head90: ' the key to the door. The door is locked. The'\n"}
+,{"stream_name":"stdout","time":6952.215103299,"data":"    [14] d=0.7 i=21 want 24233 (450s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":6952.21513786,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6952.215143238,"data":"        hyb_head90: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6952.21514751,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":6952.215151722,"data":"        ctrl_hyb_head90: ' the key to the door. The pass key is the key'\n"}
+,{"stream_name":"stdout","time":7412.072591501,"data":"    [15] d=0.7 i=22 want 87573 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":7412.072625595,"data":"        base: ' the key that unlocks the door. The pass key is'\n"}
+,{"stream_name":"stdout","time":7412.07263135,"data":"        hyb_head90: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7412.0726358,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7412.072640616,"data":"        ctrl_hyb_head90: ' the key to the door. The pass key is the key'\n"}
+,{"stream_name":"stdout","time":7872.427359258,"data":"    [16] d=0.7 i=23 want 30497 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=0 hyb_head97=0 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":7872.427396924,"data":"        base: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7872.427402325,"data":"        hyb_head90: ' the key to the door. The pass key is the key'\n"}
+,{"stream_name":"stdout","time":7872.42740675,"data":"        hyb_head97: ' the pass key. The pass key is the pass key.'\n"}
+,{"stream_name":"stdout","time":7872.427411117,"data":"        ctrl_hyb_head90: ' the number of the pass. The pass key is the number'\n"}
+,{"stream_name":"stdout","time":8332.543024993,"data":"    [17] d=0.9 i=20 want 85699 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":8332.543072793,"data":"        base: ' 8569. Remember it. 8569 is the pass key'\n"}
+,{"stream_name":"stdout","time":8332.543078571,"data":"        hyb_head90: ' 85699. Remember it. 85699 is the'\n"}
+,{"stream_name":"stdout","time":8332.543083087,"data":"        hyb_head97: ' 85699. Remember it. 85699. The'\n"}
+,{"stream_name":"stdout","time":8332.543087807,"data":"        ctrl_hyb_head90: ' 8569. Here we go. 8569. Here we'\n"}
+,{"stream_name":"stdout","time":8792.360901871,"data":"    [18] d=0.9 i=21 want 33667 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=1\n"}
+,{"stream_name":"stdout","time":8792.360939865,"data":"        base: ' 33667. Remember it. 33667. 33'\n"}
+,{"stream_name":"stdout","time":8792.360946067,"data":"        hyb_head90: ' 33667. Remember it. 33667. The'\n"}
+,{"stream_name":"stdout","time":8792.360960372,"data":"        hyb_head97: ' 33667. Remember it. 33667. The'\n"}
+,{"stream_name":"stdout","time":8792.360964308,"data":"        ctrl_hyb_head90: ' 33667. Remember it. 33667. The'\n"}
+,{"stream_name":"stdout","time":9252.224193191,"data":"    [19] d=0.9 i=22 want 41606 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=1 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=1\n"}
+,{"stream_name":"stdout","time":9252.224318327,"data":"        base: ' 41606. Remember it. 41606 is the'\n"}
+,{"stream_name":"stdout","time":9252.224347064,"data":"        hyb_head90: ' 41606. Remember it. 41606 is the'\n"}
+,{"stream_name":"stdout","time":9252.224362837,"data":"        hyb_head97: ' 41606. Remember it. 41606. 41'\n"}
+,{"stream_name":"stdout","time":9252.224373524,"data":"        ctrl_hyb_head90: ' 41606. Remember it. 41606. Here'\n"}
+,{"stream_name":"stdout","time":9712.075955614,"data":"    [20] d=0.9 i=23 want 31322 (452s; needle anchor rank-1 in 1.00 of layers, weight 1.00 under hyb_head90): base=0 hyb_head90=1 hyb_head97=1 ctrl_hyb_head90=0\n"}
+,{"stream_name":"stdout","time":9712.075990684,"data":"        base: ' the same as the pass key.\\nWhat is the pass'\n"}
+,{"stream_name":"stdout","time":9712.075996337,"data":"        hyb_head90: ' 31322. The pass key is 31322.'\n"}
+,{"stream_name":"stdout","time":9712.076000806,"data":"        hyb_head97: ' 31322.\\nWhat is the pass key? The'\n"}
+,{"stream_name":"stdout","time":9712.076005171,"data":"        ctrl_hyb_head90: ' the same as the pass key. The pass key is the'\n"}
+,{"stream_name":"stdout","time":9712.31675923,"data":"[diag] passkey L=131072 spacing=2048 n=20 (9527s): base:0.10  hyb_head90:0.65  hyb_head97:0.50  ctrl_hyb_head90:0.10\n"}
+,{"stream_name":"stdout","time":9712.316784898,"data":"  vs base: hyb_head90 +11/-0 p=0.0010; hyb_head97 +8/-0 p=0.0078; ctrl_hyb_head90 +0/-0 p=1.0000\n"}
+,{"stream_name":"stdout","time":9712.316790169,"data":"  vs control: hyb_head90 +11/-0 p=0.0010\n"}
+,{"stream_name":"stdout","time":9712.316794386,"data":"  fused share {'hyb_head90': 0.4207682291666667, 'hyb_head97': 0.25999348958333335, 'ctrl_hyb_head90': 0.40068359375}\n"}
+,{"stream_name":"stdout","time":9712.316800723,"data":"  prefill fused share 0.0933 (control prefill 0.0931)\n"}
+,{"stream_name":"stdout","time":9712.351370408,"data":"\n"}
+,{"stream_name":"stdout","time":9712.351390508,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":9718.508850038,"data":"exit code 0 9711s\n"}
+,{"stream_name":"stderr","time":9720.702455436,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9720.702488968,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9721.022521869,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9721.022553379,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9721.841755215,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9722.911886692,"data":"[NbConvertApp] Writing 376175 bytes to __results__.html\n"}
+]

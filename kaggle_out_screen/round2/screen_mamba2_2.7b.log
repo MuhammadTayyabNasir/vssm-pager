@@ -1,0 +1,110 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/578 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 25/578 [00:00<00:02, 214.61it/s]
+Loading weights:  11%|█         | 61/578 [00:00<00:01, 294.27it/s]
+Loading weights:  17%|█▋        | 97/578 [00:00<00:01, 321.91it/s]
+Loading weights:  22%|██▏       | 130/578 [00:00<00:01, 317.87it/s]
+Loading weights:  29%|██▉       | 168/578 [00:00<00:01, 325.23it/s]
+Loading weights:  35%|███▌      | 205/578 [00:00<00:01, 324.16it/s]
+Loading weights:  42%|████▏     | 242/578 [00:00<00:00, 337.87it/s]
+Loading weights:  48%|████▊     | 277/578 [00:00<00:00, 332.58it/s]
+Loading weights:  54%|█████▍    | 312/578 [00:00<00:00, 333.70it/s]
+Loading weights:  61%|██████    | 350/578 [00:01<00:00, 337.63it/s]
+Loading weights:  68%|██████▊   | 392/578 [00:01<00:00, 361.17it/s]
+Loading weights:  74%|███████▍  | 430/578 [00:01<00:00, 360.19it/s]
+Loading weights:  82%|████████▏ | 474/578 [00:01<00:00, 370.48it/s]
+Loading weights:  89%|████████▉ | 513/578 [00:01<00:00, 375.90it/s]
+Loading weights:  96%|█████████▌| 556/578 [00:01<00:00, 388.19it/s]
+Loading weights: 100%|██████████| 578/578 [00:01<00:00, 350.56it/s]
+[load] AntonV/mamba2-2.7b-hf: 2.70B params fp16, 71s, GB per GPU [5.0]; prefix []
+
+===== mamba2_2.7b: split =====
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[split] last hidden rel err 2.30e-04, same 16 greedy tokens True
+
+===== mamba2_2.7b: ppl =====
+[ppl] PG19 2 x 49152: ppl 36650.87, non-finite chunks 0; 0K-4K:16.15 4K-8K:10829.81 8K-12K:22015.36 12K-16K:38384.99 16K-20K:63578.58 20K-24K:115140.65 24K-28K:84205.12 28K-32K:103726.69 32K-36K:111911.16 36K-40K:157570.38 40K-44K:152857.97 44K-48K:230611.28  (668 tok/s)
+
+===== mamba2_2.7b: recall =====
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[recall] passkey L=4096 (4084 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (74s)
+[recall] passkey L=8192 (8184 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (137s)
+    d=0.1 no_number: ' is\n\nHow do you know the pass key is the' (want 72643)
+    d=0.1 no_number: ' is\n\nHow many times do you have to say the' (want 34710)
+    d=0.3 no_number: ' is\n\nHow many times do you have to say the' (want 68435)
+    d=0.3 no_number: '\n\nHow many times do you have to say the same' (want 91602)
+    d=0.5 no_number: ' the\nWhat the pass key is the\nWhat the pass' (want 58355)
+    d=0.5 no_number: ' the\nWhat the pass key is. The pass key is' (want 85817)
+    d=0.7 no_number: ' the pass key is the\nWhat is the pass key?' (want 10050)
+    d=0.7 no_number: ' the pass key is the the key is the key the key' (want 10582)
+    d=0.9 no_number: ' the pass key is the pass key is the pass key is' (want 55013)
+    d=0.9 no_number: ' the pass key is The the pass key is the the key' (want 10053)
+[recall] multikey L=8192 (8170 tokens): ok 4/10, wrong number 0, distractor 6, no number 0; by depth 0.1:0.5 0.3:0.0 0.5:0.5 0.7:1.0 0.9:0.0  (137s)
+    d=0.1 distractor: ': 9805228.\n\nA:\n\nThe' (want 7683083)
+    d=0.3 distractor: ': 7652618.\n\nA:\n\n' (want 6332338)
+    d=0.3 distractor: ': 8876202. The grass is green. The sky' (want 5555008)
+    d=0.5 distractor: ': 5570210.\n\nA:\n\nThe' (want 6679478)
+    d=0.9 distractor: ': 7886148. The grass is green. The sky' (want 6936520)
+    d=0.9 distractor: ': 1438520. \nThe grass is green.' (want 8859804)
+[recall] passkey L=16384 (16384 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (257s)
+    d=0.1 no_number: '\n<|endoftext|>the house is is is is is is is is' (want 76146)
+    d=0.1 no_number: '\n<|endoftext|>\n\n-\n\nThere\n\n-\n' (want 31445)
+    d=0.3 no_number: ' is\n<|endoftext|> both there -, General Test.,\n' (want 25160)
+    d=0.3 no_number: ' Now\n\nThere\n\nThere\n\nThere\n\n' (want 41617)
+    d=0.5 no_number: ' Now Now is<|endoftext|> Now is Now is<|endoftext|> One, however' (want 94706)
+    d=0.5 no_number: ' is<|endoftext|> One there is<|endoftext|> Now is there t Now is' (want 53934)
+    d=0.7 no_number: ' is\nyr-\n Key-one. There There-' (want 99133)
+    d=0.7 no_number: ' is\n<|endoftext|>Y.\n\nConceded.\n' (want 13337)
+    d=0.9 no_number: ' is\nKey, Key, Key Key,\n\nThere' (want 43754)
+    d=0.9 no_number: ' Key-one. Key- one one-\n Key-' (want 31739)
+[recall] multikey L=16384 (16369 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (259s)
+    d=0.1 no_number: '\n\n...\n\n"The first time I saw the' (want 9801410)
+    d=0.1 no_number: '<|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>? There' (want 2532697)
+    d=0.3 no_number: '\n\n...\n\n"The grass"\n\n"' (want 1499930)
+    d=0.3 no_number: '<|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>' (want 2634510)
+    d=0.5 no_number: '\n\n1.\n\n2.\n\n3.' (want 3060953)
+    d=0.5 no_number: ' mentioned mentioned mentioned mentioned number number mentioned mentioned mentioned number number mentioned' (want 9498780)
+    d=0.7 no_number: ' mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned mentioned name mentioned' (want 6163552)
+    d=0.7 no_number: '\n\n1.\n\nThere\n\n1.\n' (want 2436298)
+    d=0.9 no_number: ' mentioned mentioned mentioned mentioned number number number number number number number number' (want 7013763)
+    d=0.9 no_number: '\n\n...\n\n"The first thing I learned was' (want 9100203)
+[recall] passkey L=32768 (32759 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (505s)
+    d=0.1 no_number: ' of the\n\n  "\n" " ", and' (want 24726)
+    d=0.1 no_number: ' of the) ofad. the\n                        \n\n,' (want 27132)
+    d=0.3 no_number: ',, of of of the, non, E. to' (want 69210)
+    d=0.3 no_number: ',, there, so so p.fraphic-...."' (want 83730)
+    d=0.5 no_number: " and </the of daß.\r\n[--'…’" (want 58398)
+    d=0.5 no_number: ' A and CS ofnee,Qip., this of' (want 98488)
+    d=0.7 no_number: ' in in "\n\n[J:\n ( ofrès' (want 91475)
+    d=0.7 no_number: " of the's- the the\n\n- < E for" (want 72722)
+    d=0.9 no_number: ' with the “, the the final to wasIn aen' (want 81233)
+    d=0.9 no_number: '\n\n\ns, is the\n\nWe\n\n' (want 51761)
+[recall] multikey L=32768 (32746 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (534s)
+    d=0.1 no_number: '<|endoftext|><|endoftext|><|endoftext|>Mlew.c. (M.E' (want 4171811)
+    d=0.1 no_number: '.E inconsig,\n\nM:e’(' (want 2366803)
+    d=0.3 no_number: 'the of the? p\\/? I the!y the' (want 9084022)
+    d=0.3 no_number: 'a. AndWen 300\n [Mr]de,' (want 1142681)
+    d=0.5 no_number: " of\r\n[]'pero daß'[tib CH" (want 8528810)
+    d=0.5 no_number: '<|endoftext|>)\n\nidpellxt′od was.' (want 5306537)
+    d=0.7 no_number: ' of inmxaurus.\n\n\n                         Vaticsvresis' (want 9438695)
+    d=0.7 no_number: '\n\nI I, the, the, the data,' (want 4912584)
+    d=0.9 no_number: " isE. the r/4? is thethe '" (want 2003287)
+    d=0.9 no_number: ' thethem. Ason is notin the-in' (want 6306529)
+[recall] passkey L=49152 (49136 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (794s)
+    d=0.1 no_number: ',c14,p, to p. ".:' (want 94090)
+    d=0.1 no_number: ',tw-- to-::Sp:22:' (want 42561)
+    d=0.3 no_number: ' theofpasting.ofp.\nN.\n' (want 27826)
+    d=0.3 no_number: ' thea(Nox:Nd]<|endoftext|>anp' (want 81154)
+    d=0.5 no_number: ' theof the " "::IG:,Knowing' (want 50189)
+    d=0.5 no_number: ' un In the?:(in:\n$26S' (want 72107)
+    d=0.7 no_number: '\nthe.\nThes.T: An:=' (want 21450)
+    d=0.7 no_number: '\nthe\n\n"o" "\n"\n\n' (want 71283)
+    d=0.9 no_number: 'on and(of theaerapoptound.of14' (want 29617)
+    d=0.9 no_number: '\n-\n\nL.\n.\n\nL,' (want 31213)
+
+[main] AntonV/mamba2-2.7b-hf: failed stages: none. log: /kaggle/working/screen_out/screen_mamba2_2.7b.jsonl

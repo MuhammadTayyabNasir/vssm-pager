@@ -1,0 +1,97 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 34/434 [00:00<00:01, 325.44it/s]
+Loading weights:  20%|█▉        | 85/434 [00:00<00:00, 431.13it/s]
+Loading weights:  33%|███▎      | 142/434 [00:00<00:00, 486.24it/s]
+Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 499.42it/s]
+Loading weights:  57%|█████▋    | 247/434 [00:00<00:00, 491.19it/s]
+Loading weights:  68%|██████▊   | 297/434 [00:00<00:00, 483.79it/s]
+Loading weights:  80%|████████  | 349/434 [00:00<00:00, 479.83it/s]
+Loading weights:  92%|█████████▏| 401/434 [00:00<00:00, 482.14it/s]
+Loading weights: 100%|██████████| 434/434 [00:00<00:00, 479.71it/s]
+[load] AntonV/mamba2-1.3b-hf: 1.34B params fp16, 71s, GB per GPU [2.5]; prefix []
+
+===== mamba2_1.3b: split =====
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[split] last hidden rel err 6.34e-04, same 16 greedy tokens True
+
+===== mamba2_1.3b: ppl =====
+[ppl] PG19 2 x 49152: ppl 1768.31, non-finite chunks 0; 0K-4K:14.20 4K-8K:98.56 8K-12K:848.69 12K-16K:1785.76 16K-20K:6326.36 20K-24K:8016.96 24K-28K:10253.53 28K-32K:11485.35 32K-36K:5127.69 36K-40K:2410.66 40K-44K:2633.70 44K-48K:2266.26  (1243 tok/s)
+
+===== mamba2_1.3b: recall =====
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[recall] passkey L=4096 (4084 tokens): ok 10/10, wrong number 0, distractor 0, no number 0; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:1.0  (43s)
+[recall] passkey L=8192 (8184 tokens): ok 8/10, wrong number 0, distractor 0, no number 2; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.0  (76s)
+    d=0.9 no_number: ' the key to the secret room.\n\nA:\n' (want 55013)
+    d=0.9 no_number: ' the key to the secret room.\n\nA:\n' (want 10053)
+[recall] multikey L=8192 (8170 tokens): ok 2/10, wrong number 1, distractor 5, no number 2; by depth 0.1:0.5 0.3:0.0 0.5:0.5 0.7:0.0 0.9:0.0  (76s)
+    d=0.1 distractor: ': 9805228. \nThe grass is green.' (want 7683083)
+    d=0.3 distractor: ': 7652618. \nThe grass is green' (want 6332338)
+    d=0.3 distractor: ': 8876202. \nThe grass is green.' (want 5555008)
+    d=0.5 no_number: ': 74437. \nThe grass is green.' (want 3817392)
+    d=0.7 distractor: ': 8199661. \nThe grass is green.' (want 8101318)
+    d=0.7 wrong_number: ': 8971139. \nThe grass is green' (want 8697006)
+    d=0.9 no_number: ': 71885. \nThe grass is green.' (want 6936520)
+    d=0.9 distractor: ': 8400848. \nThe grass is green' (want 8859804)
+[recall] passkey L=16384 (16384 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (143s)
+    d=0.1 no_number: ' in the_ M, _of the_ i- _' (want 76146)
+    d=0.1 no_number: ' in the_ M, _of the [i]r' (want 31445)
+    d=0.3 no_number: ' in the_ M, C, N,N-k' (want 25160)
+    d=0.3 no_number: ' in the_ M, M, B, U,o' (want 41617)
+    d=0.5 no_number: ' in the_ M, C,L,:,o' (want 94706)
+    d=0.5 no_number: ' in their country, of the_m-hei-' (want 53934)
+    d=0.7 no_number: ' in the west, of the nail_mow_brids' (want 99133)
+    d=0.7 no_number: ' in the west, of the nail_mow_b' (want 13337)
+    d=0.9 no_number: ' in the west, of the and, of the and,' (want 43754)
+    d=0.9 no_number: ' in the world channel of thebanmlie,m T' (want 31739)
+[recall] multikey L=16384 (16369 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (145s)
+    d=0.1 no_number: ' the subject to the most is the subject of the [C' (want 9801410)
+    d=0.1 no_number: ' the\n\n1 and, of the moment, the same' (want 2532697)
+    d=0.3 no_number: ' the number-in- the- middle_of_the' (want 1499930)
+    d=0.3 no_number: ' the same: and, of the. The Y and of' (want 2634510)
+    d=0.5 no_number: ' the one [] m. of the [] C}' (want 3060953)
+    d=0.5 no_number: ' the one, that is in the last-to-no' (want 9498780)
+    d=0.7 no_number: ' the one, the $2. O in the $2' (want 6163552)
+    d=0.7 no_number: ' the one, the 2.\n\n-Pren-' (want 2436298)
+    d=0.9 no_number: ' the one, the one who the two of_the_' (want 7013763)
+    d=0.9 no_number: ' the one, the michael_t__riding' (want 9100203)
+[recall] passkey L=32768 (32759 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (281s)
+    d=0.1 no_number: ' -...mmsm_youms  ...m...' (want 24726)
+    d=0.1 no_number: ' -...mmsX Smith andm_rbi...' (want 27132)
+    d=0.3 no_number: ' -...mmM here_...i...i...e' (want 69210)
+    d=0.3 no_number: ' -minii -thetaileng_the...' (want 83730)
+    d=0.5 no_number: '... Intail:iinki\nandiinkarm' (want 58398)
+    d=0.5 no_number: '... Intail:iinki...them...and' (want 98488)
+    d=0.7 no_number: '...mms Re -...i...themi Tun' (want 91475)
+    d=0.7 no_number: '...mms Re -...inlyn Heiped Double' (want 72722)
+    d=0.9 no_number: ' -mMB -thetail=sei_youms' (want 81233)
+    d=0.9 no_number: ' -mMis -mM_the_the_K re' (want 51761)
+[recall] multikey L=32768 (32746 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (281s)
+    d=0.1 no_number: '_mubmsx here-you_tu...' (want 4171811)
+    d=0.1 no_number: '.\n\n[best_j b -... -_' (want 2366803)
+    d=0.3 no_number: ' you_in the that you_that}thebmatrixch' (want 9084022)
+    d=0.3 no_number: '_mubmm_..._the_chubi' (want 1142681)
+    d=0.5 no_number: ' you_mm_msensor me andthegestorg' (want 8528810)
+    d=0.5 no_number: ' you_mms - [the_..._chance' (want 5306537)
+    d=0.7 no_number: ' tailsti3;ms...theu3tch' (want 9438695)
+    d=0.7 no_number: 'i_the_tailstone.the_chub_' (want 4912584)
+    d=0.9 no_number: ' you the_in the_the_dalium -the' (want 2003287)
+    d=0.9 no_number: ' you_mond,theimsi -thebadthe' (want 6306529)
+[recall] passkey L=49152 (49136 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (418s)
+    d=0.1 no_number: 'k thisandth...thebridgek......theand' (want 94090)
+    d=0.1 no_number: 'k thisandth...andandk ....and...' (want 42561)
+    d=0.3 no_number: 'k this.andand...and.........thebridge' (want 27826)
+    d=0.3 no_number: 'k this.andand...and.........thebridge' (want 81154)
+    d=0.5 no_number: 'k thisandth...thebridgek......theand' (want 50189)
+    d=0.5 no_number: 'k this.andand...and.........thel' (want 72107)
+    d=0.7 no_number: 'k this.andand...and.........thebridge' (want 21450)
+    d=0.7 no_number: 'k this.andand...and.........thel' (want 71283)
+    d=0.9 no_number: 'khi thischense...theand&kj=' (want 29617)
+    d=0.9 no_number: 'khi:...theand......theandkf' (want 31213)
+
+[main] AntonV/mamba2-1.3b-hf: failed stages: none. log: /kaggle/working/screen_out/screen_mamba2_1.3b.jsonl

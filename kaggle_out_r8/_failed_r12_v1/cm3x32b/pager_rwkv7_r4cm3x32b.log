@@ -1,0 +1,164 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [01:08<02:16, 68.04s/it]
+Fetching 3 files: 100%|██████████| 3/3 [01:08<00:00, 22.69s/it]
+
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/579 [00:01<16:38,  1.73s/it]
+Loading weights:   9%|▉         | 52/579 [00:02<00:17, 30.95it/s]
+Loading weights:  14%|█▎        | 79/579 [00:02<00:11, 41.90it/s]
+Loading weights:  17%|█▋        | 97/579 [00:02<00:09, 50.51it/s]
+Loading weights:  18%|█▊        | 106/579 [00:03<00:10, 44.35it/s]
+Loading weights:  20%|█▉        | 115/579 [00:03<00:09, 49.16it/s]
+Loading weights:  23%|██▎       | 133/579 [00:03<00:07, 57.99it/s]
+Loading weights:  25%|██▍       | 142/579 [00:03<00:08, 51.58it/s]
+Loading weights:  29%|██▉       | 169/579 [00:03<00:06, 62.84it/s]
+Loading weights:  32%|███▏      | 187/579 [00:04<00:05, 78.33it/s]
+Loading weights:  34%|███▍      | 198/579 [00:05<00:14, 27.08it/s]
+Loading weights:  37%|███▋      | 214/579 [00:05<00:11, 32.36it/s]
+Loading weights:  39%|███▊      | 223/579 [00:05<00:10, 35.41it/s]
+Loading weights:  40%|████      | 232/579 [00:05<00:08, 40.04it/s]
+Loading weights:  42%|████▏     | 241/579 [00:06<00:07, 44.79it/s]
+Loading weights:  43%|████▎     | 250/579 [00:06<00:08, 39.56it/s]
+Loading weights:  48%|████▊     | 277/579 [00:06<00:05, 53.55it/s]
+Loading weights:  51%|█████     | 295/579 [00:07<00:05, 55.70it/s]
+Loading weights:  54%|█████▍    | 313/579 [00:07<00:03, 69.33it/s]
+Loading weights:  56%|█████▌    | 322/579 [00:07<00:04, 58.89it/s]
+Loading weights:  59%|█████▉    | 342/579 [00:07<00:02, 79.34it/s]
+Loading weights:  61%|██████    | 353/579 [00:07<00:03, 64.63it/s]
+Loading weights:  63%|██████▎   | 367/579 [00:07<00:02, 75.78it/s]
+Loading weights:  65%|██████▌   | 378/579 [00:08<00:03, 59.79it/s]
+Loading weights:  68%|██████▊   | 394/579 [00:08<00:02, 74.84it/s]
+Loading weights:  70%|██████▉   | 405/579 [00:10<00:10, 16.71it/s]
+Loading weights:  71%|███████▏  | 413/579 [00:10<00:08, 19.27it/s]
+Loading weights:  73%|███████▎  | 421/579 [00:11<00:10, 14.63it/s]
+Loading weights:  74%|███████▍  | 430/579 [00:12<00:13, 11.40it/s]
+Loading weights:  76%|███████▌  | 439/579 [00:13<00:09, 14.58it/s]
+Loading weights:  77%|███████▋  | 448/579 [00:13<00:09, 14.03it/s]
+Loading weights:  79%|███████▉  | 457/579 [00:14<00:07, 16.28it/s]
+Loading weights:  80%|████████  | 466/579 [00:14<00:05, 19.99it/s]
+Loading weights:  84%|████████▎ | 484/579 [00:14<00:03, 30.89it/s]
+Loading weights:  85%|████████▌ | 493/579 [00:14<00:02, 31.50it/s]
+Loading weights:  87%|████████▋ | 502/579 [00:15<00:02, 31.77it/s]
+Loading weights:  90%|████████▉ | 520/579 [00:15<00:01, 47.52it/s]
+Loading weights:  91%|█████████▏| 529/579 [00:15<00:00, 50.93it/s]
+Loading weights:  93%|█████████▎| 538/579 [00:15<00:00, 49.98it/s]
+Loading weights:  96%|█████████▋| 558/579 [00:15<00:00, 73.46it/s]
+Loading weights:  98%|█████████▊| 568/579 [00:15<00:00, 59.32it/s]
+Loading weights: 100%|██████████| 579/579 [00:16<00:00, 57.58it/s]
+Loading weights: 100%|██████████| 579/579 [00:16<00:00, 35.91it/s]
+[load] mistralai/Mamba-Codestral-7B-v0.1 on Tesla T4 x2 (64 layers, 123s)
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 410.63 examples/s]
+Generating qa1 split: 100 examples [00:00, 409.84 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 934.13 examples/s]
+Generating qa2 split: 100 examples [00:00, 930.53 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 978.22 examples/s]
+Generating qa3 split: 100 examples [00:00, 974.54 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 980.46 examples/s]
+Generating qa4 split: 100 examples [00:00, 976.35 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 901.05 examples/s]
+Generating qa5 split: 100 examples [00:00, 897.83 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 974.73 examples/s]
+Generating qa6 split: 100 examples [00:00, 970.87 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 915.13 examples/s]
+Generating qa7 split: 100 examples [00:00, 912.19 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 896.34 examples/s]
+Generating qa8 split: 100 examples [00:00, 893.21 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 988.06 examples/s]
+Generating qa9 split: 100 examples [00:00, 984.12 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 895.91 examples/s]
+Generating qa10 split: 100 examples [00:00, 892.78 examples/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+Traceback (most recent call last):
+  File "/kaggle/working/screen/notes_fla.py", line 408, in main
+    run_job(model, tok, job, dev, log)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/notes_fla.py", line 354, in run_job
+    _, c = seg(model, pre + body[a:a + T["oprm_chunk"]], None, dev)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/notes_fla.py", line 178, in seg
+    return fwd(model, ids, c, dev)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/screen/notes_fla.py", line 167, in fwd
+    out = b(input_ids=x, cache_params=c, use_cache=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/mamba2/modeling_mamba2.py", line 802, in forward
+    hidden_states = mixer_block(
+        hidden_states,
+    ...<2 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/mamba2/modeling_mamba2.py", line 639, in forward
+    hidden_states = self.mixer(hidden_states, cache_params=cache_params, attention_mask=attention_mask, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py", line 192, in new_forward
+    output = module._old_forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/accelerate.py", line 1010, in wrapped
+    output = forward_func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/mamba2/modeling_mamba2.py", line 569, in forward
+    scan_result = mamba2_chunk_scan(
+        hidden_states.view(batch_size, seq_len, self.num_heads, self.head_dim),
+    ...<12 lines>...
+        **kwargs,
+    )
+  File "/kaggle/working/screen/notes_fla.py", line 96, in fn
+    return orig(*args, **kw)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py", line 1051, in wrapped
+    return implementation(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/mamba2/modeling_mamba2.py", line 339, in mamba2_chunk_scan
+    C_times_states = torch.einsum("bclhn,bchpn->bclhp", C, states)
+  File "/usr/local/lib/python3.13/dist-packages/torch/functional.py", line 373, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 264.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 162.81 MiB is free. Including non-PyTorch memory, this process has 14.40 GiB memory in use. Of the allocated memory 13.96 GiB is allocated by PyTorch, and 321.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[main] done. failed stages: qa3-32k

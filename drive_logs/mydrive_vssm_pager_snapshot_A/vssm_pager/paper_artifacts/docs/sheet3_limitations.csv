@@ -1,0 +1,12 @@
+﻿Type,Item,Impact,Planned action
+Limitation,"Tiny self-trained models (2 layers, 128-dim)",Transfer to large pretrained LMs unproven,Retrofit a pretrained Gated DeltaNet model
+Limitation,Single seed,Differences < 2-3 points are noise,3-5 seeds with confidence intervals
+Limitation,No attention baseline trained,KV comparison is size-only,Train an equal-size Transformer
+Limitation,DART / Log-Linear / LoLA not reimplemented,No head-to-head with closest work,Reimplement DART on the same backbone
+Limitation,Fails at 32x training length,Constant-factor range extension only,Combine with length-generalization training
+Limitation,Forced-decay model gains little on passkey,Facts lost before snapshot,"Test channel-wise gates (KDA, GDN-2)"
+Limitation,Batched path ~4x peak VRAM,360 MB vs 93 MB,Stream boundary states in chunks
+Limitation,Fusion gates fitted (2 scalars),Not fully zero-shot,Statistic-based gate
+Future work,"Natural-text long-context benchmarks (RULER, LongBench)",External validity,After pretrained retrofit
+Future work,Asynchronous prefetch during decoding,Hide tier latency,Use fixed-size pages
+Future work,Overwrite-aware or learned triggers,Better anchor placement,Use energy diagnostic as signal

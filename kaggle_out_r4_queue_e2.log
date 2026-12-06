@@ -1,0 +1,27 @@
+08:46:19 pushed fresh24
+08:47:30 pushed b16q1
+08:48:35 waiting to push fresh28: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:56:55 pushed fresh28
+09:58:02 waiting to push b32q3: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:59:29 b16q1 finished: COMPLETE
+[babi] qa1 16k n=50 (3861s): base:0.42  head90:0.36  fbase:0.40  hyb_head90:0.38  hyb_head97:0.36  oprm8k:0.44
+  vs base: head90 +0/-3 p=0.2500; fbase +1/-2 p=1.0000; hyb_head90 +1/-3 p=0.6250; hyb_head97 +1/-4 p=0.3750; oprm8k +8/-7 p=1.0000
+  pairs: hyb_head90 vs fbase +1/-2 p=1.0000; hyb_head90 vs oprm8k +7/-10 p=0.6291; hyb_head97 vs fbase +1/-3 p=0.6250; hyb_head97 vs oprm8k +6/-10 p=0.4545
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:21:56 pushed b32q3
+11:24:04 fresh24 finished: COMPLETE
+[diag] passkey L=131072 spacing=2048 n=20 (9024s): base:0.20  hyb_head90:0.80  hyb_head97:0.35  ctrl_hyb_head90:0.15
+  vs base: hyb_head90 +12/-0 p=0.0005; hyb_head97 +3/-0 p=0.2500; ctrl_hyb_head90 +0/-1 p=1.0000
+  vs control: hyb_head90 +13/-0 p=0.0002
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+12:32:16 fresh28 finished: COMPLETE
+[diag] passkey L=131072 spacing=2048 n=20 (9025s): base:0.15  hyb_head90:0.60  hyb_head97:0.50  ctrl_hyb_head90:0.15
+  vs base: hyb_head90 +9/-0 p=0.0039; hyb_head97 +7/-0 p=0.0156; ctrl_hyb_head90 +1/-1 p=1.0000
+  vs control: hyb_head90 +9/-0 p=0.0039
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+13:16:01 b32q3 finished: COMPLETE
+[babi] qa3 32k n=50 (6414s): base:0.06  head90:0.10  fbase:0.04  hyb_head90:0.10  hyb_head97:0.08  oprm8k:0.32
+  vs base: head90 +2/-0 p=0.5000; fbase +1/-2 p=1.0000; hyb_head90 +2/-0 p=0.5000; hyb_head97 +2/-1 p=1.0000; oprm8k +13/-0 p=0.0002
+  pairs: hyb_head90 vs fbase +3/-0 p=0.2500; hyb_head90 vs oprm8k +0/-11 p=0.0010; hyb_head97 vs fbase +2/-0 p=0.5000; hyb_head97 vs oprm8k +1/-13 p=0.0018
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

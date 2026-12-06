@@ -1,0 +1,121 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:07<00:07,  7.87s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:54<00:00, 30.39s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:54<00:00, 27.01s/it]
+
+Loading weights:   0%|          | 0/451 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/451 [00:00<02:06,  3.55it/s]
+Loading weights:   6%|▋         | 29/451 [00:00<00:04, 94.80it/s]
+Loading weights:  12%|█▏        | 55/451 [00:00<00:03, 128.52it/s]
+Loading weights:  16%|█▌        | 72/451 [00:00<00:03, 121.50it/s]
+Loading weights:  19%|█▉        | 87/451 [00:00<00:02, 126.43it/s]
+Loading weights:  23%|██▎       | 102/451 [00:00<00:02, 129.66it/s]
+Loading weights:  28%|██▊       | 125/451 [00:01<00:02, 128.01it/s]
+Loading weights:  31%|███▏      | 141/451 [00:01<00:02, 135.08it/s]
+Loading weights:  37%|███▋      | 167/451 [00:01<00:02, 134.13it/s]
+Loading weights:  40%|████      | 182/451 [00:01<00:01, 134.92it/s]
+Loading weights:  46%|████▋     | 209/451 [00:01<00:01, 142.79it/s]
+Loading weights:  50%|████▉     | 224/451 [00:01<00:01, 143.73it/s]
+Loading weights:  56%|█████▌    | 251/451 [00:01<00:01, 152.94it/s]
+Loading weights:  59%|█████▉    | 267/451 [00:02<00:01, 140.36it/s]
+Loading weights:  65%|██████▍   | 293/451 [00:02<00:01, 140.52it/s]
+Loading weights:  69%|██████▊   | 309/451 [00:02<00:01, 136.76it/s]
+Loading weights:  74%|███████▍  | 335/451 [00:02<00:00, 144.61it/s]
+Loading weights:  78%|███████▊  | 351/451 [00:02<00:00, 143.95it/s]
+Loading weights:  81%|████████  | 366/451 [00:02<00:00, 140.55it/s]
+Loading weights:  87%|████████▋ | 391/451 [00:02<00:00, 138.77it/s]
+Loading weights:  90%|█████████ | 407/451 [00:03<00:00, 139.21it/s]
+Loading weights:  96%|█████████▌| 433/451 [00:03<00:00, 149.64it/s]
+Loading weights:  99%|█████████▉| 448/451 [00:03<00:00, 147.26it/s]
+Loading weights: 100%|██████████| 451/451 [00:03<00:00, 135.54it/s]
+[load] fla-hub/delta_net-2.7B-100B: 2.70B params fp16, 90s, 5.0 GB; prefix [1]
+
+===== deltanet_2.7b: split =====
+[split] last hidden rel err 4.61e-04, same 16 greedy tokens True
+
+===== deltanet_2.7b: ppl =====
+[ppl] PG19 2 x 49152: ppl 177.36, non-finite chunks 0; 0K-4K:13.49 4K-8K:23.77 8K-12K:66.73 12K-16K:164.52 16K-20K:286.00 20K-24K:349.71 24K-28K:344.15 28K-32K:368.56 32K-36K:378.23 36K-40K:348.80 40K-44K:364.45 44K-48K:451.32  (1324 tok/s)
+
+===== deltanet_2.7b: recall =====
+[recall] passkey L=4096 (4095 tokens): ok 9/10, wrong number 0, distractor 0, no number 1; by depth 0.1:1.0 0.3:1.0 0.5:1.0 0.7:1.0 0.9:0.5  (33s)
+    d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 53893)
+[recall] passkey L=8192 (8170 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (56s)
+    d=0.1 no_number: 'the pass key is the pass key is the pass key is' (want 72643)
+    d=0.1 no_number: 'the pass key is the pass key is the pass key is' (want 34710)
+    d=0.3 no_number: 'the pass key is the pass key is the pass key is' (want 68435)
+    d=0.3 no_number: 'the pass key is the pass key is the pass key is' (want 91602)
+    d=0.5 no_number: 'the pass key is the pass key is the pass key is' (want 58355)
+    d=0.5 no_number: 'the pass key is the pass key is the pass key is' (want 85817)
+    d=0.7 no_number: 'the pass key is the pass key is the pass key is' (want 10050)
+    d=0.7 no_number: 'the pass key. The pass key is the pass key.' (want 10582)
+    d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 55013)
+    d=0.9 no_number: 'the pass key. The pass key is the pass key.' (want 10053)
+[recall] multikey L=8192 (8192 tokens): ok 2/10, wrong number 1, distractor 7, no number 0; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.5 0.9:0.5  (56s)
+    d=0.1 distractor: ': 1480613.  The' (want 3030891)
+    d=0.1 distractor: ': 5753020.  The' (want 7683083)
+    d=0.3 distractor: ': 2766487.  The' (want 6332338)
+    d=0.3 distractor: ': 2594597.  The' (want 5555008)
+    d=0.5 wrong_number: ': 5565450.  The' (want 6679478)
+    d=0.5 distractor: ': 7442850.  The' (want 3817392)
+    d=0.7 distractor: ': 5771139.  The' (want 8697006)
+    d=0.9 distractor: ': 3421753.  The' (want 6936520)
+[recall] passkey L=16384 (16370 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (102s)
+    d=0.1 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 76146)
+    d=0.1 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 31445)
+    d=0.3 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 25160)
+    d=0.3 no_number: 'thepasskeyisthepasskeyisthepasskeyis' (want 41617)
+    d=0.5 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 94706)
+    d=0.5 no_number: 'the passkeyisthepasskeyisthepasskeyis' (want 53934)
+    d=0.7 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 99133)
+    d=0.7 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 13337)
+    d=0.9 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 43754)
+    d=0.9 no_number: 'the passkeyis thepasskeyisthepasskeyis' (want 31739)
+[recall] multikey L=16384 (16366 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (102s)
+    d=0.1 no_number: 'the special magic number for copper mentioned in the provided text is' (want 9801410)
+    d=0.1 no_number: 'the special magic numberfor the in the provided text.\n' (want 2532697)
+    d=0.3 no_number: 'the special magic number for quartz is the special magic number' (want 1499930)
+    d=0.3 no_number: 'the special magic number for the given text? The special magic' (want 2634510)
+    d=0.5 no_number: 'the special magic number for the given text is the special magic' (want 3060953)
+    d=0.5 no_number: 'the special magic numberfor ember is the special magic number' (want 9498780)
+    d=0.7 no_number: 'the special magic number for apple the apple is the special magic' (want 6163552)
+    d=0.7 no_number: 'the special magic numberfor meadowaint in the special magic' (want 2436298)
+    d=0.9 no_number: 'the special magic number for marble mentioned in the provided text is' (want 7013763)
+    d=0.9 no_number: 'the special magic number for the copper is the special magic number' (want 9100203)
+[recall] passkey L=32768 (32745 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (193s)
+    d=0.1 no_number: "\nl'\n)\n\n.onetet\n" (want 24726)
+    d=0.1 no_number: '\n ()\n\n))..\n)\n' (want 27132)
+    d=0.3 no_number: 'to of...es.-\n.-s' (want 69210)
+    d=0.3 no_number: 'to\n...\n.. and...' (want 83730)
+    d=0.5 no_number: '.,. of.-...\n..' (want 58398)
+    d=0.5 no_number: '..-man.-1- of.-1' (want 98488)
+    d=0.7 no_number: 'of of...s......' (want 91475)
+    d=0.7 no_number: '. of-er--theor.-ing-' (want 72722)
+    d=0.9 no_number: 'to ofes..\n of... in\n' (want 81233)
+    d=0.9 no_number: '\nes\ner\n\n\nos. the\nec' (want 51761)
+[recall] multikey L=32768 (32744 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (193s)
+    d=0.1 no_number: 'for\n\n of the\n to\n\n\n\n\n' (want 4171811)
+    d=0.1 no_number: '..\n\nis,\n\nThe, as,' (want 2366803)
+    d=0.3 no_number: '\n\n.\ni,\n and.,cited' (want 9084022)
+    d=0.3 no_number: ',.\n, a\n,,,d..' (want 1142681)
+    d=0.5 no_number: 'tys..y.,,\n.\n,' (want 8528810)
+    d=0.5 no_number: 's...., me....' (want 5306537)
+    d=0.7 no_number: '...m....ig..\n' (want 9438695)
+    d=0.7 no_number: 'umber.ing.le..is,..' (want 4912584)
+    d=0.9 no_number: 't.......man...' (want 2003287)
+    d=0.9 no_number: 'umem\nleed tobe\n\n\ney\n' (want 6306529)
+[recall] passkey L=49152 (49145 tokens): ok 0/10, wrong number 0, distractor 0, no number 10; by depth 0.1:0.0 0.3:0.0 0.5:0.0 0.7:0.0 0.9:0.0  (285s)
+    d=0.1 no_number: 'ofor\n,edeos,.,,ur' (want 94090)
+    d=0.1 no_number: ',...or.......' (want 42561)
+    d=0.3 no_number: ',...-0...,-.' (want 27826)
+    d=0.3 no_number: '............' (want 81154)
+    d=0.5 no_number: '............' (want 50189)
+    d=0.5 no_number: '... of- of- de-.--' (want 72107)
+    d=0.7 no_number: 'of...........' (want 21450)
+    d=0.7 no_number: '...........ec' (want 71283)
+    d=0.9 no_number: '-d.. to...me.ire.' (want 29617)
+    d=0.9 no_number: '-\ned...\n...-.' (want 31213)
+
+[main] fla-hub/delta_net-2.7B-100B: failed stages: none. log: /kaggle/working/screen_out/screen_deltanet_2.7b.jsonl

@@ -1,0 +1,1199 @@
+<title>vSSM-Pager Tour</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a fixed 3D stage (the reader's road of text) fills the window; chapters scroll over it as glass cards on the left, so the scene on the right always shows the chapter being read. One committed night-library look. */
+:root {
+  --night: #0c1424;
+  --deep: #14213b;
+  --glass: rgba(16, 27, 49, 0.86);
+  --line: #2b3d5f;
+  --ink: #e9eef7;
+  --mute: #a3b3cf;
+  --snap: #74d3e6;
+  --needle: #f4b740;
+  --miss: #ff7d6e;
+  --ok: #6fd8a0;
+  --judge: #b3a6ff;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--night); color: var(--ink); font-family: var(--body);
+  font-size: 1.05rem; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; transition: opacity .6s; }
+body.dim #stage { opacity: .28; }
+body.no3d #stage { display: none; }
+body.no3d { background: radial-gradient(ellipse at 70% 20%, #1b2c4f 0%, var(--night) 60%); background-attachment: fixed; }
+
+/* top bar */
+.bar {
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5;
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.55rem max(16px, env(safe-area-inset-right, 0px)) 0.55rem max(16px, env(safe-area-inset-left, 0px));
+  background: linear-gradient(var(--night), rgba(12, 20, 36, 0));
+}
+.brand { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; font-size: 1.05rem; white-space: nowrap; }
+.brand span { color: var(--snap); }
+.progress { flex: 1; height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 40px; }
+.progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--snap), var(--needle)); }
+.chapno { font-family: var(--mono); font-size: 0.78rem; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.btn {
+  font: 600 0.82rem var(--mono); color: var(--ink); background: var(--deep); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.38rem 0.7rem; cursor: pointer;
+}
+.btn:hover { border-color: var(--snap); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--needle); outline-offset: 2px; }
+.navbtns { display: flex; gap: 0.4rem; }
+
+/* chapters */
+main { position: relative; z-index: 1; }
+.chap {
+  min-height: 92vh; display: flex; align-items: center;
+  padding-block: 18vh 12vh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.chap.hero { min-height: 0; padding-block: 22vh 16vh; }
+.card {
+  width: min(31rem, 100%); background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.4rem 1.5rem; display: grid; gap: 0.9rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35); margin-left: clamp(0px, 4vw, 4rem);
+}
+.hero .card { width: min(40rem, 100%); background: transparent; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--snap); }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.8rem); font-weight: 800; letter-spacing: -0.03em; }
+h1 em { font-style: normal; color: var(--needle); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.lede { font-size: 1.2rem; color: var(--mute); max-width: 34rem; }
+.hero h1, .hero .lede, .hero .stat, .hero .castm, .hero .keys { text-shadow: 0 1px 14px var(--night), 0 0 4px var(--night); }
+.say { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.75rem; align-items: start; }
+.say svg { width: 3.4rem; height: 3.4rem; }
+.bubble { position: relative; background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.85rem; min-width: 0; }
+.bubble b.who { display: block; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--needle); margin-bottom: 0.15rem; font-weight: 600; }
+.real { font-size: 0.95rem; color: var(--mute); display: grid; gap: 0.35rem; }
+.real strong { color: var(--ink); }
+.real ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.nums { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.num { font-family: var(--mono); font-size: 0.82rem; background: rgba(116, 211, 230, .08); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.55rem; font-variant-numeric: tabular-nums; }
+.num b { color: var(--snap); }
+.num.gold b { color: var(--needle); }
+.num.bad b { color: var(--miss); }
+.num.good b { color: var(--ok); }
+.verdict { display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.78rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 99px; padding: 0.22rem 0.65rem; justify-self: start; }
+.v-ok { color: var(--ok); } .v-no { color: var(--miss); } .v-mix { color: var(--needle); } .v-info { color: var(--mute); } .v-run { color: var(--snap); }
+.cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.cta a { text-decoration: none; }
+.big { font: 700 1rem var(--display); padding: 0.7rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); background: var(--deep); }
+.big.primary { background: var(--needle); color: #1b1404; border-color: var(--needle); }
+.stats { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 0.4rem; }
+.stat b { display: block; font: 800 2rem var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--mono); font-size: 0.74rem; color: var(--mute); letter-spacing: 0.06em; text-transform: uppercase; }
+.keys { font-family: var(--mono); font-size: 0.78rem; color: var(--mute); }
+kbd { font-family: var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 0.35rem; color: var(--ink); background: var(--deep); }
+
+/* wide sections (ledger, q&a) */
+.wide { min-height: 0; padding-block: 14vh 8vh; display: block; }
+.wide .inner { max-width: 68rem; margin: 0 auto; display: grid; gap: 1.1rem; }
+.panel { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); min-width: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.filters .lab { font-family: var(--mono); font-size: 0.74rem; color: var(--mute); margin-right: 0.2rem; }
+.fbtn { font: 600 0.78rem var(--mono); border-radius: 99px; padding: 0.28rem 0.7rem; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+.fbtn[aria-pressed="true"] { color: var(--night); background: var(--ink); border-color: var(--ink); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+td.n { font-family: var(--mono); font-size: 0.78rem; color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.t { font-weight: 700; }
+tr.hide { display: none; }
+.pill { font: 600 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 99px; padding: 0.12rem 0.5rem; white-space: nowrap; }
+.tally { display: flex; flex-wrap: wrap; gap: 0.8rem; font-family: var(--mono); font-size: 0.85rem; }
+.qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.8rem; }
+.qa details { background: var(--deep); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 0.95rem; }
+.qa summary { cursor: pointer; font-family: var(--display); font-weight: 700; }
+.qa details p { margin-top: 0.5rem; color: var(--mute); }
+.qa details p strong { color: var(--ink); }
+footer { position: relative; z-index: 1; padding-block: 2rem 3rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--mute); font-size: 0.85rem; text-align: center; }
+footer a { color: var(--snap); }
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.6rem; }
+.castm { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.55rem; align-items: center; font-size: 0.88rem; color: var(--mute); }
+.castm svg { width: 2.6rem; height: 2.6rem; }
+.castm b { color: var(--ink); display: block; font-family: var(--display); }
+
+@media (max-width: 760px) {
+  .chap { padding-block: 40vh 10vh; align-items: flex-end; }
+  .chap.hero { padding-block: 16vh 10vh; }
+  .card { margin-left: 0; }
+  .brand { font-size: 0.95rem; }
+  .chapno { display: none; }
+}
+@media (max-width: 420px) { .navbtns .btn.txt { display: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="av-reader" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#2a2440"/>
+      <path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#f4b740"/>
+      <circle cx="32" cy="27" r="13" fill="#f2d2b6"/>
+      <path d="M19 25c0-9 6-14 13-14s14 5 13 14c-3-4-8-6-13-6s-10 2-13 6z" fill="#3b2a1e"/>
+      <circle cx="27" cy="28" r="1.8" fill="#1b1404"/><circle cx="37" cy="28" r="1.8" fill="#1b1404"/>
+      <path d="M28 34c2 2 6 2 8 0" stroke="#1b1404" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <rect x="38" y="44" width="14" height="11" rx="1.5" fill="#e9eef7"/><path d="M41 48h8M41 51h6" stroke="#9fb0cc" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="av-snap" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#173447"/>
+      <path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#74d3e6"/>
+      <circle cx="32" cy="27" r="13" fill="#c99a7a"/>
+      <path d="M18 24c1-8 7-13 14-13s13 5 14 13h-28z" fill="#1d2b3d"/><rect x="16" y="22" width="32" height="4" rx="2" fill="#1d2b3d"/>
+      <circle cx="27" cy="29" r="1.8" fill="#10151f"/><circle cx="37" cy="29" r="1.8" fill="#10151f"/>
+      <path d="M28 35c2 1.5 6 1.5 8 0" stroke="#10151f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <rect x="22" y="45" width="20" height="13" rx="2.5" fill="#0f1a2a"/><circle cx="32" cy="51.5" r="4.2" fill="#74d3e6"/><circle cx="32" cy="51.5" r="2" fill="#0f1a2a"/>
+    </symbol>
+    <symbol id="av-judge" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#2a2550"/>
+      <path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#3a3270"/>
+      <path d="M27 44l5 5 5-5z" fill="#b3a6ff"/>
+      <circle cx="32" cy="27" r="13" fill="#e8c4a6"/>
+      <path d="M19 27c-1-10 5-16 13-16s14 6 13 16c-2-6-7-9-13-9s-11 3-13 9z" fill="#d9dde8"/>
+      <circle cx="27" cy="29" r="4" fill="none" stroke="#10151f" stroke-width="1.4"/><circle cx="37" cy="29" r="4" fill="none" stroke="#10151f" stroke-width="1.4"/>
+      <path d="M31 29h2" stroke="#10151f" stroke-width="1.4"/><circle cx="27" cy="29" r="1.3" fill="#10151f"/><circle cx="37" cy="29" r="1.3" fill="#10151f"/>
+      <path d="M28 36c2 1.2 6 1.2 8 0" stroke="#10151f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="av-gate" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#163a32"/>
+      <path d="M12 60c2-12 10-18 20-18s18 6 20 18z" fill="#6fd8a0"/>
+      <circle cx="32" cy="28" r="13" fill="#a8775a"/>
+      <path d="M19 26c0-8 6-13 13-13s13 5 13 13c-4-2-8-3-13-3s-9 1-13 3z" fill="#1c1410"/>
+      <circle cx="27" cy="29" r="1.8" fill="#10151f"/><circle cx="37" cy="29" r="1.8" fill="#10151f"/>
+      <path d="M28 35c2 1.6 6 1.6 8 0" stroke="#10151f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="44" cy="50" r="4" fill="none" stroke="#f4b740" stroke-width="2"/><path d="M47 52l6 6M50 55l2-2" stroke="#f4b740" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<div class="bar">
+  <div class="brand">vSSM<span>·</span>Pager</div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+  <div class="chapno" id="chapno">1 / 17</div>
+  <div class="navbtns">
+    <button class="btn" id="prevBtn" type="button" aria-label="Previous chapter">←</button>
+    <button class="btn" id="nextBtn" type="button" aria-label="Next chapter">→</button>
+  </div>
+</div>
+
+<main>
+
+<section class="chap hero" data-scene="intro" id="start">
+  <div class="card">
+    <span class="eyebrow">Research walkthrough · 13 Nov 2026</span>
+    <h1>Teaching a forgetful AI to <em>look back</em></h1>
+    <p class="lede">An AI that reads one word at a time and keeps only one page of notes. We gave it a camera. This tour covers what we built, the 49 experiments we ran, what worked, what failed, and what is left.</p>
+    <div class="stats">
+      <div class="stat"><b>53</b><span>experiments</span></div>
+      <div class="stat"><b>2</b><span>real models</span></div>
+      <div class="stat"><b>0.175 → 0.775</b><span>7B recall at 128K</span></div>
+    </div>
+    <div class="cast" aria-label="Characters">
+      <div class="castm"><svg><use href="#av-reader"/></svg><div><b>Rehan the Reader</b>the AI model</div></div>
+      <div class="castm"><svg><use href="#av-snap"/></svg><div><b>Sana</b>our pager, with a camera</div></div>
+      <div class="castm"><svg><use href="#av-gate"/></svg><div><b>Gul the Gatekeeper</b>decides when to peek</div></div>
+      <div class="castm"><svg><use href="#av-judge"/></svg><div><b>Judge Manzoor</b>checks it wasn&#39;t luck (the McNemar test)</div></div>
+    </div>
+    <div class="cta"><a class="big primary" href="#problem">Start the tour</a><a class="big" href="#score">Jump to results</a><a class="big" href="#ledger">All 53 experiments</a></div>
+    <p class="keys">Presenting? Use <kbd>→</kbd> / <kbd>←</kbd> or <kbd>Space</kbd> to move one chapter at a time.</p>
+  </div>
+</section>
+
+<section class="chap" data-scene="problem" id="problem">
+  <div class="card">
+    <span class="eyebrow">Chapter 1 · The problem</span>
+    <h2>One page of notes, a whole book to read</h2>
+    <div class="say"><svg><use href="#av-reader"/></svg><div class="bubble"><b class="who">Rehan</b>I read one word at a time and I can't flip back. My notebook has one page. To write something new I rub out something old. On page 10 the book said "the secret number is 93374". By the end, that note is gone.</div></div>
+    <div class="real">
+      <strong>In real terms</strong>
+      <ul>
+        <li>Our models are <b>recurrent</b> language models (state-space or linear-attention models). Their memory, the <b>state</b>, has a fixed size.</li>
+        <li>That makes them cheap on long text. A Transformer keeps every word, so its memory grows with the text.</li>
+        <li>The price: old facts fade or get written over.</li>
+        <li>Our test is the <b>passkey</b>: hide a number (the needle) in a long filler text (the haystack), then ask for it at the end.</li>
+      </ul>
+    </div>
+    <div class="nums"><span class="num">1.3B model at 16K tokens: <b>0.20</b> right</span><span class="num">7.2B model at 128K: <b>0.175</b> right</span></div>
+  </div>
+</section>
+
+<section class="chap" data-scene="idea" id="idea">
+  <div class="card">
+    <span class="eyebrow">Chapter 2 · The idea</span>
+    <h2>Take a photo of the notebook every few pages</h2>
+    <div class="say"><svg><use href="#av-snap"/></svg><div class="bubble"><b class="who">Sana</b>Every 2,000 words I photograph Rehan's notebook page. Rehan still never flips back through the book. When the question comes, I hand over the photo that fits best, and Rehan peeks at it while answering.</div></div>
+    <div class="real">
+      <strong>In real terms</strong>
+      <ul>
+        <li><b>Anchor</b>: a saved copy of the state. One every 2,048 tokens gives 63 anchors at 128K.</li>
+        <li><b>Training-free</b>: we never retrain the model. The pager is clipped onto a model that already exists.</li>
+        <li>It's like virtual memory in an operating system: pages go into a drawer and come back when needed. Hence "pager".</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chap" data-scene="route" id="route">
+  <div class="card">
+    <span class="eyebrow">Chapter 3 · How a peek works</span>
+    <h2>Pick the photo, open the door, blend it in</h2>
+    <div class="say"><svg><use href="#av-gate"/></svg><div class="bubble"><b class="who">Gul</b>Sana picks the photo whose labels match the question best. I keep the door shut unless an old photo fits the question better than what Rehan just read. That way normal reading isn't disturbed.</div></div>
+    <div class="real">
+      <strong>In real terms</strong>
+      <ul>
+        <li><b>Routing</b>: score every anchor against the question using 16 saved keys per anchor (its "labels"). Keep the best one (top-1).</li>
+        <li><b>Gate</b>: margin score = best old-anchor match minus recent-text match. Fuse only above a threshold measured on normal books.</li>
+        <li><b>Fusion</b>: add the anchor's reading to the model's own output at 60% strength (γ = 0.6).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chap" data-scene="honest" id="honest">
+  <div class="card">
+    <span class="eyebrow">Chapter 4 · Keeping ourselves honest</span>
+    <h2>A perfect photo, a fake photo, and a judge</h2>
+    <div class="say"><svg><use href="#av-judge"/></svg><div class="bubble"><b class="who">Judge Manzoor</b>For every trick I ask three things. How good could it possibly get? Does it still "help" without the secret? And how many questions did it fix versus break? 12 fixed and 0 broken is not luck.</div></div>
+    <div class="real">
+      <strong>In real terms</strong>
+      <ul>
+        <li><b>Oracle</b> (gold photo): fuse the exact state right after the needle. It is the ceiling for any snapshot method.</li>
+        <li><b>Control</b> (fake photo): the same pager on the same text with the needle removed. A gain here would mean the pager helps without the memory.</li>
+        <li><b>McNemar test</b>: every condition runs on the same prompts. We count prompts fixed against prompts broken; p &lt; 0.05 means unlikely to be luck.</li>
+        <li><b>Fresh prompts</b>: we re-test on prompts not used to choose the method.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chap" data-scene="act1" id="act1">
+  <div class="card">
+    <span class="eyebrow">Chapter 5 · Model 1 · Gated DeltaNet 1.3B</span>
+    <h2>It works: the pager matches the perfect photo</h2>
+    <div class="say"><svg><use href="#av-reader"/></svg><div class="bubble"><b class="who">Rehan</b>With Sana's photos I got every secret back up to 32K words. Even ones hidden at the very start. And my normal reading didn't get any worse.</div></div>
+    <div class="nums">
+      <span class="num">passkey 16K: <b>0.23 → 1.00</b> (+31/−0)</span>
+      <span class="num gold">oracle <b>0.97</b></span>
+      <span class="num bad">fake photo <b>0.28</b></span>
+      <span class="num good">writing <b>−0.2%</b> (no harm)</span>
+      <span class="num">fresh prompts 8K/16K/32K: <b>0.40/0.20/0.07 → 1.00/0.95/1.00</b></span>
+    </div>
+    <div class="real">
+      <strong>How we got there</strong>
+      <ul>
+        <li>Baseline: perfect at 2K tokens, 0.20 at 16K. It forgets, but it still writes fine.</li>
+        <li>The perfect photo works (0.23 → 0.97), so the secret is still inside an old state.</li>
+        <li>17 of 24 layers are enough. The 7 short-memory layers can be skipped.</li>
+        <li>The margin gate removed the writing cost (from +3.4% to −0.2%).</li>
+      </ul>
+    </div>
+    <span class="verdict v-ok">● worked</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="fails1" id="fails1">
+  <div class="card">
+    <span class="eyebrow">Chapter 6 · What failed on model 1</span>
+    <h2>Smart cameras, smart routing: both lost</h2>
+    <div class="say"><svg><use href="#av-snap"/></svg><div class="bubble"><b class="who">Sana</b>I tried shooting only when the scenery changed a lot. But the secret is a tiny change, so my photo always came too late. A plain timer was better. And the very first photo kept winning every contest, though it held nothing useful.</div></div>
+    <div class="real">
+      <strong>The failures, and what each taught us</strong>
+      <ul>
+        <li><b>Smart triggers</b> (drift, forget): lost to fixed spacing at every budget. Drift's first photo after the needle came 1.4–3.6K tokens late. <em>Lesson: what matters is how soon after the needle the photo is taken.</em></li>
+        <li><b>17 routing ideas</b> for multikey (several secrets with the same wording): none worked, not even routing on the exact key word. <em>Lesson: the model mixes up look-alike facts even at short length.</em></li>
+        <li><b>The "sink"</b>: the first anchor steals first place. Ignoring it fixed single-photo routing.</li>
+        <li><b>Two quick fixes</b> for writing quality failed (a smaller γ, and a strong-match gate) before the margin gate worked.</li>
+      </ul>
+    </div>
+    <span class="verdict v-no">● failed, but useful</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="search" id="search">
+  <div class="card">
+    <span class="eyebrow">Chapter 7 · Finding a second model</span>
+    <h2>Eight children tried, one chosen</h2>
+    <div class="say"><svg><use href="#av-judge"/></svg><div class="bubble"><b class="who">Judge Manzoor</b>To show the trick isn't a fluke we needed another forgetful reader. Most children either fell asleep on long books or remembered everything. We needed one who stays awake but still forgets.</div></div>
+    <div class="real">
+      <ul>
+        <li><b>Fell asleep</b> (collapse, nonsense past their training length): DeltaNet 2.7B, Mamba-2 1.3B and 2.7B, and RWKV-7 g0 past 48K.</li>
+        <li><b>Remembered everything</b>: Mamba-Codestral 7B, even at 256K tokens. Nothing to fix.</li>
+        <li><b>Forgot, but photos barely helped</b>: RWKV-7 G1j 1.5B and 2.9B.</li>
+        <li><b>Chosen: RWKV-7 G1j 7.2B.</b> Fluent to 128K, forgets the passkey (0.20). The perfect photo brings it back to 0.75 (+11/−0, p = 0.001).</li>
+      </ul>
+    </div>
+    <div class="nums"><span class="num">13 runs</span><span class="num">layers 8–15 not needed</span></div>
+  </div>
+</section>
+
+<section class="chap" data-scene="gate" id="gate">
+  <div class="card">
+    <span class="eyebrow">Chapter 8 · Model 2 · the first surprise</span>
+    <h2>The right photo, but only a crack of a peek</h2>
+    <div class="say"><svg><use href="#av-gate"/></svg><div class="bubble"><b class="who">Gul</b>Sana found the right photo every single time. But my rule let Rehan look with only a quarter of his attention, so the photo came out blurry. I changed it: each part of Rehan's brain decides once, when the question comes, then looks properly.</div></div>
+    <div class="nums">
+      <span class="num bad">first try <b>0.35</b></span>
+      <span class="num gold">oracle <b>0.75</b></span>
+      <span class="num">per-head gate <b>0.65</b> (+9/−0)</span>
+      <span class="num good">fresh prompts <b>0.75</b> (+12/−0, p = 0.0005)</span>
+    </div>
+    <div class="real"><ul>
+      <li>Routing put the needle's anchor at rank 1 of 63 in almost every layer. Routing was not the problem.</li>
+      <li>The <b>token-head gate</b> fused only 25% of the question. The <b>per-head gate</b> fuses 43% and decides once per head.</li>
+      <li>One photo every 4K instead of 2K: 0.60 vs 0.65, at half the memory.</li>
+    </ul></div>
+    <span class="verdict v-ok">● fixed</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="ppl" id="ppl">
+  <div class="card">
+    <span class="eyebrow">Chapter 9 · The second surprise</span>
+    <h2>The new door flapped open during normal reading</h2>
+    <div class="say"><svg><use href="#av-gate"/></svg><div class="bubble"><b class="who">Gul</b>A question is 20 words, but Rehan reads books in chunks of 1,024 words. In such a big chunk there's almost always one word that wants a peek, so my door opened half the time and spoiled normal reading. A stricter "only peek right after a reason" rule fixed the reading, but then the question got too little.</div></div>
+    <div class="nums">
+      <span class="num bad">per-head gate: writing <b>+7.6%</b> worse</span>
+      <span class="num good">windowed gate: writing <b>−0.3%</b></span>
+      <span class="num bad">windowed recall only <b>0.33</b></span>
+    </div>
+    <div class="real"><ul>
+      <li><b>Perplexity</b> measures how surprised the model is by each next word of a normal book (PG19). Lower is better.</li>
+      <li><b>Windowed gate</b>: fuse a token only if the score was high within its last 64 tokens. The decision no longer depends on chunk size.</li>
+      <li>So each rule is good at one job only.</li>
+    </ul></div>
+    <span class="verdict v-mix">● half a win</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="turn" id="turn">
+  <div class="card">
+    <span class="eyebrow">Chapter 10 · The fix</span>
+    <h2>Be careful while reading, look fully at the question</h2>
+    <div class="say"><svg><use href="#av-gate"/></svg><div class="bubble"><b class="who">Gul</b>A chat app always knows when the person starts asking. So I use the careful rule while Rehan reads the book, and swing the door wide only when the question starts. Reading stays clean and the question gets the full look.</div></div>
+    <div class="real"><ul>
+      <li><b>Turn-aware gate</b>: the windowed gate during the 128K prefill, and the per-head gate on the final user turn.</li>
+      <li>Bonus: it now also rescues needles hidden at the very start (depth 0.1: 0.88, up from 0.00).</li>
+      <li>The one caveat: the pager is told where the question starts. Every chat system knows this.</li>
+    </ul></div>
+    <span class="verdict v-ok">● worked</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="score" id="score">
+  <div class="card">
+    <span class="eyebrow">Chapter 11 · The scoreboard</span>
+    <h2>0.175 → 0.775, and it holds on 120 new prompts</h2>
+    <div class="say"><svg><use href="#av-judge"/></svg><div class="bubble"><b class="who">Judge Manzoor</b>40 prompts at 128K tokens: 25 fixed, 0 broken. The chance of that by luck is 6 in 100 million. The fake photo stays at base. Against the perfect photo: 7 prompts one way, 5 the other. That's a tie.</div></div>
+    <div class="nums">
+      <span class="num">base <b>0.175</b></span>
+      <span class="num">turn-aware <b>0.775</b></span>
+      <span class="num gold">oracle <b>0.825</b></span>
+      <span class="num bad">fake photo <b>0.15</b></span>
+      <span class="num good">writing <b>−0.3%</b></span>
+      <span class="num">94% of the oracle</span>
+    </div>
+    <div class="real"><ul>
+      <li><b>120 brand-new prompts</b> (seeds never used for tuning): <b>0.68 vs 0.16</b>, 63 fixed, 0 broken.</li>
+      <li><b>One photo per 4K tokens</b> (half the memory): <b>0.90 vs 0.125</b> on 40 prompts, 31 fixed, 0 broken. Our best number.</li>
+    </ul></div>
+    <span class="verdict v-ok">● headline result</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="cost" id="cost">
+  <div class="card">
+    <span class="eyebrow">Chapter 12 · What it costs</span>
+    <h2>Taking photos is now almost free; peeking still doubles reading</h2>
+    <div class="say"><svg><use href="#av-snap"/></svg><div class="bubble"><b class="who">Sana</b>I used to stop and wait after every chunk of text. We removed those waits, so taking photos now costs almost nothing. What is still slow is the peeking while Rehan reads.</div></div>
+    <div class="nums">
+      <span class="num good">reading 128K: <b>114 s → 118 s</b> with photos</span>
+      <span class="num">with peeking: <b>235 s</b> (+106%)</span>
+      <span class="num">writing a word: <b>119 → 151 ms</b></span>
+      <span class="num good">photos: <b>960 MB</b> (2K) / <b>480 MB</b> (4K)</span>
+      <span class="num">model weights: <b>13.4 GB</b></span>
+    </div>
+    <div class="real"><ul>
+      <li>Removing the waits cut the photo cost from <b>+99% to +3–4%</b> (re-measured 15 Nov).</li>
+      <li>Peeking during reading still costs +87–106%. That is the next thing to speed up.</li>
+      <li>Dropping copies we never used saved 768 MB.</li>
+    </ul></div>
+    <span class="verdict v-ok">● photos fixed · peeking to optimise</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="limits" id="limits">
+  <div class="card">
+    <span class="eyebrow">Chapter 13 · Still failing</span>
+    <h2>Look-alike secrets stay a limitation</h2>
+    <div class="say"><svg><use href="#av-reader"/></svg><div class="bubble"><b class="who">Rehan</b>If the book hides four or eight secrets that all start "the special number for…", even the perfect photo confuses me. I start repeating myself.</div></div>
+    <div class="nums">
+      <span class="num bad">multikey ×4: oracle <b>0.80 → 0.25</b></span>
+      <span class="num bad">multikey ×8: oracle <b>0.65 → 0.15</b></span>
+      <span class="num">passkey 96K: base already <b>0.95</b></span>
+    </div>
+    <div class="real"><ul>
+      <li>Same on both models. A whole-state photo holds every look-alike secret at once.</li>
+      <li>We report it as a limitation; we don't keep tuning.</li>
+    </ul></div>
+    <span class="verdict v-no">● limitation</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="rival" id="rival">
+  <div class="card">
+    <span class="eyebrow">Chapter 14 · A real test and a rival</span>
+    <h2>On a real benchmark the camera does not help, and a simpler trick wins</h2>
+    <div class="say"><svg><use href="#av-judge"/></svg><div class="bubble"><b class="who">Judge Manzoor</b>Two hard tests. BABILong hides several story facts in a long book and asks a question that needs them. OPRM (think of it as Omar the fox), a rival with no camera, cuts the book into short pieces, answers from each piece, and keeps its most confident answer.</div></div>
+    <div class="nums">
+      <span class="num">BABILong 32K: base <b>0.24</b></span>
+      <span class="num bad">pager <b>0.22</b></span>
+      <span class="num gold">OPRM <b>0.42</b></span>
+      <span class="num">BABILong 128K: base <b>0.04</b></span>
+      <span class="num bad">pager <b>0.02</b></span>
+      <span class="num gold">OPRM <b>0.46</b></span>
+      <span class="num">3-fact puzzle 32K: base <b>0.06</b></span>
+      <span class="num bad">pager <b>0.10</b></span>
+      <span class="num gold">OPRM <b>0.32</b></span>
+      <span class="num gold">OPRM on passkey 128K: <b>1.00</b></span>
+    </div>
+    <div class="real"><ul>
+      <li>The pager is <b>neutral</b> on BABILong at 16K, 32K, 64K and 128K, and on the three-fact puzzle. It never clearly hurts, but it never helps.</li>
+      <li>Why: the pager brings back <b>one</b> remembered passage. BABILong needs facts collected and reasoned over.</li>
+      <li>OPRM beats us on both tasks. We report it as a baseline, and the paper's claim becomes: a safe, training-free fix for single-passage recall, plus an analysis of when it works.</li>
+    </ul></div>
+    <span class="verdict v-no">● honest limitation</span>
+  </div>
+</section>
+
+<section class="chap" data-scene="left" id="left">
+  <div class="card">
+    <span class="eyebrow">Chapter 15 · What is left</span>
+    <h2>Round 4 is done; three things before the paper is ready</h2>
+    <div class="say"><svg><use href="#av-judge"/></svg><div class="bubble"><b class="who">Judge Manzoor</b>We ran the real task, the rival and 120 more prompts. The answers changed the story, so the writing comes next.</div></div>
+    <div class="real"><ul>
+      <li><b>Done:</b> BABILong 16K–128K and the three-fact puzzle (neutral), OPRM (beats us), 120 new prompts (0.68), one photo per 4K (0.90), the speed fix, and the team-up (no gain over OPRM).</li>
+      <li><b>1. Reframe the paper</b>: analysis of state recall + a safe single-passage fix, OPRM as a baseline. Decide with the main author.</li>
+      <li><b>2. The team-up, tested 16 Nov</b>: OPRM picks the piece, the pager helps inside it. It does not beat OPRM: +10/−15 over 250 questions. The 64K hint (0.48 vs 0.42) reversed at 128K (0.36 vs 0.46). Reading OPRM's way from our own snapshots ("rewind") is worst every time, which shows OPRM wins by reading short pieces from a clean memory.</li>
+      <li><b>3. Finish the writing</b> and drop the untested storage-tier claims. (The 1.3B raw logs were recovered from Drive on 16 Nov.)</li>
+    </ul></div>
+    <span class="verdict v-run">● writing + one experiment</span>
+  </div>
+</section>
+
+<section class="chap wide" data-scene="ledger" id="ledger">
+  <div class="inner">
+    <div class="panel" style="display:grid;gap:0.8rem">
+      <span class="eyebrow">The full record</span>
+      <h2>All 53 experiments, passed or failed</h2>
+      <p style="color:var(--mute)">Every run in the raw-data index, in order. "Failed" means the idea didn't work or the model wasn't usable. Each failure still taught us something; the result column says what.</p>
+      <div class="tally" id="tally"></div>
+      <div class="filters" role="group" aria-label="Filter by verdict">
+        <span class="lab">verdict</span>
+        <button class="fbtn" type="button" data-f="v" data-v="all" aria-pressed="true">all</button>
+        <button class="fbtn" type="button" data-f="v" data-v="pass" aria-pressed="false">passed</button>
+        <button class="fbtn" type="button" data-f="v" data-v="fail" aria-pressed="false">failed</button>
+        <button class="fbtn" type="button" data-f="v" data-v="mixed" aria-pressed="false">mixed</button>
+        <button class="fbtn" type="button" data-f="v" data-v="info" aria-pressed="false">info</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by act">
+        <span class="lab">act</span>
+        <button class="fbtn" type="button" data-f="a" data-v="all" aria-pressed="true">all</button>
+        <button class="fbtn" type="button" data-f="a" data-v="1" aria-pressed="false">1 · 1.3B model</button>
+        <button class="fbtn" type="button" data-f="a" data-v="2" aria-pressed="false">2 · model search</button>
+        <button class="fbtn" type="button" data-f="a" data-v="3" aria-pressed="false">3 · 7B model</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>#, date</th><th>experiment</th><th>what we did</th><th>what happened</th><th>verdict</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chap wide" data-scene="qa" id="qa">
+  <div class="inner">
+    <div class="panel" style="display:grid;gap:0.9rem">
+      <span class="eyebrow">For Tuesday</span>
+      <h2>Questions your instructor may ask</h2>
+      <div class="qa">
+        <details><summary>What is the one-sentence idea?</summary><p>A recurrent model forgets because its memory has a fixed size. We save snapshots of that memory while it reads, and when a question comes we blend the best-matching snapshot back in, <strong>without retraining anything</strong>.</p></details>
+        <details><summary>Why not just use a Transformer?</summary><p>A Transformer keeps every token, so memory and cost grow with the text. Recurrent models stay cheap. The pager keeps most of that cheapness: <strong>480–960 MB</strong> of snapshots at 128K tokens.</p></details>
+        <details><summary>How do you know it isn't luck?</summary><p>Every condition runs on the same prompts, and we count prompts fixed against broken (McNemar). On the 7B model it fixed <strong>25 and broke 0</strong> of 40 (p = 6×10⁻⁸), and <strong>63 and broke 0</strong> on 120 new prompts.</p></details>
+        <details><summary>How do you know the gain comes from the hidden fact?</summary><p>The control runs the same pager with the needle removed. It stays at base (<strong>0.15</strong>). If the pager helped for other reasons, the control would rise too.</p></details>
+        <details><summary>Isn't the method tuned to the test?</summary><p>The gate was designed on 20 prompts. On <strong>120 fresh prompts</strong> from seeds never used for tuning it scores <strong>0.68 vs 0.16</strong>.</p></details>
+        <details><summary>Isn't knowing where the question starts cheating?</summary><p>It is side information, and we say so. Every chat system has it, because the user's message is its own turn. Without it you must choose: recall <strong>0.70</strong> with writing <strong>+7.6%</strong> worse, or writing unchanged with recall <strong>0.33</strong>.</p></details>
+        <details><summary>What failed?</summary><p>Smart snapshot triggers lost to a simple timer. Seventeen routing ideas did not fix multikey. The first 7B setup reached only 0.35. The per-head gate spoiled normal reading. Multikey is still a limitation, and even the perfect photo hurts there.</p></details>
+        <details><summary>Why RWKV-7 G1j 7.2B?</summary><p>Of the eight models we screened, it was the only one that stays fluent to 128K tokens, forgets the passkey there, and can be rescued by the perfect photo (0.20 → 0.75).</p></details>
+        <details><summary>Does it work on a real benchmark?</summary><p>No. On BABILong at 32K, 64K and 128K the pager is <strong>neutral</strong>: it never hurts, but it doesn't help. It brings back one passage, and BABILong needs facts gathered and reasoned over. We report this as a limitation.</p></details>
+        <details><summary>Doesn't a simpler method beat you?</summary><p>Yes. OPRM (cut the book into pieces, keep the most confident answer) scores <strong>1.00</strong> on passkey and <strong>0.42–0.46</strong> on BABILong. We include it as a baseline. Our contribution becomes an analysis of when recalling a past memory state helps, plus a safe, training-free fix for single-passage recall. Next we test whether combining the two beats OPRM alone.</p></details>
+        <details><summary>What does it cost?</summary><p>After the speed fix, taking photos adds only <strong>3–4%</strong> to reading. Peeking during reading still doubles it (114 → 235 s at 128K), and each answer word takes about 25% longer. Photo memory: 480–960 MB.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Every number comes from a logged run (raw outputs and code copies indexed in <code>vssm_pager/DATA.md</code>). Full glossary and story: <a href="https://claude.ai/artifact/CVs91kbQWvFjnaDodDVzbm" target="_blank" rel="noopener">vSSM-Pager Story</a>.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+"use strict";
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- ledger ---------------- */
+var L = [
+ [1,"18 Oct",1,"Pilot on tiny models","Trained small models ourselves; tried 4 photo-timing rules on passkey and MQAR.","Passkey at a 16K gap 0.48 → 0.75; MQAR 0.64 → 0.77. Nothing helps at 32× the training length.","pass"],
+ [2,"18 Oct",1,"Pilot round 2","Faster batched path, a decay variant, storage tiers.","Only the printed log was kept; it did not change the plan.","info"],
+ [3,"2 Nov",1,"Baseline 1.3B (no pager)","The real model on its own: passkey, multikey, vartrack, perplexity, speed.","Passkey 1.00 at 2K but 0.20 at 16K, while writing stays fine. A good test model.","pass"],
+ [4,"3 Nov",1,"How it forgets","Per layer: memory lost by fading (decay) vs being written over.","Mostly fading; the needle is still faintly in the long-memory layers at 16K.","info"],
+ [5,"3 Nov",1,"Oracle anchor 1.3B","Fused the perfect photo at several strengths, with a pre-needle control.","16K: 0.23 → 0.97 at γ0.25, never breaking an answer. γ ≥ 1 hurts; replacing the memory destroys it.","pass"],
+ [6,"3 Nov",1,"Which layers matter","Perfect photo into only some layer groups.","Middle + long layers (17 of 24) equal all 24. The local layers can be skipped.","pass"],
+ [7,"3–4 Nov",1,"First real pager","Real photos every 1K tokens, 3 timing rules, fake-photo check, perplexity.","Fixed timing 0.97 = oracle; forget 0.95; drift 0.53. Always-on fusion: writing +3.4% worse.","mixed"],
+ [8,"4 Nov",1,"Writing fix, try 1","Smaller γ, or a gate on strong photo matches.","γ0.1 loses far needles; the strong-match gate switches off on questions.","fail"],
+ [9,"4 Nov",1,"Writing fix, try 2: margin gate","Peek only where an old photo fits better than recent text.","Recall 1.00 at 8K and 16K, writing −0.2%. Became the standard gate.","pass"],
+ [10,"4 Nov",1,"Multikey and vartrack","The pager on 4 named numbers and on variable chains.","Multikey 16K 0 → 0.20 (significant), but 70% of answers were a neighbour's number. Vartrack: no net gain.","mixed"],
+ [11,"4 Nov",1,"kc: route by best single match","Routing on one best-matching word; a delta readout.","Top-1 lost half the passkeys (0.47). Delta readout: small, not significant.","fail"],
+ [12,"5 Nov",1,"kc2: contrastive routing","Score photos by how much they stand out (z-score).","Worse on multikey and vartrack, but uncovered the first-photo sink.","fail"],
+ [13,"5 Nov",1,"kc3: ignore the first photo","Never let anchor 0 be chosen (_nf).","Top-1 back to 1.00 on passkey; small vartrack gain. New default routing.","pass"],
+ [14,"5 Nov",1,"kc4: route on key words","Only the question's content words, even the exact key word.","Still no multikey gain; vartrack worse. Routing exhausted after 17 variants.","fail"],
+ [15,"5 Nov",1,"Smart timing with fewer photos","1 photo per 1K / 2K / 4K / 8K tokens; triggers vs timer.","The timer wins. What matters is how soon after the needle the photo is taken.","pass"],
+ [16,"6 Nov",1,"Confirmation, fresh prompts","Final 1.3B setup on 40 new prompts per cell at 8K/16K/32K.","Passkey 0.40/0.20/0.07 → 1.00/0.95/1.00. First significant multikey+vartrack gains. Writing unchanged.","pass"],
+ [17,"6 Nov",1,"Speed 1.3B","Timed reading and writing, 4K–32K.","Photos +47% reading, fusion +15% more, writing 64 → 98 ms per word.","info"],
+ [18,"6 Nov",2,"RWKV-7 g0 smoke test","Checked our code runs the 7B model correctly.","Code correct, but perfect on passkey to 16K: no room to help.","mixed"],
+ [19,"6 Nov",2,"g0 headroom","Base model only, up to 64K.","Perfect to 32K, then total breakdown at 64K.","info"],
+ [20,"6 Nov",2,"g0 oracle","Perfect photo at 32K–64K.","Cannot rescue the breakdown (0.00 at 48K/64K). Rejected.","fail"],
+ [21,"6 Nov",2,"Screen round 1","DeltaNet 2.7B, RWKV-7 G1j 1.5B and 2.9B.","DeltaNet collapses past 4K; both G1j remember everything to 48K.","fail"],
+ [22,"6 Nov",2,"Screen round 2, tries 1–2","First attempts at Mamba-2.","Technical failures (out of memory; a number-format mismatch). Fixed in try 3.","fail"],
+ [23,"6 Nov",2,"Screen round 2","Mamba-2 1.3B / 2.7B, Mamba-Codestral 7B.","Both Mamba-2 collapse past 2K; Codestral remembers everything.","fail"],
+ [24,"6 Nov",2,"Round 3: longer, more needles","G1j 1.5B / 2.9B / 7.2B to 128K and 16 needles.","Found real forgetting while fluent: multikey at 64K, passkey at 96–128K.","pass"],
+ [25,"6 Nov",2,"Round 3: Codestral long","Same sweep on Codestral.","10/10 everywhere to 128K. Nothing to fix.","fail"],
+ [26,"6 Nov",2,"Round 4: small G1j oracle","Perfect photo on 1.5B and 2.9B, 20 prompts.","Gains shrank; one significant cell. Small models dropped.","fail"],
+ [27,"6 Nov",2,"Round 4: G1j 7.2B oracle","Perfect photo at 32K multikey, 96K and 128K passkey.","Passkey 128K 0.20 → 0.70; fake photo 0.00. First clean 7B rescue.","pass"],
+ [28,"6 Nov",2,"7.2B oracle confirmation","Same, 20 prompts, several γ.","0.20 → 0.75 at γ0.6 (+11/−0, p = 0.001).","pass"],
+ [29,"6 Nov",2,"Codestral at 256K","Pushed Codestral to 256K tokens.","Still 10/10. No forgetting to rescue.","fail"],
+ [30,"6 Nov",2,"Round 5: layer probe 7.2B","Perfect photo in one quarter of layers / all but one quarter.","Layers 8–15 can be skipped; the other quarters are all needed.","pass"],
+ [31,"11 Nov",3,"Steps 0–1: self-test, gate calibration","Pager reproduces the oracle; gate thresholds set on normal books.","Exact match; right photo in the top 4 of 63; questions clear the gate 2.5–10× more than text.","pass"],
+ [32,"11 Nov",3,"Step 2: real pager at 128K","The 1.3B recipe on 20 prompts.","Best 0.35 vs oracle 0.75. Routing perfect, answers barely improve.","fail"],
+ [33,"11 Nov",3,"Step 2b: what is broken?","Forced photo, top-1, sharper blend, per-head gate, fake photos.","Per-head gate + one photo: 0.65 (+9/−0). The old gate was too fussy.","pass"],
+ [34,"12 Nov",3,"Step 3c: fresh prompts","The fix on 20 new prompts.","0.75 vs base 0.15 (+12/−0, p = 0.0005); fake photo 0.20.","pass"],
+ [35,"12 Nov",3,"Step 3: perplexity","Pager always on while reading 2 normal 128K books.","+9.1% and +6.1% worse; the gate opened on 47% of token-heads.","fail"],
+ [36,"12 Nov",3,"Step 4: photo every 4K","Half as many photos.","0.60 vs 0.65: almost no loss, half the memory.","pass"],
+ [37,"12 Nov",3,"Step 4: passkey 96K","Pager at 96K.","Base already 0.95: no room to help.","info"],
+ [38,"12 Nov",3,"Step 4: multikey ×4, 64K","Pager on look-alike secrets.","Oracle hurts (0.80 → 0.25); pager no better than its fake photo.","fail"],
+ [39,"12 Nov",3,"Step 4: multikey ×8, 64K","Same with 8 secrets.","Base 0.65, oracle 0.15. Limitation confirmed.","fail"],
+ [40,"12 Nov",3,"Step 5: speed 7B","Timed reading / writing at 32K–128K.","Reading +94% (photos) / +122% (with fusion); writing +30%.","info"],
+ [41,"12 Nov",3,"Step 3d: windowed gate","Peek only after a high score in the last 16/64 tokens.","Writing fixed (−0.3%), but recall only 0.33. Rescues near needles only.","mixed"],
+ [42,"13 Nov",3,"Step 3e: turn-aware gate","Windowed while reading, per-head on the question; 40 prompts.","0.775 vs 0.175 (+25/−0), fake photo 0.15, writing unchanged. Level with the oracle.","pass"],
+ [43,"13 Nov",3,"Final speed run","Careful gate, no unused copies, photos per 2K and 4K.","Photos 960 MB / 480 MB at 128K; reading still about 2× (bookkeeping).","info"],
+ [44,"15–16 Nov",3,"Round 4: 120 new prompts","Turn-aware gate on seeds 8–31, never used for tuning.","0.68 vs 0.16, 63 fixed, 0 broken; fake photo stays at base. The result holds.","pass"],
+ [45,"15 Nov",3,"Round 4: one photo per 4K","Turn-aware gate with half as many photos, 40 prompts.","0.90 vs 0.125 (+31/−0) with 480 MB. Best result so far.","pass"],
+ [46,"15 Nov",3,"Round 4: OPRM rival, passkey","Cut the book into 8K / 32K pieces, keep the most confident answer.","1.00 at both sizes. The rival beats the pager on passkey.","fail"],
+ [47,"15–16 Nov",3,"Round 4: BABILong qa1","Real benchmark at 16K / 32K / 64K / 128K, 50 questions each.","Pager neutral (0.38 / 0.22 / 0.16 / 0.02 vs base 0.42 / 0.24 / 0.14 / 0.04). OPRM 0.44 / 0.42 / 0.42 / 0.46.","fail"],
+ [48,"16 Nov",3,"Round 4: BABILong qa2","Two-fact questions at 32K.","Everything near zero (base 0.02, pager ≤ 0.04, OPRM 0.12). Too hard for this model.","info"],
+ [49,"15 Nov",3,"Round 4: faster photos","Removed the waits in the photo step; re-timed at 32K–128K.","Photos +99% → +3–4% reading time. Peeking still about +100%.","pass"],
+ [50,"16 Nov",3,"Round 4: BABILong qa3","Three-fact questions at 32K, 50 questions.","Base 0.06, pager 0.10 (+2/−0, not significant), OPRM 0.32 (+13/−0). OPRM wins clearly.","fail"],
+ [51,"16 Nov",3,"Round 5: OPRM + pager team-up","OPRM reads 8K pieces; the pager adds photos inside each piece. BABILong qa1 32K/64K/128K, qa2, qa3; 250 questions.","No gain: +10/−15 overall. qa1 64K 0.48 vs 0.42 looked hopeful, but 128K went the other way (0.36 vs 0.46, +2/−7). qa1 32K 0.36 vs 0.42, qa3 0.32 vs 0.32, qa2 0.12 vs 0.12.","fail"],
+ [52,"16 Nov",3,"Round 5: rewind (OPRM over our snapshots)","Ask the question from the full memory saved every 8K, keep the most confident answer.","Worst every time: 0.16 / 0.06 / 0.00 / 0.06 vs OPRM 0.42 / 0.42 / 0.12 / 0.32. Snapshots already carry the whole book, so they have already forgotten. OPRM wins by reading short pieces from a clean memory.","fail"],
+ [53,"17 Nov",3,"Round 6: split the question","Two-fact puzzle at 32K: ask each piece to copy the sentences about the object, then about its holder; re-read the copied lines and answer.","0.06 vs OPRM 0.12 (50 questions). The model could not copy the right sentences: it invented or looped. When it did find them, combining worked.","fail"]
+];
+var VLAB = { pass: ["passed", "v-ok"], fail: ["failed", "v-no"], mixed: ["mixed", "v-mix"], info: ["info", "v-info"] };
+var body = document.getElementById("ledgerBody");
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+body.innerHTML = L.map(function (r) {
+  return '<tr data-v="' + r[6] + '" data-a="' + r[2] + '"><td class="n">' + r[0] + " · " + esc(r[1]) + '</td><td class="t">' + esc(r[3]) +
+    "</td><td>" + esc(r[4]) + "</td><td>" + esc(r[5]) + '</td><td><span class="pill ' + VLAB[r[6]][1] + '">' + VLAB[r[6]][0] + "</span></td></tr>";
+}).join("");
+var counts = { pass: 0, fail: 0, mixed: 0, info: 0 };
+L.forEach(function (r) { counts[r[6]]++; });
+document.getElementById("tally").innerHTML = ["pass", "fail", "mixed", "info"].map(function (k) {
+  return '<span class="pill ' + VLAB[k][1] + '">' + counts[k] + " " + VLAB[k][0] + "</span>";
+}).join("");
+var filt = { v: "all", a: "all" };
+Array.prototype.forEach.call(document.querySelectorAll(".fbtn"), function (b) {
+  b.addEventListener("click", function () {
+    var f = b.getAttribute("data-f");
+    filt[f] = b.getAttribute("data-v");
+    Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-f="' + f + '"]'), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    Array.prototype.forEach.call(body.rows, function (tr) {
+      var ok = (filt.v === "all" || tr.getAttribute("data-v") === filt.v) && (filt.a === "all" || tr.getAttribute("data-a") === filt.a);
+      tr.classList.toggle("hide", !ok);
+    });
+  });
+});
+
+/* ---------------- chapters, progress, keyboard ---------------- */
+var chaps = Array.prototype.slice.call(document.querySelectorAll(".chap"));
+var cur = 0, sceneName = "intro";
+var prog = document.getElementById("prog"), chapno = document.getElementById("chapno");
+function activeIndex() {
+  var mid = window.innerHeight * 0.5, best = 0, bd = 1e9;
+  chaps.forEach(function (c, i) {
+    var r = c.getBoundingClientRect();
+    var d = (r.top <= mid && r.bottom >= mid) ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+function onScroll() {
+  var i = activeIndex();
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  if (i !== cur || sceneName !== chaps[i].getAttribute("data-scene")) {
+    cur = i;
+    sceneName = chaps[i].getAttribute("data-scene");
+    chapno.textContent = (i + 1) + " / " + chaps.length;
+    document.body.classList.toggle("dim", sceneName === "ledger" || sceneName === "qa");
+    if (window.__setScene) window.__setScene(sceneName);
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+function go(d) {
+  var i = Math.max(0, Math.min(chaps.length - 1, activeIndex() + d));
+  chaps[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+document.getElementById("prevBtn").addEventListener("click", function () { go(-1); });
+document.getElementById("nextBtn").addEventListener("click", function () { go(1); });
+document.addEventListener("keydown", function (e) {
+  var t = e.target && e.target.tagName;
+  if (t === "INPUT" || t === "TEXTAREA" || t === "SUMMARY" || t === "BUTTON" && e.key === " ") return;
+  if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) { e.preventDefault(); go(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) { e.preventDefault(); go(-1); }
+});
+chapno.textContent = "1 / " + chaps.length;
+
+/* ---------------- 3D stage ---------------- */
+if (typeof THREE === "undefined") { document.body.classList.add("no3d"); onScroll(); return; }
+var canvas = document.getElementById("stage");
+var renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
+catch (e) { document.body.classList.add("no3d"); onScroll(); return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setClearColor(0x0c1424, 1);
+
+var COL = { night: 0x0c1424, road: 0x22314f, road2: 0x2c3f63, snap: 0x74d3e6, needle: 0xf4b740, miss: 0xff7d6e, ok: 0x6fd8a0, judge: 0xb3a6ff, ink: 0xe9eef7, mute: 0x6d7e9c };
+var scene = new THREE.Scene();
+scene.fog = new THREE.Fog(COL.night, 40, 170);
+var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 600);
+camera.position.set(-8, 5.5, 13);
+scene.add(new THREE.HemisphereLight(0xbcd3ff, 0x0b1020, 0.75));
+var sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(30, 50, 25); scene.add(sun);
+var rim = new THREE.DirectionalLight(0x74d3e6, 0.35); rim.position.set(-40, 20, -30); scene.add(rim);
+
+function mat(c, o) { o = o || {}; return new THREE.MeshStandardMaterial({ color: c, roughness: o.r != null ? o.r : 0.6, metalness: o.m || 0.05, emissive: o.e || 0x000000, emissiveIntensity: o.ei || 1, transparent: !!o.t, opacity: o.op != null ? o.op : 1 }); }
+
+/* labels */
+function label(text, o) {
+  o = o || {};
+  var fs = 44, pad = 16, cv = document.createElement("canvas"), g = cv.getContext("2d");
+  var font = (o.bold === false ? "400 " : "700 ") + fs + "px 'Bricolage Grotesque', 'Segoe UI', sans-serif";
+  g.font = font;
+  var lines = String(text).split("\n"), w = 0;
+  lines.forEach(function (l) { w = Math.max(w, g.measureText(l).width); });
+  cv.width = Math.ceil(w + pad * 2); cv.height = Math.ceil(lines.length * fs * 1.2 + pad * 1.6);
+  g = cv.getContext("2d"); g.font = font;
+  if (o.bg !== false) {
+    g.fillStyle = o.bg || "rgba(14,24,44,0.88)";
+    var r = 14, W = cv.width, H = cv.height;
+    g.beginPath(); g.moveTo(r, 0); g.lineTo(W - r, 0); g.quadraticCurveTo(W, 0, W, r); g.lineTo(W, H - r); g.quadraticCurveTo(W, H, W - r, H);
+    g.lineTo(r, H); g.quadraticCurveTo(0, H, 0, H - r); g.lineTo(0, r); g.quadraticCurveTo(0, 0, r, 0); g.fill();
+    if (o.border) { g.strokeStyle = o.border; g.lineWidth = 4; g.stroke(); }
+  }
+  g.fillStyle = o.color || "#e9eef7"; g.textBaseline = "top";
+  lines.forEach(function (l, i) { g.fillText(l, pad, pad * 0.8 + i * fs * 1.2); });
+  var tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter;
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  var s = o.size || 1;
+  sp.scale.set(cv.width / cv.height * s, s, 1);
+  return sp;
+}
+function glowTex(hex) {
+  var cv = document.createElement("canvas"); cv.width = cv.height = 128;
+  var g = cv.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, hex); gr.addColorStop(0.35, hex.replace("1)", "0.45)")); gr.addColorStop(1, hex.replace("1)", "0)"));
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(cv);
+}
+function glow(rgba, s) {
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(rgba), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  sp.scale.set(s, s, 1); return sp;
+}
+
+/* show/hide with a pop */
+var poppers = [];
+function popper(obj, on, noScale) {
+  if (obj.isSprite) obj.userData.base = obj.scale.clone();
+  obj.userData.noScale = !!noScale;
+  obj.userData.ts = on ? 1 : 0; obj.userData.s = on ? 1 : 0.001;
+  if (!noScale) { if (obj.isSprite) obj.scale.set(obj.userData.base.x * obj.userData.s, obj.userData.base.y * obj.userData.s, 1); else obj.scale.setScalar(obj.userData.s); }
+  obj.visible = on; poppers.push(obj); return obj;
+}
+function show(obj, on) { obj.userData.ts = on ? 1 : 0; if (on) obj.visible = true; }
+
+/* ground */
+var ground = new THREE.Mesh(new THREE.PlaneGeometry(700, 400), mat(0x0f1a2e, { r: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.set(100, -0.02, 30); scene.add(ground);
+var grid = new THREE.GridHelper(600, 120, 0x1c2b49, 0x16233d); grid.position.set(100, 0, 30); scene.add(grid);
+
+/* road of tokens */
+var X0 = -24, X1 = 216, STEP = 0.5, ROWS = [-0.62, 0, 0.62];
+var N = Math.floor((X1 - X0) / STEP) * ROWS.length;
+var road = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.16, 0.5), mat(0xffffff, { r: 0.8 }), N);
+var dummy = new THREE.Object3D(), tokenPos = [], cA = new THREE.Color(COL.road), cB = new THREE.Color(COL.road2), tmpC = new THREE.Color();
+var k = 0;
+for (var x = X0; x < X1 - 1e-6; x += STEP) {
+  for (var r = 0; r < ROWS.length; r++) {
+    var h = 0.6 + Math.random() * 0.8;
+    tokenPos.push([x, ROWS[r], h, Math.random() * 6.28]);
+    tmpC.copy(cA).lerp(cB, Math.random()); road.setColorAt(k, tmpC);
+    k++;
+  }
+}
+road.count = k;
+scene.add(road);
+function updateRoad(t) {
+  for (var i = 0; i < road.count; i++) {
+    var p = tokenPos[i];
+    var y = 0.08 + (reduce ? 0 : Math.sin(t * 1.4 + p[3] + p[0] * 0.15) * 0.04);
+    dummy.position.set(p[0], y, p[1]); dummy.scale.set(1, p[2], 1); dummy.updateMatrix(); road.setMatrixAt(i, dummy.matrix);
+  }
+  road.instanceMatrix.needsUpdate = true;
+}
+updateRoad(0);
+var roadLbl = label("the long text: 128K tokens →", { size: 0.9, color: "#a3b3cf" }); roadLbl.position.set(14, 0.9, 2.4); scene.add(roadLbl);
+
+/* needle */
+var NEEDLE_X = 34;
+var needle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 1.9), mat(COL.needle, { e: COL.needle, ei: 0.55, m: 0.3, r: 0.3 }));
+needle.position.set(NEEDLE_X, 0.3, 0); scene.add(needle);
+var needleGlow = glow("rgba(244,183,64,1)", 4.5); needleGlow.position.set(NEEDLE_X, 0.6, 0); scene.add(needleGlow);
+var needleLbl = label("secret: 93374", { size: 0.8, color: "#f4b740" }); needleLbl.position.set(NEEDLE_X, 2.1, 0.3); scene.add(needleLbl);
+
+/* question pillar */
+var QX = 213;
+var qp = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3, 1.6), mat(0x1e2c48, { e: 0x2a3d66, ei: 0.4 }));
+qp.position.set(QX + 1.6, 1.5, 0); scene.add(qp);
+var qLbl = label("? what was the\nsecret number", { size: 1.2, color: "#e9eef7", border: "#74d3e6" }); qLbl.position.set(QX + 1.6, 4.2, 0); scene.add(qLbl);
+
+/* avatar factory */
+function avatar(o) {
+  var g = new THREE.Group();
+  var bodyM = mat(o.body), skinM = mat(o.skin || 0xf0cfb3, { r: 0.7 }), dark = mat(0x10151f, { r: 0.4 });
+  var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.95, 16), bodyM); torso.position.y = 1.25; g.add(torso);
+  var head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), skinM); head.position.y = 2.02; g.add(head);
+  var hair = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.1), mat(o.hair || 0x3b2a1e)); hair.position.y = 2.06; g.add(hair);
+  var e1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), dark); e1.position.set(0.31, 2.05, 0.12); g.add(e1);
+  var e2 = e1.clone(); e2.position.z = -0.12; g.add(e2);
+  function limb(len, w, m) { var p = new THREE.Group(); var l = new THREE.Mesh(new THREE.CylinderGeometry(w, w * 0.9, len, 10), m); l.position.y = -len / 2; p.add(l); return p; }
+  var legM = mat(o.legs || 0x24324f);
+  var lg1 = limb(0.78, 0.12, legM); lg1.position.set(0, 0.8, 0.16); g.add(lg1);
+  var lg2 = limb(0.78, 0.12, legM); lg2.position.set(0, 0.8, -0.16); g.add(lg2);
+  var ar1 = limb(0.7, 0.09, bodyM); ar1.position.set(0, 1.62, 0.44); g.add(ar1);
+  var ar2 = limb(0.7, 0.09, bodyM); ar2.position.set(0, 1.62, -0.44); g.add(ar2);
+  g.userData = { lg1: lg1, lg2: lg2, ar1: ar1, ar2: ar2, head: head, eyes: [e1, e2], phase: Math.random() * 6 };
+  if (o.camera) {
+    var cam = new THREE.Group();
+    var cb = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.4), mat(0x0f1a2a)); cam.add(cb);
+    var lens = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 16), mat(COL.snap, { e: COL.snap, ei: 0.5 })); lens.rotation.z = Math.PI / 2; lens.position.x = 0.22; cam.add(lens);
+    cam.position.set(0.42, 1.45, 0); g.add(cam); g.userData.cam = cam;
+  }
+  if (o.notebook) {
+    var nb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.4, 0.32), mat(0xe9eef7)); nb.position.set(0.36, 1.2, 0.3); g.add(nb);
+  }
+  if (o.crown) {
+    var cr = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.2, 6, 1, true), mat(COL.needle, { e: COL.needle, ei: 0.4, m: 0.6 })); cr.position.y = 2.42; g.add(cr);
+  }
+  return g;
+}
+function animateWalk(av, t, walking) {
+  var u = av.userData, s = walking ? Math.sin(t * 8 + u.phase) : 0;
+  u.lg1.rotation.z = s * 0.55; u.lg2.rotation.z = -s * 0.55;
+  u.ar1.rotation.z = -s * 0.45; u.ar2.rotation.z = s * 0.45;
+  av.children[0].position.y = 1.25 + (walking ? Math.abs(s) * 0.05 : Math.sin(t * 2 + u.phase) * 0.02);
+  var blink = (Math.sin(t * 0.9 + u.phase * 3) > 0.985) ? 0.15 : 1;
+  u.eyes[0].scale.y = u.eyes[1].scale.y = blink;
+}
+
+/* reader + notebook */
+var reader = avatar({ body: 0xf4b740, hair: 0x3b2a1e, notebook: true }); reader.scale.setScalar(1.25); scene.add(reader);
+var readerLbl = label("Rehan (the model)", { size: 0.62, color: "#f4b740" }); readerLbl.position.set(0, 3.5, 0); reader.add(readerLbl);
+var notebook = new THREE.Group();
+var page = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.1), new THREE.MeshBasicMaterial({ color: 0xe9eef7, transparent: true, opacity: 0.95, side: THREE.DoubleSide }));
+notebook.add(page);
+var noteLines = [];
+for (var i = 0; i < 5; i++) {
+  var ln = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.14), new THREE.MeshBasicMaterial({ color: 0x5a6a88, transparent: true, opacity: 1 }));
+  ln.position.set(0, 0.7 - i * 0.36, 0.01); notebook.add(ln); noteLines.push(ln);
+}
+var nbTitle = label("one notebook page", { size: 0.32, bg: false, color: "#14213b" }); nbTitle.position.set(0, 1.25, 0.02); notebook.add(nbTitle);
+notebook.position.set(-0.4, 4.3, 0); notebook.rotation.y = Math.PI / 2 * 0; reader.add(notebook);
+notebook.scale.setScalar(0.5); notebook.position.set(0, 3.6, 0);
+var notes = []; // each: {gold}
+var lastSlot = -1;
+
+/* helper: snap avatar */
+var snap = avatar({ body: COL.snap, hair: 0x1d2b3d, skin: 0xc99a7a, camera: true }); snap.scale.setScalar(1.15); scene.add(snap);
+var snapLbl = label("Sana (the pager)", { size: 0.6, color: "#74d3e6" }); snapLbl.position.set(0, 3.4, 0); snap.add(snapLbl);
+var flash = glow("rgba(220,245,255,1)", 0.1); scene.add(flash);
+
+/* polaroids (anchors) */
+var frames = [], FR_X = [];
+for (var fx = 10; fx <= 200; fx += 10) FR_X.push(fx);
+var highlightIdx = FR_X.indexOf(40);
+FR_X.forEach(function (fx, i) {
+  var g = new THREE.Group();
+  var stick = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), mat(0x4a5878)); stick.position.y = 0.7; g.add(stick);
+  var fr = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 1.3), mat(0xe9eef7, { r: 0.5 })); fr.position.y = 2.0; g.add(fr);
+  var pic = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.0), mat(i === highlightIdx ? 0x2b5560 : 0x26365a, { e: i === highlightIdx ? COL.snap : 0x223355, ei: i === highlightIdx ? 0.35 : 0.25 }));
+  pic.rotation.y = Math.PI / 2; pic.position.set(0.05, 2.08, 0); g.add(pic);
+  g.position.set(fx, 0, -2.7); g.rotation.y = -0.35;
+  g.userData.pic = pic;
+  popper(g, false); scene.add(g); frames.push(g);
+});
+var hiFrame = frames[highlightIdx];
+var hiGlow = glow("rgba(116,211,230,1)", 4); hiGlow.position.set(40, 2.1, -2.7); popper(hiGlow, false); scene.add(hiGlow);
+var anchorLbl = label("anchor = photo of the notebook\n(one every 2K tokens)", { size: 0.85, color: "#74d3e6" }); anchorLbl.position.set(20, 4.0, -2.7); popper(anchorLbl, false); scene.add(anchorLbl);
+
+/* routing beam */
+var curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(QX + 1.6, 3.2, 0), new THREE.Vector3(127, 38, -2), new THREE.Vector3(40, 2.9, -2.7));
+var beam = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.16, 8, false), new THREE.MeshBasicMaterial({ color: COL.snap, transparent: true, opacity: 0.55 }));
+popper(beam, false, true); scene.add(beam);
+var pulse = glow("rgba(244,183,64,1)", 3.4); popper(pulse, false); scene.add(pulse);
+var routeLbl = label("1. route: pick the photo that fits the question", { size: 1.5, color: "#74d3e6", border: "#74d3e6" }); routeLbl.position.set(168, 13, -2); popper(routeLbl, false); scene.add(routeLbl);
+var fuseLbl = label("2. gate opens → 3. blend the photo into the answer (γ = 0.6)", { size: 0.9, color: "#f4b740", border: "#f4b740" }); fuseLbl.position.set(200, 6.2, -1); popper(fuseLbl, false); scene.add(fuseLbl);
+var photoLbl = label("the photo taken right after the secret", { size: 3.2, color: "#74d3e6" }); photoLbl.position.set(40, 7, -2.7); popper(photoLbl, false); scene.add(photoLbl);
+
+/* gate */
+var GX = 207;
+var gate = new THREE.Group();
+var postM = mat(0x2a3d63, { m: 0.3 });
+var p1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.6, 0.3), postM); p1.position.set(0, 1.8, -1.6); gate.add(p1);
+var p2 = p1.clone(); p2.position.z = 1.6; gate.add(p2);
+var top = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 3.5), postM); top.position.set(0, 3.6, 0); gate.add(top);
+var hinge = new THREE.Group(); hinge.position.set(0, 0, -1.45); gate.add(hinge);
+var doorM = mat(COL.ok, { e: COL.ok, ei: 0.25, t: true, op: 0.85 });
+var door = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.2, 2.9), doorM); door.position.set(0, 1.75, 1.45); hinge.add(door);
+var bell = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), mat(COL.needle, { e: COL.needle, ei: 0.2 })); bell.position.set(0, 4.05, 0); gate.add(bell);
+var bellGlow = glow("rgba(244,183,64,1)", 2.4); bellGlow.position.set(0, 4.05, 0); gate.add(bellGlow);
+gate.position.set(GX, 0, 0); popper(gate, false); scene.add(gate);
+var gil = avatar({ body: COL.ok, hair: 0x1c1410, skin: 0xa8775a }); gil.position.set(GX - 0.4, 0, 2.8); gil.rotation.y = -0.5; popper(gil, false); scene.add(gil);
+var gilLbl = label("Gul (the gate)", { size: 0.55, color: "#6fd8a0" }); gilLbl.position.set(0, 3.0, 0); gil.add(gilLbl);
+var gateLbls = {};
+function gateLabel(key, text, color) { var l = label(text, { size: 0.75, color: color, border: color }); l.position.set(GX + 1, 6.4, 0); popper(l, false); scene.add(l); gateLbls[key] = l; }
+gateLabel("tok", "token-head gate: a crack (25%) → recall 0.35", "#ff7d6e");
+gateLabel("head", "per-head gate: proper look (43%) → recall 0.65–0.75", "#6fd8a0");
+gateLabel("headRead", "per-head while reading a book: open 47%\n→ writing 7.6% worse", "#ff7d6e");
+gateLabel("win", "windowed gate while reading: open 6%\n→ writing −0.3%, but recall only 0.33", "#f4b740");
+gateLabel("turnRead", "reading the book: careful windowed gate", "#f4b740");
+gateLabel("turnQ", "question starts: door wide open → 0.775", "#6fd8a0");
+
+/* honest: oracle + fake photos + judge */
+var honest = new THREE.Group();
+function specialFrame(color, emis, text, tcol, x) {
+  var g = new THREE.Group();
+  var fr = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.9, 1.6), mat(color, { e: emis, ei: 0.35, m: 0.4, r: 0.3 })); g.add(fr);
+  var gl = glow(color === COL.needle ? "rgba(244,183,64,1)" : "rgba(160,170,190,1)", 3.6); g.add(gl);
+  var l = label(text, { size: 0.95, color: tcol }); l.position.set(0, 1.9, 0); g.add(l);
+  g.position.set(x, 3.2, -1.2); g.rotation.y = Math.PI / 2; honest.add(g);
+  return g;
+}
+var HX = 196;
+var oracleF = specialFrame(COL.needle, COL.needle, "oracle:\nthe perfect photo", "#f4b740", HX - 4.6);
+var fakeF = specialFrame(0x8a94a8, 0x404858, "control:\nfake photo (no secret)", "#c3cbe0", HX + 4.6);
+var judge = avatar({ body: 0x3a3270, hair: 0xd9dde8, skin: 0xe8c4a6 }); judge.position.set(HX, 0, 0.6); judge.rotation.y = -Math.PI / 2; judge.scale.setScalar(1.2); honest.add(judge);
+var jl = label("Judge Manzoor:\nfixed 12, broken 0 → not luck", { size: 0.75, color: "#b3a6ff" }); jl.position.set(0, 3.4, 0); judge.add(jl);
+var coins = [];
+for (i = 0; i < 6; i++) {
+  var coin = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 20), mat(i < 5 ? COL.ok : COL.miss, { e: i < 5 ? COL.ok : COL.miss, ei: 0.3, m: 0.5 }));
+  coin.position.set(HX, 2.6, 0.6); coin.userData.o = i; honest.add(coin); coins.push(coin);
+}
+popper(honest, false, true); scene.add(honest);
+
+/* drift photos (fails) */
+var fails = new THREE.Group();
+[47, 55, 63].forEach(function (fx) {
+  var g = new THREE.Group();
+  var fr = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 1.3), mat(COL.miss, { e: COL.miss, ei: 0.3 })); fr.position.y = 2.0; g.add(fr);
+  var st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), mat(0x4a5878)); st.position.y = 0.7; g.add(st);
+  g.position.set(fx, 0, 2.7); g.rotation.y = 0.35; fails.add(g);
+});
+var dl = label("drift camera: photo 1.4–3.6K tokens too late", { size: 0.8, color: "#ff7d6e" }); dl.position.set(55, 4.0, 2.7); fails.add(dl);
+var tl = label("timer: photo right after the secret", { size: 0.8, color: "#6fd8a0" }); tl.position.set(40, 4.6, -2.7); fails.add(tl);
+var sl = label("first photo = 'sink': wins every contest, holds nothing", { size: 0.8, color: "#f4b740" }); sl.position.set(14, 4.6, -2.7); fails.add(sl);
+var magnet = glow("rgba(255,125,110,1)", 3.6); magnet.position.set(10, 2.1, -2.7); fails.add(magnet);
+popper(fails, false, true); scene.add(fails);
+
+/* stage area: lineup + bars */
+var SX = 100, SZ = 42;
+var plat = new THREE.Mesh(new THREE.CylinderGeometry(16, 16.6, 0.5, 64), mat(0x16233e, { r: 0.9 }));
+plat.position.set(SX, 0.2, SZ); scene.add(plat);
+var ring = new THREE.Mesh(new THREE.TorusGeometry(16.3, 0.07, 8, 96), new THREE.MeshBasicMaterial({ color: COL.snap, transparent: true, opacity: 0.5 }));
+ring.rotation.x = Math.PI / 2; ring.position.set(SX, 0.47, SZ); scene.add(ring);
+
+var lineup = new THREE.Group();
+var cast = [
+  ["DeltaNet 2.7B", "falls asleep past 4K", "sleep", 0x8a6dd8],
+  ["Mamba-2 1.3B", "falls asleep past 2K", "sleep", 0x5f8de0],
+  ["Mamba-2 2.7B", "falls asleep past 2K", "sleep", 0x4a6fc0],
+  ["RWKV-7 g0 7.2B", "falls asleep at 48K", "sleep", 0xd08a5a],
+  ["Codestral 7B", "remembers everything", "crown", 0xcfd6e6],
+  ["G1j 1.5B", "forgets; photo barely helps", "meh", 0x6aa98f],
+  ["G1j 2.9B", "forgets; photo barely helps", "meh", 0x5a9a80],
+  ["G1j 7.2B", "chosen: forgets, photo rescues", "star", COL.ok]
+];
+var zzz = [];
+cast.forEach(function (c, i) {
+  var a = avatar({ body: c[3], hair: 0x22202a, crown: c[2] === "crown" });
+  var px = SX - 10.5 + i * 3.0, pz = SZ + 3;
+  a.position.set(px, 0.45, pz); a.rotation.y = Math.PI / 2;
+  if (c[2] === "sleep") { a.rotation.z = -Math.PI / 2; a.position.y = 0.85; a.position.x -= 1.0; var z = label("Zzz", { size: 0.7, color: "#a3b3cf", bg: false }); z.position.set(px + 1.0, 2.2, pz); lineup.add(z); zzz.push(z); }
+  if (c[2] === "star") {
+    var cone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 9, 32, 1, true), new THREE.MeshBasicMaterial({ color: COL.needle, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
+    cone.position.set(px, 4.9, pz); lineup.add(cone);
+  }
+  lineup.add(a); a.userData.kind = c[2];
+  var l = label(c[0] + "\n" + c[1], { size: 1.05, color: c[2] === "star" ? "#6fd8a0" : c[2] === "crown" ? "#e9eef7" : c[2] === "meh" ? "#f4b740" : "#a3b3cf", border: c[2] === "star" ? "#6fd8a0" : null });
+  l.position.set(px, (c[2] === "sleep" ? 3.2 : 4.0) + (i % 2) * 1.6, pz + 0.2); lineup.add(l);
+});
+popper(lineup, false, true); scene.add(lineup);
+
+/* bars */
+var barsGroup = new THREE.Group(); barsGroup.position.set(SX, 0.45, SZ); scene.add(barsGroup);
+var BARSETS = {
+  act1: { title: "Gated DeltaNet 1.3B · passkey at 16K tokens", max: 1, items: [["base", 0.23, COL.mute], ["pager (gated)", 1.0, COL.snap], ["oracle", 0.97, COL.needle], ["fake photo", 0.28, COL.miss]] },
+  score: { title: "RWKV-7 7.2B · passkey at 128K · 40 prompts", max: 1, items: [["base", 0.175, COL.mute], ["first try", 0.375, COL.miss], ["per-head", 0.70, COL.snap], ["windowed", 0.325, COL.needle], ["turn-aware", 0.775, COL.ok], ["oracle", 0.825, COL.needle], ["fake photo", 0.15, COL.miss]] },
+  cost: { title: "RWKV-7 7.2B · reading 128K tokens (seconds)", max: 240, unit: " s", items: [["no pager", 114, COL.mute], ["+ photos", 118, COL.snap], ["+ peeking", 235, COL.needle]] },
+  rival: { title: "BABILong qa1 · 32K and 128K", max: 1, items: [["32K base", 0.24, COL.mute], ["32K pager", 0.22, COL.snap], ["32K OPRM", 0.42, COL.needle], ["128K base", 0.04, COL.mute], ["128K pager", 0.02, COL.snap], ["128K OPRM", 0.46, COL.needle]] },
+  limits: { title: "Multikey at 64K · look-alike secrets", max: 1, items: [["4 secrets: base", 0.80, COL.mute], ["4: oracle", 0.25, COL.miss], ["8 secrets: base", 0.65, COL.mute], ["8: oracle", 0.15, COL.miss]] },
+  left: { title: "What is left · priority", max: 1, noval: true, items: [["reframe paper", 1.0, COL.miss], ["OPRM + pager (no gain)", 0.3, COL.mute], ["last runs", 0.6, COL.snap], ["writing", 0.9, COL.snap], ["raw logs", 0.4, COL.mute]] }
+};
+var bars = [], barTitle = null;
+function clearBars() { while (barsGroup.children.length) { var c = barsGroup.children.pop(); if (c.material && c.material.map) c.material.map.dispose(); } bars = []; }
+function buildBars(key) {
+  clearBars();
+  var set = BARSETS[key]; if (!set) return;
+  var n = set.items.length, gap = 2.9, w = 1.7, H = 9;
+  set.items.forEach(function (it, i) {
+    var x = (i - (n - 1) / 2) * gap;
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, 1, w), mat(it[2], { e: it[2], ei: 0.18, m: 0.2, r: 0.4 }));
+    m.position.set(x, 0, 0); m.scale.y = 0.001; m.userData.target = Math.max(0.05, it[1] / set.max * H); barsGroup.add(m); bars.push(m);
+    var nl = label(it[0], { size: 0.95, color: "#e9eef7" }); nl.position.set(x, 0.75, 2.2); barsGroup.add(nl);
+    if (!set.noval) { var vl = label((set.unit ? it[1] + set.unit : it[1].toFixed(it[1] < 1 && String(it[1]).length > 4 ? 3 : 2)), { size: 0.75, color: "#" + new THREE.Color(it[2]).getHexString(), bg: false }); vl.userData.bar = m; vl.position.set(x, 0.6, 0); barsGroup.add(vl); }
+  });
+  barTitle = label(set.title, { size: 1.15, color: "#e9eef7", border: "#2b3d5f" }); barTitle.position.set(0, H + 2.4, 0); barsGroup.add(barTitle);
+}
+
+/* roadmap note for 'left' scene: nothing else */
+
+/* ---------------- scenes ---------------- */
+var SC = {
+  intro: { cam: [-9, 5.8, 13], look: [16, 1.4, 0], walk: [-6, 70, 3.2] },
+  problem: { follow: true, walk: [0, 212, 8], notebook: true },
+  idea: { cam: [21, 8.5, 17], look: [45, 1.4, -1.5], walk: [0, 80, 6], snapWalk: true, frames: "progressive" },
+  route: { cam: [QX + 15, 9, 13], look: [125, 3, -2], frames: "all", beam: true, readerAt: QX - 1, gate: true },
+  honest: { cam: [196, 5.5, 21], look: [196, 2.8, 0], honest: true },
+  act1: { cam: [SX, 11, SZ + 26], look: [SX, 4, SZ], bars: "act1" },
+  fails1: { cam: [20, 9, 23], look: [34, 2, 0], frames: "all", fails: true, readerAt: 30 },
+  search: { cam: [SX + 1, 7.5, SZ + 40], look: [SX + 1, 3.4, SZ + 3], lineup: true },
+  gate: { cam: [GX - 9, 6, 17], look: [GX + 1, 3, 0], frames: "all", gate: "compare", readerAt: QX - 3 },
+  ppl: { cam: [GX - 12, 6.5, 18], look: [GX - 1, 3, 0], gate: "reading", walk: [180, 205, 5] },
+  turn: { cam: [GX - 12, 6.5, 18], look: [GX - 1, 3, 0], frames: "all", gate: "turn", walk: [184, QX - 1, 5] },
+  score: { cam: [SX, 12, SZ + 30], look: [SX, 4.5, SZ], bars: "score" },
+  cost: { cam: [SX, 11, SZ + 25], look: [SX, 4.5, SZ], bars: "cost" },
+  limits: { cam: [SX, 11, SZ + 25], look: [SX, 4, SZ], bars: "limits" },
+  rival: { cam: [SX, 11, SZ + 27], look: [SX, 4, SZ], bars: "rival" },
+  left: { cam: [SX, 11, SZ + 26], look: [SX, 4.5, SZ], bars: "left" },
+  ledger: { orbit: true },
+  qa: { orbit: true }
+};
+var S = SC.intro, sName = "intro", sT = 0;
+var camPos = new THREE.Vector3(-9, 5.8, 13), camLook = new THREE.Vector3(16, 1.4, 0), curLook = camLook.clone();
+var walkX = -6;
+function setScene(name) {
+  if (!SC[name]) return;
+  sName = name; S = SC[name]; sT = 0;
+  if (S.walk) walkX = S.walk[0];
+  var fm = S.frames;
+  frames.forEach(function (f) { show(f, fm === "all"); });
+  show(hiGlow, fm === "all");
+  var far = (S.beam || S.orbit) ? [90, 340] : [40, 170];
+  scene.fog.near = far[0]; scene.fog.far = far[1];
+  show(anchorLbl, name === "idea");
+  show(beam, !!S.beam); show(pulse, !!S.beam); show(routeLbl, !!S.beam); show(fuseLbl, !!S.beam); show(photoLbl, !!S.beam);
+  hiGlow.userData.base.set(4, 4, 1);
+  show(gate, !!S.gate); show(gil, !!S.gate);
+  Object.keys(gateLbls).forEach(function (k) { show(gateLbls[k], false); });
+  show(honest, !!S.honest); show(fails, !!S.fails); show(lineup, !!S.lineup);
+  if (S.bars) buildBars(S.bars); else clearBars();
+  notebook.visible = !!S.notebook;
+  if (S.notebook) { notes = []; lastSlot = -1; }
+  snap.visible = !!S.snapWalk || !!S.beam;
+  reader.visible = !S.bars && !S.lineup && !S.orbit && !S.honest;
+  if (reduce) { camera.position.copy(camPos); }
+}
+window.__setScene = setScene;
+
+/* ---------------- loop ---------------- */
+function resize() {
+  var w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < 760 ? 58 : 45;
+  /* on wide screens the cards sit on the left, so move the scene's centre into the free right side */
+  if (w >= 760) camera.setViewOffset(w, h, -Math.min(w * 0.22, 420), 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize); resize();
+var clock = new THREE.Clock(), t = 0, gateOpen = 0, lastFlash = -1;
+var V = new THREE.Vector3();
+function tick() {
+  var dt = Math.min(clock.getDelta(), 0.05); t += reduce ? 0 : dt; sT += dt;
+  if (!reduce) updateRoad(t);
+
+  /* reader motion */
+  var walking = false;
+  if (S.walk) {
+    walking = !reduce;
+    walkX += (reduce ? 0 : dt * S.walk[2]);
+    if (walkX > S.walk[1]) { walkX = S.walk[0]; if (S.notebook) { notes = []; lastSlot = -1; } }
+    reader.position.set(walkX, 0, 0.0); reader.rotation.y = 0;
+  } else if (S.readerAt != null) { reader.position.set(S.readerAt, 0, 0); reader.rotation.y = 0; }
+  if (reduce && S.walk) reader.position.x = (S.walk[0] + S.walk[1]) / 2;
+  animateWalk(reader, t + sT, walking);
+
+  /* notebook: new note every 6 units, oldest fades */
+  if (S.notebook) {
+    var slot = Math.floor(reader.position.x / 6);
+    if (slot !== lastSlot) {
+      lastSlot = slot;
+      var gold = Math.abs(reader.position.x - NEEDLE_X) < 3.2;
+      notes.unshift({ gold: gold }); if (notes.length > 5) notes.pop();
+    }
+    noteLines.forEach(function (ln, i) {
+      var n = notes[i];
+      if (!n) { ln.material.opacity = 0; return; }
+      ln.material.color.setHex(n.gold ? COL.needle : 0x5a6a88);
+      ln.material.opacity = 1 - i * 0.2;
+      ln.scale.x = 1 - i * 0.08;
+    });
+    notebook.lookAt(camera.position);
+  }
+
+  /* snap follows reader in idea scene and takes photos */
+  if (S.snapWalk) {
+    snap.position.set(reader.position.x - 2.2, 0, -1.4); animateWalk(snap, t + sT, walking);
+    frames.forEach(function (f, i) {
+      var on = FR_X[i] <= reader.position.x + 0.5;
+      if (on && f.userData.ts === 0) { show(f, true); lastFlash = 0.35; flash.position.set(FR_X[i], 2.2, -2.7); }
+      if (!on && f.userData.ts === 1 && reader.position.x < 2) show(f, false);
+    });
+  } else if (S.beam) { snap.position.set(QX - 4, 0, 2.2); snap.rotation.y = -0.6; animateWalk(snap, t + sT, false); }
+  if (lastFlash > 0) { lastFlash -= dt; var fs = Math.max(0, lastFlash) * 18; flash.scale.set(fs, fs, 1); } else flash.scale.set(0.001, 0.001, 1);
+
+  /* beam pulse: question → photo, then gold back */
+  if (S.beam) {
+    var ph = (sT * 0.28) % 2, p = ph < 1 ? 1 - ph : ph - 1;
+    curve.getPoint(Math.min(1, Math.max(0, 1 - p)), V); pulse.position.copy(V);
+    pulse.material.color.setHex(ph < 1 ? COL.snap : COL.needle);
+    var gk = 12 + Math.sin(sT * 5) * 2.5; hiGlow.userData.base.set(gk, gk, 1);
+  }
+
+  /* gate modes */
+  var target = 0;
+  if (S.gate === true) target = 0.85 + Math.sin(sT * 2) * 0.1;
+  if (S.gate === "compare") {
+    var a = Math.floor(sT / 4) % 2;
+    target = a === 0 ? 0.16 : 1.0;
+    show(gateLbls.tok, a === 0); show(gateLbls.head, a === 1);
+    doorM.color.setHex(a === 0 ? COL.miss : COL.ok); doorM.emissive.setHex(a === 0 ? COL.miss : COL.ok);
+  }
+  if (S.gate === "reading") {
+    var b = Math.floor(sT / 6) % 2;
+    target = b === 0 ? Math.abs(Math.sin(sT * 3.2)) * 0.95 : (Math.sin(sT * 1.7) > 0.93 ? 0.4 : 0.03);
+    show(gateLbls.headRead, b === 0); show(gateLbls.win, b === 1);
+    doorM.color.setHex(b === 0 ? COL.miss : COL.needle); doorM.emissive.setHex(b === 0 ? COL.miss : COL.needle);
+  }
+  if (S.gate === "turn") {
+    var atQ = reader.position.x > GX - 1.5;
+    target = atQ ? 1.05 : (Math.sin(sT * 1.9) > 0.94 ? 0.35 : 0.03);
+    show(gateLbls.turnRead, !atQ); show(gateLbls.turnQ, atQ);
+    doorM.color.setHex(atQ ? COL.ok : COL.needle); doorM.emissive.setHex(atQ ? COL.ok : COL.needle);
+    bellGlow.scale.setScalar(atQ ? 3 + Math.sin(sT * 12) * 0.6 : 1.2);
+  }
+  if (S.gate === true) { doorM.color.setHex(COL.ok); doorM.emissive.setHex(COL.ok); }
+  gateOpen += (target - gateOpen) * Math.min(1, dt * 6);
+  hinge.rotation.y = -gateOpen * 1.45;
+  if (S.gate) animateWalk(gil, t + sT, false);
+
+  /* honest: coins flip into two piles */
+  if (S.honest) {
+    coins.forEach(function (c, i) {
+      var ph2 = ((sT * 0.6) + i * 0.17) % 1;
+      var good = i < 5;
+      c.position.set(HX + (good ? -2.4 : 2.4) * ph2, 2.4 + Math.sin(ph2 * Math.PI) * 1.8, 0.6 + 1.2 * ph2);
+      c.rotation.x = ph2 * 12;
+    });
+    oracleF.position.y = 3.0 + Math.sin(sT * 1.6) * 0.18; fakeF.position.y = 3.0 + Math.cos(sT * 1.6) * 0.18;
+    animateWalk(judge, t + sT, false);
+  }
+  if (S.fails) { magnet.scale.setScalar(3.2 + Math.sin(sT * 4) * 0.7); }
+  if (S.lineup) {
+    lineup.children.forEach(function (c) { if (c.userData && c.userData.lg1) animateWalk(c, t + sT + c.position.x, false); });
+    zzz.forEach(function (z, i) { z.position.y = 2.2 + ((sT * 0.6 + i * 0.3) % 1.2); z.material.opacity = 1 - ((sT * 0.6 + i * 0.3) % 1.2) / 1.2; });
+  }
+
+  /* bars grow */
+  bars.forEach(function (m) { var tg = m.userData.target; var s = m.scale.y + (tg - m.scale.y) * Math.min(1, dt * (reduce ? 60 : 3)); m.scale.y = s; m.position.y = s / 2; });
+  barsGroup.children.forEach(function (c) { if (c.userData.bar) c.position.y = c.userData.bar.scale.y + 0.65; });
+
+  /* pop animations */
+  poppers.forEach(function (o) {
+    var ts = o.userData.ts, s = o.userData.s;
+    s += (ts - s) * Math.min(1, dt * (reduce ? 60 : 7)); o.userData.s = s;
+    if (o.userData.noScale) { o.visible = ts > 0.5; return; }
+    var sc = Math.max(0.001, s);
+    if (o.isSprite) o.scale.set(o.userData.base.x * sc, o.userData.base.y * sc, 1);
+    else o.scale.setScalar(sc);
+    o.visible = s > 0.01;
+  });
+
+  /* camera */
+  if (S.follow) { camPos.set(reader.position.x - 3, 4.2, 9.5); camLook.set(reader.position.x + 3, 2.8, 0); }
+  else if (S.orbit) { var an = t * 0.05; camPos.set(SX + Math.cos(an) * 95, 48, 20 + Math.sin(an) * 95); camLook.set(SX, 0, 20); }
+  else { camPos.set(S.cam[0], S.cam[1], S.cam[2]); camLook.set(S.look[0], S.look[1], S.look[2]); }
+  var k2 = reduce ? 1 : Math.min(1, dt * 2.2);
+  camera.position.lerp(camPos, k2); curLook.lerp(camLook, k2); camera.lookAt(curLook);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+
+setScene("intro");
+onScroll();
+requestAnimationFrame(tick);
+})();
+</script>

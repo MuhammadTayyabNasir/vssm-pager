@@ -1,0 +1,112 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:56:32,  6.61s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:30, 30.18it/s]
+Loading weights:  21%|██▏       | 226/1059 [00:07<00:17, 47.52it/s]
+Loading weights:  26%|██▋       | 278/1059 [00:07<00:13, 55.86it/s]
+Loading weights:  30%|██▉       | 314/1059 [00:08<00:11, 63.95it/s]
+Loading weights:  32%|███▏      | 342/1059 [00:08<00:10, 68.79it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:10<00:20, 34.25it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:24, 27.67it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:25, 24.90it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:26, 22.94it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:25, 22.13it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:24, 21.40it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:20<00:23, 20.88it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 20.53it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:23<00:20, 20.80it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:19, 20.22it/s]
+Loading weights:  62%|██████▏   | 660/1059 [00:25<00:19, 20.41it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:18, 20.10it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:28<00:16, 19.90it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:30<00:14, 20.21it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:31<00:13, 20.09it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:32<00:09, 24.03it/s]
+Loading weights:  81%|████████  | 855/1059 [00:34<00:08, 22.85it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:35<00:07, 23.90it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:37<00:06, 21.56it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:38<00:04, 21.65it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:40<00:03, 20.65it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:42<00:01, 21.20it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:43<00:00, 23.71it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:43<00:00, 24.52it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 179s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: notes =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 119.80 examples/s]
+Generating qa1 split: 100 examples [00:00, 118.19 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 182.92 examples/s]
+Generating qa2 split: 100 examples [00:00, 178.18 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 165.73 examples/s]
+Generating qa3 split: 100 examples [00:00, 161.94 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 171.54 examples/s]
+Generating qa4 split: 100 examples [00:00, 168.10 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 168.57 examples/s]
+Generating qa5 split: 100 examples [00:00, 165.57 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 175.93 examples/s]
+Generating qa6 split: 100 examples [00:00, 172.28 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 189.77 examples/s]
+Generating qa7 split: 100 examples [00:00, 187.55 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 194.34 examples/s]
+Generating qa8 split: 100 examples [00:00, 191.51 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 191.49 examples/s]
+Generating qa9 split: 100 examples [00:00, 188.53 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 197.46 examples/s]
+Generating qa10 split: 100 examples [00:00, 193.67 examples/s]
+    [1] qa2 #0 want 'kitchen' (520s) notes=476 cov=0.43 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=1 oracle_lex=0
+    [2] qa2 #1 want 'garden' (218s) notes=488 cov=0.43 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [3] qa2 #2 want 'bedroom' (204s) notes=488 cov=0.71 base=0 nb_R2=0 nb_R4=1 nbclean_R2=1 nbclean_R4=1 hops=1 graph=1 oracle_lex=1
+    [4] qa2 #3 want 'bedroom' (201s) notes=484 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [5] qa2 #4 want 'kitchen' (191s) notes=466 cov=0.37 base=1 nb_R2=1 nb_R4=1 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [6] qa2 #5 want 'hallway' (199s) notes=482 cov=0.53 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [7] qa2 #6 want 'kitchen' (208s) notes=486 cov=0.40 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [8] qa2 #7 want 'garden' (202s) notes=472 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [9] qa2 #8 want 'bedroom' (207s) notes=486 cov=0.27 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=1 oracle_lex=1
+    [10] qa2 #9 want 'bathroom' (210s) notes=500 cov=0.51 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [11] qa2 #10 want 'bathroom' (206s) notes=492 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=1 graph=1 oracle_lex=0
+    [12] qa2 #11 want 'bedroom' (202s) notes=482 cov=0.72 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=1 graph=1 oracle_lex=1
+    [13] qa2 #12 want 'bathroom' (203s) notes=494 cov=0.55 base=0 nb_R2=0 nb_R4=0 nbclean_R2=1 nbclean_R4=1 hops=0 graph=1 oracle_lex=1
+    [14] qa2 #13 want 'kitchen' (195s) notes=464 cov=0.45 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [15] qa2 #14 want 'bedroom' (204s) notes=496 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [16] qa2 #15 want 'garden' (209s) notes=498 cov=0.37 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [17] qa2 #16 want 'bedroom' (204s) notes=500 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [18] qa2 #17 want 'bedroom' (208s) notes=494 cov=0.25 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [19] qa2 #18 want 'garden' (197s) notes=476 cov=0.59 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [20] qa2 #19 want 'garden' (198s) notes=482 cov=0.55 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [21] qa2 #20 want 'office' (205s) notes=500 cov=0.50 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [22] qa2 #21 want 'bedroom' (212s) notes=502 cov=0.47 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [23] qa2 #22 want 'garden' (202s) notes=490 cov=0.47 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+    [24] qa2 #23 want 'bathroom' (194s) notes=470 cov=0.41 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=1
+    [25] qa2 #24 want 'office' (206s) notes=490 cov=0.40 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+[notes] qa2 128k n=25 (5407s): base:0.04  nb_R2:0.04  nb_R4:0.08  nbclean_R2:0.08  nbclean_R4:0.08  hops:0.12  graph:0.24  oracle_lex:0.44
+  diag: notes:486.32  coverage:0.48  nbclean_R4_has:0.12  hops_has:0.16  graph_has:0.44
+  vs base: nb_R2 +0/-0 p=1.0000; nb_R4 +1/-0 p=1.0000; nbclean_R2 +2/-1 p=1.0000; nbclean_R4 +2/-1 p=1.0000; hops +3/-1 p=0.6250; graph +6/-1 p=0.1250; oracle_lex +11/-1 p=0.0063
+  vs nb_R4: hops +2/-1 p=1.0000; graph +5/-1 p=0.2188
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

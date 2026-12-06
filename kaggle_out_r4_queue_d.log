@@ -1,0 +1,15 @@
+18:23:36 pushed b64a
+18:24:42 waiting to push fresh20: Kernel push error: Maximum batch GPU session count of 2 reached.
+20:39:21 pushed fresh20
+20:40:30 waiting to push b64b: Kernel push error: Maximum batch GPU session count of 2 reached.
+20:41:36 b64a finished: COMPLETE
+[babi] qa1 64k n=25 (7801s): base:0.16  head90:0.20  fbase:0.20  hyb_head90:0.24  hyb_head97:0.20  oprm8k:0.36  oprm32k:0.32
+  vs base: head90 +1/-0 p=1.0000; fbase +1/-0 p=1.0000; hyb_head90 +2/-0 p=0.5000; hyb_head97 +1/-0 p=1.0000; oprm8k +5/-0 p=0.0625; oprm32k +4/-0 p=0.1250
+  pairs: hyb_head90 vs fbase +1/-0 p=1.0000; hyb_head90 vs oprm8k +1/-4 p=0.3750; hyb_head90 vs oprm32k +0/-2 p=0.5000; hyb_head97 vs fbase +0/-0 p=1.0000; hyb_head97 vs oprm8k +0/-4 p=0.1250; hyb_head97 vs oprm32k +0/-3 p=0.2500
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+20:52:52 pushed b64b
+20:55:17 fresh16 finished: COMPLETE
+[diag] passkey L=131072 spacing=2048 n=20 (8762s): base:0.15  hyb_head90:0.65  hyb_head97:0.45  ctrl_hyb_head90:0.20
+  vs base: hyb_head90 +10/-0 p=0.0020; hyb_head97 +6/-0 p=0.0312; ctrl_hyb_head90 +1/-0 p=1.0000
+  vs control: hyb_head90 +9/-0 p=0.0039
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

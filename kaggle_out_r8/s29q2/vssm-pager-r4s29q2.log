@@ -1,0 +1,194 @@
+[{"stream_name":"stdout","time":2.164482819,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":2.164925385,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":2.165707806,"data":"big_pager_rwkv7.py 29115f58e2c3f32e\n"}
+,{"stream_name":"stdout","time":2.165728194,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":2.16601933,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":2.166096884,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":2.166282703,"data":"notes_fla.py 7649ca299314ce5d\n"}
+,{"stream_name":"stdout","time":10.161022395,"data":"GPU 0: Tesla T4 (UUID: GPU-2db288e4-35aa-077f-1249-77ecabfa9e01)\n"}
+,{"stream_name":"stdout","time":10.161063155,"data":"GPU 1: Tesla T4 (UUID: GPU-4e609dc4-6442-0dee-3641-de4ef0bc4913)\n"}
+,{"stream_name":"stdout","time":107.495273436,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":132.614901629,"data":"\n"}
+,{"stream_name":"stdout","time":132.818469408,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":132.938749024,"data":"Loading weights:   0%|          | 1/1059 [00:00\u003c03:35,  4.91it/s]\n"}
+,{"stream_name":"stdout","time":133.073474301,"data":"Loading weights:   9%|▉         | 97/1059 [00:00\u003c00:02, 368.12it/s]\n"}
+,{"stream_name":"stdout","time":133.178082947,"data":"Loading weights:  15%|█▌        | 162/1059 [00:00\u003c00:02, 416.62it/s]\n"}
+,{"stream_name":"stdout","time":133.329850416,"data":"Loading weights:  20%|██        | 216/1059 [00:00\u003c00:01, 448.17it/s]\n"}
+,{"stream_name":"stdout","time":133.455160817,"data":"Loading weights:  25%|██▌       | 266/1059 [00:00\u003c00:01, 400.90it/s]\n"}
+,{"stream_name":"stdout","time":133.598242105,"data":"Loading weights:  29%|██▉       | 310/1059 [00:00\u003c00:01, 385.03it/s]\n"}
+,{"stream_name":"stdout","time":133.719933818,"data":"Loading weights:  34%|███▍      | 360/1059 [00:00\u003c00:01, 372.83it/s]\n"}
+,{"stream_name":"stdout","time":133.85820658,"data":"Loading weights:  38%|███▊      | 399/1059 [00:01\u003c00:01, 357.47it/s]\n"}
+,{"stream_name":"stdout","time":133.97572591,"data":"Loading weights:  43%|████▎     | 459/1059 [00:01\u003c00:01, 382.15it/s]\n"}
+,{"stream_name":"stdout","time":134.132816678,"data":"Loading weights:  47%|████▋     | 498/1059 [00:01\u003c00:01, 368.94it/s]\n"}
+,{"stream_name":"stdout","time":134.303745443,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:01\u003c00:01, 374.38it/s]\n"}
+,{"stream_name":"stdout","time":134.450585893,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:01\u003c00:01, 378.19it/s]\n"}
+,{"stream_name":"stdout","time":134.566984122,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:01\u003c00:00, 398.36it/s]\n"}
+,{"stream_name":"stdout","time":134.698445338,"data":"Loading weights:  69%|██████▉   | 730/1059 [00:01\u003c00:00, 384.43it/s]\n"}
+,{"stream_name":"stdout","time":134.84048726,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:02\u003c00:00, 403.16it/s]\n"}
+,{"stream_name":"stdout","time":135.008601698,"data":"Loading weights:  78%|███████▊  | 830/1059 [00:02\u003c00:00, 367.70it/s]\n"}
+,{"stream_name":"stdout","time":135.153631437,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:02\u003c00:00, 359.92it/s]\n"}
+,{"stream_name":"stdout","time":135.344553222,"data":"Loading weights:  90%|█████████ | 954/1059 [00:02\u003c00:00, 388.50it/s]\n"}
+,{"stream_name":"stdout","time":135.38041326,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:02\u003c00:00, 372.86it/s]\n"}
+,{"stream_name":"stdout","time":135.380482627,"data":"Loading weights: 100%|██████████| 1059/1059 [00:02\u003c00:00, 382.93it/s]\n"}
+,{"stream_name":"stdout","time":136.768753764,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-2.9B-20260831:\n"}
+,{"stream_name":"stdout","time":136.768777966,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":136.768794498,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":138.475153229,"data":"[load] fla-hub/RWKV7-G1j-2.9B-20260831: 32 RWKV-7 layers wrapped, 117s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":138.475180561,"data":"\n"}
+,{"stream_name":"stdout","time":138.475185886,"data":"===== stage: notes =====\n"}
+,{"stream_name":"stdout","time":154.675426636,"data":"\n"}
+,{"stream_name":"stdout","time":154.890701779,"data":"Generating qa1 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":154.891042597,"data":"Generating qa1 split: 100 examples [00:00, 464.71 examples/s]\n"}
+,{"stream_name":"stdout","time":154.891054261,"data":"Generating qa1 split: 100 examples [00:00, 463.63 examples/s]\n"}
+,{"stream_name":"stdout","time":154.891433371,"data":"\n"}
+,{"stream_name":"stdout","time":154.994493364,"data":"Generating qa2 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":154.994714234,"data":"Generating qa2 split: 100 examples [00:00, 972.72 examples/s]\n"}
+,{"stream_name":"stdout","time":154.994727769,"data":"Generating qa2 split: 100 examples [00:00, 969.37 examples/s]\n"}
+,{"stream_name":"stdout","time":154.995218626,"data":"\n"}
+,{"stream_name":"stdout","time":155.094279552,"data":"Generating qa3 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.094304617,"data":"Generating qa3 split: 100 examples [00:00, 1010.62 examples/s]\n"}
+,{"stream_name":"stdout","time":155.094630579,"data":"\n"}
+,{"stream_name":"stdout","time":155.200911204,"data":"Generating qa4 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.201164882,"data":"Generating qa4 split: 100 examples [00:00, 942.28 examples/s]\n"}
+,{"stream_name":"stdout","time":155.201179163,"data":"Generating qa4 split: 100 examples [00:00, 939.23 examples/s]\n"}
+,{"stream_name":"stdout","time":155.201582281,"data":"\n"}
+,{"stream_name":"stdout","time":155.306314836,"data":"Generating qa5 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.306430212,"data":"Generating qa5 split: 100 examples [00:00, 958.23 examples/s]\n"}
+,{"stream_name":"stdout","time":155.306442532,"data":"Generating qa5 split: 100 examples [00:00, 954.92 examples/s]\n"}
+,{"stream_name":"stdout","time":155.306853324,"data":"\n"}
+,{"stream_name":"stdout","time":155.403673312,"data":"Generating qa6 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.403699892,"data":"Generating qa6 split: 100 examples [00:00, 1036.28 examples/s]\n"}
+,{"stream_name":"stdout","time":155.403835912,"data":"\n"}
+,{"stream_name":"stdout","time":155.505790675,"data":"Generating qa7 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.506062887,"data":"Generating qa7 split: 100 examples [00:00, 983.44 examples/s]\n"}
+,{"stream_name":"stdout","time":155.506075661,"data":"Generating qa7 split: 100 examples [00:00, 979.48 examples/s]\n"}
+,{"stream_name":"stdout","time":155.50643748,"data":"\n"}
+,{"stream_name":"stdout","time":155.607172548,"data":"Generating qa8 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.607394727,"data":"Generating qa8 split: 100 examples [00:00, 995.28 examples/s]\n"}
+,{"stream_name":"stdout","time":155.607405648,"data":"Generating qa8 split: 100 examples [00:00, 991.53 examples/s]\n"}
+,{"stream_name":"stdout","time":155.607823862,"data":"\n"}
+,{"stream_name":"stdout","time":155.705756903,"data":"Generating qa9 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.705779909,"data":"Generating qa9 split: 100 examples [00:00, 1024.23 examples/s]\n"}
+,{"stream_name":"stdout","time":155.706006878,"data":"\n"}
+,{"stream_name":"stdout","time":155.803831963,"data":"Generating qa10 split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":155.803854368,"data":"Generating qa10 split: 100 examples [00:00, 1025.53 examples/s]\n"}
+,{"stream_name":"stdout","time":503.483777861,"data":"    [1] qa2 #0 want 'kitchen' (348s) notes=124 cov=0.35 base=0 nb_R4=0 graph=1 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":549.775119902,"data":"    [2] qa2 #1 want 'garden' (46s) notes=124 cov=0.31 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":584.188228183,"data":"    [3] qa2 #2 want 'bedroom' (34s) notes=122 cov=0.39 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":623.749503434,"data":"    [4] qa2 #3 want 'bedroom' (40s) notes=124 cov=0.29 base=0 nb_R4=0 graph=0 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":653.960156738,"data":"    [5] qa2 #4 want 'kitchen' (30s) notes=120 cov=0.32 base=1 nb_R4=1 graph=1 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":684.518042534,"data":"    [6] qa2 #5 want 'hallway' (31s) notes=122 cov=0.46 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":718.582433258,"data":"    [7] qa2 #6 want 'kitchen' (34s) notes=114 cov=0.42 base=1 nb_R4=1 graph=0 graph_auto=0 bm25_prf=1\n"}
+,{"stream_name":"stdout","time":748.776375202,"data":"    [8] qa2 #7 want 'garden' (30s) notes=118 cov=0.50 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":783.690133166,"data":"    [9] qa2 #8 want 'bedroom' (35s) notes=118 cov=0.45 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":813.159651217,"data":"    [10] qa2 #9 want 'bathroom' (29s) notes=114 cov=0.71 base=0 nb_R4=0 graph=1 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":848.14015033,"data":"    [11] qa2 #10 want 'bathroom' (35s) notes=122 cov=0.12 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":883.181122405,"data":"    [12] qa2 #11 want 'bedroom' (35s) notes=122 cov=0.43 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":914.663148736,"data":"    [13] qa2 #12 want 'bathroom' (31s) notes=120 cov=0.46 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":946.561356054,"data":"    [14] qa2 #13 want 'kitchen' (32s) notes=122 cov=0.33 base=0 nb_R4=1 graph=1 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":978.28693644,"data":"    [15] qa2 #14 want 'bedroom' (32s) notes=124 cov=0.27 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1008.587985431,"data":"    [16] qa2 #15 want 'garden' (30s) notes=118 cov=0.40 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1038.858784622,"data":"    [17] qa2 #16 want 'bedroom' (30s) notes=120 cov=0.24 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1068.373527024,"data":"    [18] qa2 #17 want 'bedroom' (30s) notes=114 cov=0.25 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1103.260158147,"data":"    [19] qa2 #18 want 'garden' (35s) notes=124 cov=0.00 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1134.502761562,"data":"    [20] qa2 #19 want 'garden' (31s) notes=122 cov=0.33 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1163.919123822,"data":"    [21] qa2 #20 want 'office' (29s) notes=116 cov=0.36 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1195.045381317,"data":"    [22] qa2 #21 want 'bedroom' (31s) notes=122 cov=0.32 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1226.386229392,"data":"    [23] qa2 #22 want 'garden' (31s) notes=122 cov=0.44 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1257.936902213,"data":"    [24] qa2 #23 want 'bathroom' (32s) notes=122 cov=0.28 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1294.181208718,"data":"    [25] qa2 #24 want 'office' (36s) notes=124 cov=0.50 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1321.252850212,"data":"    [26] qa2 #25 want 'garden' (27s) notes=104 cov=0.17 base=1 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1352.66486424,"data":"    [27] qa2 #26 want 'garden' (31s) notes=120 cov=0.45 base=0 nb_R4=1 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1384.219305232,"data":"    [28] qa2 #27 want 'bedroom' (32s) notes=124 cov=0.65 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1414.964341093,"data":"    [29] qa2 #28 want 'hallway' (31s) notes=122 cov=0.33 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1446.436289706,"data":"    [30] qa2 #29 want 'hallway' (31s) notes=122 cov=0.67 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1475.209097391,"data":"    [31] qa2 #30 want 'hallway' (29s) notes=112 cov=0.08 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1510.787646939,"data":"    [32] qa2 #31 want 'garden' (36s) notes=124 cov=0.44 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1541.954735875,"data":"    [33] qa2 #32 want 'hallway' (31s) notes=124 cov=0.32 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1577.819645596,"data":"    [34] qa2 #33 want 'kitchen' (36s) notes=122 cov=0.74 base=0 nb_R4=0 graph=1 graph_auto=1 bm25_prf=1\n"}
+,{"stream_name":"stdout","time":1609.694706085,"data":"    [35] qa2 #34 want 'hallway' (32s) notes=122 cov=0.29 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1640.328512762,"data":"    [36] qa2 #35 want 'kitchen' (31s) notes=120 cov=0.53 base=0 nb_R4=0 graph=1 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1671.437250426,"data":"    [37] qa2 #36 want 'office' (31s) notes=120 cov=0.45 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1699.329507201,"data":"    [38] qa2 #37 want 'hallway' (28s) notes=108 cov=0.30 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1728.856798515,"data":"    [39] qa2 #38 want 'bathroom' (30s) notes=114 cov=0.17 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1759.955045358,"data":"    [40] qa2 #39 want 'bathroom' (31s) notes=120 cov=0.71 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=1\n"}
+,{"stream_name":"stdout","time":1790.956612725,"data":"    [41] qa2 #40 want 'bathroom' (31s) notes=120 cov=0.41 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1821.924665467,"data":"    [42] qa2 #41 want 'hallway' (31s) notes=124 cov=0.26 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1852.907293675,"data":"    [43] qa2 #42 want 'garden' (31s) notes=124 cov=0.42 base=1 nb_R4=1 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1883.857561074,"data":"    [44] qa2 #43 want 'bedroom' (31s) notes=124 cov=0.50 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1915.405916486,"data":"    [45] qa2 #44 want 'kitchen' (32s) notes=122 cov=0.55 base=0 nb_R4=0 graph=1 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1945.830224164,"data":"    [46] qa2 #45 want 'bedroom' (30s) notes=120 cov=0.47 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":1977.500768578,"data":"    [47] qa2 #46 want 'hallway' (32s) notes=120 cov=0.46 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":2009.298926977,"data":"    [48] qa2 #47 want 'garden' (32s) notes=122 cov=0.64 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":2040.902185044,"data":"    [49] qa2 #48 want 'kitchen' (32s) notes=120 cov=0.24 base=0 nb_R4=0 graph=0 graph_auto=1 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":2072.713585574,"data":"    [50] qa2 #49 want 'bathroom' (32s) notes=122 cov=0.41 base=0 nb_R4=0 graph=0 graph_auto=0 bm25_prf=0\n"}
+,{"stream_name":"stdout","time":2072.714037988,"data":"[notes] qa2 32k n=50 (1917s): base:0.08  nb_R4:0.10  graph:0.14  graph_auto:0.16  bm25_prf:0.06\n"}
+,{"stream_name":"stdout","time":2072.714055948,"data":"  diag: notes:120.20  coverage:0.39  nbclean_R4_has:0.06  graph_has:0.24  graph_auto_has:0.24  bm25_prf_has:0.08  auto_agent_prec:0.19\n"}
+,{"stream_name":"stdout","time":2072.714062021,"data":"  vs base: nb_R4 +2/-1 p=1.0000; graph +6/-3 p=0.5078; graph_auto +7/-3 p=0.3438; bm25_prf +2/-3 p=1.0000\n"}
+,{"stream_name":"stdout","time":2072.714067127,"data":"  vs nb_R4: graph +5/-3 p=0.7266; graph_auto +7/-4 p=0.5488; graph_auto_vs_graph +2/-1 p=1.0000; graph_auto_vs_bm25_prf +7/-2 p=0.1797\n"}
+,{"stream_name":"stdout","time":2072.71615108,"data":"\n"}
+,{"stream_name":"stdout","time":2072.716165227,"data":"===== stage: teamup =====\n"}
+,{"stream_name":"stdout","time":2105.685639745,"data":"    [1] qa2 #0 len 31848 want 'kitchen' (32s): base=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2137.218681567,"data":"    [2] qa2 #1 len 31997 want 'garden' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2168.528583604,"data":"    [3] qa2 #2 len 31714 want 'bedroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2200.209304245,"data":"    [4] qa2 #3 len 32148 want 'bedroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2230.972511814,"data":"    [5] qa2 #4 len 31142 want 'kitchen' (31s): base=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2262.040262969,"data":"    [6] qa2 #5 len 31409 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2291.55870386,"data":"    [7] qa2 #6 len 29576 want 'kitchen' (30s): base=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2321.852129163,"data":"    [8] qa2 #7 len 30544 want 'garden' (30s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2352.268432661,"data":"    [9] qa2 #8 len 30596 want 'bedroom' (30s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2381.589540675,"data":"    [10] qa2 #9 len 29315 want 'bathroom' (29s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2413.162195306,"data":"    [11] qa2 #10 len 31646 want 'bathroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2444.814101899,"data":"    [12] qa2 #11 len 31766 want 'bedroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2475.911969065,"data":"    [13] qa2 #12 len 31276 want 'bathroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2507.082864669,"data":"    [14] qa2 #13 len 31614 want 'kitchen' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2538.649934908,"data":"    [15] qa2 #14 len 32019 want 'bedroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2569.0130688,"data":"    [16] qa2 #15 len 30613 want 'garden' (30s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2599.779683518,"data":"    [17] qa2 #16 len 31146 want 'bedroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2629.128568456,"data":"    [18] qa2 #17 len 29321 want 'bedroom' (29s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2660.687857836,"data":"    [19] qa2 #18 len 31942 want 'garden' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2691.81228828,"data":"    [20] qa2 #19 len 31581 want 'garden' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2721.812357471,"data":"    [21] qa2 #20 len 29901 want 'office' (30s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2752.80487658,"data":"    [22] qa2 #21 len 31492 want 'bedroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2783.803009858,"data":"    [23] qa2 #22 len 31491 want 'garden' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2815.121575494,"data":"    [24] qa2 #23 len 31803 want 'bathroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2846.658642522,"data":"    [25] qa2 #24 len 31995 want 'office' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2874.284554146,"data":"    [26] qa2 #25 len 27169 want 'garden' (28s): base=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2905.036237231,"data":"    [27] qa2 #26 len 31170 want 'garden' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2936.700870103,"data":"    [28] qa2 #27 len 32115 want 'bedroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2967.672367104,"data":"    [29] qa2 #28 len 31353 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2998.561635297,"data":"    [30] qa2 #29 len 31322 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3027.618706041,"data":"    [31] qa2 #30 len 28893 want 'hallway' (29s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3059.050679181,"data":"    [32] qa2 #31 len 31854 want 'garden' (31s): base=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":3090.517678887,"data":"    [33] qa2 #32 len 32056 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3121.460419173,"data":"    [34] qa2 #33 len 31430 want 'kitchen' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3152.465958006,"data":"    [35] qa2 #34 len 31455 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3183.096120571,"data":"    [36] qa2 #35 len 30903 want 'kitchen' (31s): base=0 oprm8k=1\n"}
+,{"stream_name":"stdout","time":3213.923623432,"data":"    [37] qa2 #36 len 31013 want 'office' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3242.301615324,"data":"    [38] qa2 #37 len 28041 want 'hallway' (28s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3271.891469489,"data":"    [39] qa2 #38 len 29713 want 'bathroom' (30s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3302.667298603,"data":"    [40] qa2 #39 len 30873 want 'bathroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3333.582031272,"data":"    [41] qa2 #40 len 31292 want 'bathroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3365.147773126,"data":"    [42] qa2 #41 len 31864 want 'hallway' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3396.620133673,"data":"    [43] qa2 #42 len 31859 want 'garden' (31s): base=1 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3428.124471467,"data":"    [44] qa2 #43 len 31958 want 'bedroom' (32s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3459.055745883,"data":"    [45] qa2 #44 len 31489 want 'kitchen' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3489.888765616,"data":"    [46] qa2 #45 len 30813 want 'bedroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3520.557872319,"data":"    [47] qa2 #46 len 30997 want 'hallway' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3551.477658897,"data":"    [48] qa2 #47 len 31437 want 'garden' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3582.37291842,"data":"    [49] qa2 #48 len 31274 want 'kitchen' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3613.255362565,"data":"    [50] qa2 #49 len 31330 want 'bathroom' (31s): base=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3613.255453997,"data":"[teamup] qa2 32k n=50 (1540s): base:0.08  oprm8k:0.08\n"}
+,{"stream_name":"stdout","time":3613.255476763,"data":"  any chunk/snapshot right: oprm8k:0.22\n"}
+,{"stream_name":"stdout","time":3613.255482237,"data":"  vs base: oprm8k +3/-3 p=1.0000\n"}
+,{"stream_name":"stdout","time":3613.255487338,"data":"  vs oprm: base +3/-3 p=1.0000\n"}
+,{"stream_name":"stdout","time":3613.261041804,"data":"\n"}
+,{"stream_name":"stdout","time":3613.261059396,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":3620.993757176,"data":"exit code 0 3611s\n"}
+,{"stream_name":"stderr","time":3623.591148883,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3623.591187023,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3624.004074466,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3624.004102914,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3624.961941204,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3626.443156531,"data":"[NbConvertApp] Writing 346533 bytes to __results__.html\n"}
+]

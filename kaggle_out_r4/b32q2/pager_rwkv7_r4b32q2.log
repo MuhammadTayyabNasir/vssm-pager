@@ -1,0 +1,440 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:47:50,  6.12s/it]
+Loading weights:  14%|█▍        | 146/1059 [00:06<00:27, 33.23it/s]
+Loading weights:  22%|██▏       | 229/1059 [00:07<00:17, 47.82it/s]
+Loading weights:  26%|██▋       | 279/1059 [00:07<00:13, 59.24it/s]
+Loading weights:  30%|██▉       | 316/1059 [00:07<00:10, 68.91it/s]
+Loading weights:  33%|███▎      | 345/1059 [00:08<00:11, 61.98it/s]
+Loading weights:  35%|███▍      | 366/1059 [00:09<00:19, 36.44it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:23, 28.36it/s]
+Loading weights:  40%|████      | 426/1059 [00:12<00:20, 30.44it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:12<00:15, 39.05it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:13<00:12, 44.74it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:13<00:08, 59.39it/s]
+Loading weights:  52%|█████▏    | 546/1059 [00:13<00:07, 69.09it/s]
+Loading weights:  53%|█████▎    | 561/1059 [00:13<00:07, 62.94it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:13<00:05, 79.83it/s]
+Loading weights:  58%|█████▊    | 612/1059 [00:14<00:04, 91.19it/s]
+Loading weights:  59%|█████▉    | 626/1059 [00:14<00:05, 73.25it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:14<00:04, 98.66it/s]
+Loading weights:  63%|██████▎   | 672/1059 [00:14<00:04, 90.21it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:14<00:03, 96.32it/s]
+Loading weights:  67%|██████▋   | 711/1059 [00:15<00:03, 112.58it/s]
+Loading weights:  68%|██████▊   | 725/1059 [00:15<00:04, 79.48it/s] 
+Loading weights:  71%|███████▏  | 756/1059 [00:15<00:03, 77.44it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:16<00:02, 95.78it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:16<00:02, 90.89it/s]
+Loading weights:  81%|████████  | 855/1059 [00:16<00:01, 103.61it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:17<00:01, 87.23it/s] 
+Loading weights:  87%|████████▋ | 921/1059 [00:17<00:01, 107.44it/s]
+Loading weights:  89%|████████▉ | 942/1059 [00:17<00:01, 116.31it/s]
+Loading weights:  90%|█████████ | 957/1059 [00:17<00:00, 103.53it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:17<00:00, 118.01it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:18<00:00, 116.81it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:18<00:00, 136.26it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:18<00:00, 57.67it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 155s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: babi =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 509.00 examples/s]
+Generating qa1 split: 100 examples [00:00, 507.94 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 718.35 examples/s]
+Generating qa2 split: 100 examples [00:00, 715.97 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 904.43 examples/s]
+Generating qa3 split: 100 examples [00:00, 899.12 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 890.09 examples/s]
+Generating qa4 split: 100 examples [00:00, 886.86 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 976.17 examples/s]
+Generating qa5 split: 100 examples [00:00, 972.60 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 817.22 examples/s]
+Generating qa6 split: 100 examples [00:00, 814.53 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 920.18 examples/s]
+Generating qa7 split: 100 examples [00:00, 917.40 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 967.63 examples/s]
+Generating qa8 split: 100 examples [00:00, 964.26 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 966.99 examples/s]
+Generating qa9 split: 100 examples [00:00, 963.24 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 956.77 examples/s]
+Generating qa10 split: 100 examples [00:00, 953.76 examples/s]
+    [1] qa2 #0 len 31848 want 'kitchen' (441s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' living room.\n\nQuestion: Where is the football?\n'
+        head90: ' park.\n\nQuestion: Where is the football?\nAnswer'
+        fbase: ' living room.\n\nQuestion: Where is the football?\n'
+        hyb_head90: ' park.\nQuestion: Where is the football?\nAnswer'
+        hyb_head97: ' park.\n\nQuestion: Where is the football?\nAnswer'
+        oprm8k: ' street.\n\nQuestion: Where is the football?\nAnswer'
+    [2] qa2 #1 len 31997 want 'garden' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: What is the capital of France?'
+        head90: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' fridge.\n\nQuestion: What is the name of the character'
+        hyb_head90: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the capital of France?'
+        oprm8k: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+    [3] qa2 #2 len 31714 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' Garden of Eden.\n\nQuestion: Where is the Garden of'
+        head90: ' Garden of Eden.\nQuestion: Where is the Garden of'
+        fbase: ' Garden of Eden.\n\nQuestion: Where is the Garden of'
+        hyb_head90: ' Garden of Eden.\nQuestion: Where is the Garden of'
+        hyb_head97: ' Garden of Eden.\nQuestion: Where is the Garden of'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+    [4] qa2 #3 len 32148 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\nQuestion: Where is the basket?\nAnswer'
+        head90: ' basket.\nQuestion: Where is the basket?\nAnswer'
+        fbase: ' basket.\nQuestion: Where is the basket?\nAnswer'
+        hyb_head90: ' kitchen.\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\nQuestion: Where is the basket?\nAnswer'
+        oprm8k: ' bathroom.\n\nQuestion: Where is the milk?\nAnswer'
+    [5] qa2 #4 len 31142 want 'kitchen' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+    [6] qa2 #5 len 31409 want 'hallway' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+    [7] qa2 #6 len 29576 want 'kitchen' (120s): base=0 head90=1 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' office.\n\nQuestion: What is the relationship between the milk'
+    [8] qa2 #7 len 30544 want 'garden' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the weather like today?'
+        head90: ' refrigerator.\nQuestion: What is the weather like today?'
+        fbase: ' refrigerator.\n\nQuestion: What is the weather like today?'
+        hyb_head90: ' refrigerator.\nQuestion: What is the weather like today?'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the weather like today?'
+        oprm8k: ' fridge.\n\nQuestion: What is the capital of France?'
+    [9] qa2 #8 len 30596 want 'bedroom' (120s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        head90: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the football?\nAnswer'
+    [10] qa2 #9 len 29315 want 'bathroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the capital of France?'
+        head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' refrigerator.\n\nQuestion: What is the capital of France?'
+        hyb_head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+    [11] qa2 #10 len 31646 want 'bathroom' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' living room.\n\nQuestion: Where is the football?\n'
+        head90: ' living room.\n\nQuestion: Where is the football?\n'
+        fbase: ' living room.\n\nQuestion: Where is the football?\n'
+        hyb_head90: ' living room.\nQuestion: Where is the football?\n'
+        hyb_head97: ' living room.\n\nQuestion: Where is the football?\n'
+        oprm8k: ' hallway.\n\nQuestion: What is the name of the person'
+    [12] qa2 #11 len 31766 want 'bedroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: What is the name of the person'
+        head90: ' kitchen.\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: What is the name of the man'
+        hyb_head97: ' kitchen.\n\nQuestion: What is the name of the man'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+    [13] qa2 #12 len 31276 want 'bathroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' cupboard.\n\nQuestion: Where is the cupboard?'
+        head90: ' cupboard.\n\nQuestion: Where is the cupboard?'
+        fbase: ' cupboard.\n\nQuestion: Where is the cupboard?'
+        hyb_head90: ' cupboard.\n\nQuestion: Where is the cupboard?'
+        hyb_head97: ' cupboard.\n\nQuestion: Where is the cupboard?'
+        oprm8k: ' cupboard.\n\nQuestion: Where is the cupboard?'
+    [14] qa2 #13 len 31614 want 'kitchen' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' park.\n\nQuestion: What is the name of the person'
+        head90: ' park.\n\nQuestion: What is the name of the person'
+        fbase: ' living room.\n\nQuestion: What is the name of the'
+        hyb_head90: ' park.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' park.\n\nQuestion: What is the name of the person'
+        oprm8k: ' kitchen.\n\nQuestion: What is the main purpose of the'
+    [15] qa2 #14 len 32019 want 'bedroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' basket.\n\nQuestion: Where is the cat?\nAnswer'
+    [16] qa2 #15 len 30613 want 'garden' (120s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the orange?\nAnswer'
+    [17] qa2 #16 len 31146 want 'bedroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' living room.\n\nQuestion: Where is the football?\n'
+        head90: ' living room.\nQuestion: Where is the football?\n'
+        fbase: ' living room.\n\nQuestion: Where is the football?\n'
+        hyb_head90: ' living room.\nQuestion: Where is the football?\n'
+        hyb_head97: ' living room.\n\nQuestion: Where is the football?\n'
+        oprm8k: ' bedroom.\n\nQuestion: Where is the football?\nAnswer'
+    [18] qa2 #17 len 29321 want 'bedroom' (115s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the cat?\nAnswer'
+    [19] qa2 #18 len 31942 want 'garden' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' fridge.\n\nQuestion: What is the capital of France?'
+        hyb_head97: ' fridge.\n\nQuestion: What is the capital of France?'
+        oprm8k: ' fridge.\n\nQuestion: What is the capital of France?'
+    [20] qa2 #19 len 31581 want 'garden' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' refrigerator.\n\nQuestion: What is the name of the person'
+    [21] qa2 #20 len 29901 want 'office' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        head90: ' basket.\n\nQuestion: What is the color of the apple'
+        fbase: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: What is the apple doing?\n'
+        hyb_head97: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        oprm8k: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+    [22] qa2 #21 len 31492 want 'bedroom' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: What is the name of the book'
+    [23] qa2 #22 len 31491 want 'garden' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' refrigerator.\n\nQuestion: What is the capital of France?'
+    [24] qa2 #23 len 31803 want 'bathroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the name of the person'
+        head90: ' refrigerator.\nQuestion: What is the name of the detective'
+        fbase: ' refrigerator.\n\nQuestion: What is the name of the person'
+        hyb_head90: ' refrigerator.\nQuestion: What is the weather like today?'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the name of the detective'
+        oprm8k: ' fridge.\n\nQuestion: What is the capital of France?'
+    [25] qa2 #24 len 31995 want 'office' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: What is the apple doing?\n'
+        oprm8k: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+    [26] qa2 #25 len 27169 want 'garden' (108s): base=1 head90=1 fbase=1 hyb_head90=1 hyb_head97=1 oprm8k=0
+        base: ' garden.\n\nQuestion: Where is the baby?\nAnswer'
+        head90: ' garden.\n\nQuestion: Where is the football?\nAnswer'
+        fbase: ' garden.\n\nQuestion: Where is the baby?\nAnswer'
+        hyb_head90: ' garden.\nQuestion: Where is the football?\nAnswer'
+        hyb_head97: ' garden.\n\nQuestion: Where is the baby?\nAnswer'
+        oprm8k: ' hay.\n\nQuestion: Where is the hay?\nAnswer'
+    [27] qa2 #26 len 31170 want 'garden' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' city.\nQuestion: Where is the football?\nAnswer'
+        head90: ' city.\nQuestion: Where is the football?\nAnswer'
+        fbase: ' city.\nQuestion: Where is the football?\nAnswer'
+        hyb_head90: ' city.\nQuestion: Where is the football?\nAnswer'
+        hyb_head97: ' city.\nQuestion: Where is the football?\nAnswer'
+        oprm8k: ' bathroom.\n\nQuestion: Where is the football?\nAnswer'
+    [28] qa2 #27 len 32115 want 'bedroom' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: What is the color of the apple'
+        head90: ' hand of the young man.\n\nQuestion: What is the'
+        fbase: ' fridge.\n\nQuestion: What is the color of the fridge'
+        hyb_head90: ' hand of the young woman.\n\nQuestion: What is the'
+        hyb_head97: ' hand of the young woman.\n\nQuestion: What is the'
+        oprm8k: ' basket.\n\nQuestion: Where is the cat?\nAnswer'
+    [29] qa2 #28 len 31353 want 'hallway' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' basket.\n\nQuestion: Where is the orange?\nAnswer'
+    [30] qa2 #29 len 31322 want 'hallway' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' garden.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' garden.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+    [31] qa2 #30 len 28893 want 'hallway' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' kitchen.\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' garden.\n\nQuestion: What is the name of the book'
+    [32] qa2 #31 len 31854 want 'garden' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' living room.\nQuestion: Where is the football?\n'
+        head90: ' living room.\nQuestion: Where is the football?\n'
+        fbase: ' living room.\nQuestion: Where is the football?\n'
+        hyb_head90: ' park.\nQuestion: Where is the park?\nAnswer'
+        hyb_head97: ' park.\nQuestion: Where is the park?\nAnswer'
+        oprm8k: ' garden.\n\nQuestion: What is the name of the house'
+    [33] qa2 #32 len 32056 want 'hallway' (128s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' bathroom.\n\nQuestion: Where is the apple?\nAnswer'
+    [34] qa2 #33 len 31430 want 'kitchen' (126s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' hallway.\n\nQuestion: Where is the football?\nAnswer'
+        head90: ' hallway.\n\nQuestion: What is the name of the person'
+        fbase: ' hallway.\n\nQuestion: Where is the football?\nAnswer'
+        hyb_head90: ' hallway.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' hallway.\n\nQuestion: What is the name of the person'
+        oprm8k: ' garden.\n\nQuestion: What is the name of the person'
+    [35] qa2 #34 len 31455 want 'hallway' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\nQuestion: What is the weather like today?'
+        head90: ' refrigerator.\n\nQuestion: What is the capital of France?'
+        fbase: ' fridge.\nQuestion: What is the weather like today?'
+        hyb_head90: ' fridge.\n\nQuestion: What is the capital of France?'
+        hyb_head97: ' fridge.\nQuestion: What is the weather like today?'
+        oprm8k: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+    [36] qa2 #35 len 30903 want 'kitchen' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the milk?\nAnswer'
+    [37] qa2 #36 len 31013 want 'office' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the temperature of the milk'
+        head90: ' refrigerator.\n\nQuestion: What is the name of the person'
+        fbase: ' refrigerator.\n\nQuestion: What is the temperature of the milk'
+        hyb_head90: ' refrigerator.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the name of the character'
+        oprm8k: ' fridge.\n\nQuestion: What is the capital of France?'
+    [38] qa2 #37 len 28041 want 'hallway' (111s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the name of the main'
+        head90: ' refrigerator.\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' fridge.\n\nQuestion: What is the capital of France?'
+        hyb_head90: ' refrigerator.\nQuestion: What is the weather like today?'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the capital of France?'
+        oprm8k: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+    [39] qa2 #38 len 29713 want 'bathroom' (117s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+        head90: ' milk.\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' milk.\nQuestion: Where is the milk?\nAnswer'
+        hyb_head90: ' milk.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' milk.\nQuestion: Where is the milk?\nAnswer'
+        oprm8k: ' fridge.\n\nQuestion: Where is the milk?\nAnswer'
+    [40] qa2 #39 len 30873 want 'bathroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the name of the person'
+        head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        fbase: ' refrigerator.\n\nQuestion: What is the name of the person'
+        hyb_head90: ' refrigerator.\n\nQuestion: Where is the milk?\nAnswer'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the name of the person'
+        oprm8k: ' refrigerator.\n\nQuestion: What is the capital of France?'
+    [41] qa2 #40 len 31292 want 'bathroom' (125s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' living-room.\n\nQuestion: Where is the football?'
+        head90: ' hand of the person who is holding it.\n\nQuestion:'
+        fbase: ' living-room.\n\nQuestion: Where is the football?'
+        hyb_head90: ' kitchen.\n\nQuestion: Where is the football?\nAnswer'
+        hyb_head97: ' living-room.\n\nQuestion: Where is the football?'
+        oprm8k: ' living-room.\n\nQuestion: Where is the football?'
+    [42] qa2 #41 len 31864 want 'hallway' (127s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' living-room.\n\nQuestion: Where is the football?'
+        head90: ' corner of the room.\n\nQuestion: What is the man'
+        fbase: ' living-room.\n\nQuestion: Where is the football?'
+        hyb_head90: ' living-room.\n\nQuestion: What is the name of'
+        hyb_head97: ' living room.\n\nQuestion: Where is the football?\n'
+        oprm8k: ' garden.\n\nQuestion: Where is the football?\nAnswer'
+    [43] qa2 #42 len 31859 want 'garden' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=1 oprm8k=0
+        base: ' kitchen.\n\nQuestion: What is the name of the person'
+        head90: ' room with the stove, where the man with gray mousta'
+        fbase: ' kitchen.\n\nQuestion: What is the name of the person'
+        hyb_head90: ' hand of the young man with the handsome face and\ngold'
+        hyb_head97: ' garden.\n\nQuestion: What is the name of the person'
+        oprm8k: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+    [44] qa2 #43 len 31958 want 'bedroom' (124s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        head90: ' kitchen.\n\nQuestion: What is the name of the child'
+        fbase: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head90: ' kitchen.\n\nQuestion: What is the apple doing?\n'
+        hyb_head97: ' basket.\n\nQuestion: Where is the basket?\nAnswer'
+        oprm8k: ' basket.\n\nQuestion: Where is the apple?\nAnswer'
+    [45] qa2 #44 len 31489 want 'kitchen' (123s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' milk-house.\n\nQuestion: Where is the milk-'
+        head90: ' milk house.\n\nQuestion: What is the name of the'
+        fbase: ' milk room.\nQuestion: Where is the milk?\n'
+        hyb_head90: ' tank.\n\nQuestion: What is the name of the fort'
+        hyb_head97: ' silver bowl.\n\nQuestion: What is the name of the'
+        oprm8k: ' fridge.\n\nQuestion: What is the capital of France?'
+    [46] qa2 #45 len 30813 want 'bedroom' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' kitchen.\n\nQuestion: What is the name of the person'
+        head90: ' kitchen.\n\nQuestion: What is the name of the person'
+        fbase: ' kitchen.\n\nQuestion: What is the name of the person'
+        hyb_head90: ' kitchen.\n\nQuestion: What is the name of the person'
+        hyb_head97: ' kitchen.\n\nQuestion: What is the name of the person'
+        oprm8k: ' Grange.\n\nQuestion: What is the name of the'
+    [47] qa2 #46 len 30997 want 'hallway' (121s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' garden.\n\nQuestion: Where is the garden?\nAnswer'
+        head90: ' garden.\n\nQuestion: Where is the apple?\nAnswer'
+        fbase: ' garden.\n\nQuestion: Where is the garden?\nAnswer'
+        hyb_head90: ' garden.\n\nQuestion: Where is the apple?\nAnswer'
+        hyb_head97: ' garden.\n\nQuestion: Where is the garden?\nAnswer'
+        oprm8k: ' kitchen.\n\nQuestion: Where is the apple?\nAnswer'
+    [48] qa2 #47 len 31437 want 'garden' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' refrigerator.\n\nQuestion: What is the name of the dog'
+        head90: ' refrigerator.\n\nQuestion: What is the name of the dog'
+        fbase: ' refrigerator.\n\nQuestion: What is the name of the dog'
+        hyb_head90: ' refrigerator.\n\nQuestion: What is the weather like today?'
+        hyb_head97: ' refrigerator.\n\nQuestion: What is the name of the dog'
+        oprm8k: ' refrigerator.\n\nQuestion: What is the capital of France?'
+    [49] qa2 #48 len 31274 want 'kitchen' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=1
+        base: ' living room.\n\nQuestion: Where is the football?\n'
+        head90: ' living room.\nQuestion: Where is the football?\n'
+        fbase: ' living room.\n\nQuestion: Where is the football?\n'
+        hyb_head90: ' living room.\nQuestion: Where is the football?\n'
+        hyb_head97: ' living room.\n\nQuestion: Where is the football?\n'
+        oprm8k: ' kitchen.\n\nQuestion: Who is the person that is going'
+    [50] qa2 #49 len 31330 want 'bathroom' (122s): base=0 head90=0 fbase=0 hyb_head90=0 hyb_head97=0 oprm8k=0
+        base: ' garden.\n\nQuestion: Where is the football?\nAnswer'
+        head90: ' backyard.\n\nQuestion: What is the name of the football'
+        fbase: ' garden.\n\nQuestion: Where is the football?\nAnswer'
+        hyb_head90: ' backyard.\n\nQuestion: What is the name of the football'
+        hyb_head97: ' garden.\n\nQuestion: What is the name of the football'
+        oprm8k: ' bedroom.\n\nQuestion: What is the name of the person'
+[babi] qa2 32k n=50 (6470s): base:0.02  head90:0.04  fbase:0.02  hyb_head90:0.02  hyb_head97:0.04  oprm8k:0.12
+  vs base: head90 +1/-0 p=1.0000; fbase +0/-0 p=1.0000; hyb_head90 +0/-0 p=1.0000; hyb_head97 +1/-0 p=1.0000; oprm8k +6/-1 p=0.1250
+  pairs: hyb_head90 vs fbase +0/-0 p=1.0000; hyb_head90 vs oprm8k +1/-6 p=0.1250; hyb_head97 vs fbase +1/-0 p=1.0000; hyb_head97 vs oprm8k +2/-6 p=0.2891
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

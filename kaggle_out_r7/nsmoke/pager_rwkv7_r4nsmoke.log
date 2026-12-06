@@ -1,0 +1,83 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<2:03:05,  6.98s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:07<00:31, 28.79it/s]
+Loading weights:  21%|██        | 225/1059 [00:07<00:18, 45.32it/s]
+Loading weights:  26%|██▌       | 276/1059 [00:08<00:14, 53.01it/s]
+Loading weights:  29%|██▉       | 311/1059 [00:08<00:12, 59.43it/s]
+Loading weights:  32%|███▏      | 337/1059 [00:08<00:10, 69.36it/s]
+Loading weights:  34%|███▍      | 363/1059 [00:11<00:22, 30.97it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:22, 29.31it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:26, 24.02it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:24, 24.35it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:25, 21.95it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:17<00:18, 29.49it/s]
+Loading weights:  52%|█████▏    | 546/1059 [00:17<00:14, 35.93it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:18<00:13, 36.51it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:18<00:09, 48.97it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:18<00:07, 54.66it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:19<00:05, 71.38it/s]
+Loading weights:  64%|██████▍   | 678/1059 [00:19<00:04, 81.39it/s]
+Loading weights:  65%|██████▌   | 692/1059 [00:19<00:05, 72.72it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:19<00:04, 70.37it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:20<00:03, 97.63it/s]
+Loading weights:  73%|███████▎  | 777/1059 [00:20<00:02, 103.22it/s]
+Loading weights:  75%|███████▍  | 793/1059 [00:20<00:03, 80.59it/s] 
+Loading weights:  78%|███████▊  | 822/1059 [00:20<00:02, 101.87it/s]
+Loading weights:  80%|███████▉  | 843/1059 [00:20<00:01, 114.52it/s]
+Loading weights:  81%|████████  | 859/1059 [00:21<00:01, 101.79it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:21<00:01, 123.51it/s]
+Loading weights:  86%|████████▌ | 909/1059 [00:21<00:01, 136.66it/s]
+Loading weights:  87%|████████▋ | 926/1059 [00:21<00:01, 118.24it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:21<00:00, 115.54it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:21<00:00, 121.24it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:22<00:00, 113.82it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:22<00:00, 137.25it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:22<00:00, 47.15it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 166s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: notes =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 1661.38 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 6400.20 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 8749.80 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 8860.14 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 9409.75 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 8772.86 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 9244.87 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 8892.27 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 9177.51 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 9276.56 examples/s]
+    [1] qa2 #0 want 'kitchen' (361s) notes=12 cov=0.30 base=1 nb_R2=0 nb_R4=1 nbclean_R2=1 nbclean_R4=0 hops=1 graph=0 oracle_lex=0
+    [2] qa2 #1 want 'garden' (17s) notes=10 cov=0.20 base=0 nb_R2=0 nb_R4=0 nbclean_R2=0 nbclean_R4=0 hops=0 graph=0 oracle_lex=0
+[notes] qa2 4k n=2 (377s): base:0.50  nb_R2:0.00  nb_R4:0.50  nbclean_R2:0.50  nbclean_R4:0.00  hops:0.50  graph:0.00  oracle_lex:0.00
+  diag: notes:11.00  coverage:0.25  nbclean_R4_has:0.50  hops_has:0.50  graph_has:0.50
+  vs base: nb_R2 +0/-1 p=1.0000; nb_R4 +0/-0 p=1.0000; nbclean_R2 +0/-0 p=1.0000; nbclean_R4 +0/-1 p=1.0000; hops +0/-0 p=1.0000; graph +0/-1 p=1.0000; oracle_lex +0/-1 p=1.0000
+  vs nb_R4: hops +0/-0 p=1.0000; graph +0/-1 p=1.0000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

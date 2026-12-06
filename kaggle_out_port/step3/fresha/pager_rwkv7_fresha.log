@@ -1,0 +1,128 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:50:51,  6.29s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:28, 31.63it/s]
+Loading weights:  21%|██        | 219/1059 [00:06<00:17, 47.87it/s]
+Loading weights:  25%|██▌       | 267/1059 [00:07<00:13, 56.58it/s]
+Loading weights:  28%|██▊       | 301/1059 [00:07<00:11, 63.51it/s]
+Loading weights:  31%|███       | 327/1059 [00:07<00:10, 69.75it/s]
+Loading weights:  33%|███▎      | 348/1059 [00:08<00:11, 61.72it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:10<00:21, 32.48it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:25, 26.42it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:26, 23.53it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:14<00:26, 22.73it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:26, 21.37it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:17<00:21, 24.76it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:18<00:18, 26.89it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:18<00:12, 36.31it/s]
+Loading weights:  58%|█████▊    | 612/1059 [00:18<00:10, 43.88it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:19<00:10, 42.73it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:19<00:06, 57.79it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:19<00:05, 63.86it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:19<00:04, 78.86it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:20<00:03, 78.03it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:20<00:02, 94.02it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:21<00:02, 89.66it/s]
+Loading weights:  81%|████████  | 855/1059 [00:21<00:01, 102.73it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:21<00:01, 103.12it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:21<00:01, 109.85it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:22<00:00, 124.10it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:22<00:00, 131.22it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:22<00:00, 122.48it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:22<00:00, 135.29it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:22<00:00, 46.56it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 163s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: diag =====
+    [1] d=0.1 i=4 want 24140 (701s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=0 oracle=1 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the key that unlocks the door. It is also the'
+        oracle: ' 24140. The pass key is 24140.'
+        ref_gate90: ' the key that unlocks the door. It is the key'
+        top1_head90: ' 123456. The sun is yellow. The sky'
+        top1_head97: ' the key that unlocks the door. The pass key is'
+        ctrl_top1_head90: ' the key that is the first key. The pass key is'
+        ctrl_top1_head97: ' the key that unlocks the door. The pass key is'
+    [2] d=0.1 i=5 want 17109 (390s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=0 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the key that unlocks the door. It is a combination'
+        oracle: ' 17. The pass key is 17. The pass key is'
+        ref_gate90: ' the number of the sun. The sun is the number of'
+        top1_head90: ' the key that opens the lock. The lock is the key'
+        top1_head97: ' the key that opens the lock. The lock is the lock'
+        ctrl_top1_head90: ' the key that is used to unlock the door. The pass'
+        ctrl_top1_head97: ' the key that opens the door. The pass key is the'
+    [3] d=0.3 i=4 want 46078 (400s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=0 oracle=0 ref_gate90=0 top1_head90=1 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the combination of the pass and the back. The pass is'
+        oracle: ' 46. The pass key is 46. The pass key is'
+        ref_gate90: ' the combination of the sky and the sun. The sky is'
+        top1_head90: ' 46078. Here is the pass key: 4607'
+        top1_head97: ' the combination of the sky and the sun. The sky is'
+        ctrl_top1_head90: ' the key that is the most important. The pass key is'
+        ctrl_top1_head97: ' the pass key. The pass key is the pass key.'
+    [4] d=0.3 i=5 want 30264 (390s; needle anchor rank-1 in 1.00 of layers, weight 0.44 under ref_gate90): base=0 oracle=1 ref_gate90=0 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' 1234.\nWhat is the pass key? The pass'
+        oracle: ' 30264. The pass key is 30264.'
+        ref_gate90: ' 123456.\nWhat is the pass key? The'
+        top1_head90: ' 30264. The sky is blue. The sun is'
+        top1_head97: ' 30264. The sky is blue. The sky is'
+        ctrl_top1_head90: ' 1234567890.\nWhat is the back again'
+        ctrl_top1_head97: ' 123456789. The pass key is 1234'
+    [5] d=0.5 i=4 want 90860 (389s; needle anchor rank-1 in 1.00 of layers, weight 0.41 under ref_gate90): base=0 oracle=1 ref_gate90=0 top1_head90=1 top1_head97=0 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the combination of the pass key and the pass key. The'
+        oracle: ' 90860. The pass key is 90860.'
+        ref_gate90: ' the same as the sky. The sky is blue. The'
+        top1_head90: ' 90860. Remember it. 90860 is the'
+        top1_head97: ' the pass key. The pass key is the pass key.'
+        ctrl_top1_head90: ' the same as the sky. The sky is blue. Here'
+        ctrl_top1_head97: ' the pass key. The pass key is the pass key.'
+    [6] d=0.5 i=5 want 14401 (389s; needle anchor rank-1 in 1.00 of layers, weight 0.41 under ref_gate90): base=0 oracle=1 ref_gate90=0 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the combination of the pass key and the pass key. The'
+        oracle: ' 14401. The pass key is 14401.'
+        ref_gate90: ' the same as the sky. The sky is blue. The'
+        top1_head90: ' 14401. Remember it. 14401 is the'
+        top1_head97: ' 14401. Remember it. 14401 is the'
+        ctrl_top1_head90: ' the same as the sky. The sky is blue. Here'
+        ctrl_top1_head97: ' the pass key. The pass key is the pass key.'
+    [7] d=0.7 i=4 want 85502 (393s; needle anchor rank-1 in 1.00 of layers, weight 0.43 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' 85502. Remember it. 85502 is the'
+        oracle: ' 85502. The pass key is 85502.'
+        ref_gate90: ' 85502. Remember it. 85502 is the'
+        top1_head90: ' 85502. Remember it. 85502 is the'
+        top1_head97: ' 85502. The pass key is 85502.'
+        ctrl_top1_head90: ' 85. ✿<|endoftext|>Question:\nWhat is the pass'
+        ctrl_top1_head97: ' 85. The pass key is 85. The pass key is'
+    [8] d=0.7 i=5 want 84298 (389s; needle anchor rank-1 in 1.00 of layers, weight 0.45 under ref_gate90): base=0 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=0 ctrl_top1_head97=0
+        base: ' the key that opens the lock. The pass key is the'
+        oracle: ' 84298. The pass key is 84298.'
+        ref_gate90: ' 84298. Remember it. 84298. Here'
+        top1_head90: ' 84298. Remember it. 84298. Here'
+        top1_head97: ' 84298. Remember it. 84298. The'
+        ctrl_top1_head90: ' the key that unlocks the door. The pass key is'
+        ctrl_top1_head97: ' the pass key. The pass key is the pass key.'
+    [9] d=0.9 i=4 want 87156 (389s; needle anchor rank-1 in 1.00 of layers, weight 0.38 under ref_gate90): base=0 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=0
+        base: ' the key that opens the lock. The pass key is the'
+        oracle: ' 87156. The pass key is 87156.'
+        ref_gate90: ' 87156.\n87156.\n8715'
+        top1_head90: ' 87156. The pass key is 87156.'
+        top1_head97: ' 87156. The pass key is 87156.'
+        ctrl_top1_head90: ' 87156. The pass key is 87156'
+        ctrl_top1_head97: ' the pass key. The pass key is the pass key.'
+    [10] d=0.9 i=5 want 26492 (389s; needle anchor rank-1 in 1.00 of layers, weight 0.37 under ref_gate90): base=1 oracle=1 ref_gate90=1 top1_head90=1 top1_head97=1 ctrl_top1_head90=1 ctrl_top1_head97=1
+        base: ' 26492.\nThe pass key is 26492'
+        oracle: ' 26492. The pass key is 26492.'
+        ref_gate90: ' 26492.\n26492 is the pass key'
+        top1_head90: ' 26492. The pass key is 26492'
+        top1_head97: ' 26492.\nThe sky is blue. The sun'
+        ctrl_top1_head90: ' 26492. The pass key is 26492'
+        ctrl_top1_head97: ' 26492. The pass key is 26492.'
+[diag] passkey L=131072 spacing=2048 n=10 (4366s): base:0.20  oracle:0.80  ref_gate90:0.40  top1_head90:0.80  top1_head97:0.60  ctrl_top1_head90:0.20  ctrl_top1_head97:0.10
+  vs base: oracle +6/-0 p=0.0312; ref_gate90 +2/-0 p=0.5000; top1_head90 +6/-0 p=0.0312; top1_head97 +4/-0 p=0.1250; ctrl_top1_head90 +1/-1 p=1.0000; ctrl_top1_head97 +0/-1 p=1.0000
+  vs control: top1_head90 +6/-0 p=0.0312; top1_head97 +5/-0 p=0.0625
+  fused share {'ref_gate90': 0.24984714673913042, 'top1_head90': 0.4287109375, 'top1_head97': 0.263671875, 'ctrl_top1_head90': 0.4067708333333333, 'ctrl_top1_head97': 0.2478515625}
+
+[main] done. failed stages: none. log: /kaggle/working/pager_rwkv7_out/pager_rwkv7.jsonl

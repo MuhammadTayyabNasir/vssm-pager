@@ -1,0 +1,8 @@
+16:49:54 STARTED: acct1=[justtayyab/vssm-pager-r4ga3x32 has status "KernelWorkerStatus.QUEUED"] acct2=[muhammadmobeennasir/vssm-pager-r4ga3x32 has status "KernelWorkerStatus.RUNNING"]
+17:44:07 ga3x32_k2 finished: muhammadmobeennasir/vssm-pager-r4ga3x32 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 32k n=50 (2880s): graph:0.36  graph_auto:0.30
+  diag: notes:120.16  coverage:0.44  graph_has:0.72  graph_auto_has:0.68  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto_vs_graph +3/-6 p=0.5078
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

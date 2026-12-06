@@ -1,0 +1,37 @@
+14:30:51 pushed tsmoke
+14:41:34 tsmoke finished: COMPLETE
+[teamup] qa1 4k n=2 (377s): base:0.50  head90:0.50  head90_top3:0.50  oprm2k:0.50  team_head90:0.50  team_head90_top3:0.50  rewind2k:0.50  rewind_head90:0.50  rewind_head90_top3:0.50
+  any chunk/snapshot right: oprm2k:0.50  team_head90:0.50  team_head90_top3:0.50  rewind2k:0.50  rewind_head90:0.50  rewind_head90_top3:0.50
+  vs base: head90 +0/-0 p=1.0000; head90_top3 +0/-0 p=1.0000; oprm2k +0/-0 p=1.0000; team_head90 +0/-0 p=1.0000; team_head90_top3 +0/-0 p=1.0000; rewind2k +1/-1 p=1.0000; rewind_head90 +1/-1 p=1.0000; rewind_head90_top3 +1/-1 p=1.0000
+  vs oprm: base +0/-0 p=1.0000; head90 +0/-0 p=1.0000; head90_top3 +0/-0 p=1.0000; team_head90 +0/-0 p=1.0000; team_head90_top3 +0/-0 p=1.0000; rewind2k +1/-1 p=1.0000; rewind_head90 +1/-1 p=1.0000; rewind_head90_top3 +1/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+14:41:40 pushed tq3x32
+14:42:45 pushed tq2x32
+14:43:51 waiting to push tq1x64: Kernel push error: Maximum batch GPU session count of 2 reached.
+16:49:44 tq2x32 finished: COMPLETE
+[teamup] qa2 32k n=50 (4491s): base:0.02  head90:0.02  head90_top3:0.02  oprm8k:0.12  team_head90:0.12  team_head90_top3:0.14  rewind8k:0.00  rewind_head90:0.02  rewind_head90_top3:0.02
+  any chunk/snapshot right: oprm8k:0.16  team_head90:0.20  team_head90_top3:0.20  rewind8k:0.02  rewind_head90:0.02  rewind_head90_top3:0.02
+  vs base: head90 +0/-0 p=1.0000; head90_top3 +0/-0 p=1.0000; oprm8k +6/-1 p=0.1250; team_head90 +6/-1 p=0.1250; team_head90_top3 +7/-1 p=0.0703; rewind8k +0/-1 p=1.0000; rewind_head90 +1/-1 p=1.0000; rewind_head90_top3 +1/-1 p=1.0000
+  vs oprm: base +1/-6 p=0.1250; head90 +1/-6 p=0.1250; head90_top3 +1/-6 p=0.1250; team_head90 +1/-1 p=1.0000; team_head90_top3 +1/-0 p=1.0000; rewind8k +0/-6 p=0.0312; rewind_head90 +1/-6 p=0.1250; rewind_head90_top3 +1/-6 p=0.1250
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+16:52:20 pushed tq1x64
+16:53:13 tq3x32 finished: COMPLETE
+[teamup] qa3 32k n=50 (4388s): base:0.04  head90:0.10  head90_top3:0.10  oprm8k:0.32  team_head90:0.32  team_head90_top3:0.30  rewind8k:0.06  rewind_head90:0.06  rewind_head90_top3:0.06
+  any chunk/snapshot right: oprm8k:0.44  team_head90:0.46  team_head90_top3:0.42  rewind8k:0.14  rewind_head90:0.12  rewind_head90_top3:0.12
+  vs base: head90 +3/-0 p=0.2500; head90_top3 +3/-0 p=0.2500; oprm8k +14/-0 p=0.0001; team_head90 +14/-0 p=0.0001; team_head90_top3 +13/-0 p=0.0002; rewind8k +3/-2 p=1.0000; rewind_head90 +3/-2 p=1.0000; rewind_head90_top3 +3/-2 p=1.0000
+  vs oprm: base +0/-14 p=0.0001; head90 +1/-12 p=0.0034; head90_top3 +1/-12 p=0.0034; team_head90 +2/-2 p=1.0000; team_head90_top3 +2/-3 p=1.0000; rewind8k +2/-15 p=0.0023; rewind_head90 +2/-15 p=0.0023; rewind_head90_top3 +2/-15 p=0.0023
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+16:53:25 pushed tq1x32
+18:16:43 tq1x32 finished: COMPLETE
+[teamup] qa1 32k n=50 (4511s): base:0.24  head90:0.20  head90_top3:0.20  oprm8k:0.42  team_head90:0.36  team_head90_top3:0.40  rewind8k:0.16  rewind_head90:0.24  rewind_head90_top3:0.24
+  any chunk/snapshot right: oprm8k:0.58  team_head90:0.54  team_head90_top3:0.52  rewind8k:0.18  rewind_head90:0.26  rewind_head90_top3:0.26
+  vs base: head90 +1/-3 p=0.6250; head90_top3 +1/-3 p=0.6250; oprm8k +13/-4 p=0.0490; team_head90 +12/-6 p=0.2379; team_head90_top3 +12/-4 p=0.0768; rewind8k +3/-7 p=0.3438; rewind_head90 +4/-4 p=1.0000; rewind_head90_top3 +3/-3 p=1.0000
+  vs oprm: base +4/-13 p=0.0490; head90 +2/-13 p=0.0074; head90_top3 +3/-14 p=0.0127; team_head90 +1/-4 p=0.3750; team_head90_top3 +2/-3 p=1.0000; rewind8k +1/-14 p=0.0010; rewind_head90 +3/-12 p=0.0352; rewind_head90_top3 +3/-12 p=0.0352
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+19:16:19 tq1x64 finished: COMPLETE
+[teamup] qa1 64k n=50 (8227s): base:0.14  head90:0.18  head90_top3:0.20  oprm8k:0.42  team_head90:0.48  team_head90_top3:0.42  rewind8k:0.06  rewind_head90:0.14  rewind_head90_top3:0.14
+  any chunk/snapshot right: oprm8k:0.66  team_head90:0.62  team_head90_top3:0.56  rewind8k:0.22  rewind_head90:0.28  rewind_head90_top3:0.22
+  vs base: head90 +3/-1 p=0.6250; head90_top3 +4/-1 p=0.3750; oprm8k +16/-2 p=0.0013; team_head90 +19/-2 p=0.0002; team_head90_top3 +18/-4 p=0.0043; rewind8k +2/-6 p=0.2891; rewind_head90 +5/-5 p=1.0000; rewind_head90_top3 +4/-4 p=1.0000
+  vs oprm: base +2/-16 p=0.0013; head90 +3/-15 p=0.0075; head90_top3 +2/-13 p=0.0074; team_head90 +4/-1 p=0.3750; team_head90_top3 +3/-3 p=1.0000; rewind8k +1/-19 p=0.0000; rewind_head90 +2/-16 p=0.0013; rewind_head90_top3 +2/-16 p=0.0013
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

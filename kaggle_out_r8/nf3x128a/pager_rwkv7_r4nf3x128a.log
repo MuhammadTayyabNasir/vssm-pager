@@ -1,0 +1,115 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:54:52,  6.51s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:30, 30.48it/s]
+Loading weights:  20%|██        | 213/1059 [00:07<00:18, 45.50it/s]
+Loading weights:  24%|██▍       | 258/1059 [00:07<00:14, 55.50it/s]
+Loading weights:  27%|██▋       | 291/1059 [00:07<00:11, 65.45it/s]
+Loading weights:  30%|███       | 318/1059 [00:07<00:10, 72.27it/s]
+Loading weights:  32%|███▏      | 340/1059 [00:08<00:09, 77.00it/s]
+Loading weights:  34%|███▍      | 359/1059 [00:08<00:10, 64.25it/s]
+Loading weights:  35%|███▌      | 373/1059 [00:10<00:22, 30.10it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:29, 22.22it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:30, 21.09it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:28, 20.95it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:27, 20.46it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:25, 20.80it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:20<00:24, 20.09it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:21<00:22, 20.63it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:23<00:21, 20.37it/s]
+Loading weights:  59%|█████▉    | 627/1059 [00:23<00:21, 20.56it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:24<00:16, 24.28it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:24<00:10, 34.57it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:24<00:07, 43.48it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:25<00:05, 54.98it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:25<00:04, 60.48it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:25<00:03, 77.73it/s]
+Loading weights:  80%|███████▉  | 843/1059 [00:25<00:02, 86.99it/s]
+Loading weights:  81%|████████  | 856/1059 [00:26<00:02, 72.11it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:26<00:01, 92.07it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:26<00:01, 87.23it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:26<00:01, 99.90it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:27<00:00, 94.77it/s]
+Loading weights:  96%|█████████▋| 1021/1059 [00:27<00:00, 118.31it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:27<00:00, 132.29it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:27<00:00, 38.23it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 168s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: notes =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 113.84 examples/s]
+Generating qa1 split: 100 examples [00:00, 111.81 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 168.75 examples/s]
+Generating qa2 split: 100 examples [00:00, 165.32 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 152.66 examples/s]
+Generating qa3 split: 100 examples [00:00, 149.69 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 169.83 examples/s]
+Generating qa4 split: 100 examples [00:00, 167.24 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 166.03 examples/s]
+Generating qa5 split: 100 examples [00:00, 162.94 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 172.40 examples/s]
+Generating qa6 split: 100 examples [00:00, 169.09 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 176.37 examples/s]
+Generating qa7 split: 100 examples [00:00, 173.91 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 172.37 examples/s]
+Generating qa8 split: 100 examples [00:00, 169.45 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 173.73 examples/s]
+Generating qa9 split: 100 examples [00:00, 171.31 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 177.28 examples/s]
+Generating qa10 split: 100 examples [00:00, 174.80 examples/s]
+    [1] qa3 #0 want 'kitchen' (531s) notes=494 cov=0.43 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [2] qa3 #1 want 'bathroom' (192s) notes=464 cov=0.37 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [3] qa3 #2 want 'kitchen' (204s) notes=486 cov=0.61 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=1
+    [4] qa3 #3 want 'garden' (211s) notes=482 cov=0.73 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [5] qa3 #4 want 'kitchen' (203s) notes=498 cov=0.40 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [6] qa3 #5 want 'office' (206s) notes=498 cov=0.45 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [7] qa3 #6 want 'garden' (203s) notes=490 cov=0.40 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [8] qa3 #7 want 'office' (191s) notes=468 cov=0.47 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [9] qa3 #8 want 'hallway' (210s) notes=496 cov=0.43 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [10] qa3 #9 want 'kitchen' (208s) notes=494 cov=0.78 nb_R4=0 graph_auto=1 graph_nf=0 graph_nf_top=1
+    [11] qa3 #10 want 'kitchen' (194s) notes=482 cov=0.38 nb_R4=0 graph_auto=1 graph_nf=1 graph_nf_top=1
+    [12] qa3 #11 want 'garden' (200s) notes=494 cov=0.55 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [13] qa3 #12 want 'hallway' (204s) notes=494 cov=0.42 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [14] qa3 #13 want 'bedroom' (201s) notes=488 cov=0.46 nb_R4=0 graph_auto=1 graph_nf=0 graph_nf_top=0
+    [15] qa3 #14 want 'bedroom' (207s) notes=486 cov=0.42 nb_R4=0 graph_auto=1 graph_nf=0 graph_nf_top=0
+    [16] qa3 #15 want 'kitchen' (203s) notes=494 cov=0.46 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [17] qa3 #16 want 'bedroom' (199s) notes=492 cov=0.60 nb_R4=0 graph_auto=1 graph_nf=0 graph_nf_top=1
+    [18] qa3 #17 want 'bathroom' (203s) notes=502 cov=0.54 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [19] qa3 #18 want 'garden' (207s) notes=500 cov=0.48 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [20] qa3 #19 want 'bathroom' (198s) notes=486 cov=0.43 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [21] qa3 #20 want 'kitchen' (206s) notes=498 cov=0.31 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [22] qa3 #21 want 'kitchen' (199s) notes=492 cov=0.55 nb_R4=0 graph_auto=1 graph_nf=1 graph_nf_top=1
+    [23] qa3 #22 want 'bedroom' (197s) notes=482 cov=0.40 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [24] qa3 #23 want 'hallway' (200s) notes=490 cov=0.50 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+    [25] qa3 #24 want 'bedroom' (193s) notes=472 cov=0.65 nb_R4=0 graph_auto=0 graph_nf=0 graph_nf_top=0
+[notes] qa3 128k n=25 (5371s): nb_R4:0.00  graph_auto:0.24  graph_nf:0.08  graph_nf_top:0.20
+  diag: notes:488.88  coverage:0.49  nbclean_R4_has:0.08  graph_auto_has:0.44  graph_nf_has:0.24  graph_nf_top_has:0.24  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto +6/-0 p=0.0312; graph_nf +2/-0 p=0.5000; graph_nf_top +5/-0 p=0.0625; graph_nf_vs_graph_nf_top +0/-3 p=0.2500; graph_auto_vs_graph_nf +4/-0 p=0.1250; graph_auto_vs_graph_nf_top +2/-1 p=1.0000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
