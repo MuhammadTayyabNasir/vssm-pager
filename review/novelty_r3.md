@@ -1,0 +1,24 @@
+### 1. Verdict on the three introduction claims
+
+1. **Fresh-state re-read — PARTLY ANTICIPATED. The mechanism itself is ANTICIPATED.** *History Replays Itself: Unleashing Long-Context Capability in Linear Attention* (arXiv:2610.15715, 2026) already archives raw text before the question, resets a frozen Mamba-2-8B, and replays selected evidence. Table 6 even separates reset alone from reset plus replay on **multi-hop** FactConsolidation: 2.0% for reset alone, 3.0% with one note, 2.5% with four. *Overflow Prevention Enhances Long-Context Recurrent LLMs* (COLM 2025, arXiv:2505.07793), Appendix B.4, also selects top-ranked chunks and processes them together in another forward pass at a matched token budget. *Just Read Twice* (arXiv:2407.05483, 2024) is a more distant precedent because it repeats the whole prompt. The contribution that survives is the 128K RWKV-7 comparison on BABILong and RULER, including amortized per-question cost. On qa2/qa3, the draft measures the gain of the combined retrieval-and-replay system. [NoteBank, Table 6 and accompanying analysis](https://arxiv.org/html/2610.15715v1) · [OPRM, Appendix B.4](https://sls.csail.mit.edu/publications/2025/ABen-Kish_COLM-2025.pdf#page=20) · [JRT](https://arxiv.org/abs/2407.05483)
+
+2. **Sentence selection beats the native writer — PARTLY ANTICIPATED.** *BABILong* (NeurIPS 2024, arXiv:2406.10149) already found sentence retrieval superior to 512-token chunk retrieval on **qa1**, using Transformer readers. *Evaluating Very Long-Term Conversational Memory of LLM Agents* (ACL 2024, arXiv:2402.17753) directly compared raw dialogue, extracted observations and generated summaries, including multi-hop answer F1. The draft’s distinct result is the **11–14% complete-chain coverage of its RWKV-7 native-note archive** and the advantage of searching all sentences at matched reader tokens on qa2/qa3. NoteBank’s writer selects verbatim spans. Summary comparisons are therefore indirect precedents. [BABILong, §3.2](https://arxiv.org/abs/2406.10149) · [LoCoMo, Table 3](https://arxiv.org/html/2402.17753v1)
+
+3. **Name-linked sentences beat keyword search — PARTLY ANTICIPATED.** The closest missing precedent is *QASC: A Dataset for Question Answering via Sentence Composition* (AAAI 2020, arXiv:1910.11473). Its non-neural retriever follows words introduced by a first sentence to find a second. Complete two-fact recall rises from **2.9% to 44.4%**, with both methods returning ten sentences. That anticipates both lexical bridging and the complete-chain comparison. QASC uses candidate answers and matches sentence count. The draft adds recency, capitalization and a reader-token-matched BM25-PRF comparison on BABILong. *Contract Memory Compiler* (2026) already resolves updates before traversing entity relations. TIGRAG uses token co-occurrence, MaSRead walks word-linked cache fragments, and HyperAddress uses attention-steered hypergraph retrieval. I found no exact predecessor for the draft’s full comparison. Its held-out result remains pending. [QASC, §5.1](https://arxiv.org/pdf/1910.11473#page=5) · [CMC](https://arxiv.org/abs/2609.32658) · [TIGRAG](https://arxiv.org/abs/2606.30093) · [MaSRead](https://arxiv.org/abs/2608.11218) · [HyperAddress](https://arxiv.org/abs/2610.35412)
+
+I found no verified later paper citing NoteBank or OPRM that extends either to this multi-hop replay design through **6 December 2026**. The forward-citation index was inaccessible, so that negative finding is provisional.
+
+### 2. Must-cite additions missing from REFERENCES.md
+
+- **QASC**, arXiv:1910.11473, for lexical sentence chaining against single-step retrieval at equal sentence count. [Paper](https://arxiv.org/abs/1910.11473)
+- **Diagnosing Retrieval vs. Utilization Bottlenecks in LLM Agent Memory**, arXiv:2603.02473 (2026), for crossing raw storage, fact extraction and summarization with BM25, cosine and hybrid retrieval. Raw chunks matched or exceeded the lossy alternatives overall on LoCoMo. [Paper](https://arxiv.org/abs/2603.02473)
+
+### 3. Sentences to revise
+
+> “The fresh-state re-read accounts for most of the gain over in-state memory.”
+
+**Replace with:** “Resetting the reader while holding the four retrieved notes fixed raises qa5 accuracy from 0.11 to 0.40. On qa2 and qa3 at 128K, we measured the combined effect of selection and reset.”
+
+> “Sentence-level selection beats the native note writer.”
+
+**Replace with:** “On BABILong qa2 and qa3, BM25-PRF over all sentences beats name-link retrieval over the native writer’s retained spans at matched reader tokens. The sentence index also retains more of the source text.”

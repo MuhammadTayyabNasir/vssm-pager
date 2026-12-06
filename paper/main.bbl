@@ -67,6 +67,11 @@ Yuanzhe Hu, Yu~Wang, and Julian McAuley.
 \newblock {Evaluating Memory in LLM Agents via Incremental Multi-Turn
   Interactions}, 2025.
 
+\bibitem{khot2020qasc}
+Tushar Khot, Peter Clark, Michal Guerquin, Peter Jansen, and Ashish Sabharwal.
+\newblock {QASC}: A dataset for question answering via sentence composition.
+\newblock In {\em AAAI}, 2020.
+
 \bibitem{kuratov2024babilong}
 Yuri Kuratov, Aydar Bulatov, Petr Anokhin, Ivan Rodkin, Dmitry Sorokin, Artyom
   Sorokin, and Mikhail Burtsev.
@@ -80,6 +85,13 @@ Victor Lavrenko and W.~Bruce Croft.
 \newblock In {\em Proceedings of the 24th Annual International ACM SIGIR
   Conference on Research and Development in Information Retrieval}, pages
   120--127, 2001.
+
+\bibitem{maharana2024locomo}
+Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco
+  Barbieri, and Yuwei Fang.
+\newblock {Evaluating Very Long-Term Conversational Memory of LLM Agents},
+  2024.
+\newblock Published at ACL 2024.
 
 \bibitem{mcnemar1947}
 Quinn McNemar.
@@ -134,6 +146,11 @@ Songlin Yang and Yu~Zhang.
 \newblock {FLA}: A {Triton}-based library for hardware-efficient
   implementations of linear attention mechanism.
 \newblock \url{https://github.com/fla-org/flash-linear-attention}, 2024.
+
+\bibitem{yuan2026diagnosing}
+Boqin Yuan, Yue Su, and Kun Yao.
+\newblock Diagnosing retrieval vs. utilization bottlenecks in {LLM} agent
+  memory, 2026.
 
 \bibitem{march2026}
 Ming Zhang, Kaisen Yang, Shu Yu, Ermo Hua, Ning Ding, Xia Hu, Bowen Zhou,

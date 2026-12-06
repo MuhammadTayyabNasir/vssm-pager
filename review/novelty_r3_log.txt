@@ -1,0 +1,620 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\dell\Downloads\research_paper\vssm_pager
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a24934-c649-7ad1-88b6-9d15e09fbb22
+--------
+user
+You are a strict Reviewer 2 checking NOVELTY only, for the paper draft paper/main.tex ("Remember the Words, Not the State"). Read paper/main.tex (abstract, intro claims, related work, method). Read REFERENCES.md and related_closest_2026-11-23.md for what the authors already know. Do not read the code.
+
+Use web search to look for prior work published up to now (2026) that already does any of:
+(a) training-free long-context memory for a frozen RECURRENT / linear-attention LM (RWKV, Mamba, DeltaNet, GLA) that stores raw TEXT spans and re-reads selected spans from an empty / reset state;
+(b) entity/name-link or co-occurrence graphs over sentences for multi-hop retrieval without an LLM, NER or embeddings, compared with BM25 at matched tokens;
+(c) papers showing sentence-level retrieval beats model-written notes/summaries (NoteBank-style) for multi-hop;
+(d) any paper citing NoteBank (arXiv 2610.15715) or OPRM that extends them to multi-hop.
+Search for at least: NoteBank follow-ups, "Contract Memory Compiler", TIGRAG, MaSRead, HyperAddress, JRT/"just read twice", "re-read" recurrent LLM, BABILong multi-hop retrieval RWKV, sentence graph multi-hop BM25 baseline.
+
+Write (under 700 words):
+1. For each of the three claims in the intro: NOVEL / PARTLY ANTICIPATED / ANTICIPATED, with the closest papers (title, arXiv id or venue, year) and what exactly overlaps.
+2. Papers the authors must cite that are missing from REFERENCES.md (with ids).
+3. Any sentence in the draft that overstates novelty, quoted, with a corrected wording.
+Be precise; do not invent citations: give only papers you actually found, with links.
+codex
+I’ll read the draft and both reference files, then search for prior work against each claim. I’ll use primary sources to verify the overlaps and citation details.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'paper/main.tex'" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'related_closest_2026-11-23.md'" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 'REFERENCES.md'" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1945ms:
+# Closest papers, full read (2026-11-23)
+
+## Sun, "Entity-Memory Graph Retrieval Improves Evidence Coverage in Long-Conversation QA" (Tsinghua; arXiv 2608.27925v1, 28 Aug 2026)
+- **Graph:**
+  - Memory node = verbatim dialogue turn.
+  - Entity nodes come from a **gpt-3.5-turbo extractor** (temperature 0.3), plus speaker links.
+  - Edges: entity-memory mention edges and next/previous chronological memory edges.
+- **Retrieval:**
+  - Entity gate: BM25 match of question entities to entity nodes, degree-discounted.
+  - Fused with dense cosine of OpenAI text-embedding-3-small: alpha 0.30 entity + beta 0.70 semantic.
+  - One-hop chronological expansion (lambda 0.5), then dense backfill to top-k 25.
+- **Reader:** gpt-3.5-turbo (Transformer API model). Benchmark: LoCoMo (1,986 questions, 10 conversations). No BABILong, no long-book haystack, no recurrent model.
+- **Results:** evidence recall@25 79.75 -> 84.48 (+4.7 points, p=0.0002), but **final-answer F1 unchanged** (42.07 -> 42.57, not supported). "Does not establish a final-answer F1 gain."
+- **How we differ:**
+  1. No LLM extractor and no embedding model: entities by capitalisation + document-frequency filter, matching by exact words.
+  2. Inside a pretrained recurrent LM; notes are chosen by the model's own key features (no turn segmentation given).
+  3. Time is used as "latest notes per entity win" (state tracking), not just ±1 neighbour recovery.
+  4. **Our gain is in final accuracy** (qa2 128K 0.22 vs 0.04, p=0.012), not only recall.
+  5. Long-book haystack (32K / 128K BABILong) vs dialogue logs.
+- **Reuse:** their matched-control framing (same notes, same reader, same budget, only retrieval changes) is exactly what our bm25 / graph_rand arms do. Say so.
+
+## Ko et al., "ImReasoner: Improving Memory-based Language Models for Reasoning-in-a-Haystack Tasks" (IBM Research / Princeton; ACL 2026 long, pp. 606-622)
+- Builds on MemReasoner (Ko et al. 2024) / Larimar.
+- **Architecture:** sentence encoder, then a GRU for temporal order, then an episodic memory (pseudo-inverse write/read), iterative query update (hops), then a decoder.
+- **ImReasoner adds:**
+  - inference-time filtering (first pass keeps the nearest contexts, < 1k lines, then re-encodes order);
+  - staged training (50 epochs reconstruction only, then the answer loss).
+- **Trained** 1.4B model on bAbI, with or without supporting-fact supervision (0%, 1%, 100%).
+- **Benchmarks:** bAbI tasks 1-2, BABILong 0-128K (task 1 and task 2 only; no qa3), BABILong-soft (in-distribution distractors).
+- **BABILong task 2 numbers:** read from their Fig. 3b heat map, so approximate; check the appendix before quoting.
+
+  | model | 32K | 64K | 128K |
+  |---|---|---|---|
+  | ImReasoner, 100% supporting-fact supervision | ~61% | ~55% | ~51% |
+  | weaker settings / MemReasoner | ~14-27% | — | — |
+  | RMT (bAbI-trained) | ~16-23% | — | — |
+  | Mamba (bAbI-trained) | 0 | 0 | 0 |
+
+- They also say BABILong-finetuned RMT/Mamba scores reflect training exposure, not generalisation.
+- **How we differ:**
+  1. Training-free; no supporting-fact labels; a general pretrained 7.2B LM, not a bAbI-trained 1.4B memory model.
+  2. We run qa3 too.
+- **Our qa2 128K 0.22** is in the range of their weakly-supervised / RMT numbers and below their fully-supervised ImReasoner (~51%). We must say that plainly: trained, label-supervised memory models still win on bAbI-style tasks; ours needs no training data.
+- Their "filter first, then re-encode order on the kept lines" is close in spirit to our "pick notes, then re-read in book order from a clean state". Cite it as the trained analogue.
+- **Reuse:** BABILong-soft (distractors of the same template) is a hard test for our graph too (every distractor names a bAbI person). Possible extra experiment.
+
+
+ succeeded in 1933ms:
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\setlength{\tabcolsep}{4pt}
+
+% Every \pending{} box is a number or sentence that depends on Round 17e (held-out + lower-cased runs, pushed
+% 2026-12-06). Contrasts and the decision rule were fixed in DATA.md before any Round 17e result existed.
+\newcommand{\pending}[1]{\colorbox{yellow!50}{\footnotesize\textbf{R17e:} #1}}
+\newcommand{\todo}[1]{\colorbox{orange!30}{\footnotesize\textbf{TODO:} #1}}
+\newcommand{\mcn}[2]{+#1/$-$#2}
+
+\title{Remember the Words, Not the State:\\Re-reading Selected Sentences Gives Frozen Recurrent LMs\\Long-Context Multi-Hop Recall}
+% Muhammad Tayyab: university address used (matches the ITU affiliation); personal alternative
+% muhammadtayyab35201@gmail.com if a permanent contact is preferred.
+\author{Dr Ahmed Raza\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{ahmed.raza@itu.edu.pk}
+\and Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
+\date{Draft, 2026-12-06}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recurrent language model compresses its whole input into a fixed-size state, so facts read early in a 128K-token input are mostly gone when a question arrives. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 per task), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, at about 0.5\% of OPRM's per-question tokens after a single write pass.
+
+We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) The fresh-state re-read accounts for most of the gain over in-state memory. (ii) The model's own note writer is a bottleneck: native notes contain the complete supporting chain for only 11--14\% of questions, and sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{11}{24}, $p=0.041$; qa2 \mcn{10}{36}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; we test it on held-out questions and under lower-cased names \pending{outcome}. The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. All code and raw outputs are at \url{https://github.com/MuhammadTayyabNasir/vssm-pager}. We report every negative result (Appendix~\ref{app:log} lists every experiment), including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Linear-recurrent language models (RWKV-7~\cite{peng2025rwkv7}, Mamba-2~\cite{dao2024mamba2}, Gated DeltaNet~\cite{yang2025gdn}) process a sequence with constant memory. The price is a lossy state: on BABILong~\cite{kuratov2024babilong} at 128K tokens, RWKV-7 G1j 7.2B answers 2--5\% of the two-hop and three-hop questions from its end state (Table~\ref{tab:main}). Two families of training-free fixes exist. One keeps more \emph{state}: snapshots, anchors or caches of the recurrent state that are fused back in later~\cite{march2026,behrouz2026memcaching}. The other changes \emph{how the input is read}: OPRM~\cite{benkish2025oprm} prefills each chunk from an empty state and keeps the most confident answer; NoteBank~\cite{notebank2026} stores raw-text notes chosen by the model's own key features and replays the routed ones before the question.
+
+We began with the state family (Section~\ref{sec:state}): on single-needle passkey retrieval at 128K, fused state snapshots raise RWKV-7 from 0.175 to 0.775, but OPRM reaches 1.00 on the same prompts, and neither helps on multi-fact questions. This pushed us to the text family, and to a simple design: \emph{remember the words, not the state}. Store text spans, select a few per question, and re-read only those from an empty state.
+
+Our first system (\texttt{graph\_auto}) selected NoteBank-style native notes with a lexical entity graph and beat OPRM and NoteBank on BABILong qa2, qa3 and qa5 at 128K. A strict review asked which component produced the gain. We answered with pre-specified controls (Round 17), and they changed the paper. The fresh-state re-read and the choice of \emph{sentences} over native notes matter most; the native routing seed does not; the graph over native notes loses to sentence keyword search. Running the same link rule over sentences recovers the graph's advantage over keyword search at a tenth of the tokens, but that design was chosen after seeing the controls and is therefore tested separately on held-out questions.
+
+\paragraph{Claims.} We make three claims, each with the evidence that supports it and the scope it is limited to.
+\begin{enumerate}
+\item \textbf{Fresh-state re-read of stored text} beats in-state memory and chunked prefill for a frozen RWKV-7 on BABILong qa2, qa3, qa5 at 128K and on RULER multi-value and multi-query at 128K, and costs far less per question than OPRM after a one-time write pass (Sections~\ref{sec:main}, \ref{sec:cost}).
+\item \textbf{Sentence-level selection beats the native note writer.} The native writer rarely stores the full chain; a writer-free sentence retriever reads the same number of tokens and answers more questions (Section~\ref{sec:controls}).
+\item \textbf{A name-link rule over sentences selects multi-hop chains better than keyword search at equal tokens} on BABILong qa2 and qa3. Exploratory on the original questions; \pending{confirmed / not confirmed} on held-out questions (Section~\ref{sec:sentgraph}). It requires capitalised names (Section~\ref{sec:perturb}).
+\end{enumerate}
+We do \emph{not} claim: that the model's own features select better spans than lexical rules (they do not; Section~\ref{sec:controls}); that the method helps on single-fact lookups (it does not; qa1); that it transfers beyond bAbI-style text (untested, except RULER, where the link rule adds nothing over BM25); or that it is competitive on MemoryAgentBench (all methods are at the floor on multi-hop).
+
+% =====================================================================
+\section{Related work}
+\label{sec:related}
+\paragraph{Long context in recurrent models.} OPRM~\cite{benkish2025oprm} reads chunks from an empty state and selects an answer by entropy; we use it with 8K chunks as the main training-free baseline. MARCH~\cite{march2026} and Memory Caching~\cite{behrouz2026memcaching} store and reuse recurrent states; our Section~\ref{sec:state} is a negative comparison with that family on multi-fact questions. JRT~\cite{arora2024jrt} re-reads the prompt to improve recall; we re-read only selected spans.
+
+\paragraph{Text memories for frozen models.} NoteBank~\cite{notebank2026} stores raw-text notes selected and addressed by the model's own key/query features; it is our hop-1 baseline and the source of our native writer. Our in-state NoteBank replay is our own port to RWKV-7 G1j; numbers are ours, not the paper's.
+
+\paragraph{Entity graphs and multi-hop retrieval.} The closest design is the Contract Memory Compiler (CMC)~\cite{song2026cmc}, which builds an entity graph with latest-write-wins and traverses it from the question's entities, reading sources in order, for Transformer readers with LLM or grammar extraction. Our rule is a lexical, LLM-free special case (shared capitalised words and ``the~X'' nouns, latest facts per entity) applied to a frozen recurrent reader. Graph RAG systems~\cite{edge2024graphrag,gutierrez2024hipporag}, LLM-free co-occurrence graphs (TIGRAG~\cite{bonifazi2026tigrag}), word-linked fragment walks (MaSRead~\cite{baquero2026masread}) and iterative retrieval~\cite{trivedi2023ircot,press2023selfask} are related. We claim no novelty for linking text by shared words. What we add is (a) the controlled measurement of which parts matter for a frozen recurrent reader, and (b) the finding that the unit of storage (sentence vs native note) decides whether linking beats keyword search.
+
+\paragraph{Baselines from IR.} BM25~\cite{robertson2009bm25} with pseudo-relevance feedback (RM3-style expansion with the top-3 documents' terms~\cite{lavrenko2001relevance,abduljaleel2004umass}) is our keyword baseline, both over native notes and over sentences.
+
+\todo{settle SPRIG; add 2026 venue entries; re-run the citation check for papers citing NoteBank before submission}
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+\subsection{Reader}
+All methods share one reader: the frozen model gets the task instruction, the selected spans in book order (each followed by a newline) inside \texttt{<context>} tags, and the question with the answer prefix (Appendix~\ref{app:prompts}). The reader starts from an \emph{empty} recurrent state, so it sees only the selected spans. Greedy decoding, 5 new tokens; an answer is correct if the target word is among the first three words of the output.
+
+\subsection{Storage units}
+\textbf{Native notes} (NoteBank-style). While reading the book once in 512-token chunks, for each indexed layer and head every token gets a distinctiveness score $d = 1 - \cos(k, \bar{k}_{\text{chunk}})$; two notes of at most 64 tokens per chunk are kept around the most distinctive positions. Each note gets a routing address (a 16-dimensional slice of the receptance vector per layer and head). A 128K book yields about 488 notes, 28K tokens (23\% of the book).
+\textbf{Sentences}. The book split at sentence ends; no model features, no write pass.
+
+\subsection{Selection rules}
+\textbf{Native routing (NoteBank).} The question is run from a copy of the end state; each layer/head votes for the note whose address best matches any question token; top-$R$ notes by votes ($R=4$).
+
+\textbf{Name-link rule.} Each unit is reduced to its capitalised words (regex \verb|[A-Z][a-z]{2,}|, minus a stop list; words in more than 30\% of units are dropped) and its ``the~X'' nouns. \emph{Direct hits} are units that share the question's noun (or a capitalised question word). Every capitalised word in any direct hit is a \emph{linked entity}. The rule keeps the six latest direct hits, plus, for each linked entity, its three latest units; the union is cut to the 16 latest units and read in book order. On native notes, the NoteBank top-4 are added as a seed (\texttt{graph\_auto}); \texttt{ga\_noseed} omits the seed; \texttt{ga\_direct} keeps only direct hits and seed. Run over sentences, the same rule without seed is \texttt{sg16}; \texttt{sgfill} continues with further sentences of linked entities and then direct hits, most recent first, up to 800 reader tokens.
+
+\textbf{Keyword baselines.} BM25 ($k_1=1.2$, $b=0.75$) over the question's content words; PRF adds all terms of the top-3 units and ranks again. \texttt{bm25\_prf} ranks native notes; \texttt{sent\_bm25prf}, \texttt{sb\_m16} and \texttt{sb\_fill} rank sentences and fill to a token budget matched to the arm they control (reader tokens including separators).
+
+\textbf{Writer controls.} \texttt{mf2\_graph} replaces the native writer by a model-free one with the same count and size limits (per 512-token chunk, two notes of at most 64 tokens, grown from the highest mean-IDF sentences with at least 4 content words); \texttt{mfr\_graph} grows them from random sentences. Both store about 26K tokens per book, the same as the native writer, and use the name-link rule without seed.
+
+\subsection{Gold readers}
+For BABILong qa2/qa3 we recover the gold chain by simulating the bAbI facts (moves, gets, drops) and keep only chains that reproduce the target. \texttt{gold} reads only the chain; \texttt{gold\_mans} drops the move that puts the object in the answer room; \texttt{gold\_d} adds the 20 latest other named facts before the chain's end; \texttt{gold\_d\_m1} additionally drops the get. \texttt{qonly} reads no context.
+
+% =====================================================================
+\section{Setup}
+\textbf{Models.} RWKV-7 G1j 7.2B (main) and 2.9B; Mamba-Codestral 7B (Mamba-2) at 32K; via flash-linear-attention~\cite{fla2024} on one T4 (Kaggle). \textbf{Data.} BABILong~\cite{kuratov2024babilong} qa1--qa5 at 32K and 128K (100 samples per task; all used); held-out questions from BABILong-1k 128K samples 500--599; RULER~\cite{hsieh2024ruler} multi-value / multi-query / multi-key at 128K (n=25, our generator); MemoryAgentBench~\cite{hu2025memoryagentbench} FactConsolidation. \textbf{Baselines.} Base (end state answers), NoteBank R4 (in-state replay) and NB-clean R4 (the same notes re-read from an empty state), OPRM~\cite{benkish2025oprm} with 8K chunks and no rewind. \textbf{Statistics.} Exact two-sided McNemar tests on paired questions~\cite{mcnemar1947}; we report wins/losses (+$w$/$-l$) and a Wald 95\% interval for the paired accuracy difference. \textbf{Pre-specification.} Rounds up to 15 were exploratory; the qa1/qa4 contrast (Round 16), all Round 17/17c controls and the Round 18 perturbations were fixed before their runs; the sentence-level rule (Round 17d) is exploratory; its held-out test (Round 17e) was fixed before its run. Every run's code hash and raw output are logged (\texttt{DATA.md}).
+
+% =====================================================================
+\section{Results}
+\subsection{Fresh-state re-read beats in-state memory and chunked prefill}
+\label{sec:main}
+
+\begin{table}[t]
+\centering\small
+\caption{RWKV-7 G1j 7.2B, BABILong at 128K. Accuracy. n=100 (qa2, qa3, qa5) or 50 (qa1, qa4). All note-based methods read at most 16 notes ($\le$1K tokens) from an empty state, except NoteBank R4 (in-state).}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+task & base & NoteBank R4 & NB-clean R4 & OPRM 8K & bm25\_prf (notes) & graph\_auto \\
+\midrule
+qa2 (two facts) & 0.05 & 0.04 & -- & 0.05 & 0.10 & \textbf{0.18} \\
+qa3 (three facts) & 0.02 & 0.02 & -- & 0.14 & 0.15 & \textbf{0.27} \\
+qa5 (relations) & 0.04 & 0.11 & 0.40 & 0.30 & \textbf{0.58} & 0.53 \\
+qa1 (one fact) & 0.04 & 0.24 & 0.36 & 0.46 & \textbf{0.52} & 0.30 \\
+qa4 (two args) & 0.00 & 0.02 & 0.22 & 0.24 & \textbf{0.44} & 0.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} shows the system as originally specified. graph\_auto beats OPRM on qa2 (\mcn{17}{4}, $p=0.007$, $\Delta=+0.13$ [0.04, 0.22]), qa3 (\mcn{21}{8}, $p=0.024$, $+0.13$ [0.03, 0.23]) and qa5 (\mcn{35}{12}, $p=0.001$, $+0.23$ [0.10, 0.36]), and beats in-state NoteBank on all three ($p\le0.003$). It does not beat OPRM on qa1 (\mcn{6}{14}, $p=0.12$) or qa4 (\mcn{12}{6}, $p=0.24$), and keyword search over the same notes beats it on qa1 (\mcn{15}{4}, $p=0.019$).
+
+Where it was measured, the re-read from an empty state explains most of the gain over in-state memory: the same four NoteBank notes score 0.40 vs 0.11 on qa5, 0.36 vs 0.24 on qa1 and 0.22 vs 0.02 on qa4 when read from an empty state instead of the end state. On RULER at 128K (Table~\ref{tab:general}), NB-clean lifts NoteBank from about 0.1 to 0.6--0.7. We did not run NB-clean on qa2/qa3 at 128K. On qa5, graph\_auto beats NB-clean (\mcn{21}{8}, $p=0.024$), so linking adds to the re-read there; on qa2/qa3 the size of that addition over plain re-reading is not measured.
+
+\subsection{What does the work: controls}
+\label{sec:controls}
+
+\begin{table}[t]
+\centering\small
+\caption{Round 17/17c controls, BABILong 128K, n=100 per task, same questions as Table~\ref{tab:main}. ``Chain'' = the complete validated gold chain is inside the selection. Reader tokens include separators. graph\_auto scores 0.25 here vs 0.27 in Table~\ref{tab:main} on the same qa3 questions (rerun; GPU non-determinism).}
+\label{tab:controls}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+arm & acc & chain & tokens & acc & chain & tokens \\
+\midrule
+graph\_auto (native notes + seed) & 0.25 & 0.11 & 801 & 0.18 & 0.14 & 662 \\
+ga\_noseed (no native seed) & 0.23 & 0.11 & 703 & 0.18 & -- & 497 \\
+ga\_direct (no expansion) & 0.13 & 0.00 & 436 & 0.05 & -- & 323 \\
+bm25\_prf (native notes) & 0.15 & 0.05 & 799 & 0.10 & -- & 663 \\
+mf2\_graph (model-free writer) & 0.15 & 0.00 & -- & 0.06 & 0.04 & -- \\
+mfr\_graph (random writer) & 0.14 & 0.01 & -- & 0.08 & 0.03 & -- \\
+\textbf{sent\_bm25prf (sentences, no writer)} & \textbf{0.38} & \textbf{0.71} & 800 & \textbf{0.44} & \textbf{0.85} & 660 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:controls} answers the attribution questions.
+\begin{itemize}
+\item \textbf{Sentences beat native notes.} Sentence BM25+PRF beats graph\_auto at matched tokens on qa3 (\mcn{11}{24}, $p=0.041$, $\Delta=-0.13$ [$-0.24$, $-0.02$]) and qa2 (\mcn{10}{36}, $p=0.0002$, $-0.26$ [$-0.38$, $-0.14$]). The reason is coverage: native notes overlap only 47\% of the sentences that name a person, so the complete chain is in the note bank for 11--14\% of questions. Sentence retrieval's wins almost always contain the complete chain (19/24 on qa3, 34/36 on qa2), graph\_auto's rarely (2/11, 4/10).
+\item \textbf{The native seed adds nothing}: graph\_auto vs ga\_noseed \mcn{6}{4} (qa3), \mcn{7}{7} (qa2).
+\item \textbf{The native writer helps on qa2 only}: ga\_noseed vs mf2\_graph \mcn{15}{3} ($p=0.0075$, $+0.12$ [0.04, 0.20]) on qa2, \mcn{17}{9} ($p=0.17$) on qa3. mf2 and the random writer do not differ (\mcn{12}{11}, \mcn{6}{8}).
+\item \textbf{Expansion vs direct hits} is confounded with budget: graph\_auto beats ga\_direct (\mcn{15}{3} qa3, \mcn{13}{0} qa2), but ga\_direct runs out of direct hits at 323--436 tokens, so this is expansion plus more tokens.
+\item \textbf{Against keyword search over the same notes}, graph\_auto is ahead (\mcn{17}{7}, $p=0.064$ on qa3; \mcn{15}{7}, $p=0.13$ on qa2) but not significantly; an earlier run of qa3 on the same questions gave $p=0.023$, so we treat this as a trend.
+\end{itemize}
+In short: the native seed contributes nothing and the native writer contributes on qa2 only; these recurrent-specific parts of our original design are not the main source of the gain. The storage unit is.
+
+\subsection{Gold readers: the reader can compose, and it needs every support}
+\label{sec:gold}
+Given only the gold chain, the reader answers 0.97 (qa3) and 1.00 (qa2). Removing the answer-bearing move drops it to 0.14 and 0.04 (\mcn{83}{0}, \mcn{96}{0}); removing the get from a chain with distractor facts drops it from 0.42 to 0.27 (qa3, \mcn{16}{1}, $p=0.0003$) and from 0.67 to 0.37 (qa2, \mcn{32}{2}). Twenty distractor facts alone cut the reader from 0.97 to 0.42 (qa3) and 1.00 to 0.67 (qa2). Two consequences: selection must find every support, and extra text is not free; it costs the reader accuracy even when the chain is complete. Question-only reads score 0.00--0.03.
+
+\subsection{The name-link rule over sentences}
+\label{sec:sentgraph}
+
+\begin{table}[t]
+\centering\small
+\caption{Sentence-level selection, BABILong 128K, n=100 per task. Rows 1--4 are Round 17d (exploratory, designed after Table~\ref{tab:controls}); held-out rows are Round 17e (BABILong-1k samples 500--599, contrasts fixed in advance).}
+\label{tab:sent}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+arm & acc & chain & tokens & acc & chain & tokens \\
+\midrule
+sg16 (name links, 16 sentences) & \textbf{0.47} & 0.49 & 74 & 0.50 & 0.59 & 49 \\
+sb\_m16 (BM25+PRF, sg16's tokens) & 0.14 & 0.05 & 72 & 0.19 & 0.17 & 47 \\
+sgfill (sg16 + filler, $\le$800) & 0.35 & 1.00 & 355 & \textbf{0.60} & 1.00 & 170 \\
+sb\_fill (BM25+PRF, 800) & 0.37 & 0.70 & 798 & 0.40 & 0.91 & 798 \\
+\midrule
+held-out sg16 & \pending{} & & & \pending{} & & \\
+held-out sb\_m16 & \pending{} & & & \pending{} & & \\
+held-out sgfill / sb\_fill & \pending{} & & & \pending{} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If the bottleneck is the writer, the link rule should do better on sentences. It does (Table~\ref{tab:sent}). At equal tokens, sg16 beats sentence BM25+PRF on qa3 (\mcn{38}{5}, $\Delta=+0.33$ [0.22, 0.44]) and qa2 (\mcn{40}{9}, $+0.31$ [0.19, 0.43]), both $p<10^{-4}$, and holds the complete chain about ten times as often on qa3 (0.49 vs 0.05). Against the 660--800-token sentence retriever of Table~\ref{tab:controls}, sg16 reads about a tenth of the tokens and is not significantly different (qa3 \mcn{25}{16}, $p=0.21$; qa2 \mcn{26}{20}, $p=0.46$). On qa2, sgfill beats it (\mcn{23}{7}, $p=0.005$, $+0.16$ [0.06, 0.26]) with 170 tokens. On qa3, sgfill always contains the chain yet scores below sg16 (\mcn{9}{21}, $p=0.043$), the same distractor effect as in the gold readers.
+
+\textbf{Caveat.} This rule was chosen after Table~\ref{tab:controls}. Before any held-out result, we fixed the primary test (held-out sg16 vs sb\_m16 on qa3 and qa2, exact McNemar, Holm over two tasks, $\alpha=0.05$). \pending{Held-out result and verdict. If it fails: state that the sentence-level advantage is not confirmed and drop claim 3.}
+
+\subsection{Perturbations: what the rule depends on}
+\label{sec:perturb}
+
+\begin{table}[t]
+\centering\small
+\caption{Meaning-preserving perturbations, BABILong qa3 128K, samples 0--49 (paired with the original text). Gold readers stay at 0.96--0.98 under every perturbation.}
+\label{tab:perturb}
+\begin{tabular}{lccc}
+\toprule
+perturbation & graph\_auto & sent\_bm25prf & graph vs sent \\
+\midrule
+none & 0.22 & 0.38 & \\
+names lower-cased & 0.06 (\mcn{8}{0}, $p=0.008$) & 0.34 & \mcn{1}{15}, $p=0.0005$ \\
+adjective on every object & 0.14 & 0.24 & \mcn{5}{10} \\
+question reworded & 0.22 & 0.24 (\mcn{7}{0}, $p=0.016$) & \mcn{5}{6} \\
+30 same-name non-facts inserted & 0.22 & 0.24 ($p=0.065$) & \mcn{8}{9} \\
+\midrule
+\multicolumn{4}{l}{sg16 with lower-cased names (qa3 / qa2, n=100): \pending{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The note-level graph survives a reworded question and same-name distractor sentences, which hurt sentence BM25+PRF, but collapses when names are lower-cased (Table~\ref{tab:perturb}): the rule finds entities only by capitalisation. We expect the same for sg16 \pending{measured result}. This is a real limitation: the rule encodes a surface property of bAbI text (and of English proper names), not a learned notion of entity.
+
+\subsection{Other models and benchmarks}
+\label{sec:general}
+\begin{table}[t]
+\centering\small
+\caption{Generality checks. Accuracy, or RULER score (share of values found / all found).}
+\label{tab:general}
+\begin{tabular}{llccccc}
+\toprule
+setting & n & base & NoteBank & OPRM & keyword & graph / gather \\
+\midrule
+RWKV-7 2.9B qa2 32K & 50 & 0.08 & 0.10 & 0.08 & 0.06 & 0.16 \\
+RWKV-7 2.9B qa3 32K & 50 & 0.06 & 0.08 & 0.10 & 0.16 & 0.16 \\
+Codestral 7B qa3 32K & 100 & 0.10 & 0.13 & 0.10 & 0.15 & 0.20 \\
+Codestral 7B qa2 32K & 50 & 0.02 & 0.02 & 0.00 & 0.04 & 0.06 \\
+RULER mv 128K & 25 & 0.00 & 0.10 & 0.27/0.00 & 0.80/0.40 & 0.80/0.40 \\
+RULER mq 128K & 25 & 0.01 & 0.11 & 0.26/0.00 & 0.72/0.28 & 0.77/0.32 \\
+RULER mk 128K & 25 & 0.00 & 0.20 & 0.64 & 0.72 & 0.68 \\
+MAB FactCons.\ multi-hop 32K & 100 & \multicolumn{5}{c}{all methods 0.02--0.04 (floor)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+On Codestral (Mamba-2), graph\_auto beats OPRM on qa3 at 32K (\mcn{15}{5}, $p=0.041$); qa2 is at the floor because the reader answers with the object's holder and does not take the second hop, even when the selection contains the chain. At 2.9B the ordering holds but nothing is significant at n=50 except graph vs NoteBank on qa3. On RULER, re-reading notes from an empty state beats OPRM on mv and mq (\mcn{10}{0}, \mcn{8}{0}); the link rule (``gather'') is indistinguishable from BM25 at the same budget. MemoryAgentBench multi-hop at 32K is at the floor for every method. A DeltaNet 1.3B reader was too weak to use the selected notes at all.
+
+\subsection{Cost}
+\label{sec:cost}
+Measured on one T4 (qa2 128K, 123.5K-token books): writing native notes costs 204.5\,s per book (1.9$\times$ a plain read, 108.7\,s), once. Per question, graph\_auto takes 2.7\,s and reads 651 tokens; OPRM takes 135.1\,s and reads 124.7K tokens. graph\_auto is cheaper from the second question about a book on; for a single question it costs 1.5$\times$ OPRM. Peak GPU memory is the same (6.9--7.1\,GB). The sentence-level rule needs no write pass (one plain read is enough to tokenise and split), so its once-per-book cost is a plain read or less; \todo{measure sentence-level per-question time}. A cached OPRM, which could amortise its prefill across questions, was not measured.
+
+% =====================================================================
+\section{Storing states instead of words}
+\label{sec:state}
+Before the text memory, we stored recurrent \emph{states}: snapshots taken during the prefill, kept in a tiered store, and fused into the live output by a per-head gate. On RWKV-7 G1j 7.2B, passkey retrieval at 128K rises from 0.175 to 0.775 (\mcn{25}{0}, 94\% of an oracle at 0.825; 0.70 on 40 unseen seeds), with unchanged PG19 perplexity ($-0.3\%$). OPRM reaches 1.00 on the same prompts, and state fusion does not help on BABILong qa1 at 128K (0.02--0.08 vs base 0.04). A fixed state, however many copies are kept, does not let the reader compose facts that were written far apart; re-reading their words does. \todo{short table + pointer to appendix with the pager details}
+
+% =====================================================================
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Synthetic text.} All multi-hop evidence is BABILong (bAbI facts in PG19 filler). The link rule relies on capitalised names and ``the X'' nouns, which bAbI provides cleanly; lower-cased names break it. A non-bAbI multi-hop benchmark with a link rule that does not use capitalisation is needed before any claim of generality.
+\item \textbf{Exploratory design of the sentence rule}, tested on one held-out set of 100 questions per task.
+\item \textbf{Task scope.} The graph helps on bridge tasks (qa2, qa3); on single-fact (qa1) and relation lookups (qa4, qa5) keyword search over the same units is as good or better.
+\item \textbf{Reader limits.} Weaker readers (DeltaNet 1.3B; Codestral on qa2) fail to compose the chain even when it is selected. Distractors cut even the gold reader's accuracy by half.
+\item \textbf{Baselines.} OPRM is run with 8K chunks and no cache; NoteBank is our port. NB-clean was not run on qa2/qa3 at 128K.
+\item \textbf{Statistics.} Many contrasts were run over the project; only those marked pre-specified support confirmatory claims. Single seed (greedy decoding); GPU non-determinism changed a few answers between reruns of the same questions.
+\item \textbf{Final partial chunk.} The native writer skips the last incomplete 512-token chunk; supports there are lost to note-based arms (not to sentence arms). \todo{count gold supports in the skipped tail (m5)}
+\end{itemize}
+
+\section{Conclusion}
+For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them from an empty state works better than keeping more state or re-reading every chunk. The careful part is choosing which words: the model's own note writer misses most multi-hop chains, sentence-level retrieval does not, and a simple name-link rule over sentences finds the chain at a fraction of the tokens \pending{if confirmed}. The rule's dependence on capitalised names marks where the next step lies: links that do not depend on surface form.
+
+\appendix
+\section{Complete experiment log}
+\label{app:log}
+Every experiment of the project, in order, including the ones that failed. ``Expl.'' = exploratory, ``Pre.'' = contrast fixed before the run. Raw outputs, code hashes and exact code for each are in the repository (\texttt{DATA.md}, \texttt{results\_port\_rwkv7.md}, \texttt{tools/code\_history/}).
+
+{\footnotesize
+\begin{longtable}{p{0.12\linewidth}p{0.34\linewidth}p{0.46\linewidth}}
+\toprule
+round & experiment & outcome \\
+\midrule
+\endhead
+Pilot (Oct) & Small self-trained 2-layer Gated DeltaNet; state snapshots (anchors) in a 3-tier store, 5 snapshot triggers & Paging raised multi-key passkey and MQAR recall; relative-drift trigger beat the forget-gate trigger. Small models, one seed. Expl. \\
+Screen (Nov 6) & Which pretrained recurrent model forgets without collapsing (DeltaNet 2.7B, Gated DeltaNet 1.3B, RWKV-7 7.2B; passkey/multikey 4K--48K) & DeltaNet 2.7B collapses past 8K; Gated DeltaNet 1.3B forgets (0.20 at 16K, oracle 0.97). Expl. \\
+GDN 1.3B & State pager on Gated DeltaNet 1.3B & Passkey 0.20$\to$1.00 at 16K, perplexity $-0.2\%$; content triggers lose to fixed spacing; multi-key stays a limitation. Expl. \\
+Steps 0--3e & State pager on RWKV-7 7.2B at 128K: gate calibration, per-head gate, windowed and turn-aware gates & Passkey 0.175$\to$0.775 (\mcn{25}{0}), 0.70 on 40 unseen seeds; PG19 ppl $-0.3\%$; prefill +99--119\% time with anchors. Expl. \\
+Round 4 & State pager vs OPRM; BABILong qa1 128K & OPRM 1.00 on passkey; pager no gain on qa1 (0.02--0.08 vs 0.04). Negative. \\
+Round 5/5b & OPRM + pager team-up; ``rewind'' (OPRM over stored states) & Team-up ties OPRM (\mcn{10}{15} over 250 questions); rewind fails (0.06/0.00). Negative; shows OPRM's gain is the clean short read. \\
+Round 6 & Split nested question, model copies sub-facts per chunk & 0.06 vs OPRM 0.12: the model cannot copy the right sentences. Negative. \\
+Round 7 & Native notes (NoteBank hop 1), hop loop, entity graph with bAbI word list; 32K & Graph beats NoteBank on qa2/qa3; hop loop does not help. Expl. \\
+Round 7b--f & graph\_auto (no word list); BM25 / BM25-PRF / no-time-rule controls; qa2/qa3 128K first halves & graph\_auto $\approx$ graph; graph\_auto vs BM25 \mcn{10}{2} (qa2 32K), vs BM25-PRF n.s.; reruns differ in 2/50 answers. Expl. \\
+Round 8a & BABILong 32K samples 50--99 (n=100 pooled) & graph\_auto vs NoteBank $p\le0.0015$; vs OPRM \mcn{22}{11} (qa2), tie (qa3). Expl. \\
+Round 8b & MemoryAgentBench FactConsolidation (3 prompt versions) & Single-hop 32K graph\_auto 0.48 vs OPRM 0.27; multi-hop 32K floor (0.02--0.04) for all. Negative for multi-hop. \\
+Round 8c & RWKV-7 2.9B, qa2/qa3 32K & Same ordering, mostly n.s. at n=50. Expl. \\
+Round 8d & graph\_qt (question-aware time cut) & Loses to graph\_auto (\mcn{6}{0}, $p=0.031$). Negative. \\
+Round 8e & DeltaNet 1.3B reader & Floor (0.02--0.16 on qa1): reader too weak. Negative. \\
+Round 9 & qa3 128K to n=100 & graph\_auto 0.27 vs OPRM 0.14 (\mcn{21}{8}, $p=0.024$). Expl. \\
+Round 10 & graph\_nf: links from the model's own features & Loses to name links (\mcn{24}{8}, $p=0.007$). Negative. \\
+Round 11 & qa2 128K to n=100 & graph\_auto 0.18 vs OPRM 0.05 (\mcn{17}{4}, $p=0.007$). Expl. \\
+Round 12/13 & Mamba-Codestral 7B, qa2/qa3 32K & qa3 n=100: graph\_auto vs OPRM \mcn{15}{5} ($p=0.041$); qa2 floor (reader stops at hop 1). Expl. \\
+Round 14 & RULER mv/mq/mk 128K; qa5 128K n=25 & Fresh-state notes beat OPRM on mv/mq; link rule = BM25. Expl. \\
+Round 15 & Cost stage; qa5 128K to n=100 & 2.7\,s vs 135.1\,s per question; qa5 graph\_auto vs OPRM \mcn{35}{12}, $p=0.001$, ties BM25-PRF. Expl. \\
+Round 16 & qa1, qa4 128K, n=50 & qa1: BM25-PRF beats graph\_auto ($p=0.019$); qa4: n.s. Pre.; against us on qa1. \\
+Round 17 & Controls: ga\_noseed, ga\_direct, mf\_graph, sent\_bm25prf, chain recall, gold readers; qa2/qa3 128K n=100 & Sentence BM25-PRF beats graph\_auto (qa3 $p=0.041$, qa2 $p=0.0002$); no seed credit. Pre.; against us. \\
+Round 17c & Fixed writer control (mf2/mfr) and gold readers that can fail & Writer credit qa2 only ($p=0.0075$); removing a support breaks the gold reader. Pre. \\
+Round 17d & Name-link rule over sentences (sg16, sgfill) vs sentence BM25-PRF at matched tokens & sg16 0.47/0.50 vs 0.14/0.19 (qa3/qa2). Expl. \\
+Round 17e & Held-out (BABILong-1k 500--599) and lower-cased-names test of Round 17d & \pending{} Pre. \\
+Round 18 & Perturbations: lower-case names, adjectives, reworded question, same-name distractors & graph\_auto breaks under lower-case (0.22$\to$0.06), survives the rest; sentence BM25-PRF drops under rewording and distractors. Pre. \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Exact prompts}
+\label{app:prompts}
+qa1--qa3 instruction: ``I will give you context with the facts about positions of different persons hidden in some random text and a question. You need to answer the question based only on the information from the facts. If a person was in different locations, use the latest location to answer the question.'' followed by \texttt{<context>}, the selected spans, \texttt{</context>}, ``Question: \{q\}'' and ``Answer: \{Subject\} is in the''. For ``Where is X?'' the subject is X; for qa3 (``Where was the X before the Y?'') the regex does not match and the prefix is ``It is in the''. qa4 and qa5 have their own instructions (``Answer with one word: the name of a room.'' / ``a person's name or an object.'') and a bare ``Answer:'' prefix. \todo{RULER and MAB prompts}
+
+\section{Reproducibility}
+Code hashes, kernel names and raw logs for every run are indexed in \texttt{DATA.md}; exact code of every round is in \texttt{tools/code\_history/}. Code, raw logs and this paper's source: \url{https://github.com/MuhammadTayyabNasir/vssm-pager} (private during review; \todo{make public or provide anonymised copy at submission}).
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
+
+
+ succeeded in 993ms:
+# References for the paper (started 2026-11-22)
+
+Every paper we must cite, with why and where. The "Check" column says how sure we are of the details:
+- **ok**: link or ID was opened and read.
+- **id**: the ID comes from a search result; open it before citing.
+- **todo**: name only; find the ID or authors.
+
+Before submission, open every link and copy the exact title, authors and venue into a .bib file. Do not cite anything still marked id or todo.
+
+**.bib built 2026-12-01:** `paper/references.bib` (85 entries: 79 arXiv, metadata from the arXiv API, raw XML in `refs_raw/`; 6 by hand: ImReasoner ACL 2026, FLA, BM25, Lavrenko & Croft, UMass TREC 2004 (RM3), McNemar). Rebuild with `python tools/build_bib.py`; check report `refs_raw/bib_report.md` (every title matched). Still unresolved: B3 SPRIG (not on arXiv; found via SciSpace, find the venue or drop it) and B11 Vertex AI Memory Bank (product docs, cite only if used). Venues for 2026 conference papers still to be added by hand when known.
+
+Working tagline: *Remember the words, not the state: training-free multi-hop memory for recurrent language models.*
+
+## A. Must cite and contrast (closest work; reviewers will name these)
+| # | Paper | ID / venue | Check | Why we cite it / how we differ | Paper section |
+|---|---|---|---|---|---|
+| A1 | NoteBank, "History Replays Itself: Unleashing Long-Context Capability in Linear Attention" (KAUST) | arXiv 2610.15715 (Oct 2026) | ok (PDF read); bib `notebank2026` | Our hop 1 and main baseline. Single-hop only; weak on multi-hop (3-5.5% MAB). We extend it to multi-hop. | Related, Method, Results |
+| A2 | Entity-Memory Graph Retrieval Improves Evidence Coverage in Long-Conversation QA (Shumao Sun, Tsinghua) | arXiv 2608.27925v1 (28 Aug 2026) | ok (full PDF read, see related_closest_2026-11-23.md); bib `sun2026entity` | Closest graph design: verbatim nodes, entity edges, time edges. Transformer RAG, LLM extractor, recall up but no F1 gain. | Related |
+| A3 | MemReasoner: "Can Memory-Augmented LMs Generalize on Reasoning-in-a-Haystack Tasks?" (Das, Ko et al.; first author Payel Das) | arXiv 2503.07903 | ok (arXiv API 2026-12-01; bib `das2025memreasoner`) | Ordered memory + hops on BABILong; trained. | Related |
+| A4 | ImReasoner: Improving Memory-based Language Models for Reasoning-in-a-Haystack Tasks (Ching-Yun Ko, Payel Das, Sihui Dai, Georgios Kollias, Subhajit Chaudhury, Aurelie C. Lozano, Pin-Yu Chen; IBM Research, Princeton) | ACL 2026 (Vol. 1 Long), pp. 606-622 | ok (PDF pp. 1-8 read, see related_closest_2026-11-23.md; bib `ko2026imreasoner`) | BABILong 0-128K, inference-time memory updates + staged training. Compare numbers. | Related, Results |
+| A5 | Overflow Prevention / OPRM (Ben-Kish et al.) | COLM 2025, arXiv 2505.07793 | ok (earlier draft); bib `benkish2025oprm` | Training-free chunk baseline. Collapses on qa2 128K (0.04). | Related, Results |
+| A6 | MARCH | arXiv 2608.12435 | ok (arXiv API 2026-12-01; bib `march2026`) | State anchors with content routing = our pager idea. Not claimed as new. | Related, Analysis |
+| A7 | Memory Caching (Behrouz et al., 2026) | 2602.24281 | ok (arXiv API 2026-12-01; bib `behrouz2026memcaching`) | Cached recurrent states. Not claimed as new. | Related, Analysis |
+| A8 | Co-E: Co-Evolving Graph and Text Memory for Training-Free Multi-Hop QA (Man, Nguyen) | arXiv 2607.23278 | ok (arXiv API 2026-12-01; bib `man2026coe`) | Training-free graph + text memory; Transformer, prompted extraction. | Related |
+
+## B. Graph / entity retrieval for multi-hop (background)
+| # | Paper | ID | Check | Note |
+|---|---|---|---|---|
+| B1 | HippoRAG (Gutiérrez et al.) | 2405.14831 | ok (arXiv API 2026-12-01; bib `gutierrez2024hipporag`) | Entity graph + Personalized PageRank |
+| B2 | GraphRAG (Edge et al., Microsoft) | 2404.16130 | ok (arXiv API 2026-12-01; bib `edge2024graphrag`) | LLM-built entity graph |
+| B3 | SPRIG: Linear, CPU-Only Graph Retrieval for Multi-Hop QA (Wang) | 2025, id via SciSpace | id | NER co-occurrence graph, LLM-free; notes lexical hybrids often suffice -> our BM25 baseline |
+| B4 | TIGRAG: RAG via Token Co-occurrence Graphs (Bonifazi et al.) | 2026 | ok (arXiv API 2026-12-01; bib `bonifazi2026tigrag`) | Token co-occurrence graph |
+| B5 | HyperReCo (Zhao, Luo, Dong) | 2026 | ok (arXiv API 2026-12-01; bib `zhao2026hyperreco`) | Hypergraph evidence linking |
+| B6 | EviReform (Xu, Li) | 2026 | ok (arXiv API 2026-12-01; bib `xu2026evireform`) | Evidence-guided query reformulation |
+| B7 | TopoCompress | arXiv 2608.30811 | ok (arXiv API 2026-12-01; bib `topocompress2026`) | Graph-wired compression |
+| B8 | GNN-Ret (Li, Guo, Zhang) | 2024 | ok (arXiv API 2026-12-01; bib `li2024gnnret`) | Passage graph via shared keywords |
+| B9 | Zep / Graphiti temporal knowledge graph | 2501.13956 | ok (arXiv API 2026-12-01; bib `rasmussen2025zep`) | Time-aware entity memory |
+| B10 | Mem0 (Chhikara et al., 2025) | 2504.19413 | ok (arXiv API 2026-12-01; bib `chhikara2025mem0`) | Agent memory, update / conflict resolution |
+| B11 | Vertex AI Memory Bank (Google) | product docs | todo | "Latest fact" consolidation idea |
+
+## C. Memory for recurrent / linear-attention models
+| # | Paper | ID | Check | Note |
+|---|---|---|---|---|
+| C1 | HOLA: A Hippocampus for Linear Attention | arXiv 2607.02303 | ok (HTML read); bib `hola2026` | Exact KV cache in GDN, trained 340M; RULER, no multi-hop |
+| C2 | Mamba with Hierarchical Memory (HMM) | arXiv 2608.02347 | ok (arXiv API 2026-12-01; bib `hmm2026`) | Trained (+2% params) |
+| C3 | ReContext: Recursive Evidence Replay (Zhao et al.) | arXiv 2607.02509 | ok (abstract); bib `zhao2026recontext` | Training-free evidence replay; Transformers only |
+| C4 | LycheeMemory | arXiv 2602.08382 | ok (arXiv API 2026-12-01; bib `lycheememory2026`) | Chunk compression + recall, RL-trained |
+| C5 | LUCID | arXiv 2602.10410 | ok (arXiv API 2026-12-01; bib `lucid2026`) | BABILong gains, fine-tuned |
+| C6 | Q-RAG | arXiv 2511.07328 | ok (arXiv API 2026-12-01; bib `qrag2025`) | Trained multi-step retriever, BABILong + RULER |
+| C7 | LoLA (McDermott et al.) | arXiv 2505.23666 | ok (earlier draft); bib `mcdermott2025lola` | Training-free token cache for linear attention |
+| C8 | DART: Decoded Attention over Recurrent States (Qian et al.) | arXiv 2608.02032 | ok (earlier draft); bib `qian2026dart` | Trained attention over chunk states |
+| C9 | Stuffed Mamba (Chen et al.) | arXiv 2410.07145 | ok (earlier draft); bib `chen2024stuffed` | State collapse / capacity -> our analysis |
+| C10 | Length generalization in recurrent models (Buitrago Ruiz, Gu) | arXiv 2507.02782 | ok (earlier draft); bib `buitrago2025length` | Why recall fails past training length |
+| C11 | Smooth Reading | arXiv 2507.19353 | ok (arXiv API 2026-12-01; bib `smoothreading2025`) | RWKV-7 fails needles at 256K |
+| C12 | RWKV-X | arXiv 2504.21463 | ok (arXiv API 2026-12-01; bib `rwkvx2025`) | RWKV-7 retrieval limit ~28K |
+| C13 | EmbeddingRWKV | arXiv 2601.07861 | ok (arXiv API 2026-12-01; bib `embeddingrwkv2026`) | Reusable RWKV states |
+| C14 | Titans (Behrouz et al.) | arXiv 2501.00663 | ok (earlier draft); bib `behrouz2025titans` | Learned long-term memory |
+| C15 | InfLLM (Xiao et al.) | arXiv 2402.04617 | ok (earlier draft); bib `xiao2024infllm` | Training-free block memory (Transformer) |
+| C16 | LongAttnComp | 2606.01336 | ok (arXiv API 2026-12-01; bib `ji2026longattncomp`) | Learned compression for multi-hop |
+| C17 | Beyond State Capacity: Why Retrieval Breaks in Mamba (Yarden, Ben-Artzy, Schwartz; HUJI) | arXiv 2610.19709 (14 Oct 2026) | ok (HTML ~50% read, 2026-11-30); bib `yarden2026beyond` | Diagnosis, no method: Mamba-2 (Nvidia-Mamba 8B, **Codestral-Mamba 7B**) key-value retrieval fails because the input gates lag relevance by ~10 layers, not only state capacity. Supports our Codestral reading-failure analysis (Round 12) | Analysis |
+| C18 | How Linear Attention Remembers (Lee, Park, Kim, Ko; KAIST/Yonsei) | arXiv 2609.33093 (27 Sep 2026) | ok (HTML ~45% read, 2026-11-30); bib `lee2026linear` | Causal interventions on GLA/GDN (+ RWKV7 appendix): recall depends on the fact-time write; recall drops 30-40 pts from 1 to 16 keys. Supports "store the words, not the state" | Analysis |
+| C19 | KDA+: Understanding and Mitigating Recurrent State Instability (Zhang et al.; v1 snippet called it Stable Gated DeltaNet-2) | arXiv 2611.34051 (Nov 2026) | ok (arXiv API 2026-12-01; bib `zhang2026kdaplus`) | Trained architecture; RULER 128K +6.8 vs GDN-2 incl. MQ/MV. Background for RULER on recurrent models | Related |
+
+## D. Models, benchmarks, tools, statistics
+| # | Paper | ID | Check | Note |
+|---|---|---|---|---|
+| D1 | RWKV-7 "Goose" | arXiv 2503.14456 | ok (arXiv API 2026-12-01; bib `peng2025rwkv7`) | Our backbone (G1j 7.2B, fla-hub) |
+| D2 | Gated Delta Networks (Yang, Kautz, Hatamizadeh) | ICLR 2025, arXiv 2412.06464 | ok (earlier draft); bib `yang2025gdn` | NoteBank backbone; planned 2nd model |
+| D3 | Mamba-2 (Dao, Gu) | ICML 2024, arXiv 2405.21060 | ok (earlier draft); bib `dao2024mamba2` | Possible 2nd model |
+| D4 | FLA library (Yang, Zhang) | github.com/fla-org/flash-linear-attention | ok (zip read; bib `fla2024`) | Kernels / model code |
+| D5 | BABILong (Kuratov et al.) | arXiv 2406.10149 | ok (arXiv API 2026-12-01; bib `kuratov2024babilong`) | Main benchmark (qa1/qa2/qa3) |
+| D6 | bAbI (Weston et al., 2015) | 1502.05698 | ok (arXiv API 2026-12-01; bib `weston2015babi`) | Original tasks |
+| D7 | RULER (Hsieh et al.) | arXiv 2404.06654 | ok (earlier draft); bib `hsieh2024ruler` | Planned 2nd benchmark |
+| D8 | MemoryAgentBench | 2507.05257 | ok (arXiv API 2026-12-01; bib `hu2025memoryagentbench`) | NoteBank's multi-hop benchmark (FactConsolidation) |
+| D9 | PG19 (Rae et al., 2019) | 1911.05507 | ok (arXiv API 2026-12-01; bib `rae2020pg19`) | Haystack text in BABILong, our perplexity runs |
+| D10 | Okapi BM25 (Robertson & Zaragoza, 2009) | Found. Trends IR 3(4) 2009 | ok (by hand; bib `robertson2009bm25`) | Keyword baseline |
+| D11 | Pseudo-relevance feedback / RM3 (Lavrenko & Croft 2001; Abdul-Jaleel et al. 2004) | SIGIR 2001; TREC 2004 | ok (by hand; bib `lavrenko2001relevance`, `abduljaleel2004umass`) | bm25_prf baseline |
+| D12 | McNemar test (McNemar, 1947) | Psychometrika 12(2) 1947 | ok (by hand; bib `mcnemar1947`) | Paired significance tests |
+| D13 | Diagnosing Evidence Utilization ... Matched Evidence Conditions (Xia) | arXiv 2606.06758 | ok (abstract); bib `xia2026evidence` | Lexical retrieval < full context; motivation |
+
+## E. Question decomposition / page summaries (cite only if we keep those arms)
+| # | Paper | ID | Check | Note |
+|---|---|---|---|---|
+| E1 | Self-Ask (Press et al.) | 2210.03350 | ok (arXiv API 2026-12-01; bib `press2023selfask`) | Question decomposition (Round 6) |
+| E2 | IRCoT (Trivedi et al.) | 2212.10509 | ok (arXiv API 2026-12-01; bib `trivedi2023ircot`) | Interleaved retrieval + reasoning |
+| E3 | ReadAgent (Lee et al.) | 2402.09727 | ok (arXiv API 2026-12-01; bib `lee2024readagent`) | Page gists (summary idea) |
+
+The earlier draft's other references (vLLM, FlexGen, KV offload, etc.) are in
+`drive_logs/mydrive_vssm_pager_snapshot_A/vssm_pager/paper_artifacts/docs/instructor_overview.md`. Keep only what the new framing uses.
+
+## F. Found in the closest papers' related work (2026-11-23), to check
+| # | Paper | ID | Check | Note |
+|---|---|---|---|---|
+| F1 | LoCoMo (Maharana et al., 2024) | 2402.17753 | ok (arXiv API 2026-12-01; bib `maharana2024locomo`) | long-conversation memory benchmark (Sun's benchmark) |
+| F2 | A-Mem (Xu et al., 2025) | 2502.12110 | ok (arXiv API 2026-12-01; bib `xu2025amem`) | linked memory notes |
+| F3 | APEX-MEM (Banerjee et al., 2026), Mnemis (Tang et al., 2026), GAM (Wu et al., 2026), TiMem (Li et al., 2026) | 2604.14362, 2602.15313, 2604.12285, 2601.02845 | ok (arXiv API 2026-12-01; bib `banerjee2026apexmem`, `tang2026mnemis`, `wu2026gam`, `li2026timem`) | temporal / graph conversational memory |
+| F4 | MemoryBank (Zhong et al., 2024) | 2305.10250 | ok (arXiv API 2026-12-01; bib `zhong2024memorybank`) | memory with time-dependent forgetting |
+| F5 | Larimar (Das et al., 2024) | 2403.11901 | ok (arXiv API 2026-12-01; bib `das2024larimar`) | episodic memory base of MemReasoner / ImReasoner |
+| F6 | RMT (Bulatov et al., 2022) | 2207.06881 | ok (arXiv API 2026-12-01; bib `bulatov2022rmt`) | recurrent memory transformer, BABILong baseline |
+| F7 | RAPTOR (Sarthi et al., 2024), MemoRAG (Qian et al., 2024) | 2401.18059, 2409.05591 | ok (arXiv API 2026-12-01; bib `sarthi2024raptor`, `qian2024memorag`) | tree / global memory over long inputs |
+| F8 | TIGRAG: Efficient RAG via Token Co-occurrence Graphs (Bonifazi et al., arXiv 2606.30093, 2026) | 2606.30093 | ok (full text 2026-11-24); bib `bonifazi2026tigrag` | **must cite (section A)**: LLM-free co-occurrence graph + PPR, but embedding rerank, spaCy NER, no recency rule, Transformer reader |
+| F9 | Dropping the Anchor / Pulsar Attention (Sood, Acharya, Nayak, arXiv 2607.20457, 2026) | 2607.20457 | ok (full text 2026-11-24); bib `sood2026pulsar` | max-IDF chunk selection, BABILong qa1/3/5 16K; no entity links; cite |
+| F10 | ProGraph: Profile-Graph Memory for LLM Agents (arXiv 2607.19359, 2026); Co-E: Co-Evolving Graph and Text Memory (arXiv 2607.23278, 2026) | 2607.19359; 2607.23278 | ok (arXiv API 2026-12-01; bib `prograph2026`) | LLM-built graph memory; background |
+| F11 | **Contract Memory Compiler: Resolve, Then Traverse** (Song et al., arXiv 2609.32658, Sep 2026) | 2609.32658 | ok (full text 2026-11-24); bib `song2026cmc` | **MUST CITE (section A, closest)**: latest-write-wins graph + BFS from question entities + records in source order; Transformer readers; LLM/grammar extraction |
+| F12 | Reliable Post-Retrieval Assembly for Agent Memory (Reddy & Challaram, arXiv 2606.01435; v1 title "Don't Ask the LLM to Track Freshness") | 2606.01435 | ok (full text 2026-11-24); bib `reddy2026assembly` | must cite: deterministic serial-number recency on FactConsolidation; LLM extraction |
+| F13 | Provenant Memory / Memory of Memory (Qin & Lu, arXiv 2609.25054, 2026) | 2609.25054 | ok (partial full text); bib `qin2026provenant` | cite: supersession provenance graph, LLM + embeddings |
+| F14 | Write What Matters (Chen & Cheng, arXiv 2610.34180, 2026) | 2610.34180 | ok (full text); bib `chen2026writewhat` | cite: trained write gating for recurrent memory |
+| F15 | Just Read Twice / JRT-Prompt (Arora et al., ICML 2024) | 2407.05483 | ok (abstract); bib `arora2024jrt` | cite: re-reading the whole prompt helps recurrent LMs recall; NoteBank's baseline. We re-read only selected notes, linked for multi-hop | Related |
+| F16 | MaSRead: Content-Addressed Reading of Replicated Latent Stores (Baquero, Brito, Resende, 2026) | 2608.11218 | ok (abstract); bib `baquero2026masread` | **cite in Related**: graph walk over word-linked fragments reaches multi-hop evidence. KV-cache fragments of a Transformer, no recency rule, no recurrent model, no BABILong | Related |
+| F17 | PRECOG / SMC: SSM state injection for retrieval (Madan Gopal et al., 2026) | 2608.02560 | ok (abstract); bib `madangopal2026precog` | **cite in Analysis**: stores SSM states and injects them at query time; the opposite of our "remember the words, not the state" finding | Analysis |
+| F18 | Read the Route / HyperAddress (Liu et al., Oct 2026) | 2610.35412 | ok (full text, partial); bib `liu2026readroute` | attention heads steer entity-hypergraph PPR; LLM-built index, Transformer only; closest to our negative graph_nf ablation | Related, Ablation |
+| F19 | MuRA: multi-hop retrieval attention in hybrids (Eitan, Yehudai, Maron, Oct 2026) | 2610.25250 | ok (full text, partial); bib `eitan2026mura` | trained architecture, synthetic function composition | Related |
+| F20 | Eliciting the Recall Capacity of Linear Attention (Lindqvist, Orvieto, Nov 2026) | 2611.32969 | ok (full text); bib `lindqvist2026recall` | trained (sentence repetition + TLCE); recall scales with state size -> motivates notes | Intro |
+| F21 | The Key Handoff: Retrieval in Hybrid LMs (Kale, Başer, Vishwanath, Sep 2026) | 2609.32942 | ok (arXiv API 2026-12-01; bib `kale2026keyhandoff`) | bridge-entity two-hop analysis (bAbI-style) in hybrids | Analysis |
+| F22 | MemReread (2026), ReMemR1 (ICLR 2026) | 2605.10268, 2509.23040 | ok (arXiv API 2026-12-01; bib `memreread2026`, `rememr1_2026`) | RL-trained Transformer memory agents that reread; not recurrent, not training-free | Related |
+| F23 | Studying the Soupability of Documents in State Space Models (Jafari et al., 2025) | 2505.24033 | ok (arXiv API 2026-12-01; bib `jafari2025souping`) | fine-tuned Mamba-2 state merging for multi-hop | Related |
+| F24 | S2LMR: Supervised Sequential Long-Context Multi-Step Retriever (Hu, Ji; Buffalo) | 2611.28995 (21 Nov 2026) | ok (HTML ~35% read, 2026-11-30); bib `hu2026s2lmr` | **Trained** bi-encoder multi-step retriever + Qwen3-4B reader; BABILong qa1-qa5 to 10M (qa3 fact EM >0.95), RULER ~100. Transformer, no notes chosen by a recurrent LM, no entity graph. Must state clearly that trained retrievers solve BABILong; our claim is training-free inside a recurrent LM | Related |
+| F25 | Selective State-Space Adaptation and Retrieval / MaLoRA-MaRA (Dokme, Heck; Georgia Tech) | 2607.19326 | ok (HTML ~25% read, 2026-11-30); bib `dokme2026mara` | Trained Mamba adapter that retrieves segments for a Transformer; MuSiQue/2Wiki. Not recurrent-LM memory | Related |
+| F26 | MemOnce: A Scalable Memory Architecture for LLMs (Nie et al.) | 2611.27973 (20 Nov 2026) | ok (HTML ~27% read, 2026-11-30); bib `nie2026memonce` | Trained hybrid (GDN + memory sparse attention); stores compressed hidden states, cosine top-K in chronological order. Does not cite NoteBank. Stores states, not words | Related |
+| F27 | MEMOIR: A Training-Free Memory Lifecycle for Long-Horizon LLM Agents (Anand et al.) | 2611.07631 (5 Nov 2026) | ok (HTML ~30% read, 2026-11-30); bib `anand2026memoir` | Training-free agent text memory with SUPERSEDE conflict rule (cosine + LLM judge), LoCoMo/LongMemEval; API Transformers. Background for latest-fact rules | Related |
+| F28 | CItruS: Chunked Instruction-aware State Eviction (EMNLP 2024) | aclanthology 2024.emnlp-main.338 | ok (arXiv API 2026-12-01; bib `bai2024citrus`) | Training-free KV eviction, BABILong qa1-qa3 to 128K on Llama-3-8B. Transformer baseline-level background | Related |
+
+
+web search: 
+web search: 
+web search: 
+web search: multi-hop sentence graph lexical overlap sentences BM25 evidence chains unsupervised no embeddings HotpotQA QASC ...
+web search: "Contract Memory Compiler" multi hop BM25 ...
+web search: "NoteBank" "linear attention" multi-hop citing "2610.15715" ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: QASC dataset sentence composition two step retrieval shared terms BM25 Khot sentence retrieval lexical
+web search: multi-hop memory question answering raw conversations outperform summaries multi hop raw turns observation summarization LoCoMo ablation memory retrieval
+web search: "Overflow Prevention Enhances Long-Context Recurrent LLMs" "multi-hop" retrieval cross-chunk follow-up 2026 recurrent
+web search: "History Replays Itself: Unleashing Long-Context Capability" NoteBank multi-hop cites November December 2026
+web search: memory retrieval raw chunks summaries multi-hop loss LongMemEval flat baseline simplemem LoCoMo multi-hop verbatim retrieval outperforms memory extraction
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 'Multi-Hop' in https://arxiv.org/html/2603.02473v1
+web search: 'state' in https://arxiv.org/html/2610.15715v1
+web search: 'multi-hop' in https://arxiv.org/html/2610.30755v1
+web search: 'two-step retrieval' in https://arxiv.org/pdf/1910.11473
+web search: 'support' in https://arxiv.org/html/2611.10170v1
+web search: 'entity discovery' in https://arxiv.org/html/2603.15599v1
+codex
+Two appendix results change the first verdict. NoteBank explicitly resets Mamba-2 before replaying retrieved text, and OPRM tests a second pass over combined chunks. I’ll check which comparisons remain specific to this draft.
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://api.semanticscholar.org/graph/v1/paper/ARXIV:2505.07793/citations?fields=title,externalIds&limit=100
+web search: https://api.semanticscholar.org/graph/v1/paper/ARXIV:2610.15715/citations?fields=title,externalIds&limit=100
+web search: 'Summary' in https://arxiv.org/html/2402.17753v1
+web search: 'lossy' in https://arxiv.org/html/2610.30755v1
+web search: 'overlap' in https://arxiv.org/pdf/1910.11473
+web search: 'Ben-Kish' in https://arxiv.org/html/2610.15715v1
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: "NoteBank" "Nanbo" replay multi-hop after:2026-10-12 -"History Replays Itself"
+web search: "2610.15715" multi-hop after:2026-10-15 site:arxiv.org
+web search: sentence graph BM25 "token budget" lexical multi-hop graph retrieval no embeddings sentences 2026
+web search: "overflow prevention enhances long-context recurrent" "multi-hop" Mamba retrieval cross-chunk aggregation arxiv 2026 -Ben-Kish site:arxiv.org
+web search: 
+web search: https://arxiv.org/abs/2610.36991
+codex
+### 1. Verdict on the three introduction claims
+
+1. **Fresh-state re-read — PARTLY ANTICIPATED. The mechanism itself is ANTICIPATED.** *History Replays Itself: Unleashing Long-Context Capability in Linear Attention* (arXiv:2610.15715, 2026) already archives raw text before the question, resets a frozen Mamba-2-8B, and replays selected evidence. Table 6 even separates reset alone from reset plus replay on **multi-hop** FactConsolidation: 2.0% for reset alone, 3.0% with one note, 2.5% with four. *Overflow Prevention Enhances Long-Context Recurrent LLMs* (COLM 2025, arXiv:2505.07793), Appendix B.4, also selects top-ranked chunks and processes them together in another forward pass at a matched token budget. *Just Read Twice* (arXiv:2407.05483, 2024) is a more distant precedent because it repeats the whole prompt. The contribution that survives is the 128K RWKV-7 comparison on BABILong and RULER, including amortized per-question cost. On qa2/qa3, the draft measures the gain of the combined retrieval-and-replay system. [NoteBank, Table 6 and accompanying analysis](https://arxiv.org/html/2610.15715v1) · [OPRM, Appendix B.4](https://sls.csail.mit.edu/publications/2025/ABen-Kish_COLM-2025.pdf#page=20) · [JRT](https://arxiv.org/abs/2407.05483)
+
+2. **Sentence selection beats the native writer — PARTLY ANTICIPATED.** *BABILong* (NeurIPS 2024, arXiv:2406.10149) already found sentence retrieval superior to 512-token chunk retrieval on **qa1**, using Transformer readers. *Evaluating Very Long-Term Conversational Memory of LLM Agents* (ACL 2024, arXiv:2402.17753) directly compared raw dialogue, extracted observations and generated summaries, including multi-hop answer F1. The draft’s distinct result is the **11–14% complete-chain coverage of its RWKV-7 native-note archive** and the advantage of searching all sentences at matched reader tokens on qa2/qa3. NoteBank’s writer selects verbatim spans. Summary comparisons are therefore indirect precedents. [BABILong, §3.2](https://arxiv.org/abs/2406.10149) · [LoCoMo, Table 3](https://arxiv.org/html/2402.17753v1)
+
+3. **Name-linked sentences beat keyword search — PARTLY ANTICIPATED.** The closest missing precedent is *QASC: A Dataset for Question Answering via Sentence Composition* (AAAI 2020, arXiv:1910.11473). Its non-neural retriever follows words introduced by a first sentence to find a second. Complete two-fact recall rises from **2.9% to 44.4%**, with both methods returning ten sentences. That anticipates both lexical bridging and the complete-chain comparison. QASC uses candidate answers and matches sentence count. The draft adds recency, capitalization and a reader-token-matched BM25-PRF comparison on BABILong. *Contract Memory Compiler* (2026) already resolves updates before traversing entity relations. TIGRAG uses token co-occurrence, MaSRead walks word-linked cache fragments, and HyperAddress uses attention-steered hypergraph retrieval. I found no exact predecessor for the draft’s full comparison. Its held-out result remains pending. [QASC, §5.1](https://arxiv.org/pdf/1910.11473#page=5) · [CMC](https://arxiv.org/abs/2609.32658) · [TIGRAG](https://arxiv.org/abs/2606.30093) · [MaSRead](https://arxiv.org/abs/2608.11218) · [HyperAddress](https://arxiv.org/abs/2610.35412)
+
+I found no verified later paper citing NoteBank or OPRM that extends either to this multi-hop replay design through **6 December 2026**. The forward-citation index was inaccessible, so that negative finding is provisional.
+
+### 2. Must-cite additions missing from REFERENCES.md
+
+- **QASC**, arXiv:1910.11473, for lexical sentence chaining against single-step retrieval at equal sentence count. [Paper](https://arxiv.org/abs/1910.11473)
+- **Diagnosing Retrieval vs. Utilization Bottlenecks in LLM Agent Memory**, arXiv:2603.02473 (2026), for crossing raw storage, fact extraction and summarization with BM25, cosine and hybrid retrieval. Raw chunks matched or exceeded the lossy alternatives overall on LoCoMo. [Paper](https://arxiv.org/abs/2603.02473)
+
+### 3. Sentences to revise
+
+> “The fresh-state re-read accounts for most of the gain over in-state memory.”
+
+**Replace with:** “Resetting the reader while holding the four retrieved notes fixed raises qa5 accuracy from 0.11 to 0.40. On qa2 and qa3 at 128K, we measured the combined effect of selection and reset.”
+
+> “Sentence-level selection beats the native note writer.”
+
+**Replace with:** “On BABILong qa2 and qa3, BM25-PRF over all sentences beats name-link retrieval over the native writer’s retained spans at matched reader tokens. The sentence index also retains more of the source text.”
+tokens used
+57,206
+### 1. Verdict on the three introduction claims
+
+1. **Fresh-state re-read — PARTLY ANTICIPATED. The mechanism itself is ANTICIPATED.** *History Replays Itself: Unleashing Long-Context Capability in Linear Attention* (arXiv:2610.15715, 2026) already archives raw text before the question, resets a frozen Mamba-2-8B, and replays selected evidence. Table 6 even separates reset alone from reset plus replay on **multi-hop** FactConsolidation: 2.0% for reset alone, 3.0% with one note, 2.5% with four. *Overflow Prevention Enhances Long-Context Recurrent LLMs* (COLM 2025, arXiv:2505.07793), Appendix B.4, also selects top-ranked chunks and processes them together in another forward pass at a matched token budget. *Just Read Twice* (arXiv:2407.05483, 2024) is a more distant precedent because it repeats the whole prompt. The contribution that survives is the 128K RWKV-7 comparison on BABILong and RULER, including amortized per-question cost. On qa2/qa3, the draft measures the gain of the combined retrieval-and-replay system. [NoteBank, Table 6 and accompanying analysis](https://arxiv.org/html/2610.15715v1) · [OPRM, Appendix B.4](https://sls.csail.mit.edu/publications/2025/ABen-Kish_COLM-2025.pdf#page=20) · [JRT](https://arxiv.org/abs/2407.05483)
+
+2. **Sentence selection beats the native writer — PARTLY ANTICIPATED.** *BABILong* (NeurIPS 2024, arXiv:2406.10149) already found sentence retrieval superior to 512-token chunk retrieval on **qa1**, using Transformer readers. *Evaluating Very Long-Term Conversational Memory of LLM Agents* (ACL 2024, arXiv:2402.17753) directly compared raw dialogue, extracted observations and generated summaries, including multi-hop answer F1. The draft’s distinct result is the **11–14% complete-chain coverage of its RWKV-7 native-note archive** and the advantage of searching all sentences at matched reader tokens on qa2/qa3. NoteBank’s writer selects verbatim spans. Summary comparisons are therefore indirect precedents. [BABILong, §3.2](https://arxiv.org/abs/2406.10149) · [LoCoMo, Table 3](https://arxiv.org/html/2402.17753v1)
+
+3. **Name-linked sentences beat keyword search — PARTLY ANTICIPATED.** The closest missing precedent is *QASC: A Dataset for Question Answering via Sentence Composition* (AAAI 2020, arXiv:1910.11473). Its non-neural retriever follows words introduced by a first sentence to find a second. Complete two-fact recall rises from **2.9% to 44.4%**, with both methods returning ten sentences. That anticipates both lexical bridging and the complete-chain comparison. QASC uses candidate answers and matches sentence count. The draft adds recency, capitalization and a reader-token-matched BM25-PRF comparison on BABILong. *Contract Memory Compiler* (2026) already resolves updates before traversing entity relations. TIGRAG uses token co-occurrence, MaSRead walks word-linked cache fragments, and HyperAddress uses attention-steered hypergraph retrieval. I found no exact predecessor for the draft’s full comparison. Its held-out result remains pending. [QASC, §5.1](https://arxiv.org/pdf/1910.11473#page=5) · [CMC](https://arxiv.org/abs/2609.32658) · [TIGRAG](https://arxiv.org/abs/2606.30093) · [MaSRead](https://arxiv.org/abs/2608.11218) · [HyperAddress](https://arxiv.org/abs/2610.35412)
+
+I found no verified later paper citing NoteBank or OPRM that extends either to this multi-hop replay design through **6 December 2026**. The forward-citation index was inaccessible, so that negative finding is provisional.
+
+### 2. Must-cite additions missing from REFERENCES.md
+
+- **QASC**, arXiv:1910.11473, for lexical sentence chaining against single-step retrieval at equal sentence count. [Paper](https://arxiv.org/abs/1910.11473)
+- **Diagnosing Retrieval vs. Utilization Bottlenecks in LLM Agent Memory**, arXiv:2603.02473 (2026), for crossing raw storage, fact extraction and summarization with BM25, cosine and hybrid retrieval. Raw chunks matched or exceeded the lossy alternatives overall on LoCoMo. [Paper](https://arxiv.org/abs/2603.02473)
+
+### 3. Sentences to revise
+
+> “The fresh-state re-read accounts for most of the gain over in-state memory.”
+
+**Replace with:** “Resetting the reader while holding the four retrieved notes fixed raises qa5 accuracy from 0.11 to 0.40. On qa2 and qa3 at 128K, we measured the combined effect of selection and reset.”
+
+> “Sentence-level selection beats the native note writer.”
+
+**Replace with:** “On BABILong qa2 and qa3, BM25-PRF over all sentences beats name-link retrieval over the native writer’s retained spans at matched reader tokens. The sentence index also retains more of the source text.”

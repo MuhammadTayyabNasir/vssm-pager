@@ -29,3 +29,9 @@ Necessary for acceptance (R2): all Round 17 controls; Round 18 complete-chain re
 - M7 necessary support: answered on both tasks. gold_mans is 0.14 on qa3 and 0.04 on qa2; gold_d_m1 drops from gold_d by +16/-1 on qa3 and +32/-2 on qa2.
 - M3 perturbations: all 4 done. graph_auto survives para and dist but breaks under lower (0.22 to 0.06). sent_bm25prf drops under para and dist.
 - Main contrast (graph vs keyword): lost with native notes. Round 17d (exploratory) reverses it at the sentence level (sg16 vs sb_m16 is +38/-5 on qa3 and +40/-9 on qa2). It needs a confirmatory held-out run plus lowercase before it is claimed.
+
+## Novelty check r3 (Codex, medium, web search, 2026-12-06; review/novelty_r3.md)
+- Claim 1 (fresh-state re-read): partly anticipated. NoteBank's default replays onto the end state, but it resets Mamba-2 before replay (App. C.3, Table 6), and OPRM App. B.4 re-reads selected chunks in one pass. Fixed: the paper claims no novelty for the reset, renames the baselines (default vs reset variant), and claims only the RWKV-7 128K measurement.
+- Claim 2 (sentences beat the native writer): partly anticipated (BABILong qa1 sentence vs chunk retrieval; LoCoMo; Yuan et al. 2603.02473). Reworded with Codex's wording; new part = measured chain coverage of the native writer.
+- Claim 3 (name links over sentences): partly anticipated by QASC (1910.11473, lexical two-step chaining, 2.9% -> 44.4% two-fact recall). Cited; no exact predecessor for the full token-matched comparison found.
+- No paper citing NoteBank or OPRM that extends them to multi-hop was found (the forward-citation index was inaccessible, so this is provisional).
