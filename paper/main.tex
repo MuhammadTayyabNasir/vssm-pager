@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -29,7 +30,7 @@
 \begin{abstract}
 A recurrent language model compresses its whole input into a fixed-size state, so facts read early in a 128K-token input are mostly gone when a question arrives. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 per task), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, at about 0.5\% of OPRM's per-question tokens after a single write pass.
 
-We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) The fresh-state re-read accounts for most of the gain over in-state memory. (ii) The model's own note writer is a bottleneck: native notes contain the complete supporting chain for only 11--14\% of questions, and sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{11}{24}, $p=0.041$; qa2 \mcn{10}{36}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; we test it on held-out questions and under lower-cased names \pending{outcome}. The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. We report every negative result, including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
+We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) The fresh-state re-read accounts for most of the gain over in-state memory. (ii) The model's own note writer is a bottleneck: native notes contain the complete supporting chain for only 11--14\% of questions, and sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{11}{24}, $p=0.041$; qa2 \mcn{10}{36}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; we test it on held-out questions and under lower-cased names \pending{outcome}. The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. All code and raw outputs are at \url{https://github.com/MuhammadTayyabNasir/vssm-pager}. We report every negative result (Appendix~\ref{app:log} lists every experiment), including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
 \end{abstract}
 
 % =====================================================================
@@ -250,12 +251,52 @@ Before the text memory, we stored recurrent \emph{states}: snapshots taken durin
 For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them from an empty state works better than keeping more state or re-reading every chunk. The careful part is choosing which words: the model's own note writer misses most multi-hop chains, sentence-level retrieval does not, and a simple name-link rule over sentences finds the chain at a fraction of the tokens \pending{if confirmed}. The rule's dependence on capitalised names marks where the next step lies: links that do not depend on surface form.
 
 \appendix
+\section{Complete experiment log}
+\label{app:log}
+Every experiment of the project, in order, including the ones that failed. ``Expl.'' = exploratory, ``Pre.'' = contrast fixed before the run. Raw outputs, code hashes and exact code for each are in the repository (\texttt{DATA.md}, \texttt{results\_port\_rwkv7.md}, \texttt{tools/code\_history/}).
+
+{\footnotesize
+\begin{longtable}{p{0.12\linewidth}p{0.34\linewidth}p{0.46\linewidth}}
+\toprule
+round & experiment & outcome \\
+\midrule
+\endhead
+Pilot (Oct) & Small self-trained 2-layer Gated DeltaNet; state snapshots (anchors) in a 3-tier store, 5 snapshot triggers & Paging raised multi-key passkey and MQAR recall; relative-drift trigger beat the forget-gate trigger. Small models, one seed. Expl. \\
+Screen (Nov 6) & Which pretrained recurrent model forgets without collapsing (DeltaNet 2.7B, Gated DeltaNet 1.3B, RWKV-7 7.2B; passkey/multikey 4K--48K) & DeltaNet 2.7B collapses past 8K; Gated DeltaNet 1.3B forgets (0.20 at 16K, oracle 0.97). Expl. \\
+GDN 1.3B & State pager on Gated DeltaNet 1.3B & Passkey 0.20$\to$1.00 at 16K, perplexity $-0.2\%$; content triggers lose to fixed spacing; multi-key stays a limitation. Expl. \\
+Steps 0--3e & State pager on RWKV-7 7.2B at 128K: gate calibration, per-head gate, windowed and turn-aware gates & Passkey 0.175$\to$0.775 (\mcn{25}{0}), 0.70 on 40 unseen seeds; PG19 ppl $-0.3\%$; prefill +99--119\% time with anchors. Expl. \\
+Round 4 & State pager vs OPRM; BABILong qa1 128K & OPRM 1.00 on passkey; pager no gain on qa1 (0.02--0.08 vs 0.04). Negative. \\
+Round 5/5b & OPRM + pager team-up; ``rewind'' (OPRM over stored states) & Team-up ties OPRM (\mcn{10}{15} over 250 questions); rewind fails (0.06/0.00). Negative; shows OPRM's gain is the clean short read. \\
+Round 6 & Split nested question, model copies sub-facts per chunk & 0.06 vs OPRM 0.12: the model cannot copy the right sentences. Negative. \\
+Round 7 & Native notes (NoteBank hop 1), hop loop, entity graph with bAbI word list; 32K & Graph beats NoteBank on qa2/qa3; hop loop does not help. Expl. \\
+Round 7b--f & graph\_auto (no word list); BM25 / BM25-PRF / no-time-rule controls; qa2/qa3 128K first halves & graph\_auto $\approx$ graph; graph\_auto vs BM25 \mcn{10}{2} (qa2 32K), vs BM25-PRF n.s.; reruns differ in 2/50 answers. Expl. \\
+Round 8a & BABILong 32K samples 50--99 (n=100 pooled) & graph\_auto vs NoteBank $p\le0.0015$; vs OPRM \mcn{22}{11} (qa2), tie (qa3). Expl. \\
+Round 8b & MemoryAgentBench FactConsolidation (3 prompt versions) & Single-hop 32K graph\_auto 0.48 vs OPRM 0.27; multi-hop 32K floor (0.02--0.04) for all. Negative for multi-hop. \\
+Round 8c & RWKV-7 2.9B, qa2/qa3 32K & Same ordering, mostly n.s. at n=50. Expl. \\
+Round 8d & graph\_qt (question-aware time cut) & Loses to graph\_auto (\mcn{6}{0}, $p=0.031$). Negative. \\
+Round 8e & DeltaNet 1.3B reader & Floor (0.02--0.16 on qa1): reader too weak. Negative. \\
+Round 9 & qa3 128K to n=100 & graph\_auto 0.27 vs OPRM 0.14 (\mcn{21}{8}, $p=0.024$). Expl. \\
+Round 10 & graph\_nf: links from the model's own features & Loses to name links (\mcn{24}{8}, $p=0.007$). Negative. \\
+Round 11 & qa2 128K to n=100 & graph\_auto 0.18 vs OPRM 0.05 (\mcn{17}{4}, $p=0.007$). Expl. \\
+Round 12/13 & Mamba-Codestral 7B, qa2/qa3 32K & qa3 n=100: graph\_auto vs OPRM \mcn{15}{5} ($p=0.041$); qa2 floor (reader stops at hop 1). Expl. \\
+Round 14 & RULER mv/mq/mk 128K; qa5 128K n=25 & Fresh-state notes beat OPRM on mv/mq; link rule = BM25. Expl. \\
+Round 15 & Cost stage; qa5 128K to n=100 & 2.7\,s vs 135.1\,s per question; qa5 graph\_auto vs OPRM \mcn{35}{12}, $p=0.001$, ties BM25-PRF. Expl. \\
+Round 16 & qa1, qa4 128K, n=50 & qa1: BM25-PRF beats graph\_auto ($p=0.019$); qa4: n.s. Pre.; against us on qa1. \\
+Round 17 & Controls: ga\_noseed, ga\_direct, mf\_graph, sent\_bm25prf, chain recall, gold readers; qa2/qa3 128K n=100 & Sentence BM25-PRF beats graph\_auto (qa3 $p=0.041$, qa2 $p=0.0002$); no seed credit. Pre.; against us. \\
+Round 17c & Fixed writer control (mf2/mfr) and gold readers that can fail & Writer credit qa2 only ($p=0.0075$); removing a support breaks the gold reader. Pre. \\
+Round 17d & Name-link rule over sentences (sg16, sgfill) vs sentence BM25-PRF at matched tokens & sg16 0.47/0.50 vs 0.14/0.19 (qa3/qa2). Expl. \\
+Round 17e & Held-out (BABILong-1k 500--599) and lower-cased-names test of Round 17d & \pending{} Pre. \\
+Round 18 & Perturbations: lower-case names, adjectives, reworded question, same-name distractors & graph\_auto breaks under lower-case (0.22$\to$0.06), survives the rest; sentence BM25-PRF drops under rewording and distractors. Pre. \\
+\bottomrule
+\end{longtable}
+}
+
 \section{Exact prompts}
 \label{app:prompts}
 qa1--qa3 instruction: ``I will give you context with the facts about positions of different persons hidden in some random text and a question. You need to answer the question based only on the information from the facts. If a person was in different locations, use the latest location to answer the question.'' followed by \texttt{<context>}, the selected spans, \texttt{</context>}, ``Question: \{q\}'' and ``Answer: \{Subject\} is in the''. For ``Where is X?'' the subject is X; for qa3 (``Where was the X before the Y?'') the regex does not match and the prefix is ``It is in the''. qa4 and qa5 have their own instructions (``Answer with one word: the name of a room.'' / ``a person's name or an object.'') and a bare ``Answer:'' prefix. \todo{RULER and MAB prompts}
 
 \section{Reproducibility}
-Code hashes, kernel names and raw logs for every run are indexed in \texttt{DATA.md}; exact code of every round is in \texttt{tools/code\_history/}. \todo{code URL}
+Code hashes, kernel names and raw logs for every run are indexed in \texttt{DATA.md}; exact code of every round is in \texttt{tools/code\_history/}. Code, raw logs and this paper's source: \url{https://github.com/MuhammadTayyabNasir/vssm-pager} (private during review; \todo{make public or provide anonymised copy at submission}).
 
 \bibliographystyle{plain}
 \bibliography{references}
