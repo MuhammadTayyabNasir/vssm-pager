@@ -40,3 +40,14 @@ Necessary for acceptance (R2): all Round 17 controls; Round 18 complete-chain re
 - Main contrast at the sentence level CONFIRMED on held-out questions: sg16 vs sb_m16 +36/-4 (qa3), +48/-10 (qa2), both p<1e-6, Holm pass. Secondary sgfill vs sb_fill also significant on both tasks.
 - M3: the sentence rule breaks under lower-cased names (0.47->0.11, 0.50->0.05; chain 0), sentence BM25 at 800 tokens does not move. Stated as the main limitation; no portability claim.
 - Paper: all \pending boxes filled; next = Codex Reviewer 2 round 3.
+
+## Round 3 review (Codex, medium, 2026-12-06; review/review_r3.md): WEAK ACCEPT, confidence 4/5 (focused empirical NLP / long-context workshop)
+Resolved: M1, M3, M5, M6. Partly: M2, M4, M7, M8, m1. Not resolved: m5.
+Fixed in text the same day: 11-14% is now chain recall of graph_auto's selection (not bank coverage); 0.5% scoped to qa2; "tenth of the tokens" split into equal-token win vs tie with 800-token BM25; reset "largest effect" scoped to qa1/qa4/qa5/RULER; seed "no gain detected"; qa5 gain credited to the full selector; gold-reader wording; perturbation caption split by block; BM25 under lower "no paired change detected"; Codestral second-hop claim marked untested; state-fusion conclusion scoped; qa1/qa4 n=50.
+Open (need work):
+- N1: chain metric is token overlap; recompute intact-support coverage of the whole native note bank vs of the selection (from logs, CPU) -> separates writer loss from retrieval loss.
+- m5: count gold supports in the skipped final chunk per task (CPU, logs).
+- M4: NB-clean (same four notes, empty state) on qa2/qa3 128K; OPRM chunk sweep (GPU).
+- M8: sentence-selector latency (\todo).
+- m1: RULER and MAB prompts in the appendix.
+- n2: reviewer-accessible snapshot of the private repo at submission.
