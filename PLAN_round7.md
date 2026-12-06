@@ -141,3 +141,9 @@ No paper citing NoteBank was found (MemOnce shows it only as a Hugging Face "rel
 1. Add S2LMR and Q-RAG explicitly: "trained multi-step retrievers reach >0.9 on BABILong qa3; we ask how far a training-free memory inside the recurrent model itself gets". Never compare raw numbers as if equal setting.
 2. Use 2610.19709 and 2609.33093 as independent evidence in the Analysis section (Mamba retrieval breaks at the gate/write, not only capacity; recurrent recall hinges on the fact-time write). Do not overclaim them as confirming our method.
 3. RULER gather job (next): NoteBank reports RULER MQ/MV at 4K-1M; a head-to-head on the same tasks is the most direct comparison and is still not done by anyone with a multi-hop/gather extension.
+
+## Novelty check 7 (2026-12-06, Codex gpt-6.2-astra medium + web search; review/novelty_r3.md)
+- Reset-before-re-read is NOT ours: NoteBank resets Mamba-2 (App. C.3, Table 6); OPRM App. B.4 re-reads selected chunks. Claim only the RWKV-7 128K measurement.
+- Sentences > native notes: partly anticipated (BABILong qa1 sentence retrieval; LoCoMo; Yuan et al. 2603.02473). Ours = native-writer chain coverage (11-14%).
+- Name links over sentences: partly anticipated by QASC (1910.11473). No exact predecessor for the token-matched BM25+PRF comparison with per-entity recency.
+- Still no paper extending NoteBank/OPRM to multi-hop found (provisional: forward-citation index not reachable).
