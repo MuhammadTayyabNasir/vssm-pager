@@ -930,3 +930,17 @@ Paired tests (McNemar):
 - Against native notes: sg16 vs graph_auto is +32/-10 (p=0.0009) on qa3 and +39/-7 on qa2.
 
 On qa3, sgfill has the full chain 100% of the time but scores below sg16 (+9/-21, p=0.043). The filler sentences act as distractors, which matches the Round 17c gold_d result. Reading: run over sentences rather than native notes, the link rule picks the chain far better than keyword search at equal tokens, and matches 800-token sentence search with about a tenth of the tokens. Not yet confirmed: the rule was designed after Round 17. It depends on capitalised names, and Round 18 "lower" cut graph_auto to 0.06. It needs a held-out sample set and the lowercase perturbation before any claim.
+
+## Round 17e (CONFIRMATORY, 2026-12-06) — held-out questions + lower-cased names
+Code 586ecbffffe34cb1. Stats: `python tools/stats_r17e.py` (output `kaggle_out_r8/stats_r17e.txt`).
+
+| job | data | sg16 | sgfill | sb_m16 | sb_fill | gold | qonly | tokens sg16/sgfill/sb_m16/sb_fill | chain sg16/sgfill/sb_m16/sb_fill |
+|---|---|---|---|---|---|---|---|---|---|
+| sh3x128 | babilong-1k 128k qa3 500-599 | 0.41 | 0.38 | 0.09 | 0.24 | 0.98 | 0.00 | 65/304/64/798 | 0.47/1.00/0.11/0.71 |
+| sh2x128 | babilong-1k 128k qa2 500-599 | 0.57 | 0.62 | 0.19 | 0.46 | 1.00 | 0.00 | 43/132/42/798 | 0.70/1.00/0.21/0.93 |
+| sl3x128 | babilong 128k qa3 0-99, lower | 0.11 | 0.10 | 0.16 | 0.34 | 0.99 | 0.03 | 40/70/39/798 | 0.00/0.00/0.01/0.70 |
+| sl2x128 | babilong 128k qa2 0-99, lower | 0.05 | 0.05 | 0.04 | 0.40 | 1.00 | 0.00 | 28/38/28/798 | 0.00/0.00/0.00/0.91 |
+
+- PRIMARY (pre-registered): held-out sg16 vs sb_m16 qa3 +36/-4 p=1.9e-7, diff +0.32 [0.21, 0.43]; qa2 +48/-10 p=4.5e-7, +0.38 [0.25, 0.51]. Holm over 2 tasks: both rejected -> claim 3 confirmed on held-out bAbI questions.
+- Secondary: sgfill vs sb_fill qa3 +23/-9 p=0.020, qa2 +24/-8 p=0.007; sg16 vs sb_fill qa3 +26/-9 p=0.006, qa2 +24/-13 p=0.10; sgfill vs sg16 n.s.
+- Robustness (lower vs Round 17d same samples): sg16 qa3 +3/-39, qa2 +0/-45; sgfill +1/-26, +0/-55; sb_fill +2/-5, +4/-4 (unchanged); under lower sgfill loses to sb_fill +2/-26 / +1/-36. The rule needs capitalised names (as predicted).

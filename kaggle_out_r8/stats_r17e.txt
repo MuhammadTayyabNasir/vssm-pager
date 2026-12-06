@@ -1,0 +1,33 @@
+== held-out (babilong-1k-samples 128k, samples 500-599) ==
+qa3 sh3x128 n 100 sg16=0.41 sgfill=0.38 sb_m16=0.09 sb_fill=0.24 gold=0.98 qonly=0.00
+  tokens sg16=65.2 sgfill=303.7 sb_m16=63.8 sb_fill=798.3
+  full chain sg16=0.47 sgfill=1.00 sb_m16=0.11 sb_fill=0.71
+  sg16 vs sb_m16         +36/-4  p=1.86e-07  diff=+0.32 [+0.21, +0.43]
+  sgfill vs sb_fill      +23/-9  p=2.01e-02  diff=+0.14 [+0.03, +0.25]
+  sg16 vs sb_fill        +26/-9  p=5.99e-03  diff=+0.17 [+0.06, +0.28]
+  sgfill vs sg16         +11/-14  p=6.90e-01  diff=-0.03 [-0.13, +0.07]
+qa2 sh2x128 n 100 sg16=0.57 sgfill=0.62 sb_m16=0.19 sb_fill=0.46 gold=1.00 qonly=0.00
+  tokens sg16=43.4 sgfill=131.6 sb_m16=42.3 sb_fill=798.1
+  full chain sg16=0.70 sgfill=1.00 sb_m16=0.21 sb_fill=0.93
+  sg16 vs sb_m16         +48/-10  p=4.52e-07  diff=+0.38 [+0.25, +0.51]
+  sgfill vs sb_fill      +24/-8  p=7.00e-03  diff=+0.16 [+0.05, +0.27]
+  sg16 vs sb_fill        +24/-13  p=9.89e-02  diff=+0.11 [-0.01, +0.23]
+  sgfill vs sg16         +19/-14  p=4.87e-01  diff=+0.05 [-0.06, +0.16]
+PRIMARY Holm (2 tasks):
+  qa3: p=1.86e-07, Holm threshold 0.025 -> REJECT H0
+  qa2: p=4.52e-07, Holm threshold 0.050 -> REJECT H0
+== lowercase names (babilong 128k samples 0-99) vs original Round 17d run ==
+qa3 paired n 100 question mismatches 0
+  sg16 lower vs orig     +3/-39  p=5.63e-09  diff=-0.36 [-0.47, -0.25]   (0.47 -> 0.11)
+  sgfill lower vs orig   +1/-26  p=4.17e-07  diff=-0.25 [-0.34, -0.16]   (0.35 -> 0.10)
+  sb_m16 lower vs orig   +12/-10  p=8.32e-01  diff=+0.02 [-0.07, +0.11]   (0.14 -> 0.16)
+  sb_fill lower vs orig  +2/-5  p=4.53e-01  diff=-0.03 [-0.08, +0.02]   (0.37 -> 0.34)
+  lower sg16 vs sb_m16   +4/-9  p=2.67e-01  diff=-0.05 [-0.12, +0.02]
+  lower sgfill vs sb_fill +2/-26  p=3.03e-06  diff=-0.24 [-0.33, -0.15]
+qa2 paired n 100 question mismatches 0
+  sg16 lower vs orig     +0/-45  p=5.68e-14  diff=-0.45 [-0.55, -0.35]   (0.50 -> 0.05)
+  sgfill lower vs orig   +0/-55  p=5.55e-17  diff=-0.55 [-0.65, -0.45]   (0.60 -> 0.05)
+  sb_m16 lower vs orig   +3/-18  p=1.49e-03  diff=-0.15 [-0.23, -0.07]   (0.19 -> 0.04)
+  sb_fill lower vs orig  +4/-4  p=1.00e+00  diff=+0.00 [-0.06, +0.06]   (0.40 -> 0.40)
+  lower sg16 vs sb_m16   +1/-0  p=1.00e+00  diff=+0.01 [-0.01, +0.03]
+  lower sgfill vs sb_fill +1/-36  p=5.53e-10  diff=-0.35 [-0.45, -0.25]

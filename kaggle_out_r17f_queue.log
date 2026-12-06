@@ -1,1 +1,149 @@
 06:38:24 push r17esmoke -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4r17esmoke
+09:02:57 r17esmoke finished (justtayyab): justtayyab/vssm-pager-r4r17esmoke has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 4k n=3 (374s): sg16:0.00(n=3)  sgfill:0.00(n=3)  sb_m16:0.00(n=3)  sb_fill:0.00(n=3)  gold:1.00(n=3)  qonly:0.00(n=3)
+  diag: chain_ok:1.00  sg16_tokens:12.00  sg16_has:0.00  sgfill_tokens:12.00  sgfill_has:0.00  sb_m16_tokens:12.00  sb_m16_has:0.00  sb_fill_tokens:797.67  sb_fill_has:1.00  chain_sg16:0.00  chain_sgfill:0.00  chain_sb_m16:0.00  chain_sb_fill:1.00
+  pairs: sg16_vs_sb_m16 +0/-0 p=1.0000; sgfill_vs_sb_fill +0/-0 p=1.0000; sgfill_vs_sg16 +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+09:03:46 push sh3x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4sh3x128
+09:04:26 push sh2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:05:08 push sh2x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4sh2x128
+09:05:49 push sl3x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:06:44 push sl3x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4sl3x128
+09:07:31 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:13:02 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:18:27 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:24:13 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:29:41 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:35:36 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:41:25 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:48:01 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+09:53:49 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:00:02 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:04:20 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:09:54 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:16:43 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:22:59 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:27:49 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:33:13 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:36:04 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:38:53 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:41:39 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:44:22 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:47:05 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:49:48 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:52:30 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:55:13 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+10:57:57 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:03:46 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:08:13 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:11:59 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:15:05 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:20:06 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:24:33 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:28:18 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:32:07 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:39:02 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:43:37 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:47:39 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:51:41 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+11:55:14 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:01:31 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:05:50 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:10:39 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:16:30 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:21:00 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:24:38 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:29:07 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:32:48 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:35:40 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:38:26 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:41:11 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:43:56 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:46:41 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:49:26 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:52:12 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:54:58 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+12:57:43 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:00:27 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:03:14 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:05:58 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:08:43 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:11:28 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:14:12 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:16:57 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:19:43 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:22:28 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:25:15 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:28:02 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:30:48 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:33:33 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:36:18 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:39:06 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:41:52 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:44:36 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:47:22 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:50:10 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:52:57 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:55:45 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+13:58:32 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:01:21 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:04:08 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:06:54 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:09:42 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:12:29 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:15:16 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:18:03 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:20:50 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:23:36 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:26:23 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:29:13 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:32:03 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:34:51 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:37:38 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:40:25 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:43:12 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:45:59 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:48:45 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:51:32 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:54:18 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:57:08 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+14:59:57 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:02:45 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:05:31 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:08:17 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:11:04 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:13:51 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:16:37 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:19:23 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:22:10 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:24:56 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:27:43 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:30:29 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:33:16 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:36:02 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:38:48 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:41:34 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:44:22 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:47:08 push sl2x128 -> justtayyab: Kernel push error: Maximum batch GPU session count of 2 reached.
+15:49:58 sh3x128 finished (justtayyab): justtayyab/vssm-pager-r4sh3x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 128k n=100 (1407s): sg16:0.41(n=100)  sgfill:0.38(n=100)  sb_m16:0.09(n=100)  sb_fill:0.24(n=100)  gold:0.98(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:1.00  sg16_tokens:65.25  sg16_has:0.60  sgfill_tokens:303.68  sgfill_has:1.00  sb_m16_tokens:63.78  sb_m16_has:0.29  sb_fill_tokens:798.26  sb_fill_has:0.95  chain_sg16:0.47  chain_sgfill:1.00  chain_sb_m16:0.11  chain_sb_fill:0.71
+  pairs: sg16_vs_sb_m16 +36/-4 p=0.0000; sgfill_vs_sb_fill +23/-9 p=0.0201; sgfill_vs_sg16 +11/-14 p=0.6900
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+15:50:18 sh2x128 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4sh2x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa2 128k n=100 (1414s): sg16:0.57(n=100)  sgfill:0.62(n=100)  sb_m16:0.19(n=100)  sb_fill:0.46(n=100)  gold:1.00(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:1.00  sg16_tokens:43.38  sg16_has:0.74  sgfill_tokens:131.59  sgfill_has:1.00  sb_m16_tokens:42.32  sb_m16_has:0.24  sb_fill_tokens:798.15  sb_fill_has:0.95  chain_sg16:0.70  chain_sgfill:1.00  chain_sb_m16:0.21  chain_sb_fill:0.93
+  pairs: sg16_vs_sb_m16 +48/-10 p=0.0000; sgfill_vs_sb_fill +24/-8 p=0.0070; sgfill_vs_sg16 +19/-14 p=0.4869
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+15:50:28 push sl2x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4sl2x128
+16:11:35 sl3x128 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4sl3x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 128k n=100 (1513s): sg16:0.11(n=100)  sgfill:0.10(n=100)  sb_m16:0.16(n=100)  sb_fill:0.34(n=100)  gold:0.99(n=100)  qonly:0.03(n=100)
+  diag: chain_ok:1.00  sg16_tokens:39.94  sg16_has:0.00  sgfill_tokens:69.77  sgfill_has:0.00  sb_m16_tokens:38.83  sb_m16_has:0.06  sb_fill_tokens:798.24  sb_fill_has:0.92  chain_sg16:0.00  chain_sgfill:0.00  chain_sb_m16:0.01  chain_sb_fill:0.70
+  pairs: sg16_vs_sb_m16 +4/-9 p=0.2668; sgfill_vs_sb_fill +2/-26 p=0.0000; sgfill_vs_sg16 +1/-2 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+16:17:19 sl2x128 finished (justtayyab): justtayyab/vssm-pager-r4sl2x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa2 128k n=100 (1315s): sg16:0.05(n=100)  sgfill:0.05(n=100)  sb_m16:0.04(n=100)  sb_fill:0.40(n=100)  gold:1.00(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:1.00  sg16_tokens:28.46  sg16_has:0.00  sgfill_tokens:37.62  sgfill_has:0.00  sb_m16_tokens:28.13  sb_m16_has:0.00  sb_fill_tokens:798.49  sb_fill_has:0.94  chain_sg16:0.00  chain_sgfill:0.00  chain_sb_m16:0.00  chain_sb_fill:0.91
+  pairs: sg16_vs_sb_m16 +1/-0 p=1.0000; sgfill_vs_sb_fill +1/-36 p=0.0000; sgfill_vs_sg16 +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

@@ -35,3 +35,8 @@ Necessary for acceptance (R2): all Round 17 controls; Round 18 complete-chain re
 - Claim 2 (sentences beat the native writer): partly anticipated (BABILong qa1 sentence vs chunk retrieval; LoCoMo; Yuan et al. 2603.02473). Reworded with Codex's wording; new part = measured chain coverage of the native writer.
 - Claim 3 (name links over sentences): partly anticipated by QASC (1910.11473, lexical two-step chaining, 2.9% -> 44.4% two-fact recall). Cited; no exact predecessor for the full token-matched comparison found.
 - No paper citing NoteBank or OPRM that extends them to multi-hop was found (the forward-citation index was inaccessible, so this is provisional).
+
+## Round 17e result (2026-12-06, pre-registered)
+- Main contrast at the sentence level CONFIRMED on held-out questions: sg16 vs sb_m16 +36/-4 (qa3), +48/-10 (qa2), both p<1e-6, Holm pass. Secondary sgfill vs sb_fill also significant on both tasks.
+- M3: the sentence rule breaks under lower-cased names (0.47->0.11, 0.50->0.05; chain 0), sentence BM25 at 800 tokens does not move. Stated as the main limitation; no portability claim.
+- Paper: all \pending boxes filled; next = Codex Reviewer 2 round 3.
