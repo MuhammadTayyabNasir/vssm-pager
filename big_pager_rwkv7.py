@@ -1964,6 +1964,16 @@ def stage_notes(ctx):
                     cov = lambda spans: all(any(s_ < ge and e_ > gs for s_, e_ in spans) for gs, ge in gsp)
                     for c_, spans in sel.items():
                         row[f"chain_{c_}"] = cov(spans)
+                    # Round 19 (2026-12-06, review r3 N1/m5): intact-support chain (each gold sentence wholly inside
+                    # one span) per arm and for the whole native note bank, and gold sentences in the skipped tail
+                    intact = lambda spans: all(any(s_ <= gs and e_ >= ge for s_, e_ in spans) for gs, ge in gsp)
+                    for c_, spans in sel.items():
+                        row[f"chainI_{c_}"] = intact(spans)
+                    bank = [(n["s"], n["e"]) for n in notes]
+                    row["chain_bank"], row["chainI_bank"] = cov(bank), intact(bank)
+                    lastc = (len(body) // C) * C
+                    row["gold_in_tail"] = sum(ge > lastc for gs, ge in gsp)
+                    row["gold_n"], row["body_len"], row["last_chunk_end"] = len(gsp), len(body), lastc
             if "qonly" in conds:                             # reader with no notes at all (question-only control)
                 row["qonly"], row["qonly_out"], _ = span_read([])
             row["perturb"] = T.get("perturb")
@@ -2091,8 +2101,10 @@ def stage_mfgold(ctx):
                 row[c_ + "_coverage"] = (sum(any(n["s"] < ends[k] and n["e"] > starts[k] for n in mfn) for k in ns_)
                                          / max(1, len(ns_)))
             if any(c_ in conds for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill")):      # Round 17d (exploratory)
+                t_ss = time.perf_counter()
                 ss = sent_select(tok, body, starts, ends, qs, obj, T["per_person"], T["graph_cap"], T["sg_budget"],
                                  T["df_max"], len(nl))
+                row["sent_select_s"] = time.perf_counter() - t_ss            # Round 19: selector latency (CPU)
                 for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill"):
                     if c_ in conds:
                         sel[c_] = ss[c_]

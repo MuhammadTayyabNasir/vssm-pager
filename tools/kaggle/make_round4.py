@@ -300,6 +300,16 @@ JOBS = {
     # Round 17d samples (paired with sg3x128 / sg2x128). Code unchanged except the dataset / perturb options.
     "r17esmoke": ("Round 17e smoke: held-out set + lower-cased names, sentence-level graph vs sentence bm25+PRF, BABILong-1k qa3 4k samples 500-502",
                   ["--stages", "mfgold", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "perturb": "lower", "config": "4k", "tasks": ["qa3"], "samples": [500, 503], "budget_s": 3000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"]})]),
+    # Round 19 (2026-12-06): review r3 M4 (NB-clean on qa2/qa3 128K), N1 (intact chain in the whole native bank),
+    # m5 (gold in skipped tail), M8 (sentence-selector latency). Paired with rc3x128a / rc2x128a (samples 0-49).
+    "r19smoke": ("Round 19 smoke: NoteBank R4 / NB-clean R4 / graph_auto / gold + bank chain logging, BABILong qa3 4k x2",
+                 ["--stages", "notes", "--notes", json.dumps({"config": "4k", "tasks": ["qa3"], "samples": [0, 2], "R": [4], "budget_s": 3000, "conds": ["nb_R4", "nbclean_R4", "graph_auto", "gold"]})]),
+    "nc3x128": ("Round 19: NoteBank R4 / NB-clean R4 / graph_auto / gold chain (bank + intact), BABILong qa3 128k samples 0-49",
+                ["--stages", "notes", "--notes", json.dumps({"config": "128k", "tasks": ["qa3"], "samples": [0, 50], "R": [4], "budget_s": 39000, "conds": ["nb_R4", "nbclean_R4", "graph_auto", "gold"]})]),
+    "nc2x128": ("Round 19: NoteBank R4 / NB-clean R4 / graph_auto / gold chain (bank + intact), BABILong qa2 128k samples 0-49",
+                ["--stages", "notes", "--notes", json.dumps({"config": "128k", "tasks": ["qa2"], "samples": [0, 50], "R": [4], "budget_s": 39000, "conds": ["nb_R4", "nbclean_R4", "graph_auto", "gold"]})]),
+    "st3x128": ("Round 19: sentence-selector latency (sg16 / sgfill / sb arms), BABILong qa3 128k samples 0-19",
+                ["--stages", "mfgold", "--mfgold", json.dumps({"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "budget_s": 39000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill"]})]),
     "sh3x128": ("Round 17e: held-out sentence-level graph vs sentence bm25+PRF, BABILong-1k qa3 128k samples 500-599",
                 ["--stages", "mfgold", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa3"], "samples": [500, 600], "budget_s": 39000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"]})]),
     "sh2x128": ("Round 17e: held-out sentence-level graph vs sentence bm25+PRF, BABILong-1k qa2 128k samples 500-599",
