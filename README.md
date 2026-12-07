@@ -128,3 +128,7 @@ The paper is a draft. Still open:
   url    = {https://github.com/MuhammadTayyabNasir/vssm-pager}
 }
 ```
+
+## License
+
+Code is released under the [MIT License](LICENSE). The BABILong data and the RWKV-7 model weights keep their own licenses.
