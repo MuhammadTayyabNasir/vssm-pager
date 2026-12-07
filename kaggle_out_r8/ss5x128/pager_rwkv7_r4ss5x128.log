@@ -1,0 +1,190 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:04<1:24:27,  4.79s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:04<00:22, 40.92it/s]
+Loading weights:  19%|█▉        | 205/1059 [00:05<00:16, 52.66it/s]
+Loading weights:  23%|██▎       | 245/1059 [00:05<00:12, 66.14it/s]
+Loading weights:  26%|██▋       | 278/1059 [00:05<00:10, 76.97it/s]
+Loading weights:  29%|██▉       | 305/1059 [00:06<00:09, 77.56it/s]
+Loading weights:  31%|███       | 328/1059 [00:06<00:08, 89.64it/s]
+Loading weights:  33%|███▎      | 349/1059 [00:06<00:09, 73.79it/s]
+Loading weights:  34%|███▍      | 365/1059 [00:08<00:24, 27.93it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:10<00:25, 26.29it/s]
+Loading weights:  40%|████      | 426/1059 [00:12<00:29, 21.76it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:12<00:20, 29.76it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:12<00:15, 37.55it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:13<00:11, 47.73it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:13<00:08, 56.81it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:13<00:06, 68.92it/s]
+Loading weights:  58%|█████▊    | 612/1059 [00:13<00:05, 80.58it/s]
+Loading weights:  59%|█████▉    | 626/1059 [00:14<00:06, 70.83it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:14<00:04, 85.26it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:14<00:04, 86.00it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:14<00:03, 97.05it/s]
+Loading weights:  70%|███████   | 744/1059 [00:15<00:02, 107.84it/s]
+Loading weights:  72%|███████▏  | 758/1059 [00:15<00:03, 84.00it/s] 
+Loading weights:  75%|███████▍  | 789/1059 [00:15<00:02, 106.39it/s]
+Loading weights:  77%|███████▋  | 816/1059 [00:15<00:01, 131.07it/s]
+Loading weights:  79%|███████▉  | 834/1059 [00:15<00:02, 101.75it/s]
+Loading weights:  81%|████████  | 855/1059 [00:16<00:02, 80.69it/s] 
+Loading weights:  85%|████████▌ | 902/1059 [00:16<00:01, 123.21it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:16<00:01, 108.93it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:16<00:00, 125.60it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:17<00:00, 126.48it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:17<00:00, 124.69it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:17<00:00, 134.36it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:17<00:00, 59.66it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 157s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mfgold =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 118.11 examples/s]
+Generating qa1 split: 100 examples [00:00, 115.85 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 166.85 examples/s]
+Generating qa2 split: 100 examples [00:00, 163.54 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 154.06 examples/s]
+Generating qa3 split: 100 examples [00:00, 151.27 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 153.94 examples/s]
+Generating qa4 split: 100 examples [00:00, 151.00 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 153.36 examples/s]
+Generating qa5 split: 100 examples [00:00, 151.21 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 155.85 examples/s]
+Generating qa6 split: 100 examples [00:00, 153.53 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 160.94 examples/s]
+Generating qa7 split: 100 examples [00:00, 157.68 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 161.58 examples/s]
+Generating qa8 split: 100 examples [00:00, 159.13 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 151.92 examples/s]
+Generating qa9 split: 100 examples [00:00, 149.34 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 154.96 examples/s]
+Generating qa10 split: 100 examples [00:00, 152.11 examples/s]
+    [1] qa5 #0 want 'Jeff' (318s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [2] qa5 #1 want 'Bill' (17s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [3] qa5 #2 want 'Jeff' (12s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [4] qa5 #3 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [5] qa5 #4 want 'Fred' (13s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [6] qa5 #5 want 'apple' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [7] qa5 #6 want 'apple' (13s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [8] qa5 #7 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [9] qa5 #8 want 'Jeff' (12s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [10] qa5 #9 want 'Fred' (14s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [11] qa5 #10 want 'Jeff' (12s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [12] qa5 #11 want 'Jeff' (13s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [13] qa5 #12 want 'milk' (10s) chain_ok=False sg16=0 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [14] qa5 #13 want 'Bill' (11s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [15] qa5 #14 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [16] qa5 #15 want 'apple' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [17] qa5 #16 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [18] qa5 #17 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [19] qa5 #18 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [20] qa5 #19 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [21] qa5 #20 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [22] qa5 #21 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=0 sb_m16=1 sb_fill=0 qonly=0
+    [23] qa5 #22 want 'Mary' (9s) chain_ok=False sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [24] qa5 #23 want 'milk' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [25] qa5 #24 want 'milk' (14s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [26] qa5 #25 want 'football' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [27] qa5 #26 want 'Mary' (13s) chain_ok=False sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [28] qa5 #27 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [29] qa5 #28 want 'Fred' (9s) chain_ok=False sg16=0 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [30] qa5 #29 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [31] qa5 #30 want 'milk' (10s) chain_ok=False sg16=0 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [32] qa5 #31 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [33] qa5 #32 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [34] qa5 #33 want 'football' (9s) chain_ok=False sg16=0 sgfill=0 sb_m16=0 sb_fill=1 qonly=0
+    [35] qa5 #34 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [36] qa5 #35 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [37] qa5 #36 want 'Jeff' (14s) chain_ok=False sg16=0 sgfill=0 sb_m16=0 sb_fill=1 qonly=0
+    [38] qa5 #37 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [39] qa5 #38 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [40] qa5 #39 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [41] qa5 #40 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [42] qa5 #41 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [43] qa5 #42 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [44] qa5 #43 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [45] qa5 #44 want 'Fred' (9s) chain_ok=False sg16=0 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [46] qa5 #45 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [47] qa5 #46 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [48] qa5 #47 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [49] qa5 #48 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [50] qa5 #49 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [51] qa5 #50 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [52] qa5 #51 want 'apple' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [53] qa5 #52 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [54] qa5 #53 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [55] qa5 #54 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [56] qa5 #55 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [57] qa5 #56 want 'Bill' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [58] qa5 #57 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [59] qa5 #58 want 'Mary' (8s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [60] qa5 #59 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [61] qa5 #60 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [62] qa5 #61 want 'Jeff' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [63] qa5 #62 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [64] qa5 #63 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [65] qa5 #64 want 'milk' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [66] qa5 #65 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [67] qa5 #66 want 'Jeff' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [68] qa5 #67 want 'apple' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [69] qa5 #68 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [70] qa5 #69 want 'Jeff' (8s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [71] qa5 #70 want 'Bill' (10s) chain_ok=False sg16=1 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [72] qa5 #71 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [73] qa5 #72 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [74] qa5 #73 want 'apple' (8s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [75] qa5 #74 want 'Jeff' (13s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [76] qa5 #75 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [77] qa5 #76 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [78] qa5 #77 want 'Jeff' (9s) chain_ok=False sg16=0 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [79] qa5 #78 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=0 qonly=0
+    [80] qa5 #79 want 'football' (10s) chain_ok=False sg16=1 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [81] qa5 #80 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [82] qa5 #81 want 'football' (17s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [83] qa5 #82 want 'Mary' (9s) chain_ok=False sg16=0 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [84] qa5 #83 want 'milk' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [85] qa5 #84 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [86] qa5 #85 want 'Bill' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [87] qa5 #86 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=0 sb_m16=1 sb_fill=0 qonly=0
+    [88] qa5 #87 want 'Fred' (9s) chain_ok=False sg16=0 sgfill=0 sb_m16=1 sb_fill=1 qonly=0
+    [89] qa5 #88 want 'milk' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [90] qa5 #89 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [91] qa5 #90 want 'Jeff' (9s) chain_ok=False sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [92] qa5 #91 want 'Fred' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [93] qa5 #92 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [94] qa5 #93 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [95] qa5 #94 want 'milk' (8s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [96] qa5 #95 want 'Mary' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [97] qa5 #96 want 'Mary' (10s) chain_ok=False sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [98] qa5 #97 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [99] qa5 #98 want 'Bill' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [100] qa5 #99 want 'Fred' (9s) chain_ok=False sg16=1 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+[mfgold] qa5 128k n=100 (1279s): sg16:0.88(n=100)  sgfill:0.87(n=100)  sb_m16:0.82(n=100)  sb_fill:0.76(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:0.00  sg16_tokens:92.76  sg16_has:0.98  sgfill_tokens:296.15  sgfill_has:0.98  sb_m16_tokens:91.45  sb_m16_has:0.97  sb_fill_tokens:798.50  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +10/-4 p=0.1796; sgfill_vs_sb_fill +19/-8 p=0.0522; sgfill_vs_sg16 +3/-4 p=1.0000
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

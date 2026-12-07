@@ -1,0 +1,93 @@
+==================== ROUND 20: sentence rule on qa1 / qa4 / qa5 (128K) ====================
+qa1 ss1x128 n=50 sg16=0.80 sgfill=0.82 sb_m16=0.94 sb_fill=0.60 qonly=0.12
+  tokens sg16=84.0 sgfill=230.0 sb_m16=83.4 sb_fill=798.4
+  sg16 vs sb_m16               n= 50 +2/-9  p=6.54e-02  diff=-0.14 [-0.26, -0.02]
+  sgfill vs sb_fill            n= 50 +16/-5  p=2.66e-02  diff=+0.22 [+0.05, +0.39]
+  sg16 vs sb_fill              n= 50 +15/-5  p=4.14e-02  diff=+0.20 [+0.03, +0.37]
+  sgfill vs sg16               n= 50 +2/-1  p=1.00e+00  diff=+0.02 [-0.05, +0.09]
+  vs earlier notes run: paired n=50, question mismatches 0 nb_R4=0.24 nbclean_R4=0.36 graph_auto=0.30 bm25_prf=0.52
+  sg16 vs nb_R4                n= 50 +31/-3  p=7.66e-07  diff=+0.56 [+0.39, +0.73]
+  sg16 vs nbclean_R4           n= 50 +24/-2  p=1.05e-05  diff=+0.44 [+0.28, +0.60]
+  sg16 vs graph_auto           n= 50 +25/-0  p=5.96e-08  diff=+0.50 [+0.36, +0.64]
+  sg16 vs bm25_prf             n= 50 +19/-5  p=6.61e-03  diff=+0.28 [+0.10, +0.46]
+  sgfill vs nb_R4              n= 50 +31/-2  p=1.31e-07  diff=+0.58 [+0.42, +0.74]
+  sgfill vs nbclean_R4         n= 50 +24/-1  p=1.55e-06  diff=+0.46 [+0.31, +0.61]
+  sgfill vs graph_auto         n= 50 +27/-1  p=2.16e-07  diff=+0.52 [+0.37, +0.67]
+  sgfill vs bm25_prf           n= 50 +19/-4  p=2.60e-03  diff=+0.30 [+0.13, +0.47]
+  sb_fill vs nb_R4             n= 50 +24/-6  p=1.43e-03  diff=+0.36 [+0.17, +0.55]
+  sb_fill vs nbclean_R4        n= 50 +20/-8  p=3.57e-02  diff=+0.24 [+0.04, +0.44]
+  sb_fill vs graph_auto        n= 50 +21/-6  p=5.92e-03  diff=+0.30 [+0.11, +0.49]
+  sb_fill vs bm25_prf          n= 50 +14/-10  p=5.41e-01  diff=+0.08 [-0.11, +0.27]
+  vs earlier OPRM run: paired n=50, question mismatches 0 oprm8k=0.46
+  sg16 vs oprm8k               n= 50 +21/-4  p=9.11e-04  diff=+0.34 [+0.17, +0.51]
+  sgfill vs oprm8k             n= 50 +23/-5  p=9.12e-04  diff=+0.36 [+0.18, +0.54]
+  sb_fill vs oprm8k            n= 50 +15/-8  p=2.10e-01  diff=+0.14 [-0.04, +0.32]
+qa4 ss4x128 n=50 sg16=0.66 sgfill=0.64 sb_m16=0.64 sb_fill=0.62 qonly=0.00
+  tokens sg16=52.1 sgfill=167.7 sb_m16=51.5 sb_fill=798.4
+  sg16 vs sb_m16               n= 50 +5/-4  p=1.00e+00  diff=+0.02 [-0.10, +0.14]
+  sgfill vs sb_fill            n= 50 +10/-9  p=1.00e+00  diff=+0.02 [-0.15, +0.19]
+  sg16 vs sb_fill              n= 50 +10/-8  p=8.15e-01  diff=+0.04 [-0.13, +0.21]
+  sgfill vs sg16               n= 50 +0/-1  p=1.00e+00  diff=-0.02 [-0.06, +0.02]
+  vs earlier notes run: paired n=50, question mismatches 0 nb_R4=0.02 nbclean_R4=0.22 graph_auto=0.36 bm25_prf=0.44
+  sg16 vs nb_R4                n= 50 +32/-0  p=4.66e-10  diff=+0.64 [+0.51, +0.77]
+  sg16 vs nbclean_R4           n= 50 +25/-3  p=2.74e-05  diff=+0.44 [+0.27, +0.61]
+  sg16 vs graph_auto           n= 50 +21/-6  p=5.92e-03  diff=+0.30 [+0.11, +0.49]
+  sg16 vs bm25_prf             n= 50 +20/-9  p=6.14e-02  diff=+0.22 [+0.02, +0.42]
+  sgfill vs nb_R4              n= 50 +31/-0  p=9.31e-10  diff=+0.62 [+0.49, +0.75]
+  sgfill vs nbclean_R4         n= 50 +25/-4  p=1.04e-04  diff=+0.42 [+0.24, +0.60]
+  sgfill vs graph_auto         n= 50 +20/-6  p=9.36e-03  diff=+0.28 [+0.10, +0.46]
+  sgfill vs bm25_prf           n= 50 +19/-9  p=8.72e-02  diff=+0.20 [+0.00, +0.40]
+  sb_fill vs nb_R4             n= 50 +30/-0  p=1.86e-09  diff=+0.60 [+0.46, +0.74]
+  sb_fill vs nbclean_R4        n= 50 +22/-2  p=3.59e-05  diff=+0.40 [+0.24, +0.56]
+  sb_fill vs graph_auto        n= 50 +17/-4  p=7.20e-03  diff=+0.26 [+0.10, +0.42]
+  sb_fill vs bm25_prf          n= 50 +14/-5  p=6.36e-02  diff=+0.18 [+0.02, +0.34]
+  vs earlier OPRM run: paired n=50, question mismatches 0 oprm8k=0.24
+  sg16 vs oprm8k               n= 50 +23/-2  p=1.94e-05  diff=+0.42 [+0.26, +0.58]
+  sgfill vs oprm8k             n= 50 +22/-2  p=3.59e-05  diff=+0.40 [+0.24, +0.56]
+  sb_fill vs oprm8k            n= 50 +21/-2  p=6.60e-05  diff=+0.38 [+0.22, +0.54]
+qa5 ss5x128 n=100 sg16=0.88 sgfill=0.87 sb_m16=0.82 sb_fill=0.76 qonly=0.00
+  tokens sg16=92.8 sgfill=296.1 sb_m16=91.5 sb_fill=798.5
+  sg16 vs sb_m16               n=100 +10/-4  p=1.80e-01  diff=+0.06 [-0.01, +0.13]
+  sgfill vs sb_fill            n=100 +19/-8  p=5.22e-02  diff=+0.11 [+0.01, +0.21]
+  sg16 vs sb_fill              n=100 +19/-7  p=2.90e-02  diff=+0.12 [+0.02, +0.22]
+  sgfill vs sg16               n=100 +3/-4  p=1.00e+00  diff=-0.01 [-0.06, +0.04]
+  vs earlier notes run: paired n=100, question mismatches 0 nb_R4=0.11 nbclean_R4=0.40 graph_auto=0.53 bm25_prf=0.58
+  sg16 vs nb_R4                n=100 +77/-0  p=1.32e-23  diff=+0.77 [+0.69, +0.85]
+  sg16 vs nbclean_R4           n=100 +51/-3  p=2.92e-12  diff=+0.48 [+0.37, +0.59]
+  sg16 vs graph_auto           n=100 +40/-5  p=7.88e-08  diff=+0.35 [+0.24, +0.46]
+  sg16 vs bm25_prf             n=100 +35/-5  p=1.38e-06  diff=+0.30 [+0.19, +0.41]
+  sgfill vs nb_R4              n=100 +76/-0  p=2.65e-23  diff=+0.76 [+0.68, +0.84]
+  sgfill vs nbclean_R4         n=100 +51/-4  p=2.05e-11  diff=+0.47 [+0.36, +0.58]
+  sgfill vs graph_auto         n=100 +39/-5  p=1.41e-07  diff=+0.34 [+0.23, +0.45]
+  sgfill vs bm25_prf           n=100 +34/-5  p=2.43e-06  diff=+0.29 [+0.18, +0.40]
+  sb_fill vs nb_R4             n=100 +66/-1  p=9.22e-19  diff=+0.65 [+0.55, +0.75]
+  sb_fill vs nbclean_R4        n=100 +40/-4  p=1.71e-08  diff=+0.36 [+0.25, +0.47]
+  sb_fill vs graph_auto        n=100 +31/-8  p=2.94e-04  diff=+0.23 [+0.12, +0.34]
+  sb_fill vs bm25_prf          n=100 +28/-10  p=5.10e-03  diff=+0.18 [+0.06, +0.30]
+  vs earlier OPRM run: paired n=100, question mismatches 0 oprm8k=0.30
+  sg16 vs oprm8k               n=100 +59/-1  p=1.06e-16  diff=+0.58 [+0.48, +0.68]
+  sgfill vs oprm8k             n=100 +58/-1  p=2.08e-16  diff=+0.57 [+0.47, +0.67]
+  sb_fill vs oprm8k            n=100 +51/-5  p=1.17e-10  diff=+0.46 [+0.34, +0.58]
+PRIMARY Holm (3 of 3 tasks available; threshold uses m=3):
+  qa1: p=6.54e-02, Holm threshold 0.0167 -> keep H0
+  qa5: p=1.80e-01, Holm threshold 0.0250 -> keep H0
+  qa4: p=1.00e+00, Holm threshold 0.0500 -> keep H0
+==================== ROUND 19: NB-clean, writer vs retrieval loss, tail, latency ====================
+qa3 nc3x128 n=50 nb_R4=0.00 nbclean_R4=0.16 graph_auto=0.22 gold=0.96
+  nbclean_R4 vs nb_R4          n= 50 +8/-0  p=7.81e-03  diff=+0.16 [+0.06, +0.26]
+  graph_auto vs nbclean_R4     n= 50 +7/-4  p=5.49e-01  diff=+0.06 [-0.07, +0.19]
+  graph_auto vs nb_R4          n= 50 +11/-0  p=9.77e-04  diff=+0.22 [+0.11, +0.33]
+  consistency: graph_auto here vs rc3x128a n=50: 0.22 vs 0.22, agree 50/50
+  N1 (n=50): chain_bank=0.16 chainI_bank=0.16 chainI_graph_auto=0.08 
+  writer loss (1 - chainI_bank) = 0.84; retrieval loss (chainI_bank - chainI_graph_auto) = 0.08
+  m5 gold_in_tail: rows with >=1 gold sentence in the skipped tail = 0/50; total 0 of 150 gold sentences
+qa2 nc2x128 n=50 nb_R4=0.04 nbclean_R4=0.06 graph_auto=0.24 gold=1.00
+  nbclean_R4 vs nb_R4          n= 50 +2/-1  p=1.00e+00  diff=+0.02 [-0.05, +0.09]
+  graph_auto vs nbclean_R4     n= 50 +9/-0  p=3.91e-03  diff=+0.18 [+0.07, +0.29]
+  graph_auto vs nb_R4          n= 50 +11/-1  p=6.35e-03  diff=+0.20 [+0.08, +0.32]
+  consistency: graph_auto here vs rc2x128a n=50: 0.24 vs 0.24, agree 50/50
+  N1 (n=50): chain_bank=0.22 chainI_bank=0.22 chainI_graph_auto=0.14 
+  writer loss (1 - chainI_bank) = 0.78; retrieval loss (chainI_bank - chainI_graph_auto) = 0.08
+  m5 gold_in_tail: rows with >=1 gold sentence in the skipped tail = 0/50; total 0 of 100 gold sentences
+M8 st3x128 sent_select_s n=20: mean 0.321 s, median 0.270 s, max 0.625 s
+   wall_s per sample (all arms incl. reads): mean 25.4 s

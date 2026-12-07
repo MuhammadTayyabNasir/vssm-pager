@@ -1,0 +1,56 @@
+22:50:57 push ss5x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4ss5x128
+22:51:03 push nc3x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4nc3x128
+23:18:18 ss5x128 finished (justtayyab): justtayyab/vssm-pager-r4ss5x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa5 128k n=100 (1279s): sg16:0.88(n=100)  sgfill:0.87(n=100)  sb_m16:0.82(n=100)  sb_fill:0.76(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:0.00  sg16_tokens:92.76  sg16_has:0.98  sgfill_tokens:296.15  sgfill_has:0.98  sb_m16_tokens:91.45  sb_m16_has:0.97  sb_fill_tokens:798.50  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +10/-4 p=0.1796; sgfill_vs_sb_fill +19/-8 p=0.0522; sgfill_vs_sg16 +3/-4 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+01:54:18 nc3x128 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4nc3x128 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 128k n=50 (10651s): nb_R4:0.00  nbclean_R4:0.16  graph_auto:0.22  gold:0.96
+  diag: notes:487.28  coverage:0.47  nbclean_R4_has:0.12  graph_auto_has:0.44  auto_agent_prec:0.26
+  vs base: 
+  vs nb_R4: graph_auto +11/-0 p=0.0010
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+03:22:39 r19smoke finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4r19smoke has status "KernelWorkerStatus.COMPLETE"
+[notes] qa3 4k n=2 (365s): nb_R4:0.00  nbclean_R4:0.00  graph_auto:0.00  gold:1.00
+  diag: notes:14.00  coverage:0.37  nbclean_R4_has:0.00  graph_auto_has:0.50  auto_agent_prec:0.14
+  vs base: 
+  vs nb_R4: graph_auto +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+03:22:46 push nc2x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4nc2x128
+03:22:51 push st3x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4st3x128
+04:34:15 r20smoke finished (justtayyab): justtayyab/vssm-pager-r4r20smoke has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa1 4k n=2 (326s): sg16:1.00(n=2)  sgfill:1.00(n=2)  sb_m16:1.00(n=2)  sb_fill:1.00(n=2)  qonly:0.00(n=2)
+  diag: chain_ok:0.00  sg16_tokens:19.00  sg16_has:1.00  sgfill_tokens:19.00  sgfill_has:1.00  sb_m16_tokens:19.00  sb_m16_has:1.00  sb_fill_tokens:798.00  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +0/-0 p=1.0000; sgfill_vs_sb_fill +0/-0 p=1.0000; sgfill_vs_sg16 +0/-0 p=1.0000
+[mfgold] qa4 4k n=2 (11s): sg16:0.50(n=2)  sgfill:0.50(n=2)  sb_m16:0.50(n=2)  sb_fill:1.00(n=2)  qonly:0.00(n=2)
+  diag: chain_ok:0.00  sg16_tokens:13.50  sg16_has:1.00  sgfill_tokens:13.50  sgfill_has:1.00  sb_m16_tokens:13.50  sb_m16_has:1.00  sb_fill_tokens:796.50  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +0/-0 p=1.0000; sgfill_vs_sb_fill +0/-1 p=1.0000; sgfill_vs_sg16 +0/-0 p=1.0000
+[mfgold] qa5 4k n=2 (22s): sg16:1.00(n=2)  sgfill:1.00(n=2)  sb_m16:1.00(n=2)  sb_fill:1.00(n=2)  qonly:0.00(n=2)
+  diag: chain_ok:0.00  sg16_tokens:68.00  sg16_has:1.00  sgfill_tokens:82.50  sgfill_has:1.00  sb_m16_tokens:67.00  sb_m16_has:1.00  sb_fill_tokens:798.00  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +0/-0 p=1.0000; sgfill_vs_sb_fill +0/-0 p=1.0000; sgfill_vs_sg16 +0/-0 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+04:34:24 push ss1x128 -> justtayyab: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4ss1x128
+04:34:29 push ss4x128 -> muhammadmobeennasir: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4ss4x128
+04:53:33 ss1x128 finished (justtayyab): justtayyab/vssm-pager-r4ss1x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa1 128k n=50 (830s): sg16:0.80(n=50)  sgfill:0.82(n=50)  sb_m16:0.94(n=50)  sb_fill:0.60(n=50)  qonly:0.12(n=50)
+  diag: chain_ok:0.00  sg16_tokens:83.96  sg16_has:0.80  sgfill_tokens:229.96  sgfill_has:0.84  sb_m16_tokens:83.42  sb_m16_has:1.00  sb_fill_tokens:798.38  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +2/-9 p=0.0654; sgfill_vs_sb_fill +16/-5 p=0.0266; sgfill_vs_sg16 +2/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+04:53:52 ss4x128 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4ss4x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa4 128k n=50 (800s): sg16:0.66(n=50)  sgfill:0.64(n=50)  sb_m16:0.64(n=50)  sb_fill:0.62(n=50)  qonly:0.00(n=50)
+  diag: chain_ok:0.00  sg16_tokens:52.08  sg16_has:0.92  sgfill_tokens:167.68  sgfill_has:0.92  sb_m16_tokens:51.52  sb_m16_has:0.94  sb_fill_tokens:798.36  sb_fill_has:1.00
+  pairs: sg16_vs_sb_m16 +5/-4 p=1.0000; sgfill_vs_sb_fill +10/-9 p=1.0000; sgfill_vs_sg16 +0/-1 p=1.0000
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+07:22:05 st3x128 finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4st3x128 has status "KernelWorkerStatus.COMPLETE"
+[mfgold] qa3 128k n=20 (509s): sg16:0.55(n=20)  sgfill:0.35(n=20)  sb_m16:0.25(n=20)  sb_fill:0.40(n=20)
+  diag: chain_ok:1.00  sg16_tokens:80.90  sg16_has:0.80  sgfill_tokens:431.00  sgfill_has:1.00  sb_m16_tokens:79.10  sb_m16_has:0.35  sb_fill_tokens:798.25  sb_fill_has:1.00  chain_sg16:0.55  chain_sgfill:1.00  chain_sb_m16:0.05  chain_sb_fill:0.65
+  pairs: sg16_vs_sb_m16 +7/-1 p=0.0703; sgfill_vs_sb_fill +3/-4 p=1.0000; sgfill_vs_sg16 +3/-7 p=0.3438
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+11:21:21 nc2x128 finished (justtayyab): justtayyab/vssm-pager-r4nc2x128 has status "KernelWorkerStatus.COMPLETE"
+[notes] qa2 128k n=50 (10241s): nb_R4:0.04  nbclean_R4:0.06  graph_auto:0.24  gold:1.00
+  diag: notes:488.52  coverage:0.46  nbclean_R4_has:0.08  graph_auto_has:0.32  auto_agent_prec:0.27
+  vs base: 
+  vs nb_R4: graph_auto +11/-1 p=0.0063
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE

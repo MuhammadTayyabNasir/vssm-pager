@@ -330,6 +330,19 @@ JOBS = {
                 ["--stages", "mfgold", "--mfgold", json.dumps({"perturb": "lower", "config": "128k", "tasks": ["qa2"], "samples": [0, 100], "budget_s": 39000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"]})]),
     "ga3x32": ("Round 7b: graph vs graph_auto (no task word list), BABILong qa3 32k samples 0-49",
                ["--stages", "notes", "--notes", json.dumps({"config": "32k", "tasks": ["qa3"], "samples": [0, 50], "budget_s": 30000, "conds": ["graph", "graph_auto"]})]),
+    # Round 21 (2026-12-07, Codex review M4, user: "Run the sweep too"): OPRM chunk-size sweep, teamup OPRM path
+    "osmoke": ("Round 21 smoke: OPRM chunk sweep 2K-32K (incl. 8K, checked against oq3x128 sample 0), BABILong qa3 128k sample 0",
+               ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa3"], "samples": [0, 1], "chunks": [2048, 4096, 8192, 16384, 32768]})]),
+    "os1x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa1 128k samples 0-19",
+                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa1"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
+    "os2x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa2 128k samples 0-19",
+                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa2"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
+    "os3x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa3 128k samples 0-19",
+                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
+    "os4x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa4 128k samples 0-19",
+                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa4"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
+    "os5x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa5 128k samples 0-19",
+                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa5"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

@@ -944,3 +944,7 @@ Code 586ecbffffe34cb1. Stats: `python tools/stats_r17e.py` (output `kaggle_out_r
 - PRIMARY (pre-registered): held-out sg16 vs sb_m16 qa3 +36/-4 p=1.9e-7, diff +0.32 [0.21, 0.43]; qa2 +48/-10 p=4.5e-7, +0.38 [0.25, 0.51]. Holm over 2 tasks: both rejected -> claim 3 confirmed on held-out bAbI questions.
 - Secondary: sgfill vs sb_fill qa3 +23/-9 p=0.020, qa2 +24/-8 p=0.007; sg16 vs sb_fill qa3 +26/-9 p=0.006, qa2 +24/-13 p=0.10; sgfill vs sg16 n.s.
 - Robustness (lower vs Round 17d same samples): sg16 qa3 +3/-39, qa2 +0/-45; sgfill +1/-26, +0/-55; sb_fill +2/-5, +4/-4 (unchanged); under lower sgfill loses to sb_fill +2/-26 / +1/-36. The rule needs capitalised names (as predicted).
+
+## Rounds 19 + 20 (2026-12-07; contrasts pre-registered in DATA.md; stats `kaggle_out_r8/stats_r1920.txt`)
+- **Round 20, sentence rule on qa1/qa4/qa5 128K.** Primary sg16 vs sb_m16 fails on all three: qa1 0.80 vs 0.94 (+2/-9, p=0.065), qa4 0.66 vs 0.64, qa5 0.88 vs 0.82 (p=0.18). Name links help only on the bridge tasks. Every sentence arm beats NoteBank R4 / NB-clean / graph_auto / OPRM 8K on the same samples (sg16 vs OPRM +21/-4, +23/-2, +59/-1).
+- **Round 19, qa2/qa3 128K samples 0-49.** Reset alone: qa3 0.00 -> 0.16 (+8/-0), qa2 0.04 -> 0.06 (+2/-1). Link rule over NB-clean: qa3 +7/-4 (n.s.), qa2 +9/-0 (p=0.004). Intact chain in the whole native bank 0.16 / 0.22, in graph_auto's selection 0.08 / 0.14 (writer loses 78-84%). No gold support in the skipped tail (0/250). Sentence selector 0.32 s per question.

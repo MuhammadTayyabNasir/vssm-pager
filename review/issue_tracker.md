@@ -51,3 +51,10 @@ Open (need work):
 - M8: sentence-selector latency (\todo).
 - m1: RULER and MAB prompts in the appendix.
 - n2: reviewer-accessible snapshot of the private repo at submission.
+
+## Round 19/20 results (2026-12-07)
+- N1 RESOLVED: intact chain in the whole native bank 0.16 (qa3) / 0.22 (qa2); in graph_auto selection 0.08 / 0.14. Writer loss 0.78-0.84, retrieval loss 0.08. Paper abstract, claim 2 and controls text updated.
+- m5 RESOLVED: 0 of 250 gold supports in the skipped tail (qa2/qa3 128K samples 0-49).
+- M4 (NB-clean) RESOLVED: reset carries qa3 (+8/-0), link rule carries qa2 (+9/-0 over NB-clean). OPRM chunk sweep = Round 21, running.
+- M8 RESOLVED: sentence selector 0.32 s per question.
+- Round 20: name links do not beat sentence BM25 on qa1/qa4/qa5 (primary failed, reported); sentence arms beat all note arms and OPRM 8K there. Claim 3 stays on qa2/qa3.

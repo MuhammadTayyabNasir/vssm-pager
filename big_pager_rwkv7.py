@@ -3135,9 +3135,70 @@ def stage_mab(ctx):
         wall_s=time.perf_counter() - t_start)
 
 
+OS_DEFAULT = {"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "chunks": [2048, 4096, 8192, 16384, 32768],
+              "max_new": 5, "budget_s": 39000}
+
+
+@torch.no_grad()
+def stage_oprmsweep(ctx):
+    """Round 21 (2026-12-07, Codex review M4): OPRM chunk-size sweep on BABILong. For every sample and every chunk
+    size, exactly the OPRM path of stage_teamup (fuse [], rewind off): each chunk read alone from an empty state
+    (pre + chunk), the question answered from that state with qa_ent, the lowest-entropy answer kept. No full-length
+    read and no pager, so one sample costs one chunked pass per chunk size. Logs per size: oprm<k>k, _out, _any
+    (some chunk right), _n (chunks)."""
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**OS_DEFAULT, **(getattr(ctx, "oprmsweep", None) or {})}
+    mx = T["max_new"]
+    names = [f"oprm{c // 1024}k" for c in T["chunks"]]
+    t_start = time.perf_counter()
+    for task in T["tasks"]:
+        data = load_dataset(T.get("dataset", "RMT-team/babilong"), T["config"], split=task)
+        t0, rows = time.perf_counter(), []
+        for j in range(*T["samples"]):
+            if time.perf_counter() - t_start > T["budget_s"]:
+                print(f"[oprmsweep] time budget reached after {len(rows)} samples", flush=True)
+                break
+            tp = time.perf_counter()
+            r0 = data[j]
+            pre, body, q = babi_prompt(tok, r0)
+            ok = lambda out: babi_ok(out, r0["target"])
+            row = {"task": task, "sample": j, "target": r0["target"], "question": r0["question"],
+                   "length": len(pre) + len(body) + len(q)}
+            for ch, n in zip(T["chunks"], names):
+                tc = time.perf_counter()
+                cuts = list(range(0, len(body), ch))[1:] + [len(body)]
+                cand = []
+                for a, b in zip([0] + cuts[:-1], cuts):
+                    cst, _ = prefill(model, pre + body[a:b], len(pre) + b - a, None)
+                    e, t = qa_ent(model, q, cst, mx)
+                    cand.append((e, tok.decode(t)))
+                    del cst
+                best = min(range(len(cand)), key=lambda k: cand[k][0])
+                row[n], row[n + "_out"] = ok(cand[best][1]), cand[best][1]
+                row[n + "_any"], row[n + "_n"], row[n + "_chosen"] = any(ok(c[1]) for c in cand), len(cand), best
+                row[n + "_s"] = time.perf_counter() - tc
+                torch.cuda.empty_cache()
+            row["wall_s"] = time.perf_counter() - tp
+            rows.append(row)
+            log(ctx, "oprmsweep_row", **row)
+            print(f"    [{len(rows)}] {task} #{j} want {r0['target']!r} ({row['wall_s']:.0f}s): "
+                  + " ".join(f"{n}={row[n]}" for n in names), flush=True)
+        if not rows:
+            continue
+        acc = {n: sum(r[n] for r in rows) / len(rows) for n in names}
+        anyok = {n: sum(r[n + "_any"] for r in rows) / len(rows) for n in names}
+        print(f"[oprmsweep] {task} {T['config']} n={len(rows)} ({time.perf_counter() - t0:.0f}s): "
+              + "  ".join(f"{n}:{a:.2f}" for n, a in acc.items()), flush=True)
+        print("  any chunk right: " + "  ".join(f"{n}:{a:.2f}" for n, a in anyok.items()), flush=True)
+        print("  sec per sample: " + "  ".join(f"{n}:{sum(r[n + '_s'] for r in rows) / len(rows):.0f}" for n in names), flush=True)
+        log(ctx, "oprmsweep", task=task, config=T["config"], acc=acc, any_ok=anyok, n=len(rows), settings=T,
+            wall_s=time.perf_counter() - t0)
+
+
 STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
-          "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold}
+          "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep}
 
 
 def main(argv=None):
@@ -3162,6 +3223,7 @@ def main(argv=None):
     ap.add_argument("--ruler", help='JSON overrides for ruler, e.g. {"tasks": ["mv"], "length": 131072, "samples": [0, 25]}')
     ap.add_argument("--mfgold", help='JSON overrides for mfgold (Round 17c), e.g. {"tasks": ["qa3"], "samples": [0, 50]}')
     ap.add_argument("--cost", help='JSON overrides for cost, e.g. {"config": "128k", "tasks": ["qa2"], "samples": [0, 6]}')
+    ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
     ap.add_argument("--oprm", help='JSON overrides for oprm, e.g. {"chunks": [8192, 32768]}')
     ap.add_argument("--spacing", type=int, help="anchor spacing for every stage (default 2048)")
     args = ap.parse_args(argv)
@@ -3190,6 +3252,7 @@ def main(argv=None):
     ctx.ruler = json.loads(args.ruler) if args.ruler else None
     ctx.cost = json.loads(args.cost) if args.cost else None
     ctx.mfgold = json.loads(args.mfgold) if args.mfgold else None
+    ctx.oprmsweep = json.loads(args.oprmsweep) if args.oprmsweep else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []
