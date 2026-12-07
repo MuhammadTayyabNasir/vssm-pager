@@ -14,14 +14,14 @@ def mc(a, b):
 def fmt(name, r, n):
     w, l, p, d, lo, hi = r
     return f"  {name:26s} n={n:3d} +{w}/-{l}  p={p:.2e}  diff={d:+.2f} [{lo:+.2f}, {hi:+.2f}]"
-def load(*jobs, need):
+def load(*jobs, need, task=None):
     d = {}
     for j in jobs:
         f = f"{O}/{j}/screen/pager_rwkv7_out/pager_rwkv7.jsonl"
         if os.path.exists(f):
             for L in open(f, encoding="utf-8"):
                 r = json.loads(L)
-                if "sample" in r and need in r:
+                if "sample" in r and need in r and (task is None or r.get("task") == task):
                     d.setdefault(r["sample"], {}).update(r)
     return d
 S = load("osmoke", need="oprm8k")
@@ -37,7 +37,7 @@ sizes = ["oprm2k", "oprm4k", "oprm8k", "oprm16k", "oprm32k"]
 pool = {a: ([], []) for a in ("sg16", "sgfill", "sb_fill")}
 pool8 = {a: ([], []) for a in ("sg16",)}
 for t, (sj, oj) in TASKS.items():
-    W = load(f"os{t[-1]}x128", need="oprm2k")
+    W = load(f"os{t[-1]}x128", "osAx128", need="oprm2k", task=t)   # osAx128 = Round 21b combined qa1-qa4 job
     if not W:
         print(t, f"os{t[-1]}x128 not downloaded yet"); continue
     E = load(*oj, need="oprm8k"); Sn = load(sj, need="sel")
