@@ -37,7 +37,7 @@ sizes = ["oprm2k", "oprm4k", "oprm8k", "oprm16k", "oprm32k"]
 pool = {a: ([], []) for a in ("sg16", "sgfill", "sb_fill")}
 pool8 = {a: ([], []) for a in ("sg16",)}
 for t, (sj, oj) in TASKS.items():
-    W = load(f"os{t[-1]}x128", "osAx128", need="oprm2k", task=t)   # osAx128 = Round 21b combined qa1-qa4 job
+    W = load("osAx128", f"os{t[-1]}x128", need="oprm2k", task=t)   # a dedicated os<t> job, if present, overrides osAx128 (DATA.md)   # osAx128 = Round 21b combined qa1-qa4 job
     if not W:
         print(t, f"os{t[-1]}x128 not downloaded yet"); continue
     E = load(*oj, need="oprm8k"); Sn = load(sj, need="sel")
