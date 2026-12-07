@@ -1,8 +1,8 @@
-"""Build paper/references.bib from REFERENCES.md entries (2026-12-01).
+"""Build paper/references.bib from docs/references.md entries (2026-12-01).
 arXiv entries: metadata (title, authors, year, primary class) is fetched from the arXiv API and the raw Atom XML is
-kept in refs_raw/. Each entry carries words its title must contain; a miss is reported as a MISMATCH and the entry
+kept in docs/references_raw/. Each entry carries words its title must contain; a miss is reported as a MISMATCH and the entry
 is left out of the .bib. Non-arXiv entries (books, venues, URLs) are written by hand below.
-Usage: python tools/build_bib.py   ->  paper/references.bib, refs_raw/bib_report.md"""
+Usage: python tools/build_bib.py   ->  paper/references.bib, docs/references_raw/bib_report.md"""
 import re
 import time
 import urllib.request
@@ -10,11 +10,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "refs_raw"
+RAW = ROOT / "docs" / "references_raw"
 RAW.mkdir(exist_ok=True)
 (ROOT / "paper").mkdir(exist_ok=True)
 
-# (bib key, REFERENCES.md row, arXiv id, words the title must contain, lower case)
+# (bib key, docs/references.md row, arXiv id, words the title must contain, lower case)
 ARXIV = [
     ("notebank2026", "A1", "2610.15715", "history replays itself"),
     ("sun2026entity", "A2", "2608.27925", "entity-memory graph"),
@@ -97,7 +97,7 @@ ARXIV = [
     ("bai2024citrus", "F28", "2406.12018", "citrus"),
 ]
 
-# Published venues: rows marked so in REFERENCES.md, plus well-known venues of older papers. Written as a note.
+# Published venues: rows marked so in docs/references.md, plus well-known venues of older papers. Written as a note.
 VENUE = {"benkish2025oprm": "COLM 2025", "yang2025gdn": "ICLR 2025", "dao2024mamba2": "ICML 2024",
          "arora2024jrt": "ICML 2024", "bai2024citrus": "EMNLP 2024", "rememr1_2026": "ICLR 2026",
          "gutierrez2024hipporag": "NeurIPS 2024", "hsieh2024ruler": "COLM 2024",
@@ -210,7 +210,7 @@ for key, row, aid, must in ARXIV:
                f"  primaryClass  = {{{m['cat']}}}"
                + (f",\n  note          = {{Published at {VENUE[key]}}}" if key in VENUE else "") + "\n}\n")
 (ROOT / "paper" / "references.bib").write_text(
-    "% Built by tools/build_bib.py on " + time.strftime("%Y-%m-%d") + " from the arXiv API (raw XML in refs_raw/).\n"
+    "% Built by tools/build_bib.py on " + time.strftime("%Y-%m-%d") + " from the arXiv API (raw XML in docs/references_raw/).\n"
     "% Published venues still to be added by hand where a paper appeared at a conference.\n\n"
     + "\n".join(out) + MANUAL, encoding="utf-8")
 (RAW / "bib_report.md").write_text("\n".join(report) + "\n", encoding="utf-8")

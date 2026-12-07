@@ -12,3 +12,5 @@ paper/*.out
 paper/*.blg
 paper/build.log
 .venv*/
+graphify-out/
+__pycache__/

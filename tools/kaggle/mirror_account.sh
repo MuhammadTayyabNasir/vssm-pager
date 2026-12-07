@@ -8,7 +8,7 @@
 cd /c/Users/dell/Downloads/research_paper/vssm_pager
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 K=~/.local/bin/kaggle.exe
-M=kaggle_mirror
+M=archive/kaggle_mirror_justtayyab
 mkdir -p $M/kernels $M/datasets
 $K kernels list --mine --page-size 100 --csv 2>/dev/null | tail -n +2 | cut -d, -f1 > $M/kernels_list.txt
 $K datasets list --mine --csv 2>/dev/null | tail -n +2 | cut -d, -f1 > $M/datasets_list.txt

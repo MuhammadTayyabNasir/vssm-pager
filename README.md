@@ -36,22 +36,46 @@ All significance tests are exact McNemar tests on paired questions. The paper re
 
 ## Repository layout
 
+```
+vssm-pager/
+├── README.md, LICENSE
+├── DATA.md                 index of every run: what it tested, contrasts fixed in advance, code hash, raw folder, result
+├── paper/                  paper source (main.tex), bibliography, built PDF
+├── src/                    experiment code (unchanged since each run; file hashes match DATA.md)
+├── tools/
+│   ├── kaggle/             job builder, watcher, account kernels (k1/, k2/), kernels as built for past rounds
+│   ├── stats/              statistics per round (exact McNemar, Wald CIs, Holm)
+│   ├── code_history/       exact copy of the experiment script as each round ran it
+│   └── analysis/, patches/ small one-off checks from the early rounds
+├── results/
+│   ├── raw/                raw outputs of every run, one folder per phase or round
+│   ├── summaries/          results notebooks, one per phase
+│   └── queue_logs/         Kaggle queue and watcher logs, one per round
+├── docs/
+│   ├── review/             simulated reviews, novelty checks, issue tracker
+│   ├── plans/, reports/    plans and plain-language reports
+│   ├── presentation/       meeting presentation and explainer page
+│   ├── references.md       related work collected during the project
+│   └── handoff.md          working notes: what is running and how to resume
+└── archive/                pilot code on small models (Oct 2026) and a mirror of the first Kaggle account
+```
+
 | path | what it is |
 |---|---|
-| [`paper/`](paper/) | Paper source (`main.tex`), bibliography and the built PDF |
-| [`big_pager_rwkv7.py`](big_pager_rwkv7.py) | **Main experiment script.** All BABILong, RULER, MemoryAgentBench and cost stages, run with `--stages` (see below) |
-| [`big_rwkv7.py`](big_rwkv7.py), [`notes_fla.py`](notes_fla.py) | RWKV-7 loading and recurrent-state helpers (flash-linear-attention), NoteBank-style note writer |
-| [`tools/kaggle/make_round4.py`](tools/kaggle/make_round4.py) | Defines every Kaggle job (name → stage and settings) and builds a self-contained kernel with the exact code embedded and hash-checked |
-| [`tools/kaggle/watch_r8b.sh`](tools/kaggle/watch_r8b.sh) | Watcher: pushes queued jobs to free GPU slots, holds jobs behind a smoke test, downloads finished runs |
-| `tools/stats_*.py`, `tools/pool_*.py` | Statistics for each round (paired McNemar, Wald CIs, Holm correction) |
-| [`tools/code_history/`](tools/code_history/) | Exact copy of the experiment script as each round ran it |
-| `kaggle_out_r*/<job>/` | **Raw outputs of every run:** per-question JSONL rows (answers, selections, token counts, chain coverage) and full logs |
-| [`DATA.md`](DATA.md) | **Index of every run:** what it tested, the contrasts fixed before it ran, code hash, raw-output folder and result |
-| [`results_port_rwkv7.md`](results_port_rwkv7.md) | Running results notebook for the RWKV-7 work, round by round |
-| [`review/`](review/) | Simulated reviews (Reviewer 2 rounds 1–3), novelty checks and the issue tracker with how each point was answered |
-| [`REFERENCES.md`](REFERENCES.md) | Related work collected during the project |
-| [`REPORT_simple_2026-12-06.md`](REPORT_simple_2026-12-06.md) | Plain-language summary of what worked and what failed |
-| `big_pager.py`, `big_baseline.py`, `big_probe.py`, `screen_models.py`, `results_big_*.md`, `results_screen.md` | The earlier **state-pager** direction (storing and fusing recurrent states), kept for the record; summarised in Section 6 of the paper |
+| [`src/big_pager_rwkv7.py`](src/big_pager_rwkv7.py) | **Main experiment script.** All BABILong, RULER, MemoryAgentBench, cost and OPRM stages, run with `--stages` (see below) |
+| [`src/big_rwkv7.py`](src/big_rwkv7.py), [`src/notes_fla.py`](src/notes_fla.py) | RWKV-7 loading and recurrent-state helpers (flash-linear-attention); NoteBank-style note writer |
+| [`src/big_pager.py`](src/big_pager.py), [`src/big_baseline.py`](src/big_baseline.py), [`src/big_probe.py`](src/big_probe.py) | The earlier state pager and its baselines (Gated DeltaNet 1.3B); also imported by the main script |
+| [`src/screen_models.py`](src/screen_models.py), [`src/big_mamba2.py`](src/big_mamba2.py) | Second-model screen (RWKV-7, Mamba-2, Mamba-Codestral) |
+| [`tools/kaggle/make_jobs.py`](tools/kaggle/make_jobs.py) | Defines every Kaggle job (name → stage and settings) and builds a self-contained kernel with the code from `src/` embedded and hash-checked |
+| [`tools/kaggle/watch_jobs.sh`](tools/kaggle/watch_jobs.sh) | Watcher: pushes queued jobs to free GPU slots, holds jobs behind a smoke test, downloads finished runs |
+| [`results/raw/`](results/raw/) | Per-question JSONL rows (answers, selections, token counts, chain coverage) and full logs. Rounds 8–21 are in `round08_21/<job>/` |
+| [`results/summaries/rwkv7_main.md`](results/summaries/rwkv7_main.md) | Results notebook for the RWKV-7 text-memory work, round by round |
+| [`docs/review/`](docs/review/) | Reviewer 2 rounds 1–3, novelty checks, and the issue tracker with how each point was answered |
+| [`docs/reports/report_simple_2026_12_06.md`](docs/reports/report_simple_2026_12_06.md) | Plain-language summary of what worked and what failed |
+
+**Raw-data folders** (`results/raw/`): `pilot_2026_10_18` and `colab_drive_logs` (pilot and Gated DeltaNet runs on Colab), `gdn_*` (Gated DeltaNet 1.3B state pager on Kaggle), `rwkv7_first_look`, `model_screen`, `rwkv7_port_steps` (state pager on RWKV-7), `round04`–`round07`, and `round08_21` (all text-memory rounds from Round 8 on). [`DATA.md`](DATA.md) maps each run to its folder.
+
+**Naming.** Folders and files use lowercase `snake_case`. Rounds are zero-padded (`round04`). Kaggle job names keep their original short form (for example `sh3x128` = sentence held-out, qa3, 128K), because they are the kernel names on Kaggle and appear in every log.
 
 ## Methods (names used in code and logs)
 
@@ -77,30 +101,30 @@ All significance tests are exact McNemar tests on paired questions. The paper re
 
 ```bash
 # sentence-level selection on qa3 at 128K (name links vs BM25+PRF, gold and question-only readers)
-python big_pager_rwkv7.py --stages mfgold --mfgold '{"config": "128k", "tasks": ["qa3"], "samples": [0, 100], "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"]}'
+python src/big_pager_rwkv7.py --stages mfgold --mfgold '{"config": "128k", "tasks": ["qa3"], "samples": [0, 100], "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"]}'
 
 # note-based arms: base, NoteBank, NoteBank from an empty state, name links over notes, BM25+PRF over notes
-python big_pager_rwkv7.py --stages notes --notes '{"config": "128k", "tasks": ["qa2"], "samples": [0, 50], "conds": ["base", "nb_R4", "nbclean_R4", "graph_auto", "bm25_prf"]}'
+python src/big_pager_rwkv7.py --stages notes --notes '{"config": "128k", "tasks": ["qa2"], "samples": [0, 50], "conds": ["base", "nb_R4", "nbclean_R4", "graph_auto", "bm25_prf"]}'
 
 # OPRM 8K baseline
-python big_pager_rwkv7.py --stages teamup --teamup '{"config": "128k", "tasks": ["qa3"], "samples": [0, 25], "max_new": 5, "fuse": [], "rewind": false}'
+python src/big_pager_rwkv7.py --stages teamup --teamup '{"config": "128k", "tasks": ["qa3"], "samples": [0, 25], "max_new": 5, "fuse": [], "rewind": false}'
 ```
 
 Each run writes `pager_rwkv7_out/pager_rwkv7.jsonl` (one row per question) and prints accuracies and paired tests.
 
-**Run a job exactly as in the paper (Kaggle).** Each job in `tools/kaggle/make_round4.py` is named after its round in [`DATA.md`](DATA.md) (for example `sh3x128` is the held-out qa3 test):
+**Run a job exactly as in the paper (Kaggle).** Each job in `tools/kaggle/make_jobs.py` is named after its round in [`DATA.md`](DATA.md) (for example `sh3x128` is the held-out qa3 test):
 
 ```bash
-OWNER=<your-kaggle-username> python tools/kaggle/make_round4.py sh3x128
-kaggle kernels push -p tools/kaggle/vssm-pager-r4sh3x128
+OWNER=<your-kaggle-username> python tools/kaggle/make_jobs.py sh3x128
+kaggle kernels push -p tools/kaggle/k1/vssm-pager-r4sh3x128   # k2/ for any other owner
 ```
 
 **Recompute the statistics** from the raw outputs in this repository (CPU only):
 
 ```bash
-python tools/stats_r17e.py     # held-out confirmation and lower-cased names (Round 17e)
-python tools/stats_r1920.py    # NoteBank reset, chain coverage, qa1/qa4/qa5 (Rounds 19-20)
-python tools/stats_r21.py      # OPRM chunk-size sweep (Round 21)
+python tools/stats/stats_r17e.py     # held-out confirmation and lower-cased names (Round 17e)
+python tools/stats/stats_r1920.py    # NoteBank reset, chain coverage, qa1/qa4/qa5 (Rounds 19-20)
+python tools/stats/stats_r21.py      # OPRM chunk-size sweep (Round 21)
 ```
 
 ## How the experiments were run
