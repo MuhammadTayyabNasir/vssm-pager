@@ -43,6 +43,9 @@ for t, (sj, oj) in TASKS.items():
     E = load(*oj, need="oprm8k"); Sn = load(sj, need="sel")
     com = sorted(set(W) & set(E) & set(Sn))
     bad = sum(W[s]["question"].strip() != E[s]["question"].strip() or W[s]["question"].strip() != Sn[s]["question"].strip() for s in com)
+    if "oprm8k" in W[com[0]]:                         # os3x128 re-runs 8K: path check against the old run
+        same = sum(W[s]["oprm8k_out"] == E[s]["oprm8k_out"] for s in com)
+        print(f"  path check {t}: sweep 8K answer equals the earlier OPRM 8K answer on {same}/{len(com)} samples")
     for s in com:
         W[s]["oprm8k"] = E[s]["oprm8k"]; W[s]["oprm8k_any"] = E[s]["oprm8k_diag"]["any_ok"]
     acc = {k: sum(W[s][k] for s in com) / len(com) for k in sizes}

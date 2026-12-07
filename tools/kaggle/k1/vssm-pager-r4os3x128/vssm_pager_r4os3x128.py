@@ -1,4 +1,4 @@
-"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa3 128k samples 0-19."""
+"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 21: OPRM chunk sweep 2K/4K/8K/16K/32K (8K = path check vs oq3x128; replaces the smoke, which sat 5 h in the queue), BABILong qa3 128k samples 0-19."""
 import base64, glob, hashlib, json, lzma, os, shutil, subprocess, sys, time
 
 src = glob.glob("/kaggle/input/**/big_baseline.py", recursive=True)
@@ -25,7 +25,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "flash-linear-atte
 subprocess.run(["nvidia-smi", "-L"])
 OUT = "/kaggle/working"
 t0 = time.time()
-cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'oprmsweep', '--oprmsweep', '{"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000}']
+cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'oprmsweep', '--oprmsweep', '{"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "chunks": [2048, 4096, 8192, 16384, 32768], "budget_s": 39000}']
 with open(f"{OUT}/pager_rwkv7_r4os3x128.log", "w") as log:
     proc = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     out = []
