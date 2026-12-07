@@ -1,8 +1,7 @@
 # vSSM-Pager / "Remember the words, not the state" — handoff (updated 2026-11-29)
 
-Read this first when continuing in a new Claude account or session. Everything needed is in this folder
-(`C:\Users\dell\Downloads\research_paper\vssm_pager`). Claude memory lives in
-`C:\Users\dell\.claude\projects\C--Users-dell-Downloads-research-paper\memory\` (local, survives an account switch on
+Read this first when continuing the work in a new session. Everything needed is in this folder
+(`C:\Users\dell\Downloads\research_paper\vssm_pager`). Assistant memory notes live in a local folder outside this repository (it survives an account switch on
 this PC); this file duplicates the essentials in case it does not.
 
 ## 1. What the paper is now
@@ -75,7 +74,7 @@ this PC); this file duplicates the essentials in case it does not.
   - Code: `notes_fla.py` 0d92c87b43a0be5d.
   - v1 failed with an out-of-memory error in the OPRM 8K single-pass prefill; v2 prefills in 2K blocks. The smoke
     test (`cmsmoke`) passed.
-  - The Kaggle runs keep going if this Claude session closes, but the local watcher that downloads results may
+  - The Kaggle runs keep going if the local session closes, but the local watcher that downloads results may
     stop. **To resume it** (it only checks and downloads; it pushes nothing new):
     `bash tools/kaggle/watch_jobs.sh "1:cm2x32a 1:cm3x32a 2:cm2x32b 2:cm3x32b" "" > results/queue_logs/round12c.log`
   - **When the runs finish:**
@@ -194,7 +193,7 @@ this PC); this file duplicates the essentials in case it does not.
 | `docs/reports/related_closest_2026_11_23.md` | full-text notes on the closest papers |
 | `tools/kaggle/` | job builder, watcher, account folders k1/ k2/ |
 | `tools/code_history/` | exact code of every round |
-| `docs/presentation/tour/vssm_pager_tour.html` | local copy of the presentation (the claude.ai artifact "vSSM-Pager Tour" belongs to the old Claude account) |
+| `docs/presentation/tour/vssm_pager_tour.html` | local copy of the presentation  |
 | `docs/reports/meeting_update_2026_11_17.md` | last meeting notes (out of date: before Rounds 7–12) |
 
 ## 2026-12-02 14:40 status
