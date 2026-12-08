@@ -18,6 +18,8 @@ def load(*jobs, need, task=None):
     d = {}
     for j in jobs:
         f = f"{O}/{j}/screen/pager_rwkv7_out/pager_rwkv7.jsonl"
+        if not os.path.exists(f):                     # e.g. oq2x128 (qa2 OPRM 8K, samples 0-24) lives in round07
+            f = f"results/raw/round07/{j}/screen/pager_rwkv7_out/pager_rwkv7.jsonl"
         if os.path.exists(f):
             for L in open(f, encoding="utf-8"):
                 r = json.loads(L)
