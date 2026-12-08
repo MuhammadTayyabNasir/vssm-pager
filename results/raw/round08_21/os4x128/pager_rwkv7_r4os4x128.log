@@ -1,0 +1,108 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:18:59,  7.88s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:08<00:36, 25.31it/s]
+Loading weights:  20%|██        | 213/1059 [00:08<00:22, 37.26it/s]
+Loading weights:  24%|██▍       | 256/1059 [00:08<00:16, 48.04it/s]
+Loading weights:  28%|██▊       | 292/1059 [00:09<00:13, 55.46it/s]
+Loading weights:  30%|███       | 319/1059 [00:09<00:11, 62.53it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:09<00:10, 68.96it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:11<00:22, 31.29it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:24, 26.67it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:26, 23.82it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:26, 22.82it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:26, 21.33it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.77it/s]
+Loading weights:  52%|█████▏    | 554/1059 [00:19<00:17, 29.26it/s]
+Loading weights:  53%|█████▎    | 566/1059 [00:21<00:24, 19.77it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:24, 19.16it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:23, 18.85it/s]
+Loading weights:  59%|█████▉    | 629/1059 [00:24<00:21, 19.72it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:20, 19.44it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:28<00:19, 19.00it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:16, 19.88it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:31<00:15, 19.43it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:32<00:13, 20.00it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:34<00:12, 19.63it/s]
+Loading weights:  81%|████████  | 855/1059 [00:36<00:09, 20.40it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:37<00:07, 22.91it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:38<00:06, 22.97it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:40<00:04, 21.37it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:41<00:03, 21.50it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:43<00:01, 20.62it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:44<00:00, 23.98it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:44<00:00, 23.75it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 201s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: oprmsweep =====
+
+Generating qa1 split: 0 examples [00:00, ? examples/s]
+Generating qa1 split: 100 examples [00:00, 101.95 examples/s]
+Generating qa1 split: 100 examples [00:00, 100.28 examples/s]
+
+Generating qa2 split: 0 examples [00:00, ? examples/s]
+Generating qa2 split: 100 examples [00:00, 161.84 examples/s]
+Generating qa2 split: 100 examples [00:00, 159.00 examples/s]
+
+Generating qa3 split: 0 examples [00:00, ? examples/s]
+Generating qa3 split: 100 examples [00:00, 148.46 examples/s]
+Generating qa3 split: 100 examples [00:00, 146.00 examples/s]
+
+Generating qa4 split: 0 examples [00:00, ? examples/s]
+Generating qa4 split: 100 examples [00:00, 155.42 examples/s]
+Generating qa4 split: 100 examples [00:00, 152.70 examples/s]
+
+Generating qa5 split: 0 examples [00:00, ? examples/s]
+Generating qa5 split: 100 examples [00:00, 160.07 examples/s]
+Generating qa5 split: 100 examples [00:00, 157.23 examples/s]
+
+Generating qa6 split: 0 examples [00:00, ? examples/s]
+Generating qa6 split: 100 examples [00:00, 154.59 examples/s]
+Generating qa6 split: 100 examples [00:00, 151.82 examples/s]
+
+Generating qa7 split: 0 examples [00:00, ? examples/s]
+Generating qa7 split: 100 examples [00:00, 172.79 examples/s]
+Generating qa7 split: 100 examples [00:00, 170.81 examples/s]
+
+Generating qa8 split: 0 examples [00:00, ? examples/s]
+Generating qa8 split: 100 examples [00:00, 167.63 examples/s]
+Generating qa8 split: 100 examples [00:00, 165.36 examples/s]
+
+Generating qa9 split: 0 examples [00:00, ? examples/s]
+Generating qa9 split: 100 examples [00:00, 166.18 examples/s]
+Generating qa9 split: 100 examples [00:00, 163.74 examples/s]
+
+Generating qa10 split: 0 examples [00:00, ? examples/s]
+Generating qa10 split: 100 examples [00:00, 168.38 examples/s]
+Generating qa10 split: 100 examples [00:00, 165.96 examples/s]
+    [1] qa4 #0 want 'bedroom' (908s): oprm2k=1 oprm4k=0 oprm16k=0 oprm32k=1
+    [2] qa4 #1 want 'kitchen' (563s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [3] qa4 #2 want 'garden' (570s): oprm2k=0 oprm4k=1 oprm16k=0 oprm32k=0
+    [4] qa4 #3 want 'garden' (574s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [5] qa4 #4 want 'garden' (571s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [6] qa4 #5 want 'office' (575s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [7] qa4 #6 want 'bathroom' (579s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [8] qa4 #7 want 'bedroom' (589s): oprm2k=1 oprm4k=1 oprm16k=0 oprm32k=0
+    [9] qa4 #8 want 'kitchen' (583s): oprm2k=1 oprm4k=0 oprm16k=1 oprm32k=0
+    [10] qa4 #9 want 'bathroom' (564s): oprm2k=0 oprm4k=1 oprm16k=0 oprm32k=0
+    [11] qa4 #10 want 'bedroom' (586s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [12] qa4 #11 want 'office' (585s): oprm2k=0 oprm4k=1 oprm16k=0 oprm32k=0
+    [13] qa4 #12 want 'hallway' (577s): oprm2k=1 oprm4k=0 oprm16k=0 oprm32k=0
+    [14] qa4 #13 want 'bedroom' (569s): oprm2k=1 oprm4k=0 oprm16k=0 oprm32k=0
+    [15] qa4 #14 want 'hallway' (583s): oprm2k=1 oprm4k=0 oprm16k=1 oprm32k=0
+    [16] qa4 #15 want 'bathroom' (562s): oprm2k=0 oprm4k=0 oprm16k=0 oprm32k=0
+    [17] qa4 #16 want 'bathroom' (562s): oprm2k=1 oprm4k=1 oprm16k=0 oprm32k=1
+    [18] qa4 #17 want 'kitchen' (531s): oprm2k=0 oprm4k=1 oprm16k=0 oprm32k=0
+    [19] qa4 #18 want 'bathroom' (584s): oprm2k=1 oprm4k=1 oprm16k=0 oprm32k=0
+    [20] qa4 #19 want 'office' (577s): oprm2k=1 oprm4k=0 oprm16k=0 oprm32k=0
+[oprmsweep] qa4 128k n=20 (11791s): oprm2k:0.45  oprm4k:0.35  oprm16k:0.10  oprm32k:0.10
+  any chunk right: oprm2k:0.90  oprm4k:0.65  oprm16k:0.25  oprm32k:0.10
+  sec per sample: oprm2k:216  oprm4k:151  oprm16k:114  oprm32k:108
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
