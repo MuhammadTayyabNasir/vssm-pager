@@ -1,0 +1,18 @@
+Round 21 OPRM chunk-size sweep, PROVISIONAL (2026-12-08). Per-question right/wrong for 2K/4K/16K/32K taken from the
+Kaggle logs of os5x128 (qa5), os4x128 (qa4, downloaded jsonl) and osAx128 (qa3, qa2, qa1; live log, jsonl not yet
+downloaded). 8K from the earlier oq* runs on the same samples (oq1x128, round07/oq2x128, oq3x128, oq4x128, oq5x128a).
+Sentence arms from ss1x128, sg2x128, sg3x128, ss4x128, ss5x128. BABILong 128K samples 0-19 per task. Exact McNemar.
+Rule (DATA.md Round 21, fixed before results): keep "sentence selection beats OPRM" only if sg16 > best-size OPRM pooled, p<0.05.
+
+task  2K   4K   8K   16K  32K   best   sg16  sg16 vs best      sgfill vs best   sb_fill vs best
+qa1   0.40 0.35 0.55 0.30 0.35  8K     0.75  +6/-2  p=0.29     +8/-3  p=0.23    +4/-7  p=0.55
+qa2   0.05 0.05 0.05 0.05 0.00  8K*    0.65  +12/-0 p=0.0005   +12/-0 p=0.0005  +8/-1  p=0.039
+qa3   0.25 0.20 0.15 0.10 0.05  2K     0.55  +9/-3  p=0.15
+qa4   0.45 0.35 0.15 0.10 0.10  2K     0.60  +5/-2  p=0.45                      +3/-2
+qa5   0.55 0.50 0.35 0.35 0.25  2K     0.95  +8/-0  p=0.0078                    +6/-1  p=0.125
+pooled sg16 vs best-size OPRM (n=100): +40/-7, p=1.07e-6 -> DECISION: keep the claim.
+* qa2 tie at 0.05 (2K/4K/8K/16K); tie-break prefers 8K; sg16 is +12/-0 against 2K, 8K and 16K and +13/-1 against 4K.
+any-chunk-right (some chunk produced the gold answer): qa1 1.00/0.90/-/0.55/0.50, qa2 0.30/0.25/-/0.05/0.00,
+qa3 0.65/0.65/-/0.30/0.05, qa4 0.90/0.65/-/0.25/0.10, qa5 0.80/0.80/-/0.45/0.25 (2K/4K/8K/16K/32K).
+Path check (oc3x128): sweep-code 8K answers equal oq3x128's on 20/20 qa3 samples.
+Final numbers will come from tools/stats/stats_r21.py once osAx128's jsonl is downloaded.
