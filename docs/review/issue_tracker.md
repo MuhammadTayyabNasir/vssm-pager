@@ -58,3 +58,13 @@ Open (need work):
 - M4 (NB-clean) RESOLVED: reset carries qa3 (+8/-0), link rule carries qa2 (+9/-0 over NB-clean). OPRM chunk sweep = Round 21, running.
 - M8 RESOLVED: sentence selector 0.32 s per question.
 - Round 20: name links do not beat sentence BM25 on qa1/qa4/qa5 (primary failed, reported); sentence arms beat all note arms and OPRM 8K there. Claim 3 stays on qa2/qa3.
+
+## Round 4 (Codex, medium, 2026-12-08): weak accept, confidence 4/5 (docs/review/review_r4.md)
+- Numbers: "smaller chunks better on four of five" -> three of five (qa3-qa5; tie qa2, worse qa1); per-task n and 52-93 mean reader tokens in the abstract. FIXED.
+- P1 (Round 21 is a stress test, not fresh confirmation): stated in Sec. 5.6, limitations and conclusion. FIXED (wording); fresh-question test would be new work.
+- P2 (table from live logs): OPEN until osAx128 jsonl is downloaded; rerun tools/stats/stats_r21.py, check duplicate-qa4 agreement with os4x128.
+- p1 (sgfill qa1 p=0.027 misses Holm 0.0167): FIXED.
+- Overclaims: "link rule carries the gain" -> full selector; "unaffected/ties/gives nothing" -> observed differences / not detected; "every sentence arm beats" -> scores higher, sg16 significant; chain caption = token-overlap definition; qa1 "compose facts" -> single-fact retrieval; conclusion "either beats". FIXED.
+- M7 Codestral log row "reader stops at hop 1" -> cause untested. FIXED. m1 full qa4/qa5 and RULER mk/mq prompts. FIXED.
+- n2 repository private: OPEN (user decision: make public or anonymised copy at submission).
+- Stale file name results_port_rwkv7.md -> results/summaries/rwkv7_main.md in the paper. FIXED.
