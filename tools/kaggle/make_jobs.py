@@ -349,6 +349,18 @@ JOBS = {
                 ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa3"], "samples": [0, 20], "chunks": [8192], "budget_s": 39000})]),
     "os5x128": ("Round 21: OPRM chunk sweep 2K/4K/16K/32K (8K from earlier runs), BABILong qa5 128k samples 0-19",
                 ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"config": "128k", "tasks": ["qa5"], "samples": [0, 20], "chunks": [2048, 4096, 16384, 32768], "budget_s": 39000})]),
+    # Round 22 (2026-12-08 21:05, pre-registered in DATA.md; Codex review r4 P1/M4): fresh questions (babilong-1k 128k samples
+    # 500-549), OPRM at the chunk size frozen from Round 21 per task, sentence arms frozen since Round 17e. Code unchanged.
+    "cf3x2k": ("Round 22: OPRM 2K (frozen from Round 21), BABILong-1k qa3 128k samples 500-549",
+               ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa3"], "samples": [500, 550], "chunks": [2048], "budget_s": 40000})]),
+    "cf4x2k": ("Round 22: OPRM 2K (frozen from Round 21), BABILong-1k qa4 128k samples 500-549",
+               ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa4"], "samples": [500, 550], "chunks": [2048], "budget_s": 40000})]),
+    "cf5x2k": ("Round 22: OPRM 2K (frozen from Round 21), BABILong-1k qa5 128k samples 500-549",
+               ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa5"], "samples": [500, 550], "chunks": [2048], "budget_s": 40000})]),
+    "cf12x8k": ("Round 22: sentence arms on BABILong-1k qa1/qa4/qa5 128k samples 500-549, then OPRM 8K (frozen from Round 21) on qa1 and qa2",
+                ["--stages", "mfgold,oprmsweep",
+                 "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa4", "qa5"], "samples": [500, 550], "budget_s": 6000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "qonly"]}),
+                 "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa2"], "samples": [500, 550], "chunks": [8192], "budget_s": 35000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
