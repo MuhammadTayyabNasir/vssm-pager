@@ -1,3 +1,4 @@
+SUPERSEDED 2026-12-08 13:42: confirmed by the downloaded jsonl, see stats_r21.txt (identical numbers).
 Round 21 OPRM chunk-size sweep, PROVISIONAL (2026-12-08). Per-question right/wrong for 2K/4K/16K/32K taken from the
 Kaggle logs of os5x128 (qa5), os4x128 (qa4, downloaded jsonl) and osAx128 (qa3, qa2, qa1; live log, jsonl not yet
 downloaded). 8K from the earlier oq* runs on the same samples (oq1x128, round07/oq2x128, oq3x128, oq4x128, oq5x128a).
