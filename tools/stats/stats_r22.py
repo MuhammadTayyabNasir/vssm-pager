@@ -7,8 +7,8 @@ Usage: python tools/stats/stats_r22.py"""
 import json, math, os
 O = "results/raw/round08_21"
 SIZE = {"qa1": "oprm8k", "qa2": "oprm8k", "qa3": "oprm2k", "qa4": "oprm2k", "qa5": "oprm2k"}
-OJOB = {"qa1": "cf12x8k", "qa2": "cf12x8k", "qa3": "cf3x2k", "qa4": "cf4x2k", "qa5": "cf5x2k"}
-SJOB = {"qa1": "cf12x8k", "qa2": "sh2x128", "qa3": "sh3x128", "qa4": "cf12x8k", "qa5": "cf12x8k"}
+OJOB = {"qa1": "cf1x8k", "qa2": "cf2x8k", "qa3": "cf3x2k", "qa4": "cf4x2k", "qa5": "cf5x2k"}
+SJOB = {"qa1": "cf1x8k", "qa2": "sh2x128", "qa3": "sh3x128", "qa4": "cf1x8k", "qa5": "cf1x8k"}   # amended 21:20 (cf12x8k split)
 ARMS = ("sg16", "sgfill", "sb_fill")
 
 

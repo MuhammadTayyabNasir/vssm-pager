@@ -361,6 +361,14 @@ JOBS = {
                 ["--stages", "mfgold,oprmsweep",
                  "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa4", "qa5"], "samples": [500, 550], "budget_s": 6000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "qonly"]}),
                  "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa2"], "samples": [500, 550], "chunks": [8192], "budget_s": 35000})]),
+    # Round 22 amendment (2026-12-08 21:20, before any result; GPU quota left: justtayyab 4 h, muhammadmobeennasir 8 h):
+    # cf12x8k withdrawn (never started) and split; qa1/qa2 OPRM 8K sample counts are set by these time budgets.
+    "cf1x8k": ("Round 22: sentence arms on BABILong-1k qa1/qa4/qa5 128k samples 500-549, then OPRM 8K (frozen) on qa1, time-capped",
+               ["--stages", "mfgold,oprmsweep",
+                "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa4", "qa5"], "samples": [500, 550], "budget_s": 3000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "qonly"]}),
+                "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1"], "samples": [500, 550], "chunks": [8192], "budget_s": 3000})]),
+    "cf2x8k": ("Round 22: OPRM 8K (frozen) on BABILong-1k qa2 128k samples 500-549, time-capped",
+               ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa2"], "samples": [500, 550], "chunks": [8192], "budget_s": 2200})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
