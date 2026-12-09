@@ -1,0 +1,154 @@
+[{"stream_name":"stdout","time":1.18078331,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.181233349,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.182029645,"data":"big_pager_rwkv7.py 298f7c675a7f621e\n"}
+,{"stream_name":"stdout","time":1.182232429,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.182439528,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.1825376890000001,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.182705626,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":6.418340811,"data":"GPU 0: Tesla T4 (UUID: GPU-ee787a79-79fd-4f4a-e3a1-21b7cba9ecad)\n"}
+,{"stream_name":"stdout","time":6.418375687,"data":"GPU 1: Tesla T4 (UUID: GPU-c5caa105-131b-5d13-22e6-15f6ebbacea8)\n"}
+,{"stream_name":"stdout","time":109.45773698,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":150.244743519,"data":"\n"}
+,{"stream_name":"stdout","time":155.277936048,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":155.37851527,"data":"Loading weights:   0%|          | 1/1059 [00:05\u003c1:28:44,  5.03s/it]\n"}
+,{"stream_name":"stdout","time":156.054261732,"data":"Loading weights:  14%|█▎        | 144/1059 [00:05\u003c00:23, 39.66it/s]\n"}
+,{"stream_name":"stdout","time":156.552631802,"data":"Loading weights:  22%|██▏       | 228/1059 [00:05\u003c00:14, 57.46it/s]\n"}
+,{"stream_name":"stdout","time":156.706831969,"data":"Loading weights:  26%|██▋       | 280/1059 [00:06\u003c00:11, 65.97it/s]\n"}
+,{"stream_name":"stdout","time":157.413673982,"data":"Loading weights:  30%|██▉       | 316/1059 [00:06\u003c00:09, 78.43it/s]\n"}
+,{"stream_name":"stdout","time":159.036813524,"data":"Loading weights:  33%|███▎      | 347/1059 [00:07\u003c00:10, 67.09it/s]\n"}
+,{"stream_name":"stdout","time":160.062939852,"data":"Loading weights:  35%|███▍      | 369/1059 [00:08\u003c00:17, 39.38it/s]\n"}
+,{"stream_name":"stdout","time":161.308546503,"data":"Loading weights:  37%|███▋      | 393/1059 [00:09\u003c00:19, 34.29it/s]\n"}
+,{"stream_name":"stdout","time":162.990279732,"data":"Loading weights:  40%|████      | 426/1059 [00:11\u003c00:20, 31.51it/s]\n"}
+,{"stream_name":"stdout","time":164.648444668,"data":"Loading weights:  43%|████▎     | 459/1059 [00:12\u003c00:22, 26.67it/s]\n"}
+,{"stream_name":"stdout","time":166.202426435,"data":"Loading weights:  46%|████▋     | 492/1059 [00:14\u003c00:23, 24.21it/s]\n"}
+,{"stream_name":"stdout","time":167.96923804,"data":"Loading weights:  50%|████▉     | 525/1059 [00:15\u003c00:22, 23.23it/s]\n"}
+,{"stream_name":"stdout","time":169.545593574,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:17\u003c00:23, 21.65it/s]\n"}
+,{"stream_name":"stdout","time":170.766800053,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:19\u003c00:21, 21.43it/s]\n"}
+,{"stream_name":"stdout","time":171.028643187,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:20\u003c00:19, 22.85it/s]\n"}
+,{"stream_name":"stdout","time":171.135137645,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:20\u003c00:13, 30.29it/s]\n"}
+,{"stream_name":"stdout","time":171.470458088,"data":"Loading weights:  64%|██████▍   | 678/1059 [00:20\u003c00:10, 37.03it/s]\n"}
+,{"stream_name":"stdout","time":171.722145782,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:21\u003c00:10, 36.79it/s]\n"}
+,{"stream_name":"stdout","time":172.17756388,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:21\u003c00:06, 50.09it/s]\n"}
+,{"stream_name":"stdout","time":172.378887309,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:21\u003c00:05, 56.22it/s]\n"}
+,{"stream_name":"stdout","time":172.834591691,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:22\u003c00:03, 71.56it/s]\n"}
+,{"stream_name":"stdout","time":173.053740692,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:22\u003c00:03, 71.83it/s]\n"}
+,{"stream_name":"stdout","time":173.509135193,"data":"Loading weights:  81%|████████  | 855/1059 [00:22\u003c00:02, 85.94it/s]\n"}
+,{"stream_name":"stdout","time":173.764249262,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:23\u003c00:02, 81.37it/s]\n"}
+,{"stream_name":"stdout","time":174.201564071,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:23\u003c00:01, 91.68it/s]\n"}
+,{"stream_name":"stdout","time":174.318050113,"data":"Loading weights:  90%|█████████ | 954/1059 [00:23\u003c00:01, 86.04it/s]\n"}
+,{"stream_name":"stdout","time":174.596089122,"data":"Loading weights:  95%|█████████▍| 1001/1059 [00:24\u003c00:00, 123.22it/s]\n"}
+,{"stream_name":"stdout","time":174.769590159,"data":"Loading weights:  96%|█████████▋| 1021/1059 [00:24\u003c00:00, 108.68it/s]\n"}
+,{"stream_name":"stdout","time":174.794573884,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:24\u003c00:00, 123.81it/s]\n"}
+,{"stream_name":"stdout","time":174.794598065,"data":"Loading weights: 100%|██████████| 1059/1059 [00:24\u003c00:00, 43.14it/s] \n"}
+,{"stream_name":"stdout","time":175.258601336,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":175.258624844,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":175.258629882,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":176.03644191,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 164s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":176.03647226,"data":"\n"}
+,{"stream_name":"stdout","time":176.036476412,"data":"===== stage: mhqa =====\n"}
+,{"stream_name":"stdout","time":180.954618407,"data":"\n"}
+,{"stream_name":"stdout","time":181.085900126,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":181.230187406,"data":"Generating train split: 1734 examples [00:00, 13221.43 examples/s]\n"}
+,{"stream_name":"stdout","time":181.346433149,"data":"Generating train split: 3454 examples [00:00, 12431.20 examples/s]\n"}
+,{"stream_name":"stdout","time":181.450804419,"data":"Generating train split: 5311 examples [00:00, 13892.72 examples/s]\n"}
+,{"stream_name":"stdout","time":181.558507413,"data":"Generating train split: 7134 examples [00:00, 15135.38 examples/s]\n"}
+,{"stream_name":"stdout","time":181.665627838,"data":"Generating train split: 8912 examples [00:00, 15595.36 examples/s]\n"}
+,{"stream_name":"stdout","time":181.770656557,"data":"Generating train split: 10700 examples [00:00, 15952.57 examples/s]\n"}
+,{"stream_name":"stdout","time":181.879053337,"data":"Generating train split: 12481 examples [00:00, 16271.25 examples/s]\n"}
+,{"stream_name":"stdout","time":181.993159245,"data":"Generating train split: 14201 examples [00:00, 16138.61 examples/s]\n"}
+,{"stream_name":"stdout","time":182.100555623,"data":"Generating train split: 15875 examples [00:01, 15669.28 examples/s]\n"}
+,{"stream_name":"stdout","time":182.218061943,"data":"Generating train split: 17544 examples [00:01, 15627.57 examples/s]\n"}
+,{"stream_name":"stdout","time":182.26877704,"data":"Generating train split: 19119 examples [00:01, 14918.28 examples/s]\n"}
+,{"stream_name":"stdout","time":182.268800512,"data":"Generating train split: 19938 examples [00:01, 15173.25 examples/s]\n"}
+,{"stream_name":"stdout","time":182.26919359,"data":"\n"}
+,{"stream_name":"stdout","time":182.3782872,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":182.426430873,"data":"Generating validation split: 1712 examples [00:00, 15732.99 examples/s]\n"}
+,{"stream_name":"stdout","time":182.426471248,"data":"Generating validation split: 2417 examples [00:00, 15396.14 examples/s]\n"}
+,{"stream_name":"stdout","time":188.416270768,"data":"[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train\n"}
+,{"stream_name":"stdout","time":1070.755997748,"data":"    [1] mhqa #200 (3hop) want 'January 2015' (882s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1070.756077039,"data":"        sg16: '\\n\\n\u003c|Context1|\u003e\\nThe House of Representatives is the lower house of the United States Congress, with the'\n"}
+,{"stream_name":"stdout","time":1070.756086273,"data":"        sgfill: '\\n\\n\u003c|Context1|\u003e\\n\u003c|Context2|\u003e\\n\u003c|Context3|\u003e\\n\u003c|'\n"}
+,{"stream_name":"stdout","time":1070.756092553,"data":"        sb_m16: '\\n\\n\u003canswer\u003e\\n1954 United States Senate elections: The 1954 United States Senate elections were held on November 4'\n"}
+,{"stream_name":"stdout","time":1070.756098493,"data":"        sb_fill: '\\n\\n\u003canswer\u003e\\n1954 United States elections: The 1954 United States elections were held on November 4, 19'\n"}
+,{"stream_name":"stdout","time":1070.756115334,"data":"        sg16_lcs: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer\u003e\u003c|endoftext|\u003eYou are a smart and cooperative assistant. Your goal is to'\n"}
+,{"stream_name":"stdout","time":1070.756122091,"data":"        sgfill_lcs: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer\u003e\u003c|endoftext|\u003eYou are a smart and cooperative assistant. Your goal is to'\n"}
+,{"stream_name":"stdout","time":1070.756139562,"data":"        sb_m16_lcs: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer\u003e\u003c|endoftext|\u003eYou are a smart and cooperative assistant. Your goal is to'\n"}
+,{"stream_name":"stdout","time":1070.756334466,"data":"        sb_fill_lcs: '\\n\\n\u003canswer\u003e\\n1954 United States elections: The 1954 United States elections were held on November 4, 19'\n"}
+,{"stream_name":"stdout","time":1070.756345185,"data":"        sg16_noobj: '\\n\\n\u003c|Context1|\u003e\\nThe House of Representatives is the lower house of the United States Congress, with the'\n"}
+,{"stream_name":"stdout","time":1070.756350813,"data":"        sg16_noexp: '\\n\\n\u003ccontext\u003e\\nThe House of Representatives is the lower house of the bicameral United States Congress, the upper'\n"}
+,{"stream_name":"stdout","time":1070.756355698,"data":"        gold: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer\u003e\u003c|endoftext|\u003eYou are a smart and cooperative assistant. Your goal is to'\n"}
+,{"stream_name":"stdout","time":1070.756360793,"data":"        gold_m1: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer\u003e\u003c|endoftext|\u003eYou are a smart and cooperative assistant. Your goal is to'\n"}
+,{"stream_name":"stdout","time":1070.756380969,"data":"        qonly: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that had\"\n"}
+,{"stream_name":"stdout","time":1070.756395638,"data":"        oprm2k: ' The party with majorities in Congress prior to the 1954 elections gained control of the body which determines rules of the US'\n"}
+,{"stream_name":"stdout","time":1070.756399859,"data":"        oprm8k: \"\\n\\nPlease answer the question by rephrasing it.\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this\"\n"}
+,{"stream_name":"stdout","time":1620.620647,"data":"    [2] mhqa #201 (3hop) want 'January 2015' (550s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1620.620689891,"data":"        sg16: '\\n\\n\u003ccontext\u003e\\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'\n"}
+,{"stream_name":"stdout","time":1620.620697062,"data":"        sgfill: '\\n\\n\u003ccontext\u003e\\nHouse of Representatives (United States): The United States House of Representatives is the lower chamber of the'\n"}
+,{"stream_name":"stdout","time":1620.620703262,"data":"        sb_m16: '\\n\\n\u003ccontext\u003e\\nThe United States House of Representatives is the lower chamber of the United States Congress, the Senate being'\n"}
+,{"stream_name":"stdout","time":1620.620708431,"data":"        sb_fill: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'\n"}
+,{"stream_name":"stdout","time":1620.620713371,"data":"        sg16_lcs: '\\n\\n\u003canswer\u003e\\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'\n"}
+,{"stream_name":"stdout","time":1620.620718161,"data":"        sgfill_lcs: '\\n\\n\u003canswer\u003e\\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'\n"}
+,{"stream_name":"stdout","time":1620.620723646,"data":"        sb_m16_lcs: '\\n\\n\u003canswer\u003e\\n2009\\n\u003c/answer\u003e\\n\\n\u003ccontext\u003e\\nThe United States House of Representatives is the'\n"}
+,{"stream_name":"stdout","time":1620.620728607,"data":"        sb_fill_lcs: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'\n"}
+,{"stream_name":"stdout","time":1620.620733472,"data":"        sg16_noobj: '\\n\\n\u003ccontext\u003e\\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'\n"}
+,{"stream_name":"stdout","time":1620.620744458,"data":"        sg16_noexp: '\\n\\n\u003ccontext\u003e\\nThe House of Representatives is the lower house of the bicameral United States Congress, with the'\n"}
+,{"stream_name":"stdout","time":1620.620748929,"data":"        gold: '\\n\\n\u003canswer\u003e\\n2014\\n\u003c/answer\u003e\\n\\n\u003ccontext\u003e\\n\\nThe 2014 United States Senate elections were'\n"}
+,{"stream_name":"stdout","time":1620.620753821,"data":"        gold_m1: '\\n\\n\u003canswer\u003e\\n2014\\n\u003c/answer\u003e\\n\\n\u003ccontext\u003e\\n\\nThe United States Senate is the upper chamber'\n"}
+,{"stream_name":"stdout","time":1620.620758719,"data":"        qonly: \"\\n\\nAssistant: \u003cthink\u003e\\nOkay, let's tackle this question. The user is asking when the party that\"\n"}
+,{"stream_name":"stdout","time":1620.62076389,"data":"        oprm2k: '\\n\\n\u003ccontext\u003e\\n\\nList of current members of the Rajya Sabha: The Rajya Sabha or Council of States is'\n"}
+,{"stream_name":"stdout","time":1620.620768211,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e{\"name\": \"search\", \"arguments\": {\"query\": [\"When did the party that'\n"}
+,{"stream_name":"stdout","time":2207.998498069,"data":"    [3] mhqa #202 (2hop) want 'Digital First Media' (587s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=1 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2207.998535027,"data":"        sg16: '\\n\\n\u003ccontext-answer\u003e\\nThe Daily News\\n\u003c/context-answer\u003e\\n\\n\u003ccontext\u003e\\nThe Daily News'\n"}
+,{"stream_name":"stdout","time":2207.998542189,"data":"        sgfill: '\\n\\n\u003ccontext-answer\u003e\\nThe Daily News\\n\u003c/context-answer\u003e\\n\\nQuestion: What is the name of'\n"}
+,{"stream_name":"stdout","time":2207.998547787,"data":"        sb_m16: '\\n\\n\u003ccontext\u003e\\nThe Daily News (Palo Alto): The Daily News, originally the Palo Alto Daily News'\n"}
+,{"stream_name":"stdout","time":2207.998553186,"data":"        sb_fill: ' The Daily News was formed from the owner of the The Daily News.\\n\\n'\n"}
+,{"stream_name":"stdout","time":2207.998558538,"data":"        sg16_lcs: \"\\n\\nA:\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2207.998564021,"data":"        sgfill_lcs: \"\\n\\nA:\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2207.998581184,"data":"        sb_m16_lcs: \"\\n\\nA:\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2207.998586219,"data":"        sb_fill_lcs: ' The Daily News was formed from the owner of the The Daily News.\\n\\n'\n"}
+,{"stream_name":"stdout","time":2207.998591376,"data":"        sg16_noobj: '\\n\\n\u003ccontext-answer\u003e\\nThe Daily News\\n\u003c/context-answer\u003e\\n\\n\u003ccontext\u003e\\nThe Daily News'\n"}
+,{"stream_name":"stdout","time":2207.998596731,"data":"        sg16_noexp: '\\n\\n\u003canswer\u003e\\nThe Daily News was owned by the Tribune Company, which was formed from the owner of the The'\n"}
+,{"stream_name":"stdout","time":2207.998602255,"data":"        gold: ' MediaNews Group\\n\\n'\n"}
+,{"stream_name":"stdout","time":2207.99860699,"data":"        gold_m1: '\\n\\n\u003ccontext\u003e\\n\\nThe Daily News: The Daily News was founded in 1919 by Joseph Medill Patterson as the'\n"}
+,{"stream_name":"stdout","time":2207.998612146,"data":"        qonly: \"\\n\\nA:\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2207.998617331,"data":"        oprm2k: '\\n\\nProvide concise, accurate answers based only on the information in the context.\\n\\nContext:\\n\\n\u003ccontext\u003e\\n\\nThe'\n"}
+,{"stream_name":"stdout","time":2207.998622804,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe Daily News: The Daily News is a daily newspaper based in New York City. It was'\n"}
+,{"stream_name":"stdout","time":2207.998633819,"data":"[mhqa] mhqa n=3 (2020s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  sg16_lcs:0.00  sgfill_lcs:0.00  sb_m16_lcs:0.00  sb_fill_lcs:0.00  sg16_noobj:0.00  sg16_noexp:0.00  gold:0.33  gold_m1:0.00  qonly:0.00  oprm2k:0.00  oprm8k:0.00\n"}
+,{"stream_name":"stdout","time":2207.998642036,"data":"  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.67  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_lcs_has:0.00  sg16_lcs_allsup:0.00  sgfill_lcs_has:0.00  sgfill_lcs_allsup:0.00  sb_m16_lcs_has:0.00  sb_m16_lcs_allsup:0.00  sb_fill_lcs_has:0.67  sb_fill_lcs_allsup:0.00  sg16_noobj_has:0.00  sg16_noobj_allsup:0.00  sg16_noexp_has:0.00  sg16_noexp_allsup:0.00  sg16_tokens:578.67  sgfill_tokens:798.33  sb_m16_tokens:576.67  sb_fill_tokens:798.67  sg16_lcs_tokens:76.67  sgfill_lcs_tokens:76.67  sb_m16_lcs_tokens:75.33  sb_fill_lcs_tokens:798.67  sg16_noobj_tokens:578.67  sg16_noexp_tokens:232.33\n"}
+,{"stream_name":"stdout","time":2214.224417638,"data":"[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train\n"}
+,{"stream_name":"stdout","time":2247.76417198,"data":"    [1] mhqa_lc #200 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0\n"}
+,{"stream_name":"stdout","time":2247.764213124,"data":"        sg16: '\\n\\n\u003ccontext\u003e\\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'\n"}
+,{"stream_name":"stdout","time":2247.764219193,"data":"        sgfill: '\\n\\n\u003ccontext\u003e\\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'\n"}
+,{"stream_name":"stdout","time":2247.764223861,"data":"        sb_m16: \"\\n\\nAssistant: \u003cthink\u003e\\nOkay, let's tackle this question. The user is asking when the party that\"\n"}
+,{"stream_name":"stdout","time":2247.764229047,"data":"        sb_fill: '\\n\\n\u003csolution\u003e\\n1954 united states elections: the united states house of representatives elections of 1954 were held on'\n"}
+,{"stream_name":"stdout","time":2247.764233477,"data":"        gold: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that had\"\n"}
+,{"stream_name":"stdout","time":2247.764237562,"data":"        gold_m1: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that had\"\n"}
+,{"stream_name":"stdout","time":2247.76424206,"data":"        qonly: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that had\"\n"}
+,{"stream_name":"stdout","time":2281.816961915,"data":"    [2] mhqa_lc #201 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0\n"}
+,{"stream_name":"stdout","time":2281.816995364,"data":"        sg16: '\\n\\n\u003ccontext\u003e\\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'\n"}
+,{"stream_name":"stdout","time":2281.817002403,"data":"        sgfill: '\\n\\n\u003ccontext\u003e\\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'\n"}
+,{"stream_name":"stdout","time":2281.817007961,"data":"        sb_m16: '\\n\\n\u003ccontext\u003e\\nthe united states house of representatives is the lower chamber of the united states congress, the bicamera'\n"}
+,{"stream_name":"stdout","time":2281.81701566,"data":"        sb_fill: '\\n\\n\u003cAnswer\u003e\\n\\nThe context states that the republicans took control of the house in 2010, and the sen'\n"}
+,{"stream_name":"stdout","time":2281.817026294,"data":"        gold: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that holds\"\n"}
+,{"stream_name":"stdout","time":2281.817030218,"data":"        gold_m1: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking when the party that holds\"\n"}
+,{"stream_name":"stdout","time":2281.817034181,"data":"        qonly: \"\\n\\nAssistant: \u003cthink\u003e\\nOkay, let's tackle this question. The user is asking when the party that\"\n"}
+,{"stream_name":"stdout","time":2311.710029864,"data":"    [3] mhqa_lc #202 (2hop) want 'Digital First Media' (30s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0\n"}
+,{"stream_name":"stdout","time":2311.71005566,"data":"        sg16: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2311.710062742,"data":"        sgfill: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2311.710078925,"data":"        sb_m16: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2311.710083824,"data":"        sb_fill: '\\n\\n\u003ccontext\u003e\\nthe daily news: the daily news is a daily newspaper published in los angeles, california'\n"}
+,{"stream_name":"stdout","time":2311.710088236,"data":"        gold: '\\n\\n\u003ccontext\u003e\\n\\nthe daily news (palo alto): the daily news, originally the palo alto daily news'\n"}
+,{"stream_name":"stdout","time":2311.710096717,"data":"        gold_m1: \"\\n\\n\u003ccontext\u003e\\n\\nthe monterey county herald: in december, 2013, the herald's\"\n"}
+,{"stream_name":"stdout","time":2311.710100602,"data":"        qonly: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking which publisher was formed from\"\n"}
+,{"stream_name":"stdout","time":2311.710104298,"data":"[mhqa] mhqa_lc n=3 (97s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  gold:0.00  gold_m1:0.00  qonly:0.00\n"}
+,{"stream_name":"stdout","time":2311.710107648,"data":"  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.00  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_tokens:74.67  sgfill_tokens:74.67  sb_m16_tokens:73.00  sb_fill_tokens:796.67\n"}
+,{"stream_name":"stdout","time":2311.73647408,"data":"\n"}
+,{"stream_name":"stdout","time":2311.736498191,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":2316.576506764,"data":"exit code 0 2310s\n"}
+,{"stream_name":"stderr","time":2318.671725089,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2318.671753401,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2318.892220236,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2318.892245532,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2319.669158327,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2320.580690954,"data":"[NbConvertApp] Writing 369477 bytes to __results__.html\n"}
+]

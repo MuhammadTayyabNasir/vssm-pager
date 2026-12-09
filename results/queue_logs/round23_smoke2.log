@@ -1,0 +1,98 @@
+11:06 RUNNING
+11:10 RUNNING
+11:14 RUNNING
+11:18 RUNNING
+11:22 RUNNING
+11:26 RUNNING
+11:30 RUNNING
+11:34 RUNNING
+11:38 RUNNING
+11:42 RUNNING
+11:46 RUNNING
+11:50 RUNNING
+11:54 RUNNING
+11:59 RUNNING
+12:03 RUNNING
+12:07 COMPLETE
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #200 (3hop) want 'January 2015' (882s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<|Context1|>\nThe House of Representatives is the lower house of the United States Congress, with the'
+        sgfill: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+        sb_m16: '\n\n<answer>\n1954 United States Senate elections: The 1954 United States Senate elections were held on November 4'
+        sb_fill: '\n\n<answer>\n1954 United States elections: The 1954 United States elections were held on November 4, 19'
+        sg16_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sgfill_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sb_m16_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sb_fill_lcs: '\n\n<answer>\n1954 United States elections: The 1954 United States elections were held on November 4, 19'
+        sg16_noobj: '\n\n<|Context1|>\nThe House of Representatives is the lower house of the United States Congress, with the'
+        sg16_noexp: '\n\n<context>\nThe House of Representatives is the lower house of the bicameral United States Congress, the upper'
+        gold: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        gold_m1: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        oprm2k: ' The party with majorities in Congress prior to the 1954 elections gained control of the body which determines rules of the US'
+        oprm8k: "\n\nPlease answer the question by rephrasing it.\n\nAssistant: <think>Okay, let's tackle this"
+    [2] mhqa #201 (3hop) want 'January 2015' (550s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context>\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'
+        sgfill: '\n\n<context>\nHouse of Representatives (United States): The United States House of Representatives is the lower chamber of the'
+        sb_m16: '\n\n<context>\nThe United States House of Representatives is the lower chamber of the United States Congress, the Senate being'
+        sb_fill: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'
+        sg16_lcs: '\n\n<answer>\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'
+        sgfill_lcs: '\n\n<answer>\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'
+        sb_m16_lcs: '\n\n<answer>\n2009\n</answer>\n\n<context>\nThe United States House of Representatives is the'
+        sb_fill_lcs: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'
+        sg16_noobj: '\n\n<context>\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'
+        sg16_noexp: '\n\n<context>\nThe House of Representatives is the lower house of the bicameral United States Congress, with the'
+        gold: '\n\n<answer>\n2014\n</answer>\n\n<context>\n\nThe 2014 United States Senate elections were'
+        gold_m1: '\n\n<answer>\n2014\n</answer>\n\n<context>\n\nThe United States Senate is the upper chamber'
+        qonly: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+        oprm2k: '\n\n<context>\n\nList of current members of the Rajya Sabha: The Rajya Sabha or Council of States is'
+        oprm8k: '\n\n<tool_call>{"name": "search", "arguments": {"query": ["When did the party that'
+    [3] mhqa #202 (2hop) want 'Digital First Media' (587s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=1 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\n<context>\nThe Daily News'
+        sgfill: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\nQuestion: What is the name of'
+        sb_m16: '\n\n<context>\nThe Daily News (Palo Alto): The Daily News, originally the Palo Alto Daily News'
+        sb_fill: ' The Daily News was formed from the owner of the The Daily News.\n\n'
+        sg16_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sgfill_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_m16_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_fill_lcs: ' The Daily News was formed from the owner of the The Daily News.\n\n'
+        sg16_noobj: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\n<context>\nThe Daily News'
+        sg16_noexp: '\n\n<answer>\nThe Daily News was owned by the Tribune Company, which was formed from the owner of the The'
+        gold: ' MediaNews Group\n\n'
+        gold_m1: '\n\n<context>\n\nThe Daily News: The Daily News was founded in 1919 by Joseph Medill Patterson as the'
+        qonly: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        oprm2k: '\n\nProvide concise, accurate answers based only on the information in the context.\n\nContext:\n\n<context>\n\nThe'
+        oprm8k: '\n\n<context>\nThe Daily News: The Daily News is a daily newspaper based in New York City. It was'
+[mhqa] mhqa n=3 (2020s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  sg16_lcs:0.00  sgfill_lcs:0.00  sb_m16_lcs:0.00  sb_fill_lcs:0.00  sg16_noobj:0.00  sg16_noexp:0.00  gold:0.33  gold_m1:0.00  qonly:0.00  oprm2k:0.00  oprm8k:0.00
+  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.67  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_lcs_has:0.00  sg16_lcs_allsup:0.00  sgfill_lcs_has:0.00  sgfill_lcs_allsup:0.00  sb_m16_lcs_has:0.00  sb_m16_lcs_allsup:0.00  sb_fill_lcs_has:0.67  sb_fill_lcs_allsup:0.00  sg16_noobj_has:0.00  sg16_noobj_allsup:0.00  sg16_noexp_has:0.00  sg16_noexp_allsup:0.00  sg16_tokens:578.67  sgfill_tokens:798.33  sb_m16_tokens:576.67  sb_fill_tokens:798.67  sg16_lcs_tokens:76.67  sgfill_lcs_tokens:76.67  sb_m16_lcs_tokens:75.33  sb_fill_lcs_tokens:798.67  sg16_noobj_tokens:578.67  sg16_noexp_tokens:232.33
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa_lc #200 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'
+        sgfill: '\n\n<context>\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'
+        sb_m16: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+        sb_fill: '\n\n<solution>\n1954 united states elections: the united states house of representatives elections of 1954 were held on'
+        gold: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        gold_m1: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+    [2] mhqa_lc #201 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'
+        sgfill: '\n\n<context>\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'
+        sb_m16: '\n\n<context>\nthe united states house of representatives is the lower chamber of the united states congress, the bicamera'
+        sb_fill: '\n\n<Answer>\n\nThe context states that the republicans took control of the house in 2010, and the sen'
+        gold: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that holds"
+        gold_m1: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that holds"
+        qonly: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+    [3] mhqa_lc #202 (2hop) want 'Digital First Media' (30s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sgfill: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_m16: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_fill: '\n\n<context>\nthe daily news: the daily news is a daily newspaper published in los angeles, california'
+        gold: '\n\n<context>\n\nthe daily news (palo alto): the daily news, originally the palo alto daily news'
+        gold_m1: "\n\n<context>\n\nthe monterey county herald: in december, 2013, the herald's"
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+[mhqa] mhqa_lc n=3 (97s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  gold:0.00  gold_m1:0.00  qonly:0.00
+  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.00  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_tokens:74.67  sgfill_tokens:74.67  sb_m16_tokens:73.00  sb_fill_tokens:796.67
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+,{"stream_name":"stdout","time":2207.998642036,"data":"  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.67  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_lcs_has:0.00  sg16_lcs_allsup:0.00  sgfill_lcs_has:0.00  sgfill_lcs_allsup:0.00  sb_m16_lcs_has:0.00  sb_m16_lcs_allsup:0.00  sb_fill_lcs_has:0.67  sb_fill_lcs_allsup:0.00  sg16_noobj_has:0.00  sg16_noobj_allsup:0.00  sg16_noexp_has:0.00  sg16_noexp_allsup:0.00  sg16_tokens:578.67  sgfill_tokens:798.33  sb_m16_tokens:576.67  sb_fill_tokens:798.67  sg16_lcs_tokens:76.67  sgfill_lcs_tokens:76.67  sb_m16_lcs_tokens:75.33  sb_fill_lcs_tokens:798.67  sg16_noobj_tokens:578.67  sg16_noexp_tokens:232.33\n"}
+,{"stream_name":"stdout","time":2311.710107648,"data":"  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.00  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_tokens:74.67  sgfill_tokens:74.67  sb_m16_tokens:73.00  sb_fill_tokens:796.67\n"}
+,{"stream_name":"stdout","time":2311.736498191,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}

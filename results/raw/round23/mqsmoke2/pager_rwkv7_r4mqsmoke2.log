@@ -1,0 +1,139 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:05<1:28:44,  5.03s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:05<00:23, 39.66it/s]
+Loading weights:  22%|██▏       | 228/1059 [00:05<00:14, 57.46it/s]
+Loading weights:  26%|██▋       | 280/1059 [00:06<00:11, 65.97it/s]
+Loading weights:  30%|██▉       | 316/1059 [00:06<00:09, 78.43it/s]
+Loading weights:  33%|███▎      | 347/1059 [00:07<00:10, 67.09it/s]
+Loading weights:  35%|███▍      | 369/1059 [00:08<00:17, 39.38it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:09<00:19, 34.29it/s]
+Loading weights:  40%|████      | 426/1059 [00:11<00:20, 31.51it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:12<00:22, 26.67it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:14<00:23, 24.21it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:15<00:22, 23.23it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:17<00:23, 21.65it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:19<00:21, 21.43it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:20<00:19, 22.85it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:20<00:13, 30.29it/s]
+Loading weights:  64%|██████▍   | 678/1059 [00:20<00:10, 37.03it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:21<00:10, 36.79it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:21<00:06, 50.09it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:21<00:05, 56.22it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:22<00:03, 71.56it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:22<00:03, 71.83it/s]
+Loading weights:  81%|████████  | 855/1059 [00:22<00:02, 85.94it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:23<00:02, 81.37it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:23<00:01, 91.68it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:23<00:01, 86.04it/s]
+Loading weights:  95%|█████████▍| 1001/1059 [00:24<00:00, 123.22it/s]
+Loading weights:  96%|█████████▋| 1021/1059 [00:24<00:00, 108.68it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:24<00:00, 123.81it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:24<00:00, 43.14it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 164s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13221.43 examples/s]
+Generating train split: 3454 examples [00:00, 12431.20 examples/s]
+Generating train split: 5311 examples [00:00, 13892.72 examples/s]
+Generating train split: 7134 examples [00:00, 15135.38 examples/s]
+Generating train split: 8912 examples [00:00, 15595.36 examples/s]
+Generating train split: 10700 examples [00:00, 15952.57 examples/s]
+Generating train split: 12481 examples [00:00, 16271.25 examples/s]
+Generating train split: 14201 examples [00:00, 16138.61 examples/s]
+Generating train split: 15875 examples [00:01, 15669.28 examples/s]
+Generating train split: 17544 examples [00:01, 15627.57 examples/s]
+Generating train split: 19119 examples [00:01, 14918.28 examples/s]
+Generating train split: 19938 examples [00:01, 15173.25 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 15732.99 examples/s]
+Generating validation split: 2417 examples [00:00, 15396.14 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #200 (3hop) want 'January 2015' (882s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<|Context1|>\nThe House of Representatives is the lower house of the United States Congress, with the'
+        sgfill: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+        sb_m16: '\n\n<answer>\n1954 United States Senate elections: The 1954 United States Senate elections were held on November 4'
+        sb_fill: '\n\n<answer>\n1954 United States elections: The 1954 United States elections were held on November 4, 19'
+        sg16_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sgfill_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sb_m16_lcs: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        sb_fill_lcs: '\n\n<answer>\n1954 United States elections: The 1954 United States elections were held on November 4, 19'
+        sg16_noobj: '\n\n<|Context1|>\nThe House of Representatives is the lower house of the United States Congress, with the'
+        sg16_noexp: '\n\n<context>\nThe House of Representatives is the lower house of the bicameral United States Congress, the upper'
+        gold: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        gold_m1: '\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart and cooperative assistant. Your goal is to'
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        oprm2k: ' The party with majorities in Congress prior to the 1954 elections gained control of the body which determines rules of the US'
+        oprm8k: "\n\nPlease answer the question by rephrasing it.\n\nAssistant: <think>Okay, let's tackle this"
+    [2] mhqa #201 (3hop) want 'January 2015' (550s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=0 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context>\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'
+        sgfill: '\n\n<context>\nHouse of Representatives (United States): The United States House of Representatives is the lower chamber of the'
+        sb_m16: '\n\n<context>\nThe United States House of Representatives is the lower chamber of the United States Congress, the Senate being'
+        sb_fill: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'
+        sg16_lcs: '\n\n<answer>\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'
+        sgfill_lcs: '\n\n<answer>\nThe party that holds the majority in the House of Representatives took control of the branch that gives regulators'
+        sb_m16_lcs: '\n\n<answer>\n2009\n</answer>\n\n<context>\nThe United States House of Representatives is the'
+        sb_fill_lcs: ' The party that holds the majority in the House of Representatives took control of the branch that gives regulators discretion to prohibit proprietary trades'
+        sg16_noobj: '\n\n<context>\nHouse of Representatives: The House of Representatives is the lower house of the bicameral legislature of'
+        sg16_noexp: '\n\n<context>\nThe House of Representatives is the lower house of the bicameral United States Congress, with the'
+        gold: '\n\n<answer>\n2014\n</answer>\n\n<context>\n\nThe 2014 United States Senate elections were'
+        gold_m1: '\n\n<answer>\n2014\n</answer>\n\n<context>\n\nThe United States Senate is the upper chamber'
+        qonly: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+        oprm2k: '\n\n<context>\n\nList of current members of the Rajya Sabha: The Rajya Sabha or Council of States is'
+        oprm8k: '\n\n<tool_call>{"name": "search", "arguments": {"query": ["When did the party that'
+    [3] mhqa #202 (2hop) want 'Digital First Media' (587s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 sg16_lcs=0 sgfill_lcs=0 sb_m16_lcs=0 sb_fill_lcs=0 sg16_noobj=0 sg16_noexp=0 gold=1 gold_m1=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\n<context>\nThe Daily News'
+        sgfill: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\nQuestion: What is the name of'
+        sb_m16: '\n\n<context>\nThe Daily News (Palo Alto): The Daily News, originally the Palo Alto Daily News'
+        sb_fill: ' The Daily News was formed from the owner of the The Daily News.\n\n'
+        sg16_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sgfill_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_m16_lcs: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_fill_lcs: ' The Daily News was formed from the owner of the The Daily News.\n\n'
+        sg16_noobj: '\n\n<context-answer>\nThe Daily News\n</context-answer>\n\n<context>\nThe Daily News'
+        sg16_noexp: '\n\n<answer>\nThe Daily News was owned by the Tribune Company, which was formed from the owner of the The'
+        gold: ' MediaNews Group\n\n'
+        gold_m1: '\n\n<context>\n\nThe Daily News: The Daily News was founded in 1919 by Joseph Medill Patterson as the'
+        qonly: "\n\nA:\n<think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        oprm2k: '\n\nProvide concise, accurate answers based only on the information in the context.\n\nContext:\n\n<context>\n\nThe'
+        oprm8k: '\n\n<context>\nThe Daily News: The Daily News is a daily newspaper based in New York City. It was'
+[mhqa] mhqa n=3 (2020s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  sg16_lcs:0.00  sgfill_lcs:0.00  sb_m16_lcs:0.00  sb_fill_lcs:0.00  sg16_noobj:0.00  sg16_noexp:0.00  gold:0.33  gold_m1:0.00  qonly:0.00  oprm2k:0.00  oprm8k:0.00
+  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.67  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_lcs_has:0.00  sg16_lcs_allsup:0.00  sgfill_lcs_has:0.00  sgfill_lcs_allsup:0.00  sb_m16_lcs_has:0.00  sb_m16_lcs_allsup:0.00  sb_fill_lcs_has:0.67  sb_fill_lcs_allsup:0.00  sg16_noobj_has:0.00  sg16_noobj_allsup:0.00  sg16_noexp_has:0.00  sg16_noexp_allsup:0.00  sg16_tokens:578.67  sgfill_tokens:798.33  sb_m16_tokens:576.67  sb_fill_tokens:798.67  sg16_lcs_tokens:76.67  sgfill_lcs_tokens:76.67  sb_m16_lcs_tokens:75.33  sb_fill_lcs_tokens:798.67  sg16_noobj_tokens:578.67  sg16_noexp_tokens:232.33
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa_lc #200 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'
+        sgfill: '\n\n<context>\nthe party with majorities in congress prior to the 1954 elections gained control of the body which'
+        sb_m16: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+        sb_fill: '\n\n<solution>\n1954 united states elections: the united states house of representatives elections of 1954 were held on'
+        gold: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        gold_m1: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that had"
+    [2] mhqa_lc #201 (3hop) want 'January 2015' (34s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'
+        sgfill: '\n\n<context>\nthe party that holds the majority in the house of representatives takes control of the branch that gives regulators'
+        sb_m16: '\n\n<context>\nthe united states house of representatives is the lower chamber of the united states congress, the bicamera'
+        sb_fill: '\n\n<Answer>\n\nThe context states that the republicans took control of the house in 2010, and the sen'
+        gold: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that holds"
+        gold_m1: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when the party that holds"
+        qonly: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking when the party that"
+    [3] mhqa_lc #202 (2hop) want 'Digital First Media' (30s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sgfill: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_m16: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+        sb_fill: '\n\n<context>\nthe daily news: the daily news is a daily newspaper published in los angeles, california'
+        gold: '\n\n<context>\n\nthe daily news (palo alto): the daily news, originally the palo alto daily news'
+        gold_m1: "\n\n<context>\n\nthe monterey county herald: in december, 2013, the herald's"
+        qonly: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking which publisher was formed from"
+[mhqa] mhqa_lc n=3 (97s) em: sg16:0.00  sgfill:0.00  sb_m16:0.00  sb_fill:0.00  gold:0.00  gold_m1:0.00  qonly:0.00
+  diag: sg16_has:0.00  sg16_allsup:0.00  sgfill_has:0.00  sgfill_allsup:0.00  sb_m16_has:0.00  sb_m16_allsup:0.00  sb_fill_has:0.67  sb_fill_allsup:0.00  sg16_tokens:74.67  sgfill_tokens:74.67  sb_m16_tokens:73.00  sb_fill_tokens:796.67
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
