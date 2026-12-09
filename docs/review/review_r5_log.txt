@@ -1,0 +1,1149 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\dell\Downloads\research_paper\vssm_pager
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a258f1-3986-7b22-8473-9fbef1fa9e38
+--------
+user
+You are the same strict Reviewer 2 (round 5). Your round-4 review is docs/review/review_r4.md; the authors' responses are at the end of docs/review/issue_tracker.md (Round 4 section). The object under review is paper/main.tex (read it). Since round 4 the authors applied your wording fixes and ran Round 22: a pre-registered fresh-question test (BABILong-1k 128K samples 500-549) of frozen sg16 vs OPRM at the chunk size frozen from Round 21 (new paragraph and Table tab:fresh in Section sec:oprmsweep). Raw numbers: results/raw/round08_21/stats_r21.txt, results/raw/round08_21/stats_r22.txt, and the Round 21-22 rows of DATA.md (pre-registration and amendment, with times). Spot-check numbers with rg rather than rereading whole files; do not read src/ code files in full. Keep tool use small.
+Write your round-5 review:
+1. Summary of the paper's claims in 3 sentences.
+2. For each of P1, P2, p1, M2, M4, M7, m1, n1, n2 and your round-4 overclaim list: RESOLVED / PARTLY / NOT RESOLVED, one sentence why.
+3. Check every number in the abstract, Table tab:oprmsweep and Table tab:fresh against the raw files; list mismatches with line numbers.
+4. Judge Round 22: is the design (frozen size chosen on separate questions, unequal n per task from a time budget fixed before results, pooled primary) adequate, and does the text say exactly what it supports?
+5. Any remaining overclaim (quote, line, fix).
+6. New issues (Q1.., q1..), each with the one thing that would fix it.
+7. Recommendation (strong reject .. strong accept), confidence 1-5, venue tier, and what single change would most raise your score.
+Be concise (under 900 words). Plain markdown.
+codex
+I’ll read the manuscript and round-4 review, then spot-check the reported numbers and registration times against the raw records.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'round 4' docs/review/issue_tracker.md; rg -n -i 'round 2[12]|amendment|500.549' DATA.md" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content docs/review/review_r4.md' in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content paper/main.tex | ForEach-Object { $i++; "${i} $_" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 2377ms:
+## Summary
+
+On 128K-token BABILong inputs, re-reading selected text from an empty state improves frozen RWKV-7 accuracy, with the reset and the choice of evidence contributing differently by task. On qa2 and qa3, the native note writer discards most intact support chains, and sentence-level name linking beats token-matched BM25+PRF on held-out questions from the same generator. The linking advantage disappears under lower-casing and is undetected on qa1, qa4 and qa5, while the short sentence selector beats test-selected OPRM pooled across the five tasks.
+
+## Round-3 issues
+
+| Issue | Verdict | Reason |
+|---|---|---|
+| M2 | PARTLY | Line 146 acknowledges that direct hits exhaust their candidates at 323â€“436 tokens. Expansion still changes both evidence and budget. |
+| M4 | PARTLY | Round 19 supplies the missing same-four-note reset controls on qa2/qa3. Round 21 supplies a useful five-size stress test, but the requested independently tuned OPRM comparison remains open. |
+| M7 | PARTLY | Gold ablations and intact-bank measurements support the RWKV diagnosis. Line 335 still says Codestralâ€™s â€œreader stops at hop 1,â€ although line 280 correctly describes that explanation as untested. |
+| M8 | RESOLVED | Line 284 scopes the warm cost to qa2, reports the crossover against uncached OPRM, and gives qa3 selector latency over 20 questions. |
+| m1 | PARTLY | The MAB template is present. Lines 353 and 355 still abbreviate the qa4/qa5 instructions and RULER mk/mq wording. |
+| m5 | RESOLVED | Among samples 0â€“49, the tail contains 0/100 qa2 and 0/150 qa3 supports, affecting 0/50 questions on each task. Line 301 scopes the conclusion correctly. |
+| N1 | RESOLVED | Intact-chain coverage in the bank and selection is 16%â†’8% on qa3 and 22%â†’14% on qa2. This directly separates writer loss from selection loss. |
+| n1 | PARTLY | Line 90 gives the correct task denominators. Line 31 still leaves â€œn=100 per taskâ€ ambiguous next to the five-task result. |
+| n2 | NOT RESOLVED | Line 360 identifies a private repository and leaves reviewer access as a TODO. |
+
+## Numerical audit
+
+- **Lines 31 and 299:** â€œsmaller chunks better on four of five tasksâ€ is incorrect relative to 8K. Smaller chunks strictly improve qa3/qa4/qa5, tie 8K on qa2, and lose on qa1.
+- **Line 31:** Give 100 questions for qa2/qa3/qa5 and 50 for qa1/qa4 in the main comparison. Replace â€œ50â€“90-tokenâ€ with **52â€“93 mean reader tokens** on qa1/qa4/qa5.
+- The remaining abstract and claims-list numbers agree to reported precision, including the warm qa2 ratio of 651/124,695 = 0.522%, the intact-chain percentages and the held-out discordances. All accuracy and rounded token cells in `tab:sentother` (lines 195â€“199) agree. All accuracy, discordance and rounded *p*-value cells in `tab:oprmsweep` (lines 220â€“226) agree with `stats_r21_provisional.txt`. On qa2, +12/âˆ’0 uses the 8K tie-break. The equally accurate 4K choice gives +13/âˆ’1.
+
+## Round 21 and new issues
+
+**P1.** The preregistered comparison is fair as a stress test. Test labels give OPRM its highest observed accuracy among five sizes on each task. Equal pooling answers a specific question about these five tasks weighted equally. The observed gain is 33 percentage points (+40/âˆ’7, nominal *p*=1.07Ã—10â»â¶), with individual significance only on qa2 and qa5. The comparator was selected using these outcomes, and the sentence rule had already seen the original bridge-task samples during development. **Fix:** reserve confirmatory inference for fresh questions with both methods frozen after development. Line 231 states the pooled scope well, but line 305â€™s â€œeither beats â€¦ OPRM on all fiveâ€ exceeds it.
+
+**P2.** Lines 210â€“231 present the sweep as final. The supplied record still uses live-log outcomes for qa1â€“qa3, although the qa3 8K path check passed 20/20. **Fix:** regenerate the table from downloaded per-question outputs, including the preregistered duplicate-qa4 agreement check.
+
+**p1.** Line 204 says â€œsgfill beats â€¦ on qa1â€ at *p*=0.027. The Round 20 plan specifies Holm across three tasks for this contrast too. **Fix:** report the nominal result and that it misses the first Holm threshold of 0.0167.
+
+## Other overclaims
+
+- **Lines 33, 116:** â€œthe link rule carries the gain.â€ Credit the full qa2 selector, which also changes the number of notes read.
+- **Lines 33, 42, 48:** â€œunaffected,â€ â€œties,â€ and â€œgives nothingâ€ imply equivalence. Report the observed differences and say which paired tests detected a gain.
+- **Lines 47, 206:** â€œEvery sentence arm beatsâ€ conflates higher observed accuracy with statistical support. On qa1, `sb_fill` versus OPRM is +15/âˆ’8, *p*=0.21. Say every arm scored higher and attach significance to the named contrasts.
+- **Lines 123, 289:** Replace â€œcomplete â€¦ chain is inside the selectionâ€ with the Round 17 token-overlap definition. Replace â€œcompose facts written far apart on â€¦ qa1â€ with the measured single-fact retrieval result.
+
+**Recommendation: Weak accept, confidence 4/5, for a focused empirical NLP or long-context evaluation workshop.** The held-out bridge-task result and direct measurement of writer loss carry the paper.
+
+ succeeded in 1506ms:
+1 \documentclass[11pt]{article}
+2 \usepackage[margin=1in]{geometry}
+3 \usepackage[T1]{fontenc}
+4 \usepackage[utf8]{inputenc}
+5 \usepackage{amsmath,amssymb}
+6 \usepackage{booktabs}
+7 \usepackage{longtable}
+8 \usepackage{xcolor}
+9 \usepackage{url}
+10 \usepackage[hidelinks]{hyperref}
+11 \usepackage{cite}
+12 \setlength{\tabcolsep}{4pt}
+13 
+14 % (All \pending{} boxes filled 2026-12-06 from Round 17e.) Every \pending{} box was a number or sentence that depends on Round 17e (held-out + lower-cased runs, pushed
+15 % 2026-12-06). Contrasts and the decision rule were fixed in DATA.md before any Round 17e result existed.
+16 \newcommand{\pending}[1]{\colorbox{yellow!50}{\footnotesize\textbf{R17e:} #1}}
+17 \newcommand{\todo}[1]{\colorbox{orange!30}{\footnotesize\textbf{TODO:} #1}}
+18 \newcommand{\mcn}[2]{+#1/$-$#2}
+19 
+20 \title{Remember the Words, Not the State:\\Re-reading Selected Sentences Gives Frozen Recurrent LMs\\Long-Context Multi-Hop Recall}
+21 % Muhammad Tayyab: university address used (matches the ITU affiliation); personal alternative
+22 % muhammadtayyab35201@gmail.com if a permanent contact is preferred.
+23 \author{Dr Ahmed Raza\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{ahmed.raza@itu.edu.pk}
+24 \and Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
+25 \date{Draft, 2026-12-06}
+26 
+27 \begin{document}
+28 \maketitle
+29 
+30 \begin{abstract}
+31 A recurrent language model compresses its whole input into a fixed-size state, and on 128K-token inputs it rarely answers questions about facts read early (0.00--0.05 on BABILong qa1--qa5 from the end state). We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 for qa2, qa3, qa5; 50 for qa1, qa4), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, at about 0.5\% of OPRM's per-question tokens on qa2 (measured there) after a single write pass. Re-reading selected \emph{sentences} instead of the model's notes extends the win to all five tasks: on qa1, qa4 and qa5 a sentence selection of 52--93 reader tokens on average scores 0.80/0.66/0.88, against 0.24/0.02/0.11 for NoteBank and 0.46/0.24/0.30 for OPRM with 8K chunks (all $p<0.01$). A pre-registered sweep of OPRM's chunk size (2K--32K) finds smaller chunks better than 8K on three of five tasks (qa3--qa5; a tie on qa2, worse on qa1); sentence selection scores higher than OPRM at its best size on every task, with the size chosen on the same questions, and beats it pooled over 100 questions (\mcn{40}{7}, $p\approx10^{-6}$). A pre-registered test on fresh questions, with OPRM's chunk size frozen from that sweep, confirms the pooled result (\mcn{67}{13}, n=191, $p<10^{-9}$).
+32 
+33 We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) Holding the four retrieved notes fixed, resetting the reader's state before reading them raises accuracy from 0.11 to 0.40 on qa5 and from 0.02 to 0.22 on qa4 (NoteBank already uses such a reset for Mamba-2). On the bridge tasks the reset helps on qa3 (0.00 to 0.16, \mcn{8}{0}, n=50) but not on qa2 (0.04 to 0.06), where the full selector over the same note bank (name links plus a different number of notes) adds the gain (0.06 to 0.24, \mcn{9}{0}). (ii) The model's own note writer is a bottleneck: the whole native note bank holds the complete supporting chain for only 16\% (qa3) and 22\% (qa2) of questions, so most chains are lost when the notes are written and selection loses only 8 more points. Sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{11}{24}, $p=0.041$; qa2 \mcn{10}{36}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; a pre-registered test on 100 held-out questions per task confirms it (0.41 vs 0.09 on qa3, \mcn{36}{4}; 0.57 vs 0.19 on qa2, \mcn{48}{10}; both $p<10^{-6}$), but it vanishes when names are lower-cased (0.11/0.05), while 800-token sentence BM25 changes little (0.37 to 0.34 on qa3, 0.40 to 0.40 on qa2). On qa1, qa4 and qa5, where the answer needs no hop, the name links do not beat sentence BM25 at equal tokens (pre-registered; qa1 0.80 vs 0.94, qa4 0.66 vs 0.64, qa5 0.88 vs 0.82). The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. All code and raw outputs are at \url{https://github.com/MuhammadTayyabNasir/vssm-pager}. We report every negative result (Appendix~\ref{app:log} lists every experiment), including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
+34 \end{abstract}
+35 
+36 % =====================================================================
+37 \section{Introduction}
+38 Linear-recurrent language models (RWKV-7~\cite{peng2025rwkv7}, Mamba-2~\cite{dao2024mamba2}, Gated DeltaNet~\cite{yang2025gdn}) process a sequence with constant memory. The price is a lossy state: on BABILong~\cite{kuratov2024babilong} at 128K tokens, RWKV-7 G1j 7.2B answers 2--5\% of the two-hop and three-hop questions from its end state (Table~\ref{tab:main}). Two families of training-free fixes exist. One keeps more \emph{state}: snapshots, anchors or caches of the recurrent state that are fused back in later~\cite{march2026,behrouz2026memcaching}. The other changes \emph{how the input is read}: OPRM~\cite{benkish2025oprm} prefills each chunk from an empty state and keeps the most confident answer; NoteBank~\cite{notebank2026} stores raw-text notes chosen by the model's own key features and replays the routed ones before the question.
+39 
+40 We began with the state family (Section~\ref{sec:state}): on single-needle passkey retrieval at 128K, fused state snapshots raise RWKV-7 from 0.175 to 0.775, but OPRM reaches 1.00 on the same prompts, and neither helps on multi-fact questions. This pushed us to the text family, and to a simple design: \emph{remember the words, not the state}. Store text spans, select a few per question, and re-read only those from an empty state.
+41 
+42 Our first system (\texttt{graph\_auto}) selected NoteBank-style native notes with a lexical entity graph and beat OPRM and NoteBank on BABILong qa2, qa3 and qa5 at 128K. A strict review asked which component produced the gain. We answered with pre-specified controls (Round 17), and they changed the paper. The fresh-state re-read and the choice of \emph{sentences} over native notes matter most; no gain from the native routing seed was detected; the graph over native notes loses to sentence keyword search. Running the same link rule over sentences recovers the graph's advantage over keyword search at equal tokens (and is not significantly different from 660--800-token keyword search with about a tenth of the tokens), but that design was chosen after seeing the controls and was therefore tested separately on held-out questions, where it holds; it does not survive lower-cased names.
+43 
+44 \paragraph{Claims.} We make three claims, each with the evidence that supports it and the scope it is limited to.
+45 \begin{enumerate}
+46 \item \textbf{Selected text re-read from an empty state} beats NoteBank's default in-state replay and OPRM chunked prefill for a frozen RWKV-7 on BABILong qa2, qa3, qa5 and RULER multi-value/multi-query at 128K, and costs far less per question than OPRM after a one-time write pass (Sections~\ref{sec:main}, \ref{sec:cost}). The reset itself is not new (NoteBank resets Mamba-2 before replay; OPRM reads chunks from an empty state); what we add is its measurement on RWKV-7 at 128K, where, on the tasks where we isolated it (qa1, qa3, qa4, qa5, RULER), it is the largest single effect; on qa2 it adds nothing measurable.
+47 \item \textbf{On BABILong qa2 and qa3, BM25+PRF over all sentences beats name-link retrieval over the native writer's retained spans at matched reader tokens.} The whole native note bank contains the complete chain intact for only 16\% (qa3) and 22\% (qa2) of questions, and graph\_auto's selection for 8\% and 14\% (Round 19, n=50 each): the writer, not the retrieval, loses most chains; the sentence index retains all of the source text (Section~\ref{sec:controls}). Sentence retrieval beating chunk retrieval was shown before for Transformer readers on BABILong qa1~\cite{kuratov2024babilong}, and raw storage matching or beating extracted facts and summaries for agent memory~\cite{maharana2024locomo,yuan2026diagnosing}; the new part is the measured chain coverage of a recurrent model's own writer. The same holds beyond the bridge tasks: on qa1, qa4 and qa5, every sentence selector scores higher than NoteBank R4, NB-clean R4, graph\_auto and OPRM 8K on the same questions, and sg16 beats each of them significantly (Section~\ref{sec:sentother}).
+48 \item \textbf{A name-link rule over sentences selects multi-hop chains better than keyword search at equal tokens} on BABILong qa2 and qa3. Exploratory on the original questions; confirmed by a pre-registered test on held-out questions (Section~\ref{sec:sentgraph}). It requires capitalised names (Section~\ref{sec:perturb}), and no gain over keyword search was detected on qa1, qa4 and qa5, where no hop is needed (pre-registered; Section~\ref{sec:sentother}).
+49 \end{enumerate}
+50 We do \emph{not} claim: that the model's own features select better spans than lexical rules (they do not; Section~\ref{sec:controls}); that name links help where no hop is needed (on qa1, qa4 and qa5 sentence BM25 ties or beats them); that it transfers beyond bAbI-style text (untested, except RULER, where the link rule adds nothing over BM25); or that it is competitive on MemoryAgentBench (all methods are at the floor on multi-hop).
+51 
+52 % =====================================================================
+53 \section{Related work}
+54 \label{sec:related}
+55 \paragraph{Long context in recurrent models.} OPRM~\cite{benkish2025oprm} reads chunks from an empty state and selects an answer by entropy; we use it with 8K chunks as the main training-free baseline and test 2K--32K chunks in Section~
+56 ef{sec:oprmsweep}. MARCH~\cite{march2026} and Memory Caching~\cite{behrouz2026memcaching} store and reuse recurrent states; our Section~\ref{sec:state} is a negative comparison with that family on multi-fact questions. JRT~\cite{arora2024jrt} re-reads the prompt to improve recall; we re-read only selected spans.
+57 
+58 \paragraph{Text memories for frozen models.} NoteBank~\cite{notebank2026} stores raw-text notes selected and addressed by the model's own key/query features and, by default, replays the retrieved notes onto a copy of the end-of-context state. For Mamba-2 it zeroes the recurrent state before replay (its Appendix C.3), and its Table 6 separates reset alone from reset plus replay on MemoryAgentBench (multi-hop FactConsolidation stays at 2--3\%). Our ``NoteBank R4'' is the default (no reset) and ``NB-clean R4'' corresponds to the reset variant; both are our port to RWKV-7 G1j, so the numbers are ours, not the paper's. OPRM~\cite{benkish2025oprm} (its Appendix B.4) also reads selected top-ranked chunks together in one further pass. We therefore claim no novelty for resetting before re-reading.
+59 
+60 \paragraph{Entity graphs and multi-hop retrieval.} The closest design is the Contract Memory Compiler (CMC)~\cite{song2026cmc}, which builds an entity graph with latest-write-wins and traverses it from the question's entities, reading sources in order, for Transformer readers with LLM or grammar extraction. Our rule is a lexical, LLM-free special case (shared capitalised words and ``the~X'' nouns, latest facts per entity) applied to a frozen recurrent reader. QASC~\cite{khot2020qasc} already showed that a non-neural retriever which follows words introduced by a first sentence to find a second raises complete two-fact recall from 2.9\% to 44.4\% at an equal number of sentences; our sentence-level rule is in that tradition, adding recency per entity and a reader-token-matched BM25+PRF comparison. Graph RAG systems~\cite{edge2024graphrag,gutierrez2024hipporag}, LLM-free co-occurrence graphs (TIGRAG~\cite{bonifazi2026tigrag}), word-linked fragment walks (MaSRead~\cite{baquero2026masread}) and iterative retrieval~\cite{trivedi2023ircot,press2023selfask} are related. We claim no novelty for linking text by shared words. What we add is (a) the controlled measurement of which parts matter for a frozen recurrent reader, and (b) the finding that the unit of storage (sentence vs native note) decides whether linking beats keyword search.
+61 
+62 \paragraph{Baselines from IR.} BM25~\cite{robertson2009bm25} with pseudo-relevance feedback (RM3-style expansion with the top-3 documents' terms~\cite{lavrenko2001relevance,abduljaleel2004umass}) is our keyword baseline, both over native notes and over sentences.
+63 
+64 \todo{settle SPRIG; add 2026 venue entries; re-run the citation check for papers citing NoteBank before submission}
+65 
+66 % =====================================================================
+67 \section{Method}
+68 \label{sec:method}
+69 \subsection{Reader}
+70 All methods share one reader: the frozen model gets the task instruction, the selected spans in book order (each followed by a newline) inside \texttt{<context>} tags, and the question with the answer prefix (Appendix~\ref{app:prompts}). The reader starts from an \emph{empty} recurrent state, so it sees only the selected spans. Greedy decoding, 5 new tokens; an answer is correct if the target word is among the first three words of the output.
+71 
+72 \subsection{Storage units}
+73 \textbf{Native notes} (NoteBank-style). While reading the book once in 512-token chunks, for each indexed layer and head every token gets a distinctiveness score $d = 1 - \cos(k, \bar{k}_{\text{chunk}})$; two notes of at most 64 tokens per chunk are kept around the most distinctive positions. Each note gets a routing address (a 16-dimensional slice of the receptance vector per layer and head). A 128K book yields about 488 notes, 28K tokens (23\% of the book).
+74 \textbf{Sentences}. The book split at sentence ends; no model features, no write pass.
+75 
+76 \subsection{Selection rules}
+77 \textbf{Native routing (NoteBank).} The question is run from a copy of the end state; each layer/head votes for the note whose address best matches any question token; top-$R$ notes by votes ($R=4$).
+78 
+79 \textbf{Name-link rule.} Each unit is reduced to its capitalised words (regex \verb|[A-Z][a-z]{2,}|, minus a stop list; words in more than 30\% of units are dropped) and its ``the~X'' nouns. \emph{Direct hits} are units that share the question's noun (or a capitalised question word). Every capitalised word in any direct hit is a \emph{linked entity}. The rule keeps the six latest direct hits, plus, for each linked entity, its three latest units; the union is cut to the 16 latest units and read in book order. On native notes, the NoteBank top-4 are added as a seed (\texttt{graph\_auto}); \texttt{ga\_noseed} omits the seed; \texttt{ga\_direct} keeps only direct hits and seed. Run over sentences, the same rule without seed is \texttt{sg16}; \texttt{sgfill} continues with further sentences of linked entities and then direct hits, most recent first, up to 800 reader tokens.
+80 
+81 \textbf{Keyword baselines.} BM25 ($k_1=1.2$, $b=0.75$) over the question's content words; PRF adds all terms of the top-3 units and ranks again. \texttt{bm25\_prf} ranks native notes; \texttt{sent\_bm25prf}, \texttt{sb\_m16} and \texttt{sb\_fill} rank sentences and fill to a token budget matched to the arm they control (reader tokens including separators).
+82 
+83 \textbf{Writer controls.} \texttt{mf2\_graph} replaces the native writer by a model-free one with the same count and size limits (per 512-token chunk, two notes of at most 64 tokens, grown from the highest mean-IDF sentences with at least 4 content words); \texttt{mfr\_graph} grows them from random sentences. Both store about 26K tokens per book, the same as the native writer, and use the name-link rule without seed.
+84 
+85 \subsection{Gold readers}
+86 For BABILong qa2/qa3 we recover the gold chain by simulating the bAbI facts (moves, gets, drops) and keep only chains that reproduce the target. \texttt{gold} reads only the chain; \texttt{gold\_mans} drops the move that puts the object in the answer room; \texttt{gold\_d} adds the 20 latest other named facts before the chain's end; \texttt{gold\_d\_m1} additionally drops the get. \texttt{qonly} reads no context.
+87 
+88 % =====================================================================
+89 \section{Setup}
+90 \textbf{Models.} RWKV-7 G1j 7.2B (main) and 2.9B; Mamba-Codestral 7B (Mamba-2) at 32K; via flash-linear-attention~\cite{fla2024} on one T4 (Kaggle). \textbf{Data.} BABILong~\cite{kuratov2024babilong} qa1--qa5 at 32K and 128K (100 samples per task for qa2, qa3, qa5; 50 for qa1 and qa4); held-out questions from BABILong-1k 128K samples 500--599; RULER~\cite{hsieh2024ruler} multi-value / multi-query / multi-key at 128K (n=25, our generator); MemoryAgentBench~\cite{hu2025memoryagentbench} FactConsolidation. \textbf{Baselines.} Base (end state answers), NoteBank R4 (in-state replay) and NB-clean R4 (the same notes re-read from an empty state), OPRM~\cite{benkish2025oprm} with 8K chunks and no rewind. \textbf{Statistics.} Exact two-sided McNemar tests on paired questions~\cite{mcnemar1947}; we report wins/losses (+$w$/$-l$) and a Wald 95\% interval for the paired accuracy difference. \textbf{Pre-specification.} Rounds up to 15 were exploratory; the qa1/qa4 contrast (Round 16), all Round 17/17c controls and the Round 18 perturbations were fixed before their runs; the sentence-level rule (Round 17d) is exploratory; its held-out test (Round 17e) was fixed before its run. Every run's code hash and raw output are logged (\texttt{DATA.md}).
+91 
+92 % =====================================================================
+93 \section{Results}
+94 \subsection{Fresh-state re-read beats in-state memory and chunked prefill}
+95 \label{sec:main}
+96 
+97 \begin{table}[t]
+98 \centering\small
+99 \caption{RWKV-7 G1j 7.2B, BABILong at 128K. Accuracy. n=100 (qa2, qa3, qa5) or 50 (qa1, qa4). All note-based methods read at most 16 notes ($\le$1K tokens) from an empty state, except NoteBank R4, which replays onto the end state as in NoteBank's default; NB-clean R4 reads the same notes after a state reset, as in NoteBank's Mamba-2 setting. $^\dagger$Round 19, samples 0--49 only (n=50); on those samples NoteBank R4 scores 0.04/0.00 and graph\_auto 0.24/0.22 (qa2/qa3).}
+100 \label{tab:main}
+101 \begin{tabular}{lcccccc}
+102 \toprule
+103 task & base & NoteBank R4 & NB-clean R4 & OPRM 8K & bm25\_prf (notes) & graph\_auto \\
+104 \midrule
+105 qa2 (two facts) & 0.05 & 0.04 & 0.06$^\dagger$ & 0.05 & 0.10 & \textbf{0.18} \\
+106 qa3 (three facts) & 0.02 & 0.02 & 0.16$^\dagger$ & 0.14 & 0.15 & \textbf{0.27} \\
+107 qa5 (relations) & 0.04 & 0.11 & 0.40 & 0.30 & \textbf{0.58} & 0.53 \\
+108 qa1 (one fact) & 0.04 & 0.24 & 0.36 & 0.46 & \textbf{0.52} & 0.30 \\
+109 qa4 (two args) & 0.00 & 0.02 & 0.22 & 0.24 & \textbf{0.44} & 0.36 \\
+110 \bottomrule
+111 \end{tabular}
+112 \end{table}
+113 
+114 Table~\ref{tab:main} shows the system as originally specified. graph\_auto beats OPRM on qa2 (\mcn{17}{4}, $p=0.007$, $\Delta=+0.13$ [0.04, 0.22]), qa3 (\mcn{21}{8}, $p=0.024$, $+0.13$ [0.03, 0.23]) and qa5 (\mcn{35}{12}, $p=0.001$, $+0.23$ [0.10, 0.36]), and beats in-state NoteBank on all three ($p\le0.003$). It does not beat OPRM on qa1 (\mcn{6}{14}, $p=0.12$) or qa4 (\mcn{12}{6}, $p=0.24$), and keyword search over the same notes beats it on qa1 (\mcn{15}{4}, $p=0.019$).
+115 
+116 Where it was measured, the re-read from an empty state explains most of the gain over in-state memory: the same four NoteBank notes score 0.40 vs 0.11 on qa5, 0.36 vs 0.24 on qa1 and 0.22 vs 0.02 on qa4 when read from an empty state instead of the end state. On RULER at 128K (Table~\ref{tab:general}), NB-clean lifts NoteBank from about 0.1 to 0.6--0.7. On qa5, graph\_auto beats NB-clean (\mcn{21}{8}, $p=0.024$), so the full selector (link rule plus a different number of notes) adds to the re-read there. On the bridge tasks (Round 19, samples 0--49, contrasts fixed in advance) the two parts split by task. On qa3 the reset carries the gain: NB-clean beats NoteBank R4 (0.16 vs 0.00, \mcn{8}{0}, $p=0.008$) and graph\_auto adds little over NB-clean (0.22, \mcn{7}{4}, $p=0.55$). On qa2 the reset alone does nothing (0.06 vs 0.04, \mcn{2}{1}) and the full selector carries the gain (graph\_auto, i.e.\ the link rule plus a different number of notes, 0.24 vs NB-clean, \mcn{9}{0}, $p=0.004$). graph\_auto reproduced its Round 17 answers on all 100 questions.
+117 
+118 \subsection{What does the work: controls}
+119 \label{sec:controls}
+120 
+121 \begin{table}[t]
+122 \centering\small
+123 \caption{Round 17/17c controls, BABILong 128K, n=100 per task, same questions as Table~\ref{tab:main}. ``Chain'' = every sentence of the validated gold chain overlaps at least one selected span (token overlap; Round 19 adds the stricter intact measure). Reader tokens include separators. graph\_auto scores 0.25 here vs 0.27 in Table~\ref{tab:main} on the same qa3 questions (rerun; GPU non-determinism).}
+124 \label{tab:controls}
+125 \begin{tabular}{lcccccc}
+126 \toprule
+127 & \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+128 arm & acc & chain & tokens & acc & chain & tokens \\
+129 \midrule
+130 graph\_auto (native notes + seed) & 0.25 & 0.11 & 801 & 0.18 & 0.14 & 662 \\
+131 ga\_noseed (no native seed) & 0.23 & 0.11 & 703 & 0.18 & -- & 497 \\
+132 ga\_direct (no expansion) & 0.13 & 0.00 & 436 & 0.05 & -- & 323 \\
+133 bm25\_prf (native notes) & 0.15 & 0.05 & 799 & 0.10 & -- & 663 \\
+134 mf2\_graph (model-free writer) & 0.15 & 0.00 & -- & 0.06 & 0.04 & -- \\
+135 mfr\_graph (random writer) & 0.14 & 0.01 & -- & 0.08 & 0.03 & -- \\
+136 \textbf{sent\_bm25prf (sentences, no writer)} & \textbf{0.38} & \textbf{0.71} & 800 & \textbf{0.44} & \textbf{0.85} & 660 \\
+137 \bottomrule
+138 \end{tabular}
+139 \end{table}
+140 
+141 Table~\ref{tab:controls} answers the attribution questions.
+142 \begin{itemize}
+143 \item \textbf{Sentences beat native notes.} Sentence BM25+PRF beats graph\_auto at matched tokens on qa3 (\mcn{11}{24}, $p=0.041$, $\Delta=-0.13$ [$-0.24$, $-0.02$]) and qa2 (\mcn{10}{36}, $p=0.0002$, $-0.26$ [$-0.38$, $-0.14$]). The reason is coverage: native notes overlap only 47\% of the sentences that name a person, and the whole note bank contains the complete chain intact for only 16\% (qa3) and 22\% (qa2) of questions (Round 19, samples 0--49). graph\_auto's selection holds it for 8\% and 14\%, so the writer loses 78--84\% of chains and selection only 8 more points. Sentence retrieval's wins almost always contain the complete chain (19/24 on qa3, 34/36 on qa2), graph\_auto's rarely (2/11, 4/10).
+144 \item \textbf{No seed gain was detected}: graph\_auto vs ga\_noseed \mcn{6}{4} (qa3), \mcn{7}{7} (qa2).
+145 \item \textbf{The native writer helps on qa2 only}: ga\_noseed vs mf2\_graph \mcn{15}{3} ($p=0.0075$, $+0.12$ [0.04, 0.20]) on qa2, \mcn{17}{9} ($p=0.17$) on qa3. mf2 and the random writer do not differ (\mcn{12}{11}, \mcn{6}{8}).
+146 \item \textbf{Expansion vs direct hits} is confounded with budget: graph\_auto beats ga\_direct (\mcn{15}{3} qa3, \mcn{13}{0} qa2), but ga\_direct runs out of direct hits at 323--436 tokens, so this is expansion plus more tokens.
+147 \item \textbf{Against keyword search over the same notes}, graph\_auto is ahead (\mcn{17}{7}, $p=0.064$ on qa3; \mcn{15}{7}, $p=0.13$ on qa2) but not significantly; an earlier run of qa3 on the same questions gave $p=0.023$, so we treat this as a trend.
+148 \end{itemize}
+149 In short: we detect no contribution from the native seed, and the native writer contributes on qa2 only; these recurrent-specific parts of our original design are not the main source of the gain. The storage unit is.
+150 
+151 \subsection{Gold readers: the reader can compose, and removing a support hurts}
+152 \label{sec:gold}
+153 Given only the gold chain, the reader answers 0.97 (qa3) and 1.00 (qa2). Removing the answer-bearing move drops it to 0.14 and 0.04 (\mcn{83}{0}, \mcn{96}{0}); removing the get from a chain with distractor facts drops it from 0.42 to 0.27 (qa3, \mcn{16}{1}, $p=0.0003$) and from 0.67 to 0.37 (qa2, \mcn{32}{2}). Twenty distractor facts alone cut the reader from 0.97 to 0.42 (qa3) and 1.00 to 0.67 (qa2). Two consequences: removing either the answer-bearing move or the get lowers accuracy, so selection should find the whole chain; and extra text is not free; it costs the reader accuracy even when the chain is complete. Question-only reads score 0.00--0.03.
+154 
+155 \subsection{The name-link rule over sentences}
+156 \label{sec:sentgraph}
+157 
+158 \begin{table}[t]
+159 \centering\small
+160 \caption{Sentence-level selection, BABILong 128K, n=100 per task. Rows 1--4 are Round 17d (exploratory, designed after Table~\ref{tab:controls}); held-out rows are Round 17e (BABILong-1k samples 500--599, contrasts fixed in advance).}
+161 \label{tab:sent}
+162 \begin{tabular}{lcccccc}
+163 \toprule
+164 & \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+165 arm & acc & chain & tokens & acc & chain & tokens \\
+166 \midrule
+167 sg16 (name links, 16 sentences) & \textbf{0.47} & 0.49 & 74 & 0.50 & 0.59 & 49 \\
+168 sb\_m16 (BM25+PRF, sg16's tokens) & 0.14 & 0.05 & 72 & 0.19 & 0.17 & 47 \\
+169 sgfill (sg16 + filler, $\le$800) & 0.35 & 1.00 & 355 & \textbf{0.60} & 1.00 & 170 \\
+170 sb\_fill (BM25+PRF, 800) & 0.37 & 0.70 & 798 & 0.40 & 0.91 & 798 \\
+171 \midrule
+172 held-out sg16 & \textbf{0.41} & 0.47 & 65 & 0.57 & 0.70 & 43 \\
+173 held-out sb\_m16 & 0.09 & 0.11 & 64 & 0.19 & 0.21 & 42 \\
+174 held-out sgfill & 0.38 & 1.00 & 304 & \textbf{0.62} & 1.00 & 132 \\
+175 held-out sb\_fill & 0.24 & 0.71 & 798 & 0.46 & 0.93 & 798 \\
+176 \bottomrule
+177 \end{tabular}
+178 \end{table}
+179 
+180 If the bottleneck is the writer, the link rule should do better on sentences. It does (Table~\ref{tab:sent}). At equal tokens, sg16 beats sentence BM25+PRF on qa3 (\mcn{38}{5}, $\Delta=+0.33$ [0.22, 0.44]) and qa2 (\mcn{40}{9}, $+0.31$ [0.19, 0.43]), both $p<10^{-4}$, and holds the complete chain about ten times as often on qa3 (0.49 vs 0.05). Against the 660--800-token sentence retriever of Table~\ref{tab:controls}, sg16 reads about a tenth of the tokens and is not significantly different (qa3 \mcn{25}{16}, $p=0.21$; qa2 \mcn{26}{20}, $p=0.46$). On qa2, sgfill beats it (\mcn{23}{7}, $p=0.005$, $+0.16$ [0.06, 0.26]) with 170 tokens. On qa3, sgfill always contains the chain yet scores below sg16 (\mcn{9}{21}, $p=0.043$), the same distractor effect as in the gold readers.
+181 
+182 \textbf{Caveat.} This rule was chosen after Table~\ref{tab:controls}. Before any held-out result, we fixed the primary test (held-out sg16 vs sb\_m16 on qa3 and qa2, exact McNemar, Holm over two tasks, $\alpha=0.05$). \textbf{Held-out result (Round 17e).} On BABILong-1k 128K samples 500--599 (not used in any earlier round), sg16 beats sb\_m16 on qa3 (\mcn{36}{4}, $p=1.9\times10^{-7}$, $\Delta=+0.32$ [0.21, 0.43]) and qa2 (\mcn{48}{10}, $p=4.5\times10^{-7}$, $+0.38$ [0.25, 0.51]); both pass Holm at $\alpha=0.05$. The secondary contrasts agree: sgfill beats sb\_fill on qa3 (\mcn{23}{9}, $p=0.020$) and qa2 (\mcn{24}{8}, $p=0.007$) at 304 and 132 vs 798 tokens, and sg16 beats sb\_fill on qa3 (\mcn{26}{9}, $p=0.006$; qa2 \mcn{24}{13}, $p=0.10$). Gold readers score 0.98/1.00 and question-only readers 0.00. This is one held-out set of 100 questions per task from the same generator, so it confirms the effect on bAbI-style text, not beyond it.
+183 
+184 \subsection{The sentence rule on qa1, qa4 and qa5}
+185 \label{sec:sentother}
+186 
+187 \begin{table}[t]
+188 \centering\small
+189 \caption{The frozen sentence rule on the other BABILong tasks at 128K (Round 20, contrasts fixed in advance; qa1/qa4 samples 0--49, qa5 0--99). Right block: earlier arms on the same samples (Rounds 15--16). Tokens are reader tokens.}
+190 \label{tab:sentother}
+191 \begin{tabular}{lccc|ccccc}
+192 \toprule
+193 task & sg16 & sb\_m16 & sb\_fill & NB R4 & NB-clean & graph\_auto & BM25+PRF & OPRM 8K \\
+194 \midrule
+195 qa1 & 0.80 & \textbf{0.94} & 0.60 & 0.24 & 0.36 & 0.30 & 0.52 & 0.46 \\
+196 qa4 & \textbf{0.66} & 0.64 & 0.62 & 0.02 & 0.22 & 0.36 & 0.44 & 0.24 \\
+197 qa5 & \textbf{0.88} & 0.82 & 0.76 & 0.11 & 0.40 & 0.53 & 0.58 & 0.30 \\
+198 \midrule
+199 tokens & 52--93 & 52--91 & 798 & & & & & $\sim$125K \\
+200 \bottomrule
+201 \end{tabular}
+202 \end{table}
+203 
+204 Before running it, we fixed the primary test for the remaining tasks: sg16 vs sb\_m16 per task, exact McNemar, Holm over three tasks. \textbf{It fails on all three} (Table~\ref{tab:sentother}): qa1 \mcn{2}{9} ($p=0.065$, keyword search ahead), qa4 \mcn{5}{4}, qa5 \mcn{10}{4} ($p=0.18$). These tasks need one or two facts that share words with the question, so keyword search finds them without a hop; the name-link advantage is specific to the bridge tasks qa2 and qa3. Secondary (also Holm over three tasks): sgfill is ahead of 800-token sb\_fill on qa1 (\mcn{16}{5}, nominal $p=0.027$, which misses the first Holm threshold of 0.0167) and is close on qa5 (\mcn{19}{8}, $p=0.052$; qa4 \mcn{10}{9}).
+205 
+206 What does transfer is the unit of storage. Every sentence arm scores higher than every note-based arm and OPRM 8K on the same questions, though not every such difference is significant (e.g.\ sb\_fill vs OPRM 8K on qa1, \mcn{15}{8}, $p=0.21$). For sg16 all are: sg16 vs NoteBank R4 \mcn{31}{3}, \mcn{32}{0}, \mcn{77}{0}; vs NB-clean R4 \mcn{24}{2}, \mcn{25}{3}, \mcn{51}{3}; vs graph\_auto \mcn{25}{0}, \mcn{21}{6}, \mcn{40}{5}; vs OPRM 8K \mcn{21}{4}, \mcn{23}{2}, \mcn{59}{1} (qa1, qa4, qa5; all $p<0.01$). Against BM25+PRF over native notes, sg16 wins on qa1 (\mcn{19}{5}) and qa5 (\mcn{35}{5}) and is ahead on qa4 (\mcn{20}{9}, $p=0.06$). Selecting sentences takes 0.32\,s per question on qa3 128K (median 0.27\,s, Round 19), against about 25\,s for all reads in that job.
+207 
+208 \subsection{Is OPRM at its best chunk size?}
+209 \label{sec:oprmsweep}
+210 All OPRM numbers above use 8K chunks. A reviewer asked whether another chunk size closes the gap. Round 21 runs OPRM unchanged (each chunk read alone from an empty state, lowest-entropy answer) with 2K, 4K, 16K and 32K chunks on BABILong samples 0--19 of each task at 128K; 8K comes from the earlier runs on the same samples. A check on qa3 confirmed that the sweep code reproduces the earlier 8K answers on 20 of 20 questions. Before any result we fixed the rule: pick OPRM's \emph{best} size per task on these same questions (which favours OPRM), and keep the claim that sentence selection beats OPRM only if sg16 beats best-size OPRM pooled over the 100 questions (exact McNemar, $p<0.05$).
+211 
+212 \begin{table}[t]
+213 \centering\small
+214 \caption{OPRM chunk-size sweep (Round 21, pre-registered), BABILong 128K, samples 0--19 per task. Best OPRM size in bold. Right: sg16 on the same questions (Rounds 17d/20) and its paired comparison with best-size OPRM.}
+215 \label{tab:oprmsweep}
+216 \begin{tabular}{lccccc|cc}
+217 \toprule
+218 task & 2K & 4K & 8K & 16K & 32K & sg16 & sg16 vs best \\
+219 \midrule
+220 qa1 & 0.40 & 0.35 & \textbf{0.55} & 0.30 & 0.35 & 0.75 & \mcn{6}{2}, $p=0.29$ \\
+221 qa2 & \textbf{0.05} & \textbf{0.05} & \textbf{0.05} & \textbf{0.05} & 0.00 & 0.65 & \mcn{12}{0}, $p=0.0005$ \\
+222 qa3 & \textbf{0.25} & 0.20 & 0.15 & 0.10 & 0.05 & 0.55 & \mcn{9}{3}, $p=0.15$ \\
+223 qa4 & \textbf{0.45} & 0.35 & 0.15 & 0.10 & 0.10 & 0.60 & \mcn{5}{2}, $p=0.45$ \\
+224 qa5 & \textbf{0.55} & 0.50 & 0.35 & 0.35 & 0.25 & 0.95 & \mcn{8}{0}, $p=0.008$ \\
+225 \midrule
+226 pooled & & & & & & & \mcn{40}{7}, $p\approx10^{-6}$ \\
+227 \bottomrule
+228 \end{tabular}
+229 \end{table}
+230 
+231 Table~\ref{tab:oprmsweep} shows that 8K was not OPRM's best setting: 2K chunks are best on qa3, qa4 and qa5 and raise OPRM by 0.10--0.30 there; on qa1 8K is best, and on qa2 every size is at the floor. At 2K at least one chunk reads the right answer on 0.65--1.00 of the questions (qa1, qa3--qa5), so the remaining loss is largely the entropy rule choosing among chunk answers. Sentence selection still beats best-size OPRM pooled (\mcn{40}{7}, $p\approx10^{-6}$), so the claim stands under the pre-registered rule. Because OPRM's size is chosen on the test questions and the sentence rule was developed on the original bridge-task samples, this is a stress test in OPRM's favour, not a fresh confirmatory test. Per task, with 20 questions, it is significant only on qa2 and qa5; the pooled test is the one we fixed in advance.
+232 
+233 \textbf{Fresh questions (Round 22).} To remove both advantages we fixed a second test before any run: OPRM at the size chosen in Table~\ref{tab:oprmsweep} (8K for qa1 and qa2, 2K for qa3--qa5) against the sentence rule unchanged since Round 17e, on BABILong-1k samples 500--549 at 128K, which no method saw during development (for qa2/qa3 the sentence answers are those of the held-out rows of Table~\ref{tab:sent}). The primary test is sg16 vs frozen-size OPRM pooled over the five tasks; per-task tests use Holm. A time budget fixed before the runs, to stay within our GPU quota, limited the 8K runs to 25 (qa1) and 16 (qa2) questions.
+234 
+235 \begin{table}[t]
+236 \centering\small
+237 \caption{Fresh-question test (Round 22, pre-registered), BABILong-1k 128K samples 500--549. OPRM's chunk size per task is frozen from Table~\ref{tab:oprmsweep}; the sentence rule is frozen since Round 17e.}
+238 \label{tab:fresh}
+239 \begin{tabular}{lcccc|c}
+240 \toprule
+241 task & n & OPRM size & OPRM & sg16 & sg16 vs OPRM \\
+242 \midrule
+243 qa1 & 25 & 8K & 0.28 & 0.76 & \mcn{12}{0}, $p=0.0005$ \\
+244 qa2 & 16 & 8K & 0.00 & 0.44 & \mcn{7}{0}, $p=0.016$ \\
+245 qa3 & 50 & 2K & 0.20 & 0.38 & \mcn{14}{5}, $p=0.064$ \\
+246 qa4 & 50 & 2K & 0.44 & 0.58 & \mcn{12}{5}, $p=0.14$ \\
+247 qa5 & 50 & 2K & 0.44 & 0.82 & \mcn{22}{3}, $p=0.0002$ \\
+248 \midrule
+249 pooled & 191 & & & & \mcn{67}{13}, $p=6\times10^{-10}$ \\
+250 \bottomrule
+251 \end{tabular}
+252 \end{table}
+253 
+254 Sentence selection wins pooled (Table~\ref{tab:fresh}; \mcn{67}{13}, $p=6\times10^{-10}$, $\Delta=+0.28$ [0.20, 0.37]), so the claim is confirmed on fresh questions. With Holm over tasks it is significant on qa5, qa1 and qa2, but not on qa3 (\mcn{14}{5}, $p=0.064$) or qa4 (\mcn{12}{5}, $p=0.14$).
+255 
+256 \subsection{Perturbations: what the rule depends on}
+257 \label{sec:perturb}
+258 
+259 \begin{table}[t]
+260 \centering\small
+261 \caption{Meaning-preserving perturbations, BABILong 128K, paired with the original text. Upper block: samples 0--49, gold readers 0.96--0.98 under every perturbation. Lower block: samples 0--99, gold readers 0.99/1.00.}
+262 \label{tab:perturb}
+263 \begin{tabular}{lccc}
+264 \toprule
+265 perturbation & graph\_auto & sent\_bm25prf & graph vs sent \\
+266 \midrule
+267 none & 0.22 & 0.38 & \\
+268 names lower-cased & 0.06 (\mcn{8}{0}, $p=0.008$) & 0.34 & \mcn{1}{15}, $p=0.0005$ \\
+269 adjective on every object & 0.14 & 0.24 & \mcn{5}{10} \\
+270 question reworded & 0.22 & 0.24 (\mcn{7}{0}, $p=0.016$) & \mcn{5}{6} \\
+271 30 same-name non-facts inserted & 0.22 & 0.24 ($p=0.065$) & \mcn{8}{9} \\
+272 \midrule
+273 \multicolumn{4}{l}{Sentence level, names lower-cased, samples 0--99 (qa3 / qa2), paired with Table~\ref{tab:sent}:} \\
+274 \multicolumn{4}{l}{\quad sg16 0.47$\to$0.11 (\mcn{3}{39}) / 0.50$\to$0.05 (\mcn{0}{45}); chain 0.00 / 0.00} \\
+275 \multicolumn{4}{l}{\quad sb\_fill 0.37$\to$0.34 (\mcn{2}{5}) / 0.40$\to$0.40 (\mcn{4}{4}); sgfill vs sb\_fill \mcn{2}{26} / \mcn{1}{36}} \\
+276 \bottomrule
+277 \end{tabular}
+278 \end{table}
+279 
+280 The note-level graph survives a reworded question and same-name distractor sentences, which hurt sentence BM25+PRF, but collapses when names are lower-cased (Table~\ref{tab:perturb}): the rule finds entities only by capitalisation. The sentence-level rule fails the same way (Round 17e, pre-registered): with lower-cased names sg16 falls from 0.47 to 0.11 on qa3 and from 0.50 to 0.05 on qa2 (both $p<10^{-8}$), never holds the complete chain, and loses to 800-token sentence BM25+PRF, for which no paired change is detected (0.37$\to$0.34, \mcn{2}{5}; 0.40$\to$0.40, \mcn{4}{4}). Without capitalised names the rule keeps only the sentences that mention the question's object. This is a real limitation: the rule encodes a surface property of bAbI text (and of English proper names), not a learned notion of entity.
+281 
+282 \subsection{Other models and benchmarks}
+283 \label{sec:general}
+284 \begin{table}[t]
+285 \centering\small
+286 \caption{Generality checks. Accuracy, or RULER score (share of values found / all found).}
+287 \label{tab:general}
+288 \begin{tabular}{llccccc}
+289 \toprule
+290 setting & n & base & NoteBank & OPRM & keyword & graph / gather \\
+291 \midrule
+292 RWKV-7 2.9B qa2 32K & 50 & 0.08 & 0.10 & 0.08 & 0.06 & 0.16 \\
+293 RWKV-7 2.9B qa3 32K & 50 & 0.06 & 0.08 & 0.10 & 0.16 & 0.16 \\
+294 Codestral 7B qa3 32K & 100 & 0.10 & 0.13 & 0.10 & 0.15 & 0.20 \\
+295 Codestral 7B qa2 32K & 50 & 0.02 & 0.02 & 0.00 & 0.04 & 0.06 \\
+296 RULER mv 128K & 25 & 0.00 & 0.10 & 0.27/0.00 & 0.80/0.40 & 0.80/0.40 \\
+297 RULER mq 128K & 25 & 0.01 & 0.11 & 0.26/0.00 & 0.72/0.28 & 0.77/0.32 \\
+298 RULER mk 128K & 25 & 0.00 & 0.20 & 0.64 & 0.72 & 0.68 \\
+299 MAB FactCons.\ multi-hop 32K & 100 & \multicolumn{5}{c}{all methods 0.02--0.04 (floor)} \\
+300 \bottomrule
+301 \end{tabular}
+302 \end{table}
+303 On Codestral (Mamba-2), graph\_auto beats OPRM on qa3 at 32K (\mcn{15}{5}, $p=0.041$); qa2 is at the floor and its errors are mostly the object's holder rather than the location (a one-hop answer); we did not run a Codestral gold-chain read, so whether it can take the second hop at all is untested. At 2.9B the ordering holds but nothing is significant at n=50 except graph vs NoteBank on qa3. On RULER, re-reading notes from an empty state beats OPRM on mv and mq (\mcn{10}{0}, \mcn{8}{0}); the link rule (``gather'') is indistinguishable from BM25 at the same budget. MemoryAgentBench multi-hop at 32K is at the floor for every method. A DeltaNet 1.3B reader was too weak to use the selected notes at all.
+304 
+305 \subsection{Cost}
+306 \label{sec:cost}
+307 Measured on one T4 (qa2 128K, 123.5K-token books): writing native notes costs 204.5\,s per book (1.9$\times$ a plain read, 108.7\,s), once. Per question, graph\_auto takes 2.7\,s and reads 651 tokens; OPRM takes 135.1\,s and reads 124.7K tokens. graph\_auto is cheaper from the second question about a book on; for a single question it costs 1.5$\times$ OPRM. Peak GPU memory is the same (6.9--7.1\,GB). The sentence-level rule needs no write pass (one plain read is enough to tokenise and split), so its once-per-book cost is a plain read or less; selecting the sentences takes 0.32\,s per question (qa3 128K, n=20, mean; max 0.63\,s), and the reader then reads 52--93 tokens. A cached OPRM, which could amortise its prefill across questions, was not measured.
+308 
+309 % =====================================================================
+310 \section{Storing states instead of words}
+311 \label{sec:state}
+312 Before the text memory, we stored recurrent \emph{states}: snapshots taken during the prefill, kept in a tiered store, and fused into the live output by a per-head gate. On RWKV-7 G1j 7.2B, passkey retrieval at 128K rises from 0.175 to 0.775 (\mcn{25}{0}, 94\% of an oracle at 0.825; 0.70 on 40 unseen seeds), with unchanged PG19 perplexity ($-0.3\%$). OPRM reaches 1.00 on the same prompts, and state fusion does not help on BABILong qa1 at 128K (0.02--0.08 vs base 0.04). In the state-fusion configuration we tested, stored states did not improve single-fact retrieval on BABILong qa1 at 128K; re-reading selected words did. \todo{short table + pointer to appendix with the pager details}
+313 
+314 % =====================================================================
+315 \section{Limitations}
+316 \begin{itemize}
+317 \item \textbf{Synthetic text.} All multi-hop evidence is BABILong (bAbI facts in PG19 filler). The link rule relies on capitalised names and ``the X'' nouns, which bAbI provides cleanly; lower-cased names break it. A non-bAbI multi-hop benchmark with a link rule that does not use capitalisation is needed before any claim of generality.
+318 \item \textbf{Exploratory design of the sentence rule}, confirmed on one held-out set of 100 questions per task from the same generator; it fails when names are lower-cased.
+319 \item \textbf{Task scope.} The graph helps on bridge tasks (qa2, qa3); on single-fact (qa1) and relation lookups (qa4, qa5) keyword search over the same units is as good or better.
+320 \item \textbf{Reader limits.} Weaker readers fail: DeltaNet 1.3B does not use selected notes, and Codestral on qa2 mostly answers with the holder (no gold-chain read was run for it). Distractors cut even the gold reader's accuracy by half.
+321 \item \textbf{Baselines.} OPRM is run with 8K chunks and no cache in all main results; a pre-registered sweep over 2K--32K chunks (Round 21, Table~
+322 ef{tab:oprmsweep}) finds better sizes than 8K on three tasks, and sentence selection still wins pooled against best-size OPRM, but it uses only 20 questions per task, the best size is chosen on the test questions, and the sentence rule was developed on the bridge-task samples; a pre-registered test on fresh questions with OPRM's size frozen confirms the pooled result (Round 22, Table~\ref{tab:fresh}), but with 16--50 questions per task it is significant alone on three of the five tasks; NoteBank is our port. NB-clean on qa2/qa3 at 128K covers samples 0--49 only.
+323 \item \textbf{Statistics.} Many contrasts were run over the project; only those marked pre-specified support confirmatory claims. Single seed (greedy decoding); GPU non-determinism changed a few answers between reruns of the same questions.
+324 \item \textbf{Final partial chunk.} The native writer skips the last incomplete 512-token chunk; supports there would be lost to note-based arms (not to sentence arms). On qa2/qa3 128K (samples 0--49) none of the 250 gold supports falls in the skipped tail, so this does not affect our results there.
+325 \end{itemize}
+326 
+327 \section{Conclusion}
+328 For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them from an empty state worked better in our tests than the state-fusion configuration we tried or re-reading every chunk. The careful part is choosing which words: the model's own note writer misses most multi-hop chains, sentence-level retrieval does not, and a simple name-link rule over sentences finds the chain at a fraction of the tokens, on held-out questions as well. Where no hop is needed, plain keyword search over sentences does as well, and sentence selection scores higher than the model's own notes and OPRM on all five BABILong tasks, significantly so pooled over tasks against OPRM at its best chunk size, also on fresh questions. The rule's dependence on capitalised names marks where the next step lies: links that do not depend on surface form.
+329 
+330 \appendix
+331 \section{Complete experiment log}
+332 \label{app:log}
+333 Every experiment of the project, in order, including the ones that failed: 53 individual tests on the state family before the text design (Rounds 1--6, one row per group below) and 59 since (Rounds 7--22, one row per round; smoke tests not counted). ``Expl.'' = exploratory, ``Pre.'' = contrast fixed before the run. Raw outputs, code hashes and exact code for each are in the repository (\texttt{DATA.md}, \texttt{results/summaries/rwkv7\_main.md}, \texttt{tools/code\_history/}).
+334 
+335 {\footnotesize
+336 \begin{longtable}{p{0.12\linewidth}p{0.34\linewidth}p{0.46\linewidth}}
+337 \toprule
+338 round & experiment & outcome \\
+339 \midrule
+340 \endhead
+341 Pilot (Oct) & Small self-trained 2-layer Gated DeltaNet; state snapshots (anchors) in a 3-tier store, 5 snapshot triggers & Paging raised multi-key passkey and MQAR recall; relative-drift trigger beat the forget-gate trigger. Small models, one seed. Expl. \\
+342 Screen (Nov 6) & Which pretrained recurrent model forgets without collapsing (DeltaNet 2.7B, Gated DeltaNet 1.3B, RWKV-7 7.2B; passkey/multikey 4K--48K) & DeltaNet 2.7B collapses past 8K; Gated DeltaNet 1.3B forgets (0.20 at 16K, oracle 0.97). Expl. \\
+343 GDN 1.3B & State pager on Gated DeltaNet 1.3B & Passkey 0.20$\to$1.00 at 16K, perplexity $-0.2\%$; content triggers lose to fixed spacing; multi-key stays a limitation. Expl. \\
+344 Steps 0--3e & State pager on RWKV-7 7.2B at 128K: gate calibration, per-head gate, windowed and turn-aware gates & Passkey 0.175$\to$0.775 (\mcn{25}{0}), 0.70 on 40 unseen seeds; PG19 ppl $-0.3\%$; prefill +99--119\% time with anchors. Expl. \\
+345 Round 4 & State pager vs OPRM; BABILong qa1 128K & OPRM 1.00 on passkey; pager no gain on qa1 (0.02--0.08 vs 0.04). Negative. \\
+346 Round 5/5b & OPRM + pager team-up; ``rewind'' (OPRM over stored states) & Team-up ties OPRM (\mcn{10}{15} over 250 questions); rewind fails (0.06/0.00). Negative; shows OPRM's gain is the clean short read. \\
+347 Round 6 & Split nested question, model copies sub-facts per chunk & 0.06 vs OPRM 0.12: the model cannot copy the right sentences. Negative. \\
+348 Round 7 & Native notes (NoteBank hop 1), hop loop, entity graph with bAbI word list; 32K & Graph beats NoteBank on qa2/qa3; hop loop does not help. Expl. \\
+349 Round 7b--f & graph\_auto (no word list); BM25 / BM25-PRF / no-time-rule controls; qa2/qa3 128K first halves & graph\_auto $\approx$ graph; graph\_auto vs BM25 \mcn{10}{2} (qa2 32K), vs BM25-PRF n.s.; reruns differ in 2/50 answers. Expl. \\
+350 Round 8a & BABILong 32K samples 50--99 (n=100 pooled) & graph\_auto vs NoteBank $p\le0.0015$; vs OPRM \mcn{22}{11} (qa2), tie (qa3). Expl. \\
+351 Round 8b & MemoryAgentBench FactConsolidation (3 prompt versions) & Single-hop 32K graph\_auto 0.48 vs OPRM 0.27; multi-hop 32K floor (0.02--0.04) for all. Negative for multi-hop. \\
+352 Round 8c & RWKV-7 2.9B, qa2/qa3 32K & Same ordering, mostly n.s. at n=50. Expl. \\
+353 Round 8d & graph\_qt (question-aware time cut) & Loses to graph\_auto (\mcn{6}{0}, $p=0.031$). Negative. \\
+354 Round 8e & DeltaNet 1.3B reader & Floor (0.02--0.16 on qa1): reader too weak. Negative. \\
+355 Round 9 & qa3 128K to n=100 & graph\_auto 0.27 vs OPRM 0.14 (\mcn{21}{8}, $p=0.024$). Expl. \\
+356 Round 10 & graph\_nf: links from the model's own features & Loses to name links (\mcn{24}{8}, $p=0.007$). Negative. \\
+357 Round 11 & qa2 128K to n=100 & graph\_auto 0.18 vs OPRM 0.05 (\mcn{17}{4}, $p=0.007$). Expl. \\
+358 Round 12/13 & Mamba-Codestral 7B, qa2/qa3 32K & qa3 n=100: graph\_auto vs OPRM \mcn{15}{5} ($p=0.041$); qa2 floor (errors mostly the holder; cause untested). Expl. \\
+359 Round 14 & RULER mv/mq/mk 128K; qa5 128K n=25 & Fresh-state notes beat OPRM on mv/mq; link rule = BM25. Expl. \\
+360 Round 15 & Cost stage; qa5 128K to n=100 & 2.7\,s vs 135.1\,s per question; qa5 graph\_auto vs OPRM \mcn{35}{12}, $p=0.001$, ties BM25-PRF. Expl. \\
+361 Round 16 & qa1, qa4 128K, n=50 & qa1: BM25-PRF beats graph\_auto ($p=0.019$); qa4: n.s. Pre.; against us on qa1. \\
+362 Round 17 & Controls: ga\_noseed, ga\_direct, mf\_graph, sent\_bm25prf, chain recall, gold readers; qa2/qa3 128K n=100 & Sentence BM25-PRF beats graph\_auto (qa3 $p=0.041$, qa2 $p=0.0002$); no seed credit. Pre.; against us. \\
+363 Round 17c & Fixed writer control (mf2/mfr) and gold readers that can fail & Writer credit qa2 only ($p=0.0075$); removing a support breaks the gold reader. Pre. \\
+364 Round 17d & Name-link rule over sentences (sg16, sgfill) vs sentence BM25-PRF at matched tokens & sg16 0.47/0.50 vs 0.14/0.19 (qa3/qa2). Expl. \\
+365 Round 17e & Held-out (BABILong-1k 500--599) and lower-cased-names test of Round 17d & Confirmed held-out: sg16 vs sb\_m16 \mcn{36}{4} (qa3), \mcn{48}{10} (qa2), Holm pass. Lower-cased names: sg16 0.11/0.05, sb\_fill unchanged. Pre. \\
+366 Round 18 & Perturbations: lower-case names, adjectives, reworded question, same-name distractors & graph\_auto breaks under lower-case (0.22$\to$0.06), survives the rest; sentence BM25-PRF drops under rewording and distractors. Pre. \\
+367 Round 19 & NB-clean on qa2/qa3 128K; intact chain in the whole note bank vs the selection; gold supports in the skipped tail; selector latency & Reset carries qa3 (\mcn{8}{0}), link rule carries qa2 (\mcn{9}{0} over NB-clean); bank holds the intact chain for 16\%/22\%, selection 8\%/14\%; 0/250 supports in the tail; 0.32\,s per question. Pre. \\
+368 Round 20 & Frozen sentence rule on qa1, qa4, qa5 128K & Primary (sg16 vs sb\_m16) fails on all three (qa1 \mcn{2}{9}); every sentence arm beats NoteBank, NB-clean, graph\_auto, OPRM 8K (e.g.\ qa5 vs OPRM \mcn{59}{1}). Pre.; against the link rule. \\
+369 Round 21 & OPRM chunk-size sweep (2K--32K), qa1--qa5 128K, n=20 each & Best size 2K on qa3--qa5, 8K on qa1, floor on qa2; sg16 vs best-size OPRM pooled \mcn{40}{7}, $p\approx10^{-6}$; 8K path check 20/20. Pre.; claim kept. \\
+370 Round 22 & Fresh questions (BABILong-1k 500--549, 128K), OPRM at the Round 21 size per task vs frozen sg16 & Pooled \mcn{67}{13} (n=191, $p=6\times10^{-10}$); Holm: qa1, qa2, qa5 significant, qa3, qa4 not. Pre.; confirmed. \\
+371 \bottomrule
+372 \end{longtable}
+373 }
+374 
+375 \section{Exact prompts}
+376 \label{app:prompts}
+377 qa1--qa3 instruction: ``I will give you context with the facts about positions of different persons hidden in some random text and a question. You need to answer the question based only on the information from the facts. If a person was in different locations, use the latest location to answer the question.'' followed by \texttt{<context>}, the selected spans, \texttt{</context>}, ``Question: \{q\}'' and ``Answer: \{Subject\} is in the''. For ``Where is X?'' the subject is X; for qa3 (``Where was the X before the Y?'') the regex does not match and the prefix is ``It is in the''. qa4 instruction: ``I will give you context with the facts about how rooms are placed relative to each other, hidden in some random text, and a question. You need to answer the question based only on the information from the facts. Answer with one word: the name of a room.'' qa5 instruction: ``I will give you context with the facts about people giving objects to each other, hidden in some random text, and a question. You need to answer the question based only on the information from the facts. Answer with one word: a person's name or an object.'' Both use the same context markers and a bare ``Answer:'' prefix.
+378 
+379 \textbf{RULER} (our generator, after \cite{hsieh2024ruler}): instruction ``Some special magic numbers are hidden within the following text. Make sure to memorize it. I will quiz you about the numbers afterwards.''; needles ``One of the special magic numbers for \{key\} is: \{7-digit number\}.'' inserted after sentence ends of PG19 text; question (mv) ``What are all the special magic numbers for \{key\} mentioned in the provided text? The special magic numbers for \{key\} mentioned in the provided text are'' (mk: ``What is the special magic number for \{key\} mentioned in the provided text? The special magic number for \{key\} mentioned in the provided text is''; mq: ``What are all the special magic numbers for $k_1$, $k_2$, and $k_3$ mentioned in the provided text? The special magic numbers for $k_1$, $k_2$, and $k_3$ mentioned in the provided text are'').
+380 
+381 \textbf{MemoryAgentBench FactConsolidation}: instruction ``Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number. You need to solve the conflicts of facts in the knowledge pool by finding the newest fact with larger serial number. You should give a very concise answer without saying other words for the question only from the knowledge pool you have memorized rather than the real facts in real world.'' followed by \texttt{<knowledge pool>}, the facts or selected notes, \texttt{</knowledge pool>}, ``Question: Based on the provided Knowledge Pool, \{q\}'' and the answer prefix ``Assistant: \texttt{<think>}\texttt{</think>} The answer is'' (G1 chat format with thinking off).
+382 
+383 \section{Reproducibility}
+384 Code hashes, kernel names and raw logs for every run are indexed in \texttt{DATA.md}; exact code of every round is in \texttt{tools/code\_history/}. Code, raw logs and this paper's source: \url{https://github.com/MuhammadTayyabNasir/vssm-pager} (public, MIT licence).
+385 
+386 \bibliographystyle{plain}
+387 \bibliography{references}
+388 \end{document}
+
+ exited 1 in 15999ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n -i 'round 4' docs/review/issue_tracker.md; rg -n -i 'round 2[12 ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:50
++ rg -n -i 'round 4' docs/review/issue_tracker.md; rg -n -i 'round 2[12 ...
++                                                  ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 docs/review/issue_tracker.md -Tail 23; rg --files results/raw | rg 'stat|cost' | Select-Object -First 120" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '"'^[''^%]'"' paper/main.tex | Select-String -Pattern '"'^(10[3-9]|11[0-9]|12[0-9]|13[0-9]|14[0-9]|15[0-9]|16[0-9]|17[0-9]|18[0-9]|19[0-9]|2[0-9][0-9]|30[0-7]):'"' " in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '.' results/raw/round08_21/stats_r2[12].txt | Select-Object -First 100" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ exited 1 in 5723ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n '^[^%]' paper/main.tex | Select-String -Pattern '^(10[3-9]|11[0 ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ exited 1 in 5681ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n '.' results/raw/round08_21/stats_r2[12].txt | Select-Object -Fi ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ exited 1 in 5809ms:
+- M4: NB-clean (same four notes, empty state) on qa2/qa3 128K; OPRM chunk sweep (GPU).
+- M8: sentence-selector latency (\todo).
+- m1: RULER and MAB prompts in the appendix.
+- n2: reviewer-accessible snapshot of the private repo at submission.
+
+## Round 19/20 results (2026-12-07)
+- N1 RESOLVED: intact chain in the whole native bank 0.16 (qa3) / 0.22 (qa2); in graph_auto selection 0.08 / 0.14. Writer loss 0.78-0.84, retrieval loss 0.08. Paper abstract, claim 2 and controls text updated.
+- m5 RESOLVED: 0 of 250 gold supports in the skipped tail (qa2/qa3 128K samples 0-49).
+- M4 (NB-clean) RESOLVED: reset carries qa3 (+8/-0), link rule carries qa2 (+9/-0 over NB-clean). OPRM chunk sweep = Round 21, running.
+- M8 RESOLVED: sentence selector 0.32 s per question.
+- Round 20: name links do not beat sentence BM25 on qa1/qa4/qa5 (primary failed, reported); sentence arms beat all note arms and OPRM 8K there. Claim 3 stays on qa2/qa3.
+
+## Round 4 (Codex, medium, 2026-12-08): weak accept, confidence 4/5 (docs/review/review_r4.md)
+- Numbers: "smaller chunks better on four of five" -> three of five (qa3-qa5; tie qa2, worse qa1); per-task n and 52-93 mean reader tokens in the abstract. FIXED.
+- P1 (Round 21 is a stress test, not fresh confirmation): stated in Sec. 5.6, limitations and conclusion. FIXED (wording). Confirmatory test = Round 22 (pre-registered 2026-12-08 21:04, DATA.md): babilong-1k 128k samples 500-549, OPRM at the Round 21 size per task (qa1/qa2 8K, qa3-qa5 2K) vs frozen sg16, pooled n=250; jobs cf3x2k, cf4x2k, cf5x2k, cf12x8k running. Also answers M4 (OPRM tuned on separate questions).
+- P2 (table from live logs): RESOLVED 2026-12-08 13:42: downloaded jsonl gives identical numbers (stats_r21.txt); duplicate qa4 (11 samples) agrees with os4x128 on every size.
+- p1 (sgfill qa1 p=0.027 misses Holm 0.0167): FIXED.
+- Overclaims: "link rule carries the gain" -> full selector; "unaffected/ties/gives nothing" -> observed differences / not detected; "every sentence arm beats" -> scores higher, sg16 significant; chain caption = token-overlap definition; qa1 "compose facts" -> single-fact retrieval; conclusion "either beats". FIXED.
+- M7 Codestral log row "reader stops at hop 1" -> cause untested. FIXED. m1 full qa4/qa5 and RULER mk/mq prompts. FIXED.
+- n2 repository private: RESOLVED 2026-12-08: repository made public by the user; paper says "public, MIT licence".
+- Stale file name results_port_rwkv7.md -> results/summaries/rwkv7_main.md in the paper. FIXED.
+- Still PARTLY by design: M2 (direct hits run out of candidates at 323-436 tokens, so expansion cannot be budget-matched; stated in the paper). Remaining paper TODOs: SPRIG/venue citations (line 64), pager details table (Sec. 6).
+- P1/M4 RESOLVED 2026-12-09: Round 22 fresh-question test (pre-registered) confirms sg16 > frozen-size OPRM pooled, +67/-13, n=191, p=6.4e-10 (Holm: qa1, qa2, qa5 significant; qa3, qa4 not). Paper Sec. 5.6 Table 6, abstract, limitations, conclusion, log.
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:67
++ ... tent -Encoding utf8 docs/review/issue_tracker.md -Tail 23; rg --files ...
++                                                                ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$a=Get-Content paper/main.tex; 103..307 | ForEach-Object {if($a[$_-1] -and $a[$_-1] -notmatch '"'"'^'"\\\\(begin|end|midrule|toprule|bottomrule|centering|label)') {\""'$_ $($a[$_-1])"}}' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 2ms:
+103 task & base & NoteBank R4 & NB-clean R4 & OPRM 8K & bm25\_prf (notes) & graph\_auto \\
+105 qa2 (two facts) & 0.05 & 0.04 & 0.06$^\dagger$ & 0.05 & 0.10 & \textbf{0.18} \\
+106 qa3 (three facts) & 0.02 & 0.02 & 0.16$^\dagger$ & 0.14 & 0.15 & \textbf{0.27} \\
+107 qa5 (relations) & 0.04 & 0.11 & 0.40 & 0.30 & \textbf{0.58} & 0.53 \\
+108 qa1 (one fact) & 0.04 & 0.24 & 0.36 & 0.46 & \textbf{0.52} & 0.30 \\
+109 qa4 (two args) & 0.00 & 0.02 & 0.22 & 0.24 & \textbf{0.44} & 0.36 \\
+114 Table~\ref{tab:main} shows the system as originally specified. graph\_auto beats OPRM on qa2 (\mcn{17}{4}, $p=0.007$, $\Delta=+0.13$ [0.04, 0.22]), qa3 (\mcn{21}{8}, $p=0.024$, $+0.13$ [0.03, 0.23]) and qa5 (\mcn{35}{12}, $p=0.001$, $+0.23$ [0.10, 0.36]), and beats in-state NoteBank on all three ($p\le0.003$). It does not beat OPRM on qa1 (\mcn{6}{14}, $p=0.12$) or qa4 (\mcn{12}{6}, $p=0.24$), and keyword search over the same notes beats it on qa1 (\mcn{15}{4}, $p=0.019$).
+116 Where it was measured, the re-read from an empty state explains most of the gain over in-state memory: the same four NoteBank notes score 0.40 vs 0.11 on qa5, 0.36 vs 0.24 on qa1 and 0.22 vs 0.02 on qa4 when read from an empty state instead of the end state. On RULER at 128K (Table~\ref{tab:general}), NB-clean lifts NoteBank from about 0.1 to 0.6--0.7. On qa5, graph\_auto beats NB-clean (\mcn{21}{8}, $p=0.024$), so the full selector (link rule plus a different number of notes) adds to the re-read there. On the bridge tasks (Round 19, samples 0--49, contrasts fixed in advance) the two parts split by task. On qa3 the reset carries the gain: NB-clean beats NoteBank R4 (0.16 vs 0.00, \mcn{8}{0}, $p=0.008$) and graph\_auto adds little over NB-clean (0.22, \mcn{7}{4}, $p=0.55$). On qa2 the reset alone does nothing (0.06 vs 0.04, \mcn{2}{1}) and the full selector carries the gain (graph\_auto, i.e.\ the link rule plus a different number of notes, 0.24 vs NB-clean, \mcn{9}{0}, $p=0.004$). graph\_auto reproduced its Round 17 answers on all 100 questions.
+118 \subsection{What does the work: controls}
+123 \caption{Round 17/17c controls, BABILong 128K, n=100 per task, same questions as Table~\ref{tab:main}. ``Chain'' = every sentence of the validated gold chain overlaps at least one selected span (token overlap; Round 19 adds the stricter intact measure). Reader tokens include separators. graph\_auto scores 0.25 here vs 0.27 in Table~\ref{tab:main} on the same qa3 questions (rerun; GPU non-determinism).}
+127 & \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+128 arm & acc & chain & tokens & acc & chain & tokens \\
+130 graph\_auto (native notes + seed) & 0.25 & 0.11 & 801 & 0.18 & 0.14 & 662 \\
+131 ga\_noseed (no native seed) & 0.23 & 0.11 & 703 & 0.18 & -- & 497 \\
+132 ga\_direct (no expansion) & 0.13 & 0.00 & 436 & 0.05 & -- & 323 \\
+133 bm25\_prf (native notes) & 0.15 & 0.05 & 799 & 0.10 & -- & 663 \\
+134 mf2\_graph (model-free writer) & 0.15 & 0.00 & -- & 0.06 & 0.04 & -- \\
+135 mfr\_graph (random writer) & 0.14 & 0.01 & -- & 0.08 & 0.03 & -- \\
+136 \textbf{sent\_bm25prf (sentences, no writer)} & \textbf{0.38} & \textbf{0.71} & 800 & \textbf{0.44} & \textbf{0.85} & 660 \\
+141 Table~\ref{tab:controls} answers the attribution questions.
+143 \item \textbf{Sentences beat native notes.} Sentence BM25+PRF beats graph\_auto at matched tokens on qa3 (\mcn{11}{24}, $p=0.041$, $\Delta=-0.13$ [$-0.24$, $-0.02$]) and qa2 (\mcn{10}{36}, $p=0.0002$, $-0.26$ [$-0.38$, $-0.14$]). The reason is coverage: native notes overlap only 47\% of the sentences that name a person, and the whole note bank contains the complete chain intact for only 16\% (qa3) and 22\% (qa2) of questions (Round 19, samples 0--49). graph\_auto's selection holds it for 8\% and 14\%, so the writer loses 78--84\% of chains and selection only 8 more points. Sentence retrieval's wins almost always contain the complete chain (19/24 on qa3, 34/36 on qa2), graph\_auto's rarely (2/11, 4/10).
+144 \item \textbf{No seed gain was detected}: graph\_auto vs ga\_noseed \mcn{6}{4} (qa3), \mcn{7}{7} (qa2).
+145 \item \textbf{The native writer helps on qa2 only}: ga\_noseed vs mf2\_graph \mcn{15}{3} ($p=0.0075$, $+0.12$ [0.04, 0.20]) on qa2, \mcn{17}{9} ($p=0.17$) on qa3. mf2 and the random writer do not differ (\mcn{12}{11}, \mcn{6}{8}).
+146 \item \textbf{Expansion vs direct hits} is confounded with budget: graph\_auto beats ga\_direct (\mcn{15}{3} qa3, \mcn{13}{0} qa2), but ga\_direct runs out of direct hits at 323--436 tokens, so this is expansion plus more tokens.
+147 \item \textbf{Against keyword search over the same notes}, graph\_auto is ahead (\mcn{17}{7}, $p=0.064$ on qa3; \mcn{15}{7}, $p=0.13$ on qa2) but not significantly; an earlier run of qa3 on the same questions gave $p=0.023$, so we treat this as a trend.
+149 In short: we detect no contribution from the native seed, and the native writer contributes on qa2 only; these recurrent-specific parts of our original design are not the main source of the gain. The storage unit is.
+151 \subsection{Gold readers: the reader can compose, and removing a support hurts}
+153 Given only the gold chain, the reader answers 0.97 (qa3) and 1.00 (qa2). Removing the answer-bearing move drops it to 0.14 and 0.04 (\mcn{83}{0}, \mcn{96}{0}); removing the get from a chain with distractor facts drops it from 0.42 to 0.27 (qa3, \mcn{16}{1}, $p=0.0003$) and from 0.67 to 0.37 (qa2, \mcn{32}{2}). Twenty distractor facts alone cut the reader from 0.97 to 0.42 (qa3) and 1.00 to 0.67 (qa2). Two consequences: removing either the answer-bearing move or the get lowers accuracy, so selection should find the whole chain; and extra text is not free; it costs the reader accuracy even when the chain is complete. Question-only reads score 0.00--0.03.
+155 \subsection{The name-link rule over sentences}
+160 \caption{Sentence-level selection, BABILong 128K, n=100 per task. Rows 1--4 are Round 17d (exploratory, designed after Table~\ref{tab:controls}); held-out rows are Round 17e (BABILong-1k samples 500--599, contrasts fixed in advance).}
+164 & \multicolumn{3}{c}{qa3} & \multicolumn{3}{c}{qa2} \\
+165 arm & acc & chain & tokens & acc & chain & tokens \\
+167 sg16 (name links, 16 sentences) & \textbf{0.47} & 0.49 & 74 & 0.50 & 0.59 & 49 \\
+168 sb\_m16 (BM25+PRF, sg16's tokens) & 0.14 & 0.05 & 72 & 0.19 & 0.17 & 47 \\
+169 sgfill (sg16 + filler, $\le$800) & 0.35 & 1.00 & 355 & \textbf{0.60} & 1.00 & 170 \\
+170 sb\_fill (BM25+PRF, 800) & 0.37 & 0.70 & 798 & 0.40 & 0.91 & 798 \\
+172 held-out sg16 & \textbf{0.41} & 0.47 & 65 & 0.57 & 0.70 & 43 \\
+173 held-out sb\_m16 & 0.09 & 0.11 & 64 & 0.19 & 0.21 & 42 \\
+174 held-out sgfill & 0.38 & 1.00 & 304 & \textbf{0.62} & 1.00 & 132 \\
+175 held-out sb\_fill & 0.24 & 0.71 & 798 & 0.46 & 0.93 & 798 \\
+180 If the bottleneck is the writer, the link rule should do better on sentences. It does (Table~\ref{tab:sent}). At equal tokens, sg16 beats sentence BM25+PRF on qa3 (\mcn{38}{5}, $\Delta=+0.33$ [0.22, 0.44]) and qa2 (\mcn{40}{9}, $+0.31$ [0.19, 0.43]), both $p<10^{-4}$, and holds the complete chain about ten times as often on qa3 (0.49 vs 0.05). Against the 660--800-token sentence retriever of Table~\ref{tab:controls}, sg16 reads about a tenth of the tokens and is not significantly different (qa3 \mcn{25}{16}, $p=0.21$; qa2 \mcn{26}{20}, $p=0.46$). On qa2, sgfill beats it (\mcn{23}{7}, $p=0.005$, $+0.16$ [0.06, 0.26]) with 170 tokens. On qa3, sgfill always contains the chain yet scores below sg16 (\mcn{9}{21}, $p=0.043$), the same distractor effect as in the gold readers.
+182 \textbf{Caveat.} This rule was chosen after Table~\ref{tab:controls}. Before any held-out result, we fixed the primary test (held-out sg16 vs sb\_m16 on qa3 and qa2, exact McNemar, Holm over two tasks, $\alpha=0.05$). \textbf{Held-out result (Round 17e).} On BABILong-1k 128K samples 500--599 (not used in any earlier round), sg16 beats sb\_m16 on qa3 (\mcn{36}{4}, $p=1.9\times10^{-7}$, $\Delta=+0.32$ [0.21, 0.43]) and qa2 (\mcn{48}{10}, $p=4.5\times10^{-7}$, $+0.38$ [0.25, 0.51]); both pass Holm at $\alpha=0.05$. The secondary contrasts agree: sgfill beats sb\_fill on qa3 (\mcn{23}{9}, $p=0.020$) and qa2 (\mcn{24}{8}, $p=0.007$) at 304 and 132 vs 798 tokens, and sg16 beats sb\_fill on qa3 (\mcn{26}{9}, $p=0.006$; qa2 \mcn{24}{13}, $p=0.10$). Gold readers score 0.98/1.00 and question-only readers 0.00. This is one held-out set of 100 questions per task from the same generator, so it confirms the effect on bAbI-style text, not beyond it.
+184 \subsection{The sentence rule on qa1, qa4 and qa5}
+189 \caption{The frozen sentence rule on the other BABILong tasks at 128K (Round 20, contrasts fixed in advance; qa1/qa4 samples 0--49, qa5 0--99). Right block: earlier arms on the same samples (Rounds 15--16). Tokens are reader tokens.}
+193 task & sg16 & sb\_m16 & sb\_fill & NB R4 & NB-clean & graph\_auto & BM25+PRF & OPRM 8K \\
+195 qa1 & 0.80 & \textbf{0.94} & 0.60 & 0.24 & 0.36 & 0.30 & 0.52 & 0.46 \\
+196 qa4 & \textbf{0.66} & 0.64 & 0.62 & 0.02 & 0.22 & 0.36 & 0.44 & 0.24 \\
+197 qa5 & \textbf{0.88} & 0.82 & 0.76 & 0.11 & 0.40 & 0.53 & 0.58 & 0.30 \\
+199 tokens & 52--93 & 52--91 & 798 & & & & & $\sim$125K \\
+204 Before running it, we fixed the primary test for the remaining tasks: sg16 vs sb\_m16 per task, exact McNemar, Holm over three tasks. \textbf{It fails on all three} (Table~\ref{tab:sentother}): qa1 \mcn{2}{9} ($p=0.065$, keyword search ahead), qa4 \mcn{5}{4}, qa5 \mcn{10}{4} ($p=0.18$). These tasks need one or two facts that share words with the question, so keyword search finds them without a hop; the name-link advantage is specific to the bridge tasks qa2 and qa3. Secondary (also Holm over three tasks): sgfill is ahead of 800-token sb\_fill on qa1 (\mcn{16}{5}, nominal $p=0.027$, which misses the first Holm threshold of 0.0167) and is close on qa5 (\mcn{19}{8}, $p=0.052$; qa4 \mcn{10}{9}).
+206 What does transfer is the unit of storage. Every sentence arm scores higher than every note-based arm and OPRM 8K on the same questions, though not every such difference is significant (e.g.\ sb\_fill vs OPRM 8K on qa1, \mcn{15}{8}, $p=0.21$). For sg16 all are: sg16 vs NoteBank R4 \mcn{31}{3}, \mcn{32}{0}, \mcn{77}{0}; vs NB-clean R4 \mcn{24}{2}, \mcn{25}{3}, \mcn{51}{3}; vs graph\_auto \mcn{25}{0}, \mcn{21}{6}, \mcn{40}{5}; vs OPRM 8K \mcn{21}{4}, \mcn{23}{2}, \mcn{59}{1} (qa1, qa4, qa5; all $p<0.01$). Against BM25+PRF over native notes, sg16 wins on qa1 (\mcn{19}{5}) and qa5 (\mcn{35}{5}) and is ahead on qa4 (\mcn{20}{9}, $p=0.06$). Selecting sentences takes 0.32\,s per question on qa3 128K (median 0.27\,s, Round 19), against about 25\,s for all reads in that job.
+208 \subsection{Is OPRM at its best chunk size?}
+210 All OPRM numbers above use 8K chunks. A reviewer asked whether another chunk size closes the gap. Round 21 runs OPRM unchanged (each chunk read alone from an empty state, lowest-entropy answer) with 2K, 4K, 16K and 32K chunks on BABILong samples 0--19 of each task at 128K; 8K comes from the earlier runs on the same samples. A check on qa3 confirmed that the sweep code reproduces the earlier 8K answers on 20 of 20 questions. Before any result we fixed the rule: pick OPRM's \emph{best} size per task on these same questions (which favours OPRM), and keep the claim that sentence selection beats OPRM only if sg16 beats best-size OPRM pooled over the 100 questions (exact McNemar, $p<0.05$).
+214 \caption{OPRM chunk-size sweep (Round 21, pre-registered), BABILong 128K, samples 0--19 per task. Best OPRM size in bold. Right: sg16 on the same questions (Rounds 17d/20) and its paired comparison with best-size OPRM.}
+218 task & 2K & 4K & 8K & 16K & 32K & sg16 & sg16 vs best \\
+220 qa1 & 0.40 & 0.35 & \textbf{0.55} & 0.30 & 0.35 & 0.75 & \mcn{6}{2}, $p=0.29$ \\
+221 qa2 & \textbf{0.05} & \textbf{0.05} & \textbf{0.05} & \textbf{0.05} & 0.00 & 0.65 & \mcn{12}{0}, $p=0.0005$ \\
+222 qa3 & \textbf{0.25} & 0.20 & 0.15 & 0.10 & 0.05 & 0.55 & \mcn{9}{3}, $p=0.15$ \\
+223 qa4 & \textbf{0.45} & 0.35 & 0.15 & 0.10 & 0.10 & 0.60 & \mcn{5}{2}, $p=0.45$ \\
+224 qa5 & \textbf{0.55} & 0.50 & 0.35 & 0.35 & 0.25 & 0.95 & \mcn{8}{0}, $p=0.008$ \\
+226 pooled & & & & & & & \mcn{40}{7}, $p\approx10^{-6}$ \\
+231 Table~\ref{tab:oprmsweep} shows that 8K was not OPRM's best setting: 2K chunks are best on qa3, qa4 and qa5 and raise OPRM by 0.10--0.30 there; on qa1 8K is best, and on qa2 every size is at the floor. At 2K at least one chunk reads the right answer on 0.65--1.00 of the questions (qa1, qa3--qa5), so the remaining loss is largely the entropy rule choosing among chunk answers. Sentence selection still beats best-size OPRM pooled (\mcn{40}{7}, $p\approx10^{-6}$), so the claim stands under the pre-registered rule. Because OPRM's size is chosen on the test questions and the sentence rule was developed on the original bridge-task samples, this is a stress test in OPRM's favour, not a fresh confirmatory test. Per task, with 20 questions, it is significant only on qa2 and qa5; the pooled test is the one we fixed in advance.
+233 \textbf{Fresh questions (Round 22).} To remove both advantages we fixed a second test before any run: OPRM at the size chosen in Table~\ref{tab:oprmsweep} (8K for qa1 and qa2, 2K for qa3--qa5) against the sentence rule unchanged since Round 17e, on BABILong-1k samples 500--549 at 128K, which no method saw during development (for qa2/qa3 the sentence answers are those of the held-out rows of Table~\ref{tab:sent}). The primary test is sg16 vs frozen-size OPRM pooled over the five tasks; per-task tests use Holm. A time budget fixed before the runs, to stay within our GPU quota, limited the 8K runs to 25 (qa1) and 16 (qa2) questions.
+237 \caption{Fresh-question test (Round 22, pre-registered), BABILong-1k 128K samples 500--549. OPRM's chunk size per task is frozen from Table~\ref{tab:oprmsweep}; the sentence rule is frozen since Round 17e.}
+241 task & n & OPRM size & OPRM & sg16 & sg16 vs OPRM \\
+243 qa1 & 25 & 8K & 0.28 & 0.76 & \mcn{12}{0}, $p=0.0005$ \\
+244 qa2 & 16 & 8K & 0.00 & 0.44 & \mcn{7}{0}, $p=0.016$ \\
+245 qa3 & 50 & 2K & 0.20 & 0.38 & \mcn{14}{5}, $p=0.064$ \\
+246 qa4 & 50 & 2K & 0.44 & 0.58 & \mcn{12}{5}, $p=0.14$ \\
+247 qa5 & 50 & 2K & 0.44 & 0.82 & \mcn{22}{3}, $p=0.0002$ \\
+249 pooled & 191 & & & & \mcn{67}{13}, $p=6\times10^{-10}$ \\
+254 Sentence selection wins pooled (Table~\ref{tab:fresh}; \mcn{67}{13}, $p=6\times10^{-10}$, $\Delta=+0.28$ [0.20, 0.37]), so the claim is confirmed on fresh questions. With Holm over tasks it is significant on qa5, qa1 and qa2, but not on qa3 (\mcn{14}{5}, $p=0.064$) or qa4 (\mcn{12}{5}, $p=0.14$).
+256 \subsection{Perturbations: what the rule depends on}
+261 \caption{Meaning-preserving perturbations, BABILong 128K, paired with the original text. Upper block: samples 0--49, gold readers 0.96--0.98 under every perturbation. Lower block: samples 0--99, gold readers 0.99/1.00.}
+265 perturbation & graph\_auto & sent\_bm25prf & graph vs sent \\
+267 none & 0.22 & 0.38 & \\
+268 names lower-cased & 0.06 (\mcn{8}{0}, $p=0.008$) & 0.34 & \mcn{1}{15}, $p=0.0005$ \\
+269 adjective on every object & 0.14 & 0.24 & \mcn{5}{10} \\
+270 question reworded & 0.22 & 0.24 (\mcn{7}{0}, $p=0.016$) & \mcn{5}{6} \\
+271 30 same-name non-facts inserted & 0.22 & 0.24 ($p=0.065$) & \mcn{8}{9} \\
+273 \multicolumn{4}{l}{Sentence level, names lower-cased, samples 0--99 (qa3 / qa2), paired with Table~\ref{tab:sent}:} \\
+274 \multicolumn{4}{l}{\quad sg16 0.47$\to$0.11 (\mcn{3}{39}) / 0.50$\to$0.05 (\mcn{0}{45}); chain 0.00 / 0.00} \\
+275 \multicolumn{4}{l}{\quad sb\_fill 0.37$\to$0.34 (\mcn{2}{5}) / 0.40$\to$0.40 (\mcn{4}{4}); sgfill vs sb\_fill \mcn{2}{26} / \mcn{1}{36}} \\
+280 The note-level graph survives a reworded question and same-name distractor sentences, which hurt sentence BM25+PRF, but collapses when names are lower-cased (Table~\ref{tab:perturb}): the rule finds entities only by capitalisation. The sentence-level rule fails the same way (Round 17e, pre-registered): with lower-cased names sg16 falls from 0.47 to 0.11 on qa3 and from 0.50 to 0.05 on qa2 (both $p<10^{-8}$), never holds the complete chain, and loses to 800-token sentence BM25+PRF, for which no paired change is detected (0.37$\to$0.34, \mcn{2}{5}; 0.40$\to$0.40, \mcn{4}{4}). Without capitalised names the rule keeps only the sentences that mention the question's object. This is a real limitation: the rule encodes a surface property of bAbI text (and of English proper names), not a learned notion of entity.
+282 \subsection{Other models and benchmarks}
+286 \caption{Generality checks. Accuracy, or RULER score (share of values found / all found).}
+290 setting & n & base & NoteBank & OPRM & keyword & graph / gather \\
+292 RWKV-7 2.9B qa2 32K & 50 & 0.08 & 0.10 & 0.08 & 0.06 & 0.16 \\
+293 RWKV-7 2.9B qa3 32K & 50 & 0.06 & 0.08 & 0.10 & 0.16 & 0.16 \\
+294 Codestral 7B qa3 32K & 100 & 0.10 & 0.13 & 0.10 & 0.15 & 0.20 \\
+295 Codestral 7B qa2 32K & 50 & 0.02 & 0.02 & 0.00 & 0.04 & 0.06 \\
+296 RULER mv 128K & 25 & 0.00 & 0.10 & 0.27/0.00 & 0.80/0.40 & 0.80/0.40 \\
+297 RULER mq 128K & 25 & 0.01 & 0.11 & 0.26/0.00 & 0.72/0.28 & 0.77/0.32 \\
+298 RULER mk 128K & 25 & 0.00 & 0.20 & 0.64 & 0.72 & 0.68 \\
+299 MAB FactCons.\ multi-hop 32K & 100 & \multicolumn{5}{c}{all methods 0.02--0.04 (floor)} \\
+303 On Codestral (Mamba-2), graph\_auto beats OPRM on qa3 at 32K (\mcn{15}{5}, $p=0.041$); qa2 is at the floor and its errors are mostly the object's holder rather than the location (a one-hop answer); we did not run a Codestral gold-chain read, so whether it can take the second hop at all is untested. At 2.9B the ordering holds but nothing is significant at n=50 except graph vs NoteBank on qa3. On RULER, re-reading notes from an empty state beats OPRM on mv and mq (\mcn{10}{0}, \mcn{8}{0}); the link rule (``gather'') is indistinguishable from BM25 at the same budget. MemoryAgentBench multi-hop at 32K is at the floor for every method. A DeltaNet 1.3B reader was too weak to use the selected notes at all.
+305 \subsection{Cost}
+307 Measured on one T4 (qa2 128K, 123.5K-token books): writing native notes costs 204.5\,s per book (1.9$\times$ a plain read, 108.7\,s), once. Per question, graph\_auto takes 2.7\,s and reads 651 tokens; OPRM takes 135.1\,s and reads 124.7K tokens. graph\_auto is cheaper from the second question about a book on; for a single question it costs 1.5$\times$ OPRM. Peak GPU memory is the same (6.9--7.1\,GB). The sentence-level rule needs no write pass (one plain read is enough to tokenise and split), so its once-per-book cost is a plain read or less; selecting the sentences takes 0.32\,s per question (qa3 128K, n=20, mean; max 0.63\,s), and the reader then reads 52--93 tokens. A cached OPRM, which could amortise its prefill across questions, was not measured.
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path results/raw/round08_21/stats_r2[12].txt -Pattern 'qa|pool|Holm|agree|check|size|CI' | ForEach-Object {"'$_.Line}; Select-String -Path DATA.md -Pattern '"'Round 22|amendment|cf12x8k|Round 21.*pre-reg' | Select-Object -Last 18 | ForEach-Object {"'$_.Line}' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1000ms:
+qa1 n=20 question mismatches 0
+qa2 n=20 question mismatches 0
+qa3 n=20 question mismatches 0
+qa4 n=20 question mismatches 0
+qa5 n=20 question mismatches 0
+POOLED over available tasks:
+  sg16 vs best-size OPRM     n=100 +40/-7  p=1.07e-06  diff=+0.33 [+0.21, +0.45]
+  sgfill vs best-size OPRM   n=100 +37/-7  p=5.30e-06  diff=+0.30 [+0.18, +0.42]
+  sb_fill vs best-size OPRM  n=100 +24/-11  p=4.10e-02  diff=+0.13 [+0.02, +0.24]
+DECISION: keep 'sentence selection beats OPRM' (sg16 > best-size OPRM, p<0.05)
+qa1 n=25 question mismatches 0  OPRM oprm8k acc=0.28 (any chunk 0.60)  sg16=0.76 sgfill=0.80 sb_fill=0.72
+qa2 n=16 question mismatches 0  OPRM oprm8k acc=0.00 (any chunk 0.06)  sg16=0.44 sgfill=0.50 sb_fill=0.38
+qa3 n=50 question mismatches 0  OPRM oprm2k acc=0.20 (any chunk 0.62)  sg16=0.38 sgfill=0.36 sb_fill=0.30
+qa4 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.58 sgfill=0.52 sb_fill=0.54
+qa5 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.82 sgfill=0.88 sb_fill=0.70
+POOLED over available tasks:
+  sg16 vs frozen-size OPRM     n=191 +67/-13  p=6.42e-10  diff=+0.28 [+0.20, +0.37]
+  sgfill vs frozen-size OPRM   n=191 +65/-10  p=5.15e-11  diff=+0.29 [+0.21, +0.37]
+  sb_fill vs frozen-size OPRM  n=191 +60/-20  p=8.58e-06  diff=+0.21 [+0.12, +0.30]
+Holm over tasks (sg16 vs OPRM, secondary):
+  qa5: p=1.57e-04 threshold 0.0100 -> significant
+  qa1: p=4.88e-04 threshold 0.0125 -> significant
+  qa2: p=1.56e-02 threshold 0.0167 -> significant
+  qa3: p=6.36e-02 threshold 0.0250 -> not significant
+  qa4: p=1.43e-01 threshold 0.0500 -> not significant
+PRIMARY (n=191, ALL 5 TASKS): CONFIRMED: sg16 beats frozen-size OPRM on fresh questions
+| Round 21 (built 2026-12-07 ~09:30, user: "Run the sweep too"; contrasts fixed here before any result) | Codex review M4: does a different OPRM chunk size close the gap? New stage `oprmsweep` = exactly the stage_teamup OPRM path (each chunk alone from an empty state, qa_ent, lowest-entropy answer, max_new 5) at several chunk sizes per sample, no full-length read. Jobs os1x128..os5x128: BABILong qa1-qa5 128K samples 0-19, chunks 2K/4K/16K/32K (8K taken from the earlier oq*/Round 16 runs on the same samples). Smoke osmoke: qa3 128K sample 0 with all five sizes; its 8K answer must equal oq3x128 sample 0 (path check). UPDATE 2026-12-07 14:00: osmoke sat 5 h in the Kaggle queue and was cancelled (user); the smoke is dropped and os3x128 instead runs all five sizes incl. 8K, whose answers must equal oq3x128 on samples 0-19 (path check). Jobs pushed without a gate. Analysis (`tools/stats/stats_r21.py`): per task accuracy and any-chunk-right at each size; BEST size per task picked on these same 20 samples (this favours OPRM). Test: sentence arms on the same samples (sg16 / sgfill / sb_fill from Round 17d sg2x128/sg3x128 and Round 20 ss1/ss4/ss5) vs best-size OPRM, exact McNemar per task and pooled over the 100 questions. The claim "sentence selection beats OPRM" is kept only if sg16 beats best-size OPRM pooled at p<0.05; otherwise it is reworded to the 8K setting. Report every outcome. UPDATE 2026-12-07 18:00: os1-os4 were cancelled; a TPU check (vssm-pager-tpucheck, TPU v5e-8) sat 3 h queued and was stopped by the user; TPU is also unusable for this code (fla Triton kernels need CUDA). os5x128 (qa5) running since 15:04. User: combine qa1-qa4 in one notebook -> job osAx128 (pushed 17:56 to justtayyab): same stage and settings, tasks in order qa3, qa2, qa1, qa4, budget_s 40500, chunks 2K/4K/16K/32K. The 8K path check against oq3x128 is not in this job (time) and is still owed. If the time budget cuts qa4, tests use the samples completed on every arm. RESULT os5x128 (qa5, n=20, 10746 s, failed stages: none): OPRM acc 2K 0.55, 4K 0.50, 8K 0.35 (oq), 16K 0.35, 32K 0.25 (best = 2K); any-chunk-right 0.80/0.80/0.45/0.45/0.25; sec per sample 198/137/104/98 (537 s per sample for four sizes, so osAx128 should fit about 75 of its 80 samples). sg16 0.95 vs best-size OPRM 0.55: +8/-0, p=0.0078; sb_fill +6/-1, p=0.125. Smaller chunks help OPRM a lot on qa5 (0.35 -> 0.55) but the gap to sentences stays. qa1-qa4 pending (osAx128). ADDED 2026-12-07 22:52 (user: put anything to run overnight), fixed before any result: on account 2, (a) os4x128 = full qa4 samples 0-19 at 2K/4K/16K/32K as a safety copy in case osAx128's time budget cuts qa4; if both finish qa4, the analysis uses os4x128 (complete, decided now) and reports the agreement between the two copies; (b) oc3x128 = OPRM 8K via the new stage on qa3 samples 0-19, the owed path check: every 8K answer must equal oq3x128's on the same sample; any mismatch is reported and blocks using Round 21 until explained. RESULTS 2026-12-08 07:20: oc3x128 PATH CHECK PASSED: 20/20 answers identical to oq3x128 (8K acc 0.15 both). os4x128 (qa4, n=20, 11791 s, failed stages: none): OPRM 2K 0.45, 4K 0.35, 8K 0.15 (oq), 16K 0.10, 32K 0.10 (best = 2K); any-chunk-right 0.90/0.65/0.35/0.25/0.10; sg16 0.60 vs best-size OPRM 0.45: +5/-2, p=0.45 (n.s.); sb_fill +3/-2. osAx128 (qa3, qa2, qa1, qa4) still running. PROVISIONAL 2026-12-08 (from the live Kaggle log pasted by the user; final numbers come from the downloaded jsonl): qa3 n=20 OPRM 2K 0.25, 4K 0.20, 16K 0.10, 32K 0.05 (any-chunk 0.65/0.65/0.30/0.05); qa2 n=20 OPRM 2K 0.05, 4K 0.05, 16K 0.05, 32K 0.00, 8K 0.05 (oq2x128); sg16 on qa2 samples 0-19 = 0.65, +12/-0 vs best-size OPRM (p=0.0005). Fix to stats_r21.py: qa2's 8K baseline oq2x128 lives in results/raw/round07, so load() now falls back to round07 (before the fix qa2 would have been skipped). qa1 n=20 (provisional, live log): OPRM 2K 0.40, 4K 0.35, 16K 0.30, 32K 0.35, 8K 0.55 (oq1x128) -> best = 8K on qa1; any-chunk 1.00/0.90/0.55/0.50. sg16 0.75 vs best (8K) 0.55: +6/-2, p=0.29 (n.s.); sgfill 0.80 +8/-3 p=0.23; sb_fill +4/-7. Provisional pooled sg16 vs best-size OPRM over qa1-qa5 (n=100): +40/-7, p=1e-6 -> pre-registered rule: KEEP 'sentence selection beats OPRM'. Per task significant only on qa2 and qa5. FINAL 2026-12-08 13:42 (osAx128 COMPLETE, failed stages: none; downloaded jsonl, tools/stats/stats_r21.py -> results/raw/round08_21/stats_r21.txt): every provisional number confirmed; question mismatches 0 on all tasks. Pooled n=100: sg16 vs best-size OPRM +40/-7 p=1.07e-6; sgfill +37/-7 p=5.3e-6; sb_fill +24/-11 p=0.041; sg16 vs OPRM 8K +50/-5. DECISION: keep 'sentence selection beats OPRM'. osAx128 reached its time budget after 11 qa4 samples; those 11 agree with os4x128 on every size (same answer text 11/11), and the analysis uses os4x128 as fixed in advance | `big_pager_rwkv7.py` blob 059c58ff (builder hash 5651c77092fd4130; stage_oprmsweep added, nothing else changed), `tools/kaggle/make_jobs.py` | `results/raw/round08_21/<job>/`, code copy `tools/code_history/big_pager_rwkv7.round21_059c58ff.py`, watcher log `results/queue_logs/round21.log` | claim kept: pooled +40/-7, p=1e-6 (Section 5.6, Table 5) |
+| Round 22 (pre-registered 2026-12-08 21:04, before any job was built; jobs pushed 21:05; user: "work on the review and flaws pointed out by codex") | Codex review r4 P1/M4: a confirmatory test on FRESH questions with both methods frozen and OPRM tuned on separate questions. Data: RMT-team/babilong-1k-samples 128k, samples 500-549 (n=50 per task; reduced from 500-599 at 21:05, before any job was built, to stay inside the weekly Kaggle GPU quota), qa1-qa5 (never used for OPRM; qa2/qa3 sentence arms already run on them in Round 17e, sh2x128/sh3x128). OPRM: stage_oprmsweep unchanged (builder hash 5651c77092fd4130, the code that passed the Round 21 8K path check), one chunk size per task FROZEN from Round 21 (chosen on RMT-team/babilong samples 0-19): qa1 8K, qa2 8K (tie-break rule), qa3 2K, qa4 2K, qa5 2K. Sentences: sg16 / sgfill / sb_m16 / sb_fill frozen since Round 17d/17e; qa2/qa3 from sh2x128/sh3x128, qa1/qa4/qa5 new (mfgold, same samples). Jobs: cf3x2k, cf4x2k, cf5x2k (OPRM 2K on qa3/qa4/qa5), cf12x8k (mfgold qa1/qa4/qa5 sentence arms, then OPRM 8K on qa1 and qa2). PRIMARY: sg16 vs frozen-size OPRM pooled over the five tasks (n=250), exact two-sided McNemar, alpha 0.05; the claim 'sentence selection beats OPRM at a tuned chunk size' is CONFIRMED only if sg16 is ahead and p<0.05, otherwise the paper says it is not confirmed on fresh questions. SECONDARY: per task sg16 vs OPRM with Holm over 5 tasks; sgfill and sb_fill vs OPRM pooled (reported, no claim). If a time budget cuts a job, tests use the samples finished on both arms and report n. Report every outcome. Analysis script tools/stats/stats_r22.py, written before results AMENDMENT 2026-12-08 21:20 (before any result; user reported GPU quota left: justtayyab 4 h, muhammadmobeennasir 8 h, not enough for cf12x8k's ~4.5 h next to cf3x2k): cf12x8k withdrawn (queued, never started; cancelled on Kaggle by the user, status CANCEL_ACKNOWLEDGED) and split into cf1x8k (mfgold qa1/qa4/qa5 samples 500-549, then OPRM 8K on qa1 with a 3000 s budget; account 2) and cf2x8k (OPRM 8K on qa2 with a 2200 s budget; account 1, after cf3x2k). The qa1/qa2 OPRM sample counts are whatever these fixed budgets allow (about 16-22 each); the pooled primary then has about 190 questions. Everything else unchanged. UPDATE 2026-12-09 06:53: cf3x2k, cf4x2k, cf5x2k COMPLETE (failed stages: none; n=50 each): OPRM 2K acc qa3 0.20 (any chunk 0.62), qa4 0.44 (0.74), qa5 0.44 (0.74). The runner script stopped overnight before pushing cf1x8k/cf2x8k (no log lines after start; probably the app session ended); both pushed by hand at 06:52, code and budgets unchanged. qa3 vs sh3x128 (samples 500-549): sg16 0.38 vs OPRM 2K 0.20, +14/-5, p=0.064 (secondary, n.s. alone). qa4/qa5 wait for cf1x8k's sentence arms, qa1/qa2 for cf1x8k/cf2x8k. RESULT 2026-12-09 08:55 (all jobs COMPLETE, failed stages: none; tools/stats/stats_r22.py -> results/raw/round08_21/stats_r22.txt; question mismatches 0 everywhere): n = 25 (qa1, 8K budget), 16 (qa2), 50 (qa3-qa5). OPRM frozen size: qa1 0.28, qa2 0.00, qa3 0.20, qa4 0.44, qa5 0.44. sg16: 0.76, 0.44, 0.38, 0.58, 0.82. PRIMARY sg16 vs frozen-size OPRM pooled n=191: +67/-13, p=6.4e-10, diff +0.28 [0.20, 0.37] -> CONFIRMED on fresh questions. Secondary Holm over 5 tasks: significant on qa5 (+22/-3, p=1.6e-4), qa1 (+12/-0, p=4.9e-4), qa2 (+7/-0, p=0.016); not on qa3 (+14/-5, p=0.064) or qa4 (+12/-5, p=0.14). sgfill pooled +65/-10 (p=5e-11), sb_fill +60/-20 (p=8.6e-6). Sentence arms on fresh qa1/qa4/qa5 (n=50): sg16 0.84/0.58/0.82, sb_m16 0.92/0.50/0.74. Note: the original runner had not died; it pushed cf1x8k/cf2x8k as version 2 seconds after the manual version 1 (same code); the completed runs are used. Watcher log results/queue_logs/round22.log | `big_pager_rwkv7.py` unchanged (builder 5651c77092fd4130), `tools/kaggle/make_jobs.py` | `results/raw/round08_21/<job>/` | yes (2026-12-09): confirmed, +67/-13 pooled |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem results/raw/round08_21 -Name | Select-String 'stat|cost|held|paired'; Get-ChildItem 'C:/Program Files/Microsoft VS Code/resources/app/node_modules' -Filter rg.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -Expand FullName" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ exited 1 in 1520ms:
+
+stats_r17e.txt
+stats_r1920.txt
+stats_r1920_partial.txt
+stats_r21.txt
+stats_r21_provisional.txt
+stats_r22.txt
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+p=Path(\"paper/main.tex\").read_bytes().split(b'\\n')
+for i,s in enumerate(p,1):
+ if b'\\r' in s.rstrip(b'\\r') or any(x in s for x in [b'Fresh questions (',b'qa1 & 25',b'ties or beats',b'Every sentence arm',b'For a frozen recurrent LM',b'cause untested',b'Regularity',b'link rule carries',b'state alone',b'single-fact retrieval on',b'time budget fixed']): print(i,repr(s[:125]))
+r=Path('results/raw/round08_21')
+for name in ['stats_r21.txt','stats_r22.txt','stats_r17e.txt','stats_r1920.txt']:
+ f=(r/name).read_text().splitlines()
+ if 'r21' in name or 'r22' in name: print('\\n'.join(x for x in f if any(s in x for s in ('acc ', 'sg16 ', 'oprm','2K','4K','8K'))))
+ else: print('\\n'.join(x for x in f if any(s in x for s in ('sg16','bank','reset','NB-clean','graph_auto','sb_m16')) )[:3500])
+print([x.name for x in r.iterdir() if x.is_dir()][:160])
+'@ | python -" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ exited 1 in 7078ms:
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:13 char:6
++ '@ | python -
++      ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p=[IO.File]::ReadAllText((Resolve-Path paper/main.tex)).Split([char]10); for($i=0;$i -lt $p.Length;$i++){if($p[$i] -match '"'Fresh questions \\(|qa1 & 25|ties or beats|Every sentence arm|For a frozen recurrent LM|cause untested|link rule carries|single-fact retrieval on|\\x0def\\{|Before running it|Expansion vs direct|qa1 & 0.40|where the reader|Raw outputs, code hashes'){ \""'$($i+1) $($p[$i].Substring(0,[Math]::Min(100,$p[$i].Length)))" }}; $r='"'results/raw/round08_21'; Select-String -Path \""'$r/stats_r21.txt","$r/stats_r22.txt" -Pattern '"'oprm|sg16|acc' | ForEach-Object {"'$_.Line}; Select-String -Path "$r/stats_r17e.txt","$r/stats_r1920.txt" -Pattern '"'sg16|bank|NB-clean|sb_m16' | Select-Object -First 48 | ForEach-Object {"'$_.Line}; Get-ChildItem $r -Directory -Name | Out-String -Width 200' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1473ms:
+50 We do \emph{not} claim: that the model's own features select better spans than lexical rules (they d
+146 \item \textbf{Expansion vs direct hits} is confounded with budget: graph\_auto beats ga\_direct (\mc
+204 Before running it, we fixed the primary test for the remaining tasks: sg16 vs sb\_m16 per task, exac
+206 What does transfer is the unit of storage. Every sentence arm scores higher than every note-based ar
+220 qa1 & 0.40 & 0.35 & \textbf{0.55} & 0.30 & 0.35 & 0.75 & \mcn{6}{2}, $p=0.29$ \\
+233 \textbf{Fresh questions (Round 22).} To remove both advantages we fixed a second test before any run
+243 qa1 & 25 & 8K & 0.28 & 0.76 & \mcn{12}{0}, $p=0.0005$ \\
+312 Before the text memory, we stored recurrent \emph{states}: snapshots taken during the prefill, kept 
+328 For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them 
+333 Every experiment of the project, in order, including the ones that failed: 53 individual tests on th
+358 Round 12/13 & Mamba-Codestral 7B, qa2/qa3 32K & qa3 n=100: graph\_auto vs OPRM \mcn{15}{5} ($p=0.041
+367 Round 19 & NB-clean on qa2/qa3 128K; intact chain in the whole note bank vs the selection; gold supp
+368 Round 20 & Frozen sentence rule on qa1, qa4, qa5 128K & Primary (sg16 vs sb\_m16) fails on all three
+370 Round 22 & Fresh questions (BABILong-1k 500--549, 128K), OPRM at the Round 21 size per task vs froze
+  OPRM acc  oprm2k=0.40 oprm4k=0.35 oprm8k=0.55 oprm16k=0.30 oprm32k=0.35   best=oprm8k
+  any chunk oprm2k=1.00 oprm4k=0.90 oprm8k=0.80 oprm16k=0.55 oprm32k=0.50
+  sentence  sg16=0.75 sgfill=0.80 sb_fill=0.40
+  sg16 vs best OPRM (oprm8k) n= 20 +6/-2  p=2.89e-01  diff=+0.20 [-0.06, +0.46]
+  sgfill vs best OPRM (oprm8k) n= 20 +8/-3  p=2.27e-01  diff=+0.25 [-0.06, +0.56]
+  sb_fill vs best OPRM (oprm8k) n= 20 +4/-7  p=5.49e-01  diff=-0.15 [-0.47, +0.17]
+  OPRM acc  oprm2k=0.05 oprm4k=0.05 oprm8k=0.05 oprm16k=0.05 oprm32k=0.00   best=oprm8k
+  any chunk oprm2k=0.30 oprm4k=0.25 oprm8k=0.10 oprm16k=0.05 oprm32k=0.00
+  sentence  sg16=0.65 sgfill=0.65 sb_fill=0.40
+  sg16 vs best OPRM (oprm8k) n= 20 +12/-0  p=4.88e-04  diff=+0.60 [+0.39, +0.81]
+  sgfill vs best OPRM (oprm8k) n= 20 +12/-0  p=4.88e-04  diff=+0.60 [+0.39, +0.81]
+  sb_fill vs best OPRM (oprm8k) n= 20 +8/-1  p=3.91e-02  diff=+0.35 [+0.10, +0.60]
+  OPRM acc  oprm2k=0.25 oprm4k=0.20 oprm8k=0.15 oprm16k=0.10 oprm32k=0.05   best=oprm2k
+  any chunk oprm2k=0.65 oprm4k=0.65 oprm8k=0.50 oprm16k=0.30 oprm32k=0.05
+  sentence  sg16=0.55 sgfill=0.35 sb_fill=0.40
+  sg16 vs best OPRM (oprm2k) n= 20 +9/-3  p=1.46e-01  diff=+0.30 [-0.01, +0.61]
+  sgfill vs best OPRM (oprm2k) n= 20 +4/-2  p=6.88e-01  diff=+0.10 [-0.14, +0.34]
+  sb_fill vs best OPRM (oprm2k) n= 20 +3/-0  p=2.50e-01  diff=+0.15 [-0.01, +0.31]
+  OPRM acc  oprm2k=0.45 oprm4k=0.35 oprm8k=0.15 oprm16k=0.10 oprm32k=0.10   best=oprm2k
+  any chunk oprm2k=0.90 oprm4k=0.65 oprm8k=0.35 oprm16k=0.25 oprm32k=0.10
+  sentence  sg16=0.60 sgfill=0.60 sb_fill=0.50
+  sg16 vs best OPRM (oprm2k) n= 20 +5/-2  p=4.53e-01  diff=+0.15 [-0.10, +0.40]
+  sgfill vs best OPRM (oprm2k) n= 20 +5/-2  p=4.53e-01  diff=+0.15 [-0.10, +0.40]
+  sb_fill vs best OPRM (oprm2k) n= 20 +3/-2  p=1.00e+00  diff=+0.05 [-0.17, +0.27]
+  OPRM acc  oprm2k=0.55 oprm4k=0.50 oprm8k=0.35 oprm16k=0.35 oprm32k=0.25   best=oprm2k
+  any chunk oprm2k=0.80 oprm4k=0.80 oprm8k=0.45 oprm16k=0.45 oprm32k=0.25
+  sentence  sg16=0.95 sgfill=0.95 sb_fill=0.80
+  sg16 vs best OPRM (oprm2k) n= 20 +8/-0  p=7.81e-03  diff=+0.40 [+0.19, +0.61]
+  sgfill vs best OPRM (oprm2k) n= 20 +8/-0  p=7.81e-03  diff=+0.40 [+0.19, +0.61]
+  sb_fill vs best OPRM (oprm2k) n= 20 +6/-1  p=1.25e-01  diff=+0.25 [+0.02, +0.48]
+  sg16 vs best-size OPRM     n=100 +40/-7  p=1.07e-06  diff=+0.33 [+0.21, +0.45]
+  sgfill vs best-size OPRM   n=100 +37/-7  p=5.30e-06  diff=+0.30 [+0.18, +0.42]
+  sb_fill vs best-size OPRM  n=100 +24/-11  p=4.10e-02  diff=+0.13 [+0.02, +0.24]
+  sg16 vs OPRM 8K (reference) n=100 +50/-5  p=2.14e-10  diff=+0.45 [+0.33, +0.57]
+DECISION: keep 'sentence selection beats OPRM' (sg16 > best-size OPRM, p<0.05)
+qa1 n=25 question mismatches 0  OPRM oprm8k acc=0.28 (any chunk 0.60)  sg16=0.76 sgfill=0.80 sb_fill=0.72
+  sg16 vs OPRM oprm8k          n= 25 +12/-0  p=4.88e-04  diff=+0.48 [+0.28, +0.68]
+  sgfill vs OPRM oprm8k        n= 25 +13/-0  p=2.44e-04  diff=+0.52 [+0.32, +0.72]
+  sb_fill vs OPRM oprm8k       n= 25 +13/-2  p=7.39e-03  diff=+0.44 [+0.19, +0.69]
+qa2 n=16 question mismatches 0  OPRM oprm8k acc=0.00 (any chunk 0.06)  sg16=0.44 sgfill=0.50 sb_fill=0.38
+  sg16 vs OPRM oprm8k          n= 16 +7/-0  p=1.56e-02  diff=+0.44 [+0.19, +0.68]
+  sgfill vs OPRM oprm8k        n= 16 +8/-0  p=7.81e-03  diff=+0.50 [+0.26, +0.74]
+  sb_fill vs OPRM oprm8k       n= 16 +6/-0  p=3.12e-02  diff=+0.38 [+0.14, +0.61]
+qa3 n=50 question mismatches 0  OPRM oprm2k acc=0.20 (any chunk 0.62)  sg16=0.38 sgfill=0.36 sb_fill=0.30
+  sg16 vs OPRM oprm2k          n= 50 +14/-5  p=6.36e-02  diff=+0.18 [+0.02, +0.34]
+  sgfill vs OPRM oprm2k        n= 50 +11/-3  p=5.74e-02  diff=+0.16 [+0.02, +0.30]
+  sb_fill vs OPRM oprm2k       n= 50 +10/-5  p=3.02e-01  diff=+0.10 [-0.05, +0.25]
+qa4 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.58 sgfill=0.52 sb_fill=0.54
+  sg16 vs OPRM oprm2k          n= 50 +12/-5  p=1.43e-01  diff=+0.14 [-0.02, +0.30]
+  sgfill vs OPRM oprm2k        n= 50 +10/-6  p=4.54e-01  diff=+0.08 [-0.08, +0.24]
+  sb_fill vs OPRM oprm2k       n= 50 +14/-9  p=4.05e-01  diff=+0.10 [-0.09, +0.29]
+qa5 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.82 sgfill=0.88 sb_fill=0.70
+  sg16 vs OPRM oprm2k          n= 50 +22/-3  p=1.57e-04  diff=+0.38 [+0.21, +0.55]
+  sgfill vs OPRM oprm2k        n= 50 +23/-1  p=2.98e-06  diff=+0.44 [+0.29, +0.59]
+  sb_fill vs OPRM oprm2k       n= 50 +17/-4  p=7.20e-03  diff=+0.26 [+0.10, +0.42]
+  sg16 vs frozen-size OPRM     n=191 +67/-13  p=6.42e-10  diff=+0.28 [+0.20, +0.37]
+  sgfill vs frozen-size OPRM   n=191 +65/-10  p=5.15e-11  diff=+0.29 [+0.21, +0.37]
+  sb_fill vs frozen-size OPRM  n=191 +60/-20  p=8.58e-06  diff=+0.21 [+0.12, +0.30]
+Holm over tasks (sg16 vs OPRM, secondary):
+PRIMARY (n=191, ALL 5 TASKS): CONFIRMED: sg16 beats frozen-size OPRM on fresh questions
+qa3 sh3x128 n 100 sg16=0.41 sgfill=0.38 sb_m16=0.09 sb_fill=0.24 gold=0.98 qonly=0.00
+  tokens sg16=65.2 sgfill=303.7 sb_m16=63.8 sb_fill=798.3
+  full chain sg16=0.47 sgfill=1.00 sb_m16=0.11 sb_fill=0.71
+  sg16 vs sb_m16         +36/-4  p=1.86e-07  diff=+0.32 [+0.21, +0.43]
+  sg16 vs sb_fill        +26/-9  p=5.99e-03  diff=+0.17 [+0.06, +0.28]
+  sgfill vs sg16         +11/-14  p=6.90e-01  diff=-0.03 [-0.13, +0.07]
+qa2 sh2x128 n 100 sg16=0.57 sgfill=0.62 sb_m16=0.19 sb_fill=0.46 gold=1.00 qonly=0.00
+  tokens sg16=43.4 sgfill=131.6 sb_m16=42.3 sb_fill=798.1
+  full chain sg16=0.70 sgfill=1.00 sb_m16=0.21 sb_fill=0.93
+  sg16 vs sb_m16         +48/-10  p=4.52e-07  diff=+0.38 [+0.25, +0.51]
+  sg16 vs sb_fill        +24/-13  p=9.89e-02  diff=+0.11 [-0.01, +0.23]
+  sgfill vs sg16         +19/-14  p=4.87e-01  diff=+0.05 [-0.06, +0.16]
+  sg16 lower vs orig     +3/-39  p=5.63e-09  diff=-0.36 [-0.47, -0.25]   (0.47 -> 0.11)
+  sb_m16 lower vs orig   +12/-10  p=8.32e-01  diff=+0.02 [-0.07, +0.11]   (0.14 -> 0.16)
+  lower sg16 vs sb_m16   +4/-9  p=2.67e-01  diff=-0.05 [-0.12, +0.02]
+  sg16 lower vs orig     +0/-45  p=5.68e-14  diff=-0.45 [-0.55, -0.35]   (0.50 -> 0.05)
+  sb_m16 lower vs orig   +3/-18  p=1.49e-03  diff=-0.15 [-0.23, -0.07]   (0.19 -> 0.04)
+  lower sg16 vs sb_m16   +1/-0  p=1.00e+00  diff=+0.01 [-0.01, +0.03]
+qa1 ss1x128 n=50 sg16=0.80 sgfill=0.82 sb_m16=0.94 sb_fill=0.60 qonly=0.12
+  tokens sg16=84.0 sgfill=230.0 sb_m16=83.4 sb_fill=798.4
+  sg16 vs sb_m16               n= 50 +2/-9  p=6.54e-02  diff=-0.14 [-0.26, -0.02]
+  sg16 vs sb_fill              n= 50 +15/-5  p=4.14e-02  diff=+0.20 [+0.03, +0.37]
+  sgfill vs sg16               n= 50 +2/-1  p=1.00e+00  diff=+0.02 [-0.05, +0.09]
+  sg16 vs nb_R4                n= 50 +31/-3  p=7.66e-07  diff=+0.56 [+0.39, +0.73]
+  sg16 vs nbclean_R4           n= 50 +24/-2  p=1.05e-05  diff=+0.44 [+0.28, +0.60]
+  sg16 vs graph_auto           n= 50 +25/-0  p=5.96e-08  diff=+0.50 [+0.36, +0.64]
+  sg16 vs bm25_prf             n= 50 +19/-5  p=6.61e-03  diff=+0.28 [+0.10, +0.46]
+  sg16 vs oprm8k               n= 50 +21/-4  p=9.11e-04  diff=+0.34 [+0.17, +0.51]
+qa4 ss4x128 n=50 sg16=0.66 sgfill=0.64 sb_m16=0.64 sb_fill=0.62 qonly=0.00
+  tokens sg16=52.1 sgfill=167.7 sb_m16=51.5 sb_fill=798.4
+  sg16 vs sb_m16               n= 50 +5/-4  p=1.00e+00  diff=+0.02 [-0.10, +0.14]
+  sg16 vs sb_fill              n= 50 +10/-8  p=8.15e-01  diff=+0.04 [-0.13, +0.21]
+  sgfill vs sg16               n= 50 +0/-1  p=1.00e+00  diff=-0.02 [-0.06, +0.02]
+  sg16 vs nb_R4                n= 50 +32/-0  p=4.66e-10  diff=+0.64 [+0.51, +0.77]
+  sg16 vs nbclean_R4           n= 50 +25/-3  p=2.74e-05  diff=+0.44 [+0.27, +0.61]
+  sg16 vs graph_auto           n= 50 +21/-6  p=5.92e-03  diff=+0.30 [+0.11, +0.49]
+  sg16 vs bm25_prf             n= 50 +20/-9  p=6.14e-02  diff=+0.22 [+0.02, +0.42]
+  sg16 vs oprm8k               n= 50 +23/-2  p=1.94e-05  diff=+0.42 [+0.26, +0.58]
+qa5 ss5x128 n=100 sg16=0.88 sgfill=0.87 sb_m16=0.82 sb_fill=0.76 qonly=0.00
+  tokens sg16=92.8 sgfill=296.1 sb_m16=91.5 sb_fill=798.5
+  sg16 vs sb_m16               n=100 +10/-4  p=1.80e-01  diff=+0.06 [-0.01, +0.13]
+  sg16 vs sb_fill              n=100 +19/-7  p=2.90e-02  diff=+0.12 [+0.02, +0.22]
+  sgfill vs sg16               n=100 +3/-4  p=1.00e+00  diff=-0.01 [-0.06, +0.04]
+  sg16 vs nb_R4                n=100 +77/-0  p=1.32e-23  diff=+0.77 [+0.69, +0.85]
+  sg16 vs nbclean_R4           n=100 +51/-3  p=2.92e-12  diff=+0.48 [+0.37, +0.59]
+  sg16 vs graph_auto           n=100 +40/-5  p=7.88e-08  diff=+0.35 [+0.24, +0.46]
+  sg16 vs bm25_prf             n=100 +35/-5  p=1.38e-06  diff=+0.30 [+0.19, +0.41]
+  sg16 vs oprm8k               n=100 +59/-1  p=1.06e-16  diff=+0.58 [+0.48, +0.68]
+cf12x8k
+cf1x8k
+cf2x8k
+cf3x2k
+cf4x2k
+cf5x2k
+cm2x32a
+cm2x32b
+cm3x32a
+cm3x32b
+cm3x32c
+cm3x32d
+cmsmoke
+co2x128
+dq1x32
+dsmoke
+ga2x128a
+gq3x32
+mg2x128
+mg3x128
+mmh32
+mmh32b
+mmh6b
+msh32
+msh32b
+msmoke
+msmoke2
+msmoke3
+nc2x128
+nc3x128
+nf2x32
+nf3x128a
+nf3x128b
+nf3x32
+nfsmoke
+nq1x128
+nq2x128c
+nq2x128d
+nq2x32c
+nq3x128b
+nq3x128c
+nq3x128d
+nq3x32c
+nq4x128
+nq5x128a
+nq5x128b
+nq5x128c
+oc3x128
+oq1x128
+oq2x128c
+oq2x128d
+oq2x32c
+oq3x128
+oq3x128b
+oq3x128c
+oq3x128d
+oq3x32c
+oq4x128
+oq5x128a
+oq5x128b
+oq5x128c
+os1x128
+os2x128
+os3x128
+os4x128
+os5x128
+osAx128
+osmoke
+pq3adj
+pq3dist
+pq3lower
+pq3para
+qsmoke
+r14smoke
+r15smoke
+r16smoke
+r17csmoke
+r17dsmoke
+r17esmoke
+r17smoke
+r18smoke
+r19smoke
+r20smoke
+rc2x128a
+rc2x128b
+rc3x128a
+rc3x128b
+ru128mk
+ru128mq
+ru128mv
+s29q2
+s29q3
+s29smoke
+sg2x128
+sg3x128
+sh2x128
+sh3x128
+sl2x128
+sl3x128
+ss1x128
+ss4x128
+ss5x128
+st3x128
+_failed_r12_v1
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$r='"'results/raw/round08_21'; Get-ChildItem \""'$r/co2x128","$r/rc2x128a","$r/nq1x128","$r/pq3lower","$r/sg3x128" -File | Select-Object -Expand FullName; Select-String -Path "$r/stats_r1920.txt" -Pattern '"'intact|reset|graph_auto vs|NB-clean|nbclean_R4 vs' | Select-Object -Last 24 | ForEach-Object {"'$_.Line}; Get-ChildItem results -Recurse -File -Include '"'*stats*','*paired*' | Select-Object -Expand Name -Unique" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 4369ms:
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\co2x128\pager_rwkv7_r4co2x128.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\co2x128\vssm-pager-r4co2x128.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\rc2x128a\pager_rwkv7_r4rc2x128a.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\rc2x128a\vssm-pager-r4rc2x128a.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\nq1x128\pager_rwkv7_r4nq1x128.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\nq1x128\vssm-pager-r4nq1x128.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\pq3lower\pager_rwkv7_r4pq3lower.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\pq3lower\vssm-pager-r4pq3lower.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\sg3x128\pager_rwkv7_r4sg3x128.log
+C:\Users\dell\Downloads\research_paper\vssm_pager\results\raw\round08_21\sg3x128\vssm-pager-r4sg3x128.log
+==================== ROUND 19: NB-clean, writer vs retrieval loss, tail, latency ====================
+  nbclean_R4 vs nb_R4          n= 50 +8/-0  p=7.81e-03  diff=+0.16 [+0.06, +0.26]
+  graph_auto vs nbclean_R4     n= 50 +7/-4  p=5.49e-01  diff=+0.06 [-0.07, +0.19]
+  graph_auto vs nb_R4          n= 50 +11/-0  p=9.77e-04  diff=+0.22 [+0.11, +0.33]
+  nbclean_R4 vs nb_R4          n= 50 +2/-1  p=1.00e+00  diff=+0.02 [-0.05, +0.09]
+  graph_auto vs nbclean_R4     n= 50 +9/-0  p=3.91e-03  diff=+0.18 [+0.07, +0.29]
+  graph_auto vs nb_R4          n= 50 +11/-1  p=6.35e-03  diff=+0.20 [+0.08, +0.32]
+stats_r17e.txt
+stats_r1920.txt
+stats_r1920_partial.txt
+stats_r21.txt
+stats_r21_provisional.txt
+stats_r22.txt
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$r='"'results/raw/round08_21'; foreach("'$j in '"'co2x128','sg2x128','sg3x128','pq3lower','rc2x128a','rc3x128a'){Select-String -Path \""'$r/$j/pager*.log" -Pattern '"'summary|accuracy|tokens/q|acc=|12469|mean_tok' | Select-Object -Last 5 | ForEach-Object {"'$_.Line.Substring(0,[Math]::Min($_.Line.Length,380))}}; Select-String -Path "$r/stats_r1920.txt" -Pattern '"'bank|chain|baseline|earlier' | Select-Object -Last 18 | ForEach-Object {"'$_.Line}; Get-ChildItem results/summaries -Name' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1334ms:
+  tokens per question: book:123506  nb_R4:255  nbclean_R4:314  graph_auto:651  bm25_prf:658  oprm8k:124695
+  vs earlier notes run: paired n=50, question mismatches 0 nb_R4=0.24 nbclean_R4=0.36 graph_auto=0.30 bm25_prf=0.52
+  vs earlier OPRM run: paired n=50, question mismatches 0 oprm8k=0.46
+  vs earlier notes run: paired n=50, question mismatches 0 nb_R4=0.02 nbclean_R4=0.22 graph_auto=0.36 bm25_prf=0.44
+  vs earlier OPRM run: paired n=50, question mismatches 0 oprm8k=0.24
+  vs earlier notes run: paired n=100, question mismatches 0 nb_R4=0.11 nbclean_R4=0.40 graph_auto=0.53 bm25_prf=0.58
+  vs earlier OPRM run: paired n=100, question mismatches 0 oprm8k=0.30
+  N1 (n=50): chain_bank=0.16 chainI_bank=0.16 chainI_graph_auto=0.08 
+  writer loss (1 - chainI_bank) = 0.84; retrieval loss (chainI_bank - chainI_graph_auto) = 0.08
+  N1 (n=50): chain_bank=0.22 chainI_bank=0.22 chainI_graph_auto=0.14 
+  writer loss (1 - chainI_bank) = 0.78; retrieval loss (chainI_bank - chainI_graph_auto) = 0.08
+gdn_baseline.md
+gdn_pager.md
+gdn_probes.md
+model_screen.md
+rwkv7_first_look.md
+rwkv7_main.md
+
+web search: 
+web search: https://github.com/MuhammadTayyabNasir/vssm-pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$r='"'results/raw/round08_21'; foreach("'$j in '"'sg2x128','sg3x128','pq3lower','rc2x128a','rc2x128b','rc3x128a','rc3x128b'){Get-Content \""'$r/$j/pager*.log" -Tail 12 | Select-String '"'sg16|graph_auto|sent_bm25prf|sb_m16|total' | ForEach-Object {"'$_.Line.Substring(0,[Math]::Min(550,$_.Line.Length))}}; Select-String -Path results/summaries/rwkv7_main.md -Pattern '"'11/-24|10/-36|11.*/.24|10.*/.36' | Select-Object -Last 4 | ForEach-Object {"'$_.Line.Substring(0,[Math]::Min(600,$_.Line.Length))}' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1602ms:
+    [94] qa2 #93 want 'bedroom' (9s) chain_ok=True sg16=1 sgfill=1 sb_m16=1 sb_fill=1 qonly=0
+    [95] qa2 #94 want 'bedroom' (9s) chain_ok=True sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [96] qa2 #95 want 'kitchen' (9s) chain_ok=True sg16=0 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [97] qa2 #96 want 'garden' (9s) chain_ok=True sg16=0 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [98] qa2 #97 want 'office' (9s) chain_ok=True sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [99] qa2 #98 want 'bedroom' (9s) chain_ok=True sg16=1 sgfill=1 sb_m16=0 sb_fill=0 qonly=0
+    [100] qa2 #99 want 'kitchen' (9s) chain_ok=True sg16=0 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+[mfgold] qa2 128k n=100 (1256s): sg16:0.50(n=100)  sgfill:0.60(n=100)  sb_m16:0.19(n=100)  sb_fill:0.40(n=100)  qonly:0.00(n=100)
+  diag: chain_ok:1.00  sg16_tokens:48.61  sg16_has:0.66  sgfill_tokens:170.22  sgfill_has:1.00  sb_m16_tokens:47.31  sb_m16_has:0.20  sb_fill_tokens:798.48  sb_fill_has:0.94  chain_sg16:0.59  chain_sgfill:1.00  chain_sb_m16:0.17  chain_sb_fill:0.91
+  pairs: sg16_vs_sb_m16 +40/-9 p=0.0000; sgfill_vs_sb_fill +31/-11 p=0.0029; sgfill_vs_sg16 +20/-10 p=0.0987
+    [94] qa3 #93 want 'garden' (9s) chain_ok=True sg16=1 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [95] qa3 #94 want 'office' (9s) chain_ok=True sg16=1 sgfill=0 sb_m16=1 sb_fill=0 qonly=0
+    [96] qa3 #95 want 'bathroom' (9s) chain_ok=True sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [97] qa3 #96 want 'office' (9s) chain_ok=True sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+    [98] qa3 #97 want 'bedroom' (9s) chain_ok=True sg16=0 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [99] qa3 #98 want 'garden' (9s) chain_ok=True sg16=1 sgfill=1 sb_m16=0 sb_fill=1 qonly=0
+    [100] qa3 #99 want 'bathroom' (10s) chain_ok=True sg16=0 sgfill=0 sb_m16=0 sb_fill=0 qonly=0
+[mfgold] qa3 128k n=100 (1294s): sg16:0.47(n=100)  sgfill:0.35(n=100)  sb_m16:0.14(n=100)  sb_fill:0.37(n=100)  qonly:0.03(n=100)
+  diag: chain_ok:1.00  sg16_tokens:73.81  sg16_has:0.68  sgfill_tokens:355.49  sgfill_has:1.00  sb_m16_tokens:72.28  sb_m16_has:0.25  sb_fill_tokens:798.37  sb_fill_has:0.92  chain_sg16:0.49  chain_sgfill:1.00  chain_sb_m16:0.05  chain_sb_fill:0.70
+  pairs: sg16_vs_sb_m16 +38/-5 p=0.0000; sgfill_vs_sb_fill +10/-12 p=0.8318; sgfill_vs_sg16 +9/-21 p=0.0428
+    [45] qa3 #44 want 'kitchen' (190s) notes=488 cov=0.00 graph_auto=0 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [46] qa3 #45 want 'garden' (196s) notes=496 cov=0.00 graph_auto=0 bm25_prf=1 sent_bm25prf=0 gold=1 qonly=0
+    [47] qa3 #46 want 'office' (192s) notes=492 cov=0.00 graph_auto=0 bm25_prf=1 sent_bm25prf=1 gold=1 qonly=0
+    [48] qa3 #47 want 'office' (193s) notes=500 cov=0.00 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [49] qa3 #48 want 'bathroom' (196s) notes=492 cov=0.00 graph_auto=0 bm25_prf=0 sent_bm25prf=0 gold=1 qonly=0
+    [50] qa3 #49 want 'bathroom' (190s) notes=492 cov=0.00 graph_auto=0 bm25_prf=1 sent_bm25prf=1 gold=1 qonly=0
+[notes] qa3 128k n=50 (9896s): graph_auto:0.06  bm25_prf:0.22  sent_bm25prf:0.34  gold:0.98  qonly:0.02
+  diag: notes:487.44  coverage:0.00  graph_auto_has:0.12  bm25_prf_has:0.40  sent_bm25prf_has:0.90  auto_agent_prec:0.00
+  vs nb_R4: graph_auto_vs_bm25_prf +0/-8 p=0.0078; graph_auto_vs_sent_bm25prf +1/-15 p=0.0005
+    [45] qa2 #44 want 'kitchen' (204s) notes=466 cov=0.53 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [46] qa2 #45 want 'bedroom' (208s) notes=492 cov=0.56 graph_auto=0 bm25_prf=0 ga_noseed=1 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [47] qa2 #46 want 'hallway' (211s) notes=494 cov=0.67 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=1 sent_bm25prf=0 gold=1
+    [48] qa2 #47 want 'garden' (211s) notes=494 cov=0.40 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [49] qa2 #48 want 'kitchen' (208s) notes=496 cov=0.24 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [50] qa2 #49 want 'bathroom' (210s) notes=488 cov=0.45 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+[notes] qa2 128k n=50 (10807s): graph_auto:0.24  bm25_prf:0.06  ga_noseed:0.18  ga_direct:0.08  mf_graph:0.04  sent_bm25prf:0.42  gold:1.00
+  diag: notes:488.52  coverage:0.46  graph_auto_has:0.32  bm25_prf_has:0.08  ga_noseed_has:0.26  ga_direct_has:0.08  mf_graph_has:0.04  sent_bm25prf_has:0.98  auto_agent_prec:0.27
+  vs nb_R4: graph_auto_vs_bm25_prf +10/-1 p=0.0117; graph_auto_vs_ga_noseed +5/-2 p=0.4531; graph_auto_vs_ga_direct +8/-0 p=0.0078; graph_auto_vs_mf_graph +12/-2 p=0.0129; graph_auto_vs_sent_bm25prf +8/-17 p=0.1078
+    [45] qa2 #94 want 'bedroom' (203s) notes=492 cov=0.55 graph_auto=1 bm25_prf=0 ga_noseed=1 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [46] qa2 #95 want 'kitchen' (200s) notes=486 cov=0.29 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [47] qa2 #96 want 'garden' (201s) notes=486 cov=0.65 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [48] qa2 #97 want 'office' (204s) notes=496 cov=0.48 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [49] qa2 #98 want 'bedroom' (203s) notes=492 cov=0.42 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [50] qa2 #99 want 'kitchen' (205s) notes=500 cov=0.60 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+[notes] qa2 128k n=50 (10347s): graph_auto:0.12  bm25_prf:0.14  ga_noseed:0.18  ga_direct:0.02  mf_graph:0.06  sent_bm25prf:0.46  gold:1.00
+  diag: notes:485.40  coverage:0.52  graph_auto_has:0.34  bm25_prf_has:0.24  ga_noseed_has:0.36  ga_direct_has:0.08  mf_graph_has:0.06  sent_bm25prf_has:0.82  auto_agent_prec:0.21
+  vs nb_R4: graph_auto_vs_bm25_prf +5/-6 p=1.0000; graph_auto_vs_ga_noseed +2/-5 p=0.4531; graph_auto_vs_ga_direct +5/-0 p=0.0625; graph_auto_vs_mf_graph +6/-3 p=0.5078; graph_auto_vs_sent_bm25prf +2/-19 p=0.0002
+    [45] qa3 #44 want 'kitchen' (209s) notes=488 cov=0.46 graph_auto=0 bm25_prf=1 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [46] qa3 #45 want 'garden' (212s) notes=496 cov=0.45 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [47] qa3 #46 want 'office' (213s) notes=492 cov=0.38 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [48] qa3 #47 want 'office' (212s) notes=500 cov=0.43 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [49] qa3 #48 want 'bathroom' (213s) notes=492 cov=0.44 graph_auto=1 bm25_prf=0 ga_noseed=1 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=0
+    [50] qa3 #49 want 'bathroom' (207s) notes=492 cov=0.40 graph_auto=1 bm25_prf=0 ga_noseed=0 ga_direct=1 mf_graph=0 sent_bm25prf=1 gold=1
+[notes] qa3 128k n=50 (10877s): graph_auto:0.22  bm25_prf:0.14  ga_noseed:0.16  ga_direct:0.16  mf_graph:0.04  sent_bm25prf:0.38  gold:0.96
+  diag: notes:487.28  coverage:0.47  graph_auto_has:0.44  bm25_prf_has:0.40  ga_noseed_has:0.48  ga_direct_has:0.22  mf_graph_has:0.00  sent_bm25prf_has:0.90  auto_agent_prec:0.26
+  vs nb_R4: graph_auto_vs_bm25_prf +8/-4 p=0.3877; graph_auto_vs_ga_noseed +3/-0 p=0.2500; graph_auto_vs_ga_direct +5/-2 p=0.4531; graph_auto_vs_mf_graph +10/-1 p=0.0117; graph_auto_vs_sent_bm25prf +3/-11 p=0.0574
+    [45] qa3 #94 want 'office' (195s) notes=492 cov=0.52 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [46] qa3 #95 want 'bathroom' (202s) notes=500 cov=0.43 graph_auto=1 bm25_prf=0 ga_noseed=1 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=0
+    [47] qa3 #96 want 'office' (199s) notes=496 cov=0.74 graph_auto=1 bm25_prf=1 ga_noseed=1 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+    [48] qa3 #97 want 'bedroom' (192s) notes=480 cov=0.52 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [49] qa3 #98 want 'garden' (197s) notes=488 cov=0.55 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=1 gold=1
+    [50] qa3 #99 want 'bathroom' (197s) notes=496 cov=0.46 graph_auto=0 bm25_prf=0 ga_noseed=0 ga_direct=0 mf_graph=0 sent_bm25prf=0 gold=1
+[notes] qa3 128k n=50 (10213s): graph_auto:0.28  bm25_prf:0.16  ga_noseed:0.30  ga_direct:0.10  mf_graph:0.04  sent_bm25prf:0.38  gold:0.98
+  diag: notes:489.00  coverage:0.47  graph_auto_has:0.52  bm25_prf_has:0.28  ga_noseed_has:0.48  ga_direct_has:0.08  mf_graph_has:0.00  sent_bm25prf_has:0.92  auto_agent_prec:0.21
+  vs nb_R4: graph_auto_vs_bm25_prf +9/-3 p=0.1460; graph_auto_vs_ga_noseed +3/-4 p=1.0000; graph_auto_vs_ga_direct +10/-1 p=0.0117; graph_auto_vs_mf_graph +12/-0 p=0.0005; graph_auto_vs_sent_bm25prf +8/-13 p=0.3833
+- graph_auto vs sent_bm25prf **+11/-24, p=0.041**: sentence-level BM25+PRF beats the graph at matched tokens (pre-specified contrast). Audit: sent_bm25prf's 24 wins have the full chain 19 times; graph's 11 wins only 2 times.
+- graph_auto vs sent_bm25prf **+10/-36, p=0.0002** (662 vs 660 reader tokens). Full chain in selection: sent_bm25prf 0.85, graph_auto 0.14. Audit: sentence wins with full chain 34/36, graph wins 4/10.
+
+codex
+## Summary
+
+On 128K-token BABILong inputs, a frozen RWKV-7 answers more questions correctly when it re-reads selected text from an empty state, with the contribution of the reset varying by task. The native note writer discards most intact support chains on qa2 and qa3, while name linking over sentences beats token-matched BM25+PRF on held-out questions from the same generator and loses that advantage under lower-casing. The frozen sentence selector also beats independently tuned OPRM across the 191 completed Round 22 question pairs, with Holm-significant gains on three of five tasks.
+
+## Round-4 dispositions
+
+| Issue | Verdict | Reason |
+|---|---|---|
+| P1 | RESOLVED | Round 22 tests the registered pooled contrast on questions separate from OPRM size selection, using a frozen sg16. |
+| P2 | RESOLVED | Downloaded outputs reproduce the sweep, the qa3 path check agrees on 20/20 answers, and the duplicate qa4 run agrees on all 11 overlapping samples at every rerun size. |
+| p1 | RESOLVED | Line 204 now says the nominal qa1 result, *p*=0.027, misses the first Holm threshold of 0.0167. |
+| M2 | PARTLY | Line 146 correctly discloses that expansion changes both evidence and token count because direct hits run out at 323–436 tokens. |
+| M4 | RESOLVED | Round 19 isolates the same-four-note reset on both bridge tasks, and Round 22 evaluates OPRM at separately selected sizes. |
+| M7 | RESOLVED | Lines 303 and 358 describe Codestral’s holder errors and leave their cause open. |
+| m1 | RESOLVED | Lines 377–381 supply the qa4/qa5 instructions, RULER question variants and MemoryAgentBench template. |
+| n1 | RESOLVED | Line 31 assigns the main comparison’s denominators to the correct tasks. |
+| n2 | RESOLVED | The tracker records public release and line 384 supplies the repository URL and licence, although I could not independently verify anonymous access. |
+| Round-4 overclaims | PARTLY | The chain-overlap definition and qa1 state-fusion wording are fixed, but selector attribution, equivalence language and significance still slip in the passages below. |
+
+## Numerical audit
+
+**One comparison-direction mismatch, no incorrect cell values.** At line 33, “BM25 … beats our entity graph” introduces +11/−24 and +10/−36 in **graph-first** order. Report BM25-first counts of **+24/−11** on qa3 and **+36/−10** on qa2. The two-sided *p*-values are unchanged.
+
+The remaining abstract numbers at lines 31 and 33 agree to stated precision, including 651/124,695 = 0.522% for warm qa2 tokens, the 52–93 mean-token range, reset contrasts, intact-chain losses, held-out discordances and lower-casing scores. Every size, denominator, accuracy, discordance and rounded *p*-value in `tab:oprmsweep` (lines 214–226) and `tab:fresh` (237–249) agrees with the final statistics. Round 21’s qa2 +12/−0 uses the 8K tie-break. The exact pooled *p*-values are 1.07×10⁻⁶ and 6.42×10⁻¹⁰, respectively.
+
+## Round 22
+
+**Adequate for the pooled claim.** The December 8 registration at 21:04 fixed the primary contrast. The 21:20 amendment fixed the qa1/qa2 time budgets before results, and all five tasks had zero question mismatches. The gain is 54/191 = **28.3 percentage points** (reported 95% interval 20–37). This estimates the gain over completed questions, with qa3–qa5 contributing 150/191 pairs. Line 254 correctly identifies qa1, qa2 and qa5 as passing Holm. “Fresh” needs the qualification already present at line 233 wherever the abstract or conclusion might imply entirely unseen outcomes: the questions were fresh for OPRM tuning, and qa2/qa3 sg16 answers were already known from Round 17e.
+
+## Remaining overclaims
+
+- Line 367, “link rule carries qa2.” Credit the full selector, which also changes note count.
+- Lines 50 and 319, “ties or beats” and “as good or better.” Say “no significant sg16 advantage was detected” on qa1/qa4/qa5.
+- Line 206, “For sg16 all are [significant].” Name the four baseline comparisons explicitly. The same paragraph gives *p*=0.06 against native-note BM25+PRF on qa4.
+- Line 328, “sentence-level retrieval does not [miss most multi-hop chains].” Attribute complete retention to the **sentence index**. Held-out sg16 retrieves the chain on 47% of qa3 questions.
+
+## New issues
+
+- **Q1.** Line 254 omits the registered pooled secondary contrasts. Add sgfill +65/−10 and `sb_fill` +60/−20 as secondary results.
+- **q1.** Lines 55–56 and 321–322 contain broken cross-references. Restore the two `\ref` commands.
+
+**Recommendation: weak accept, confidence 4/5**, for a focused empirical NLP or long-context evaluation workshop. The single change most likely to raise my score is a preregistered replication on a non-bAbI multi-hop benchmark where capitalisation does not identify the bridge entities.
+tokens used
+52,676
+## Summary
+
+On 128K-token BABILong inputs, a frozen RWKV-7 answers more questions correctly when it re-reads selected text from an empty state, with the contribution of the reset varying by task. The native note writer discards most intact support chains on qa2 and qa3, while name linking over sentences beats token-matched BM25+PRF on held-out questions from the same generator and loses that advantage under lower-casing. The frozen sentence selector also beats independently tuned OPRM across the 191 completed Round 22 question pairs, with Holm-significant gains on three of five tasks.
+
+## Round-4 dispositions
+
+| Issue | Verdict | Reason |
+|---|---|---|
+| P1 | RESOLVED | Round 22 tests the registered pooled contrast on questions separate from OPRM size selection, using a frozen sg16. |
+| P2 | RESOLVED | Downloaded outputs reproduce the sweep, the qa3 path check agrees on 20/20 answers, and the duplicate qa4 run agrees on all 11 overlapping samples at every rerun size. |
+| p1 | RESOLVED | Line 204 now says the nominal qa1 result, *p*=0.027, misses the first Holm threshold of 0.0167. |
+| M2 | PARTLY | Line 146 correctly discloses that expansion changes both evidence and token count because direct hits run out at 323–436 tokens. |
+| M4 | RESOLVED | Round 19 isolates the same-four-note reset on both bridge tasks, and Round 22 evaluates OPRM at separately selected sizes. |
+| M7 | RESOLVED | Lines 303 and 358 describe Codestral’s holder errors and leave their cause open. |
+| m1 | RESOLVED | Lines 377–381 supply the qa4/qa5 instructions, RULER question variants and MemoryAgentBench template. |
+| n1 | RESOLVED | Line 31 assigns the main comparison’s denominators to the correct tasks. |
+| n2 | RESOLVED | The tracker records public release and line 384 supplies the repository URL and licence, although I could not independently verify anonymous access. |
+| Round-4 overclaims | PARTLY | The chain-overlap definition and qa1 state-fusion wording are fixed, but selector attribution, equivalence language and significance still slip in the passages below. |
+
+## Numerical audit
+
+**One comparison-direction mismatch, no incorrect cell values.** At line 33, “BM25 … beats our entity graph” introduces +11/−24 and +10/−36 in **graph-first** order. Report BM25-first counts of **+24/−11** on qa3 and **+36/−10** on qa2. The two-sided *p*-values are unchanged.
+
+The remaining abstract numbers at lines 31 and 33 agree to stated precision, including 651/124,695 = 0.522% for warm qa2 tokens, the 52–93 mean-token range, reset contrasts, intact-chain losses, held-out discordances and lower-casing scores. Every size, denominator, accuracy, discordance and rounded *p*-value in `tab:oprmsweep` (lines 214–226) and `tab:fresh` (237–249) agrees with the final statistics. Round 21’s qa2 +12/−0 uses the 8K tie-break. The exact pooled *p*-values are 1.07×10⁻⁶ and 6.42×10⁻¹⁰, respectively.
+
+## Round 22
+
+**Adequate for the pooled claim.** The December 8 registration at 21:04 fixed the primary contrast. The 21:20 amendment fixed the qa1/qa2 time budgets before results, and all five tasks had zero question mismatches. The gain is 54/191 = **28.3 percentage points** (reported 95% interval 20–37). This estimates the gain over completed questions, with qa3–qa5 contributing 150/191 pairs. Line 254 correctly identifies qa1, qa2 and qa5 as passing Holm. “Fresh” needs the qualification already present at line 233 wherever the abstract or conclusion might imply entirely unseen outcomes: the questions were fresh for OPRM tuning, and qa2/qa3 sg16 answers were already known from Round 17e.
+
+## Remaining overclaims
+
+- Line 367, “link rule carries qa2.” Credit the full selector, which also changes note count.
+- Lines 50 and 319, “ties or beats” and “as good or better.” Say “no significant sg16 advantage was detected” on qa1/qa4/qa5.
+- Line 206, “For sg16 all are [significant].” Name the four baseline comparisons explicitly. The same paragraph gives *p*=0.06 against native-note BM25+PRF on qa4.
+- Line 328, “sentence-level retrieval does not [miss most multi-hop chains].” Attribute complete retention to the **sentence index**. Held-out sg16 retrieves the chain on 47% of qa3 questions.
+
+## New issues
+
+- **Q1.** Line 254 omits the registered pooled secondary contrasts. Add sgfill +65/−10 and `sb_fill` +60/−20 as secondary results.
+- **q1.** Lines 55–56 and 321–322 contain broken cross-references. Restore the two `\ref` commands.
+
+**Recommendation: weak accept, confidence 4/5**, for a focused empirical NLP or long-context evaluation workshop. The single change most likely to raise my score is a preregistered replication on a non-bAbI multi-hop benchmark where capitalisation does not identify the bridge entities.

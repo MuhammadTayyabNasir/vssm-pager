@@ -70,3 +70,11 @@ Open (need work):
 - Stale file name results_port_rwkv7.md -> results/summaries/rwkv7_main.md in the paper. FIXED.
 - Still PARTLY by design: M2 (direct hits run out of candidates at 323-436 tokens, so expansion cannot be budget-matched; stated in the paper). Remaining paper TODOs: SPRIG/venue citations (line 64), pager details table (Sec. 6).
 - P1/M4 RESOLVED 2026-12-09: Round 22 fresh-question test (pre-registered) confirms sg16 > frozen-size OPRM pooled, +67/-13, n=191, p=6.4e-10 (Holm: qa1, qa2, qa5 significant; qa3, qa4 not). Paper Sec. 5.6 Table 6, abstract, limitations, conclusion, log.
+
+## Round 5 (Codex, medium, 2026-12-09): weak accept, confidence 4/5 (docs/review/review_r5.md)
+- P1, P2, p1, M4, M7, m1, n1, n2 RESOLVED by the reviewer; M2 PARTLY (by design, disclosed).
+- Abstract BM25 vs graph counts now BM25-first (+24/-11, +36/-10). FIXED.
+- Overclaims: log row "link rule carries qa2" -> full selector; "ties or beats"/"as good or better" -> no significant advantage detected; "For sg16 all are" -> four named baselines; conclusion "sentence-level retrieval does not" -> the sentence index keeps all chains. FIXED.
+- Q1 secondary pooled contrasts (sgfill +65/-10, sb_fill +60/-20) added to Sec. 5.6; "fresh" qualified (fresh for OPRM tuning and qa1/qa4/qa5 sentence runs; qa2/qa3 sentence answers known from Round 17e). FIXED.
+- q1 two broken \ref (Related work, Limitations). FIXED.
+- Single change most likely to raise the score: a pre-registered replication on a non-bAbI multi-hop benchmark where capitalisation does not identify the bridge entities. OPEN (needs a dataset choice; see novelty/plan).
