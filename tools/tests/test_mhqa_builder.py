@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from transformers import AutoTokenizer
 
 SRC = "src/big_pager_rwkv7.py"
-WANT = {"mh_norm", "mh_ok", "mh_first_line", "mh_score", "mh_manifest", "mh_render", "MH_REV", "MH_SENT", "mh_split", "mh_pool", "mh_book", "_sentences", "auto_ents", "bm25_terms", "bm25_rank",
+WANT = {"mh_norm", "mh_ok", "MH_TURN", "mh_is_content", "mh_extract", "mh_done", "mh_score", "mh_manifest", "mh_render", "MH_REV", "MH_SENT", "mh_split", "mh_pool", "mh_book", "_sentences", "auto_ents", "bm25_terms", "bm25_rank",
         "ga_rule", "sent_select", "MH_INSTR", "MH_DEFAULT", "CAP_STOP", "BM25_STOP"}
 tree = ast.parse(open(SRC, encoding="utf-8").read())
 nodes = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in WANT)
@@ -40,6 +40,20 @@ sc, _ = g.mh_score(tok, ids(" Miquette Giraudy\n\nQuestion: who"), ["Miquette Gi
 sc, _ = g.mh_score(tok, ids(" Not Miquette Giraudy but Steve"), ["Miquette Giraudy"]); assert sc["em"] == 0 and sc["cont10"] == 1 and 0 < sc["f1"] < 1
 sc, _ = g.mh_score(tok, ids("\n The United States."), ["USA", "United States"]); assert sc["em"] == 1
 sc, _ = g.mh_score(tok, ids(" Paris"), ["London"]); assert sc == {"em": 0, "f1": 0.0, "cont10": 0}
+# real smoke-2 outputs (positions 200-202, not scored)
+E = g.mh_extract
+assert E("\n\n<answer>\n1954\n</answer><|endoftext|>You are a smart") == "1954"
+assert E("\n\n<answer>\n2014\n</answer>\n\n<context>\n\nThe 2014 United") == "2014"
+assert E(" MediaNews Group\n\n") == "MediaNews Group"
+assert E("\n\n<context-answer>\nThe Daily News\n</context-answer>\n\n<context>") == "The Daily News"
+assert E("\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|") == "<|"          # no real answer; scores 0
+assert E("\n\nAssistant: <think>Okay, let's tackle this question.") == ""
+assert E("\n\nA:\n<think>Okay, let's tackle this question.") == "A:"            # scores 0 (no alias "A")
+assert E("<answer>Digital First Media</answer>") == "Digital First Media"
+sc, _ = g.mh_score(tok, ids("\n\n<answer>\nMediaNews Group\n</answer>"), ["Digital First Media", "MediaNews Group"]); assert sc["em"] == 1
+D = g.mh_done
+assert not D("\n\n") and not D("\n\n<answer>\n") and D("\n\n<answer>\n1954\n") and D("<answer>1954</answer>")
+assert D(" MediaNews Group\n") and not D(" MediaNews Group") and D("\n\nAssistant: <think>") and not D("\n\n<context>\n")
 L = 131072
 for lower in (False, True):
     for i, r in rows[:4]:

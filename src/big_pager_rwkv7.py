@@ -3206,7 +3206,8 @@ def stage_oprmsweep(ctx):
 # ---------------------------------------------------------------- MuSiQue at 128K (Round 23, 2026-12-09)
 # Revised the same day after Codex design review r6 (docs/review/review_r6_design.md, D1-D7), before pre-registration.
 MH_INSTR = ("I will give you context with paragraphs from Wikipedia and a question. You need to answer the question "
-            "based only on the information from the paragraphs. Answer with a short phrase.\n\n<context>\n")
+            "based only on the information from the paragraphs. Answer with a short phrase. Write only the answer, on "
+            "one line.\n\n<context>\n")                # last sentence added after smoke 2 (answer wrappers)
 MH_REV = "c8f4f8c9465fb69d31a8eae894c3fd509c4ca321"     # dgslibisey/MuSiQue, pinned (D4)
 MH_SENT = ("sg16", "sgfill", "sb_m16", "sb_fill")
 MH_DEFAULT = {"dataset": "dgslibisey/MuSiQue", "revision": MH_REV, "split": "validation", "pad_split": "train",
@@ -3229,18 +3230,35 @@ def mh_ok(out, answers):
     return int(any(mh_norm(a) and f" {mh_norm(a)} " in o for a in answers))
 
 
-def mh_first_line(out):
-    for ln in out.split("\n"):
-        if ln.strip():
-            return ln.strip()
-    return ""
+MH_TURN = ("<think>", "Assistant:", "User:", "Question:")
+
+
+def mh_is_content(ln):
+    """A line that can be an answer: not empty and not only tags such as <answer>, </context>, <|Context1|>."""
+    import re
+    t = ln.strip()
+    return bool(t) and not re.fullmatch(r"(?:<[^<>]*>\s*)+", t)
+
+
+def mh_extract(out):
+    """The answer text of a generated output (revised after smoke 2, which showed blank lines, <answer> wrappers,
+    tag-only lines and chat turns): the text inside <answer>...</answer> if the output opens one, else the first
+    content line. A first content line that starts a chat turn or reasoning (MH_TURN) means no answer ("")."""
+    import re
+    m = re.search(r"<answer>\s*(.*?)\s*(?:</answer>|\n|$)", out, re.S)
+    if m and mh_is_content(m.group(1)):
+        t = m.group(1).strip()
+    else:
+        t = next((ln.strip() for ln in out.split("\n") if mh_is_content(ln)), "")
+    t = re.sub(r"</?answer>", "", t).strip()
+    return "" if t.startswith(MH_TURN) else t
 
 
 def mh_score(tok, toks, answers):
-    """D2. em (PRIMARY): normalised first answer line equals the normalised answer or an alias. f1: best token F1 of
-    the first line against the answer and aliases. cont10: legacy containment in the first 10 generated tokens."""
+    """D2. em (PRIMARY): the normalised extracted answer (mh_extract) equals the normalised answer or an alias. f1: best
+    token F1 of the extracted answer. cont10: legacy containment in the first 10 generated tokens."""
     out = tok.decode(toks)
-    line = mh_norm(mh_first_line(out))
+    line = mh_norm(mh_extract(out))
     golds = [mh_norm(a) for a in answers if mh_norm(a)]
     f1 = 0.0
     for g_ in golds:
@@ -3249,20 +3267,29 @@ def mh_score(tok, toks, answers):
         if common:
             pr, rc = common / len(p_), common / len(r_)
             f1 = max(f1, 2 * pr * rc / (pr + rc))
-    return {"em": int(line in golds), "f1": round(f1, 4), "cont10": mh_ok(tok.decode(toks[:10]), answers)}, out
+    return {"em": int(bool(line) and line in golds), "f1": round(f1, 4),
+            "cont10": mh_ok(tok.decode(toks[:10]), answers)}, out
+
+
+def mh_done(s):
+    """Stopping rule for every arm: an answer line is complete (a content line followed by a newline, or a closing
+    </answer>), or the output turned into reasoning / a chat turn (no answer will follow within max_new)."""
+    if "</answer>" in s or any(k in s for k in MH_TURN):
+        return True
+    lines = s.split("\n")
+    return len(lines) > 1 and any(mh_is_content(ln) and ln.strip() != "<answer>" for ln in lines[:-1])
 
 
 def mh_answer(model, tok, q, st, max_new):
-    """qa_ent's answer path (question from state st, greedy) with one stopping rule for every arm (D2): stop at the
-    first newline after some non-space text, or after max_new tokens. Returns (entropy of first token, tokens)."""
+    """qa_ent's answer path (question from state st, greedy) with one stopping rule for every arm (mh_done, fixed
+    after smoke 2, where a leading newline kept the old rule from firing). Returns (entropy of first token, tokens)."""
     h, pkv, _ = R.run_segment(model, q, st)
     lp_ = torch.log_softmax(model.lm_head(h[:, -1]).float(), -1)
     ent, toks = float(-(lp_.exp() * lp_).sum()), []
     for _ in range(max_new):
         nxt = model.lm_head(h[:, -1:]).argmax(-1)
         toks.append(int(nxt))
-        s = tok.decode(toks)
-        if "\n" in s and s.split("\n")[0].strip():
+        if mh_done(tok.decode(toks)):
             break
         out = model.model(input_ids=nxt.to("cuda:0"), past_key_values=pkv, use_cache=True)
         h, pkv = out.last_hidden_state, out.past_key_values
