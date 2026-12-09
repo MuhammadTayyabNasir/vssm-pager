@@ -369,6 +369,10 @@ JOBS = {
                 "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1"], "samples": [500, 550], "chunks": [8192], "budget_s": 3000})]),
     "cf2x8k": ("Round 22: OPRM 8K (frozen) on BABILong-1k qa2 128k samples 500-549, time-capped",
                ["--stages", "oprmsweep", "--oprmsweep", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa2"], "samples": [500, 550], "chunks": [8192], "budget_s": 2200})]),
+    # Round 23 (2026-12-09, Codex review r5 top request; plan docs/plans/plan_round23.md): MuSiQue-Ans at 128K.
+    # Smoke on permutation positions 200-202 (outside dev 0-19 and test 20-119), so no scored question is seen.
+    "mqsmoke": ("Round 23 smoke: MuSiQue-Ans dev padded to 128K, perm positions 200-202, all arms incl. OPRM 2K/8K; then the lower-cased copy (sentence arms, gold, qonly)",
+                ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [200, 203], "lower": "both", "lower_conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"], "budget_s": 5000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

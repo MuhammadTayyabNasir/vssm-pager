@@ -3196,9 +3196,203 @@ def stage_oprmsweep(ctx):
             wall_s=time.perf_counter() - t0)
 
 
+# ---------------------------------------------------------------- MuSiQue at 128K (Round 23, 2026-12-09)
+MH_INSTR = ("I will give you context with paragraphs from Wikipedia and a question. You need to answer the question "
+            "based only on the information from the paragraphs. Answer with a short phrase.\n\n<context>\n")
+MH_DEFAULT = {"dataset": "dgslibisey/MuSiQue", "split": "validation", "samples": [0, 3], "length": 131072,
+              "perm_seed": 23, "lower": False, "max_new": 10, "graph_cap": 16, "per_person": 3, "df_max": 0.3,
+              "sg_budget": 800, "oprm_chunks": [2048, 8192], "budget_s": 39000,
+              "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly", "oprm"]}
+
+
+def mh_norm(s):
+    """SQuAD-style answer normalisation: lower case, no punctuation, no articles, single spaces."""
+    import re
+    import string
+    s = "".join(c for c in s.lower() if c not in set(string.punctuation))
+    return " ".join(w for w in s.split() if w not in ("a", "an", "the"))
+
+
+def mh_ok(out, answers):
+    """1 if the normalised answer (or any alias) occurs as whole words in the normalised output (first max_new
+    generated tokens; the caller decodes only those)."""
+    o = f" {mh_norm(out)} "
+    return int(any(mh_norm(a) and f" {mh_norm(a)} " in o for a in answers))
+
+
+def mh_split(data, seed=23):
+    """Answerable question indices in a fixed random order: [:20] dev (OPRM chunk size only), [20:120] test."""
+    idx = [i for i in range(len(data)) if data[i].get("answerable", True)]
+    random.Random(seed).shuffle(idx)
+    return idx
+
+
+def mh_pool(data):
+    """Distractor pool: every distinct (title, text) paragraph of the split, book order of first appearance."""
+    seen, pool = set(), []
+    for r in data:
+        for p in r["paragraphs"]:
+            k = (p["title"], p["paragraph_text"])
+            if k not in seen:
+                seen.add(k)
+                pool.append(k)
+    return pool
+
+
+def mh_book(tok, row, pool, length, seed, lower=False):
+    """One MuSiQue question as a 128K BABILong-style book. Its own 20 paragraphs (gold + MuSiQue's hard distractors)
+    plus paragraphs drawn at random (fixed seed) from other questions, never one whose title is among the question's
+    own titles or whose text contains the answer or an alias, until the book reaches `length` tokens with the prompt;
+    then all paragraphs are shuffled with the same seed (gold positions uniform in expectation). Each paragraph is
+    "Title: text" + blank line and is tokenized on its own, so its token span in the body is exact.
+    Returns pre, body, q (ids), answers, para (list of dicts: title, gold, s, e)."""
+    rng = random.Random(23000 + seed)
+    f = (lambda t: t.lower()) if lower else (lambda t: t)
+    answers = [row["answer"]] + list(row.get("answer_aliases") or [])
+    own_t = {p["title"] for p in row["paragraphs"]}
+    na = [mh_norm(a) for a in answers if mh_norm(a)]
+    pre = R.prefix(tok) + R.enc(tok, MH_INSTR)
+    q = R.enc(tok, f"\n</context>\n\nQuestion: {f(row['question'].strip())}\nAnswer:")
+    room = length - len(pre) - len(q)
+    paras = [(p["title"], p["paragraph_text"], bool(p["is_supporting"])) for p in row["paragraphs"]]
+    enc = lambda t, x: R.enc(tok, f(f"{t}: {x}") + "\n\n")
+    ids = [enc(t, x) for t, x, _ in paras]
+    used = sum(map(len, ids))
+    for k in rng.sample(range(len(pool)), len(pool)):
+        t, x = pool[k]
+        if t in own_t or any(f" {a} " in f" {mh_norm(x)} " for a in na):
+            continue
+        e = enc(t, x)
+        if used + len(e) > room:
+            if room - used < 200:
+                break
+            continue
+        paras.append((t, x, False))
+        ids.append(e)
+        used += len(e)
+    order = list(range(len(paras)))
+    rng.shuffle(order)
+    body, para = [], []
+    for k in order:
+        para.append({"title": paras[k][0], "gold": paras[k][2], "s": len(body), "e": len(body) + len(ids[k])})
+        body += ids[k]
+    return pre, body, q, answers, para
+
+
+@torch.no_grad()
+def stage_mhqa(ctx):
+    """Round 23 (2026-12-09, Codex round 5's top request): replication on MuSiQue-Ans (dev split, answerable) padded
+    to 128K. Every reading arm is unchanged from BABILong: sentence selectors (sent_select, frozen since Round 17d;
+    obj = the word after "the" in the question, exactly as in stage_mfgold), the empty-state span read, and OPRM as in
+    stage_oprmsweep (chunk read alone from an empty state, lowest-entropy answer). New here: the book (mh_book), the
+    prompt (MH_INSTR) and the scorer (mh_ok). gold = the question's supporting paragraphs only (ceiling);
+    qonly = question only (world-knowledge leakage). lower=True lower-cases book and question (capitalisation cue
+    removed). Logs per sample: arms, outputs, has (answer in selection), chain (selection touches every supporting
+    paragraph), reader tokens, hops."""
+    import re
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**MH_DEFAULT, **(getattr(ctx, "mhqa", None) or {})}
+    if T["lower"] == "both":            # original pass, then the lower-cased pass (arms: lower_conds, default conds)
+        for lw, cs in ((False, T["conds"]), (True, T.get("lower_conds") or T["conds"])):
+            ctx.mhqa = {**T, "lower": lw, "conds": cs}
+            stage_mhqa(ctx)
+        return
+    conds, mx = T["conds"], T["max_new"]
+    data = load_dataset(T["dataset"], split=T["split"])
+    print(f"[mhqa] {len(data)} questions, {sum(bool(r.get('answerable', True)) for r in data)} answerable", flush=True)
+    order, pool = mh_split(data, T["perm_seed"]), mh_pool(data)
+    nl = R.enc(tok, "\n")
+    task = "mhqa_lc" if T["lower"] else "mhqa"
+    onames = [f"oprm{c // 1024}k" for c in T["oprm_chunks"]]
+    t_start, rows = time.perf_counter(), []
+    for pos in range(*T["samples"]):
+        if time.perf_counter() - t_start > T["budget_s"]:
+            print(f"[mhqa] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = time.perf_counter(), order[pos]
+        r0 = data[j]
+        pre, body, q, answers, para = mh_book(tok, r0, pool, T["length"], j, T["lower"])
+        qs = (r0["question"].lower() if T["lower"] else r0["question"]).strip()
+        mo = re.search(r"the (\w+)", qs)
+        obj = mo.group(1).lower() if mo else ""
+        ok = lambda out: mh_ok(out, answers)
+        gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+        row = {"task": task, "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+               "target": r0["answer"], "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q),
+               "n_paras": len(para), "gold_pos": [round(s / len(body), 3) for s, _ in gsp]}
+
+        def span_read(spans):
+            ids = []
+            for s_, e_ in sorted(spans):
+                ids += body[s_:e_] + nl
+            _, _, cs = R.run_segment(model, pre + (ids or R.enc(tok, "Nothing.")), {})
+            _, t = qa_ent(model, q, cs, mx)
+            out = tok.decode(t)
+            return ok(out), out
+
+        rtok = lambda spans: sum(e_ - s_ for s_, e_ in spans) + len(nl) * len(spans)
+        sel = {}
+        if any(c_ in conds for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill")):
+            sid, starts, ends = _sentences(tok, body)
+            t_ss = time.perf_counter()
+            ss = sent_select(tok, body, starts, ends, qs, obj, T["per_person"], T["graph_cap"], T["sg_budget"],
+                             T["df_max"], len(nl))
+            row["sent_select_s"], row["n_sent"] = time.perf_counter() - t_ss, len(ends)
+            for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill"):
+                if c_ in conds:
+                    sel[c_] = ss[c_]
+                    row[c_], row[c_ + "_out"] = span_read(ss[c_])
+                    txt = " ".join(tok.decode(body[s_:e_]) for s_, e_ in ss[c_])
+                    row[c_ + "_has"] = mh_ok(txt, answers)
+                    row["chain_" + c_] = all(any(s_ < ge and e_ > gs for s_, e_ in ss[c_]) for gs, ge in gsp)
+        if "gold" in conds:
+            row["gold"], row["gold_out"] = span_read(gsp)
+            row["gold_tokens"] = rtok(gsp)
+        if "qonly" in conds:
+            row["qonly"], row["qonly_out"] = span_read([])
+        if "oprm" in conds:
+            for ch, n in zip(T["oprm_chunks"], onames):
+                tc = time.perf_counter()
+                cuts = list(range(0, len(body), ch))[1:] + [len(body)]
+                cand = []
+                for a, b in zip([0] + cuts[:-1], cuts):
+                    cst, _ = prefill(model, pre + body[a:b], len(pre) + b - a, None)
+                    e, t = qa_ent(model, q, cst, mx)
+                    cand.append((e, tok.decode(t)))
+                    del cst
+                best = min(range(len(cand)), key=lambda k: cand[k][0])
+                row[n], row[n + "_out"] = ok(cand[best][1]), cand[best][1]
+                row[n + "_any"], row[n + "_n"], row[n + "_chosen"] = any(ok(c[1]) for c in cand), len(cand), best
+                row[n + "_s"] = time.perf_counter() - tc
+                torch.cuda.empty_cache()
+        row["sel"], row["sel_tokens"] = sel, {c_: rtok(v) for c_, v in sel.items()}
+        torch.cuda.empty_cache()
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "mhqa_row", **row)
+        arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
+        print(f"    [{len(rows)}] {task} #{pos} ({row['hops']}hop) want {r0['answer']!r} ({row['wall_s']:.0f}s) "
+              + " ".join(f"{c}={row.get(c)}" for c in arms), flush=True)
+        for c in arms:
+            if c + "_out" in row:
+                print(f"        {c}: {row[c + '_out']!r}", flush=True)
+    if rows:
+        arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
+        acc = {c: sum(r[c] for r in rows) / len(rows) for c in arms}
+        diag = {f"{c}_{k}": sum(r[f"{k}_{c}" if k == "chain" else f"{c}_{k}"] for r in rows) / len(rows)
+                for c in sel for k in ("has", "chain")}
+        diag.update({f"{c}_tokens": sum(r["sel_tokens"][c] for r in rows) / len(rows) for c in sel})
+        print(f"[mhqa] {task} n={len(rows)} ({time.perf_counter() - t_start:.0f}s): "
+              + "  ".join(f"{c}:{a:.2f}" for c, a in acc.items()), flush=True)
+        print("  diag: " + "  ".join(f"{k}:{v:.2f}" for k, v in diag.items()), flush=True)
+        log(ctx, "mhqa", task=task, acc=acc, diag=diag, n=len(rows), settings=T, wall_s=time.perf_counter() - t_start)
+
+
 STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
-          "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep}
+          "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
+          "mhqa": stage_mhqa}
 
 
 def main(argv=None):
@@ -3224,6 +3418,7 @@ def main(argv=None):
     ap.add_argument("--mfgold", help='JSON overrides for mfgold (Round 17c), e.g. {"tasks": ["qa3"], "samples": [0, 50]}')
     ap.add_argument("--cost", help='JSON overrides for cost, e.g. {"config": "128k", "tasks": ["qa2"], "samples": [0, 6]}')
     ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
+    ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
     ap.add_argument("--oprm", help='JSON overrides for oprm, e.g. {"chunks": [8192, 32768]}')
     ap.add_argument("--spacing", type=int, help="anchor spacing for every stage (default 2048)")
     args = ap.parse_args(argv)
@@ -3253,6 +3448,7 @@ def main(argv=None):
     ctx.cost = json.loads(args.cost) if args.cost else None
     ctx.mfgold = json.loads(args.mfgold) if args.mfgold else None
     ctx.oprmsweep = json.loads(args.oprmsweep) if args.oprmsweep else None
+    ctx.mhqa = json.loads(args.mhqa) if args.mhqa else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []
