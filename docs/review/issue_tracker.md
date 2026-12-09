@@ -69,3 +69,4 @@ Open (need work):
 - n2 repository private: RESOLVED 2026-12-08: repository made public by the user; paper says "public, MIT licence".
 - Stale file name results_port_rwkv7.md -> results/summaries/rwkv7_main.md in the paper. FIXED.
 - Still PARTLY by design: M2 (direct hits run out of candidates at 323-436 tokens, so expansion cannot be budget-matched; stated in the paper). Remaining paper TODOs: SPRIG/venue citations (line 64), pager details table (Sec. 6).
+- P1/M4 RESOLVED 2026-12-09: Round 22 fresh-question test (pre-registered) confirms sg16 > frozen-size OPRM pooled, +67/-13, n=191, p=6.4e-10 (Holm: qa1, qa2, qa5 significant; qa3, qa4 not). Paper Sec. 5.6 Table 6, abstract, limitations, conclusion, log.
