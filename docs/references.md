@@ -60,6 +60,10 @@ Working tagline: *Remember the words, not the state: training-free multi-hop mem
 | C17 | Beyond State Capacity: Why Retrieval Breaks in Mamba (Yarden, Ben-Artzy, Schwartz; HUJI) | arXiv 2610.19709 (14 Oct 2026) | ok (HTML ~50% read, 2026-11-30); bib `yarden2026beyond` | Diagnosis, no method: Mamba-2 (Nvidia-Mamba 8B, **Codestral-Mamba 7B**) key-value retrieval fails because the input gates lag relevance by ~10 layers, not only state capacity. Supports our Codestral reading-failure analysis (Round 12) | Analysis |
 | C18 | How Linear Attention Remembers (Lee, Park, Kim, Ko; KAIST/Yonsei) | arXiv 2609.33093 (27 Sep 2026) | ok (HTML ~45% read, 2026-11-30); bib `lee2026linear` | Causal interventions on GLA/GDN (+ RWKV7 appendix): recall depends on the fact-time write; recall drops 30-40 pts from 1 to 16 keys. Supports "store the words, not the state" | Analysis |
 | C19 | KDA+: Understanding and Mitigating Recurrent State Instability (Zhang et al.; v1 snippet called it Stable Gated DeltaNet-2) | arXiv 2611.34051 (Nov 2026) | ok (arXiv API 2026-12-01; bib `zhang2026kdaplus`) | Trained architecture; RULER 128K +6.8 vs GDN-2 incl. MQ/MV. Background for RULER on recurrent models | Related |
+| C20 | Quick and (not so) Dirty: unsupervised justification-sentence selection (Yadav, Bethard, Surdeanu; EMNLP 2019) | arXiv 1911.07176 | ok (arXiv API 2026-12-09); bib `yadav2019rocc` | Lexical, training-free sentence selection for multi-hop QA |
+| C21 | Multi-step Entity-centric IR for Multi-Hop QA (Godbole et al.; MRQA 2019) | arXiv 1909.07598 | ok (arXiv API 2026-12-09); bib `godbole2019entity` | String-matched entity chaining across paragraphs |
+| C22 | DeciMamba (Ben-Kish et al.; ICLR 2025) | arXiv 2406.14528 | ok (arXiv API 2026-12-09); bib `benkish2025decimamba` | Training-free Mamba length extrapolation; LongBench HotpotQA/MuSiQue |
+| C23 | LongMamba (Ye et al.; ICLR 2025) | arXiv 2504.16053 | ok (arXiv API 2026-12-09); bib `ye2025longmamba` | Training-free receptive-field enlargement; LongBench multi-hop QA |
 
 ## D. Models, benchmarks, tools, statistics
 | # | Paper | ID | Check | Note |

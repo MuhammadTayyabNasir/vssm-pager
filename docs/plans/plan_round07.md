@@ -147,3 +147,18 @@ No paper citing NoteBank was found (MemOnce shows it only as a Hugging Face "rel
 - Sentences > native notes: partly anticipated (BABILong qa1 sentence retrieval; LoCoMo; Yuan et al. 2603.02473). Ours = native-writer chain coverage (11-14%).
 - Name links over sentences: partly anticipated by QASC (1910.11473). No exact predecessor for the token-matched BM25+PRF comparison with per-entity recency.
 - Still no paper extending NoteBank/OPRM to multi-hop found (provisional: forward-citation index not reachable).
+
+## Novelty check 8 (2026-12-09, before Round 23; web search extended x5 + arXiv API)
+Searches: training-free long-context memory for RWKV/Mamba on MuSiQue/HotpotQA at 128K; papers citing NoteBank; OPRM on
+real multi-hop QA; LLM-free entity linking / sentence selection for multi-hop QA; training-free Mamba context extension on LongBench.
+- No paper found that gives a frozen recurrent LM multi-hop recall at 128K by re-reading selected text; no NoteBank
+  follow-up on multi-hop found (citing-paper lists still not reachable; one citation counted on awesomepapers, unnamed).
+- OPRM's own paper evaluates LongBench v2 and notes single-chunk reading works even on cross-segment tasks; no OPRM
+  result on MuSiQue at 128K found. Round 23 would be the first such comparison we know of.
+- New related work (added to the paper): Godbole et al. 2019 (1909.07598, entity-centric multi-step retrieval by
+  string-matched entities) and Yadav et al. 2019 (1911.07176, unsupervised justification-sentence selection) — lexical,
+  training-free evidence chaining for multi-hop QA, same tradition as QASC; we claim no novelty for lexical chaining
+  itself. DeciMamba (2406.14528) and LongMamba (2504.16053): training-free Mamba context extension evaluated on LongBench
+  HotpotQA/MuSiQue; they change the state update and do not keep text. Q-RAG (already cited) uses MuSiQue/HotpotQA with
+  a trained retriever.
+- Verdict: claims unchanged; Round 23 is a replication, not a new claim. MambaExtend (ICLR 2025) seen but not verified; not cited.
