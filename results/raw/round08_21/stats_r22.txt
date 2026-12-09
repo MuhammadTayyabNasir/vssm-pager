@@ -1,0 +1,31 @@
+qa1 n=25 question mismatches 0  OPRM oprm8k acc=0.28 (any chunk 0.60)  sg16=0.76 sgfill=0.80 sb_fill=0.72
+  sg16 vs OPRM oprm8k          n= 25 +12/-0  p=4.88e-04  diff=+0.48 [+0.28, +0.68]
+  sgfill vs OPRM oprm8k        n= 25 +13/-0  p=2.44e-04  diff=+0.52 [+0.32, +0.72]
+  sb_fill vs OPRM oprm8k       n= 25 +13/-2  p=7.39e-03  diff=+0.44 [+0.19, +0.69]
+qa2 n=16 question mismatches 0  OPRM oprm8k acc=0.00 (any chunk 0.06)  sg16=0.44 sgfill=0.50 sb_fill=0.38
+  sg16 vs OPRM oprm8k          n= 16 +7/-0  p=1.56e-02  diff=+0.44 [+0.19, +0.68]
+  sgfill vs OPRM oprm8k        n= 16 +8/-0  p=7.81e-03  diff=+0.50 [+0.26, +0.74]
+  sb_fill vs OPRM oprm8k       n= 16 +6/-0  p=3.12e-02  diff=+0.38 [+0.14, +0.61]
+qa3 n=50 question mismatches 0  OPRM oprm2k acc=0.20 (any chunk 0.62)  sg16=0.38 sgfill=0.36 sb_fill=0.30
+  sg16 vs OPRM oprm2k          n= 50 +14/-5  p=6.36e-02  diff=+0.18 [+0.02, +0.34]
+  sgfill vs OPRM oprm2k        n= 50 +11/-3  p=5.74e-02  diff=+0.16 [+0.02, +0.30]
+  sb_fill vs OPRM oprm2k       n= 50 +10/-5  p=3.02e-01  diff=+0.10 [-0.05, +0.25]
+qa4 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.58 sgfill=0.52 sb_fill=0.54
+  sg16 vs OPRM oprm2k          n= 50 +12/-5  p=1.43e-01  diff=+0.14 [-0.02, +0.30]
+  sgfill vs OPRM oprm2k        n= 50 +10/-6  p=4.54e-01  diff=+0.08 [-0.08, +0.24]
+  sb_fill vs OPRM oprm2k       n= 50 +14/-9  p=4.05e-01  diff=+0.10 [-0.09, +0.29]
+qa5 n=50 question mismatches 0  OPRM oprm2k acc=0.44 (any chunk 0.74)  sg16=0.82 sgfill=0.88 sb_fill=0.70
+  sg16 vs OPRM oprm2k          n= 50 +22/-3  p=1.57e-04  diff=+0.38 [+0.21, +0.55]
+  sgfill vs OPRM oprm2k        n= 50 +23/-1  p=2.98e-06  diff=+0.44 [+0.29, +0.59]
+  sb_fill vs OPRM oprm2k       n= 50 +17/-4  p=7.20e-03  diff=+0.26 [+0.10, +0.42]
+POOLED over available tasks:
+  sg16 vs frozen-size OPRM     n=191 +67/-13  p=6.42e-10  diff=+0.28 [+0.20, +0.37]
+  sgfill vs frozen-size OPRM   n=191 +65/-10  p=5.15e-11  diff=+0.29 [+0.21, +0.37]
+  sb_fill vs frozen-size OPRM  n=191 +60/-20  p=8.58e-06  diff=+0.21 [+0.12, +0.30]
+Holm over tasks (sg16 vs OPRM, secondary):
+  qa5: p=1.57e-04 threshold 0.0100 -> significant
+  qa1: p=4.88e-04 threshold 0.0125 -> significant
+  qa2: p=1.56e-02 threshold 0.0167 -> significant
+  qa3: p=6.36e-02 threshold 0.0250 -> not significant
+  qa4: p=1.43e-01 threshold 0.0500 -> not significant
+PRIMARY (n=191, ALL 5 TASKS): CONFIRMED: sg16 beats frozen-size OPRM on fresh questions

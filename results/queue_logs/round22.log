@@ -1,0 +1,11 @@
+06:51 cf3x2k COMPLETE
+06:51 downloaded cf3x2k: [oprmsweep] qa3 128k n=50 (9944s): oprm2k:0.20 [main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl ,{"stream_name":"stdout","time":10231.34963739,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"} 
+06:51 cf06:52:12 cf4x206:52 downloaded cf4x2k: [oprmsweep] qa4 128k n=50 (10270s): oprm2k:0.44 [main] done. failed stages: none. log: pag[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+06:52:39 cf5x2k finished (muhammadmobeennasir): muhammadmobeennasir/vssm-pager-r4cf5x2k has status "KernelWorkerStatus.COMPLETE"
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
+ALLDONE
+ges: none. log: pager_rwkv7_out/pager_rwkv7.jsonl 
+06:52 push cf1x8k: Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/muhammadmobeennasir/vssm-pager-r4cf1x8k
+06:52 push cf2x8k: Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/justtayyab/vssm-pager-r4cf2x8k
+07:34 cf2x8k COMPLETE
+07:34 downloaded cf2x8k: [oprmsweep] time budget reached after 16 samples [oprmsweep] qa2 128k n=16 (2182s): oprm8k:0.00 [main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl ,{"stream_name":"stdout","time":2405.422445948,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"} 
