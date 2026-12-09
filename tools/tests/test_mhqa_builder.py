@@ -1,14 +1,14 @@
 """CPU unit test of the Round 23 MuSiQue book builder (no torch, no model). Pulls the pure-Python functions out of
 src/big_pager_rwkv7.py with ast (mh_*, _sentences, auto_ents, bm25_*, ga_rule, sent_select), the RWKV World
 tokenizer from the local HF cache, and MuSiQue validation rows saved from the HF datasets-server rows API.
-It only uses rows OUTSIDE the Round 23 dev/test positions (perm seed 23, first 120), so no selection result here
+It only uses rows OUTSIDE the Round 23 dev/test positions (perm seed 23, positions 0-352), so no selection result here
 comes from a question that will be scored. Usage: python tools/tests/test_mhqa_builder.py <dir with rows_*.json>"""
 import ast, glob, json, random, sys, time
 from types import SimpleNamespace
 from transformers import AutoTokenizer
 
 SRC = "src/big_pager_rwkv7.py"
-WANT = {"mh_norm", "mh_ok", "mh_split", "mh_pool", "mh_book", "_sentences", "auto_ents", "bm25_terms", "bm25_rank",
+WANT = {"mh_norm", "mh_ok", "mh_first_line", "mh_score", "mh_manifest", "mh_render", "MH_REV", "MH_SENT", "mh_split", "mh_pool", "mh_book", "_sentences", "auto_ents", "bm25_terms", "bm25_rank",
         "ga_rule", "sent_select", "MH_INSTR", "MH_DEFAULT", "CAP_STOP", "BM25_STOP"}
 tree = ast.parse(open(SRC, encoding="utf-8").read())
 nodes = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in WANT)
@@ -23,9 +23,10 @@ rows = []
 for f in sorted(glob.glob(f"{sys.argv[1]}/rows_*.json")):
     off = int(f.rsplit("_", 1)[1].split(".")[0])
     rows += [(off + k, r["row"]) for k, r in enumerate(json.load(open(f, encoding="utf-8"))["rows"])]
-perm = list(range(2417)); random.Random(23).shuffle(perm); scored = set(perm[:120])
+perm = list(range(2417)); random.Random(23).shuffle(perm); scored = set(perm[:353])
 rows = [(i, r) for i, r in rows if i not in scored]
-pool = g.mh_pool([r for _, r in rows])
+from datasets import load_dataset                    # padding from the train split, as on Kaggle (D4)
+pool = g.mh_pool(load_dataset("dgslibisey/MuSiQue", revision=g.MH_REV, split="train"))
 print(f"{len(rows)} rows outside dev/test, pool {len(pool)} paragraphs")
 
 # scorer
@@ -34,13 +35,18 @@ assert g.mh_ok("The United States.", ["United States"]) == 1
 assert g.mh_ok("Giraud", ["Miquette Giraudy"]) == 0
 assert g.mh_ok("1961", ["1961"]) == 1 and g.mh_ok("19611", ["1961"]) == 0
 assert g.mh_ok("not sure", ["", "Sure"]) == 1     # empty alias ignored, real alias matched
+ids = lambda x: enc(tok, x)
+sc, _ = g.mh_score(tok, ids(" Miquette Giraudy\n\nQuestion: who"), ["Miquette Giraudy"]); assert sc["em"] == 1 and sc["f1"] == 1
+sc, _ = g.mh_score(tok, ids(" Not Miquette Giraudy but Steve"), ["Miquette Giraudy"]); assert sc["em"] == 0 and sc["cont10"] == 1 and 0 < sc["f1"] < 1
+sc, _ = g.mh_score(tok, ids("\n The United States."), ["USA", "United States"]); assert sc["em"] == 1
+sc, _ = g.mh_score(tok, ids(" Paris"), ["London"]); assert sc == {"em": 0, "f1": 0.0, "cont10": 0}
 L = 131072
 for lower in (False, True):
     for i, r in rows[:4]:
         t0 = time.time()
         pre, body, q, ans, para = g.mh_book(tok, r, pool, L, i, lower)
         n = len(pre) + len(body) + len(q)
-        assert L - 400 < n <= L, n
+        assert (L - 400 < n <= L) if not lower else (L < n <= 1.1 * L), n
         assert para[0]["s"] == 0 and all(a["e"] == b["s"] for a, b in zip(para, para[1:])) and para[-1]["e"] == len(body)
         gold = [p for p in para if p["gold"]]
         sup = [p for p in r["paragraphs"] if p["is_supporting"]]
@@ -60,6 +66,16 @@ for lower in (False, True):
         print(f"  #{i} lower={lower} {len(r['question_decomposition'])}hop tokens={n} paras={len(para)} "
               f"gold at {[round(p['s'] / len(body), 2) for p in gold]} ({time.time() - t0:.1f}s)")
 
+# D3: one manifest serves both renderings (same paragraphs, same order; both fit 131072)
+for i, r in rows[4:7]:
+    man = g.mh_manifest(tok, r, pool, L, i)
+    po, bo, qo, pa_o = g.mh_render(tok, r, man, False)
+    pl, bl, ql, pa_l = g.mh_render(tok, r, man, True)
+    assert [p["title"] for p in pa_o] == [p["title"] for p in pa_l]
+    assert L - 400 < len(po) + len(bo) + len(qo) <= L and len(pl) + len(bl) + len(ql) <= 1.1 * L
+    assert sum(m[3] == "own" for m in man) == 20 and all(m[4] >= 0 for m in man if m[3] == "own")
+    print(f"  #{i} shared manifest: {len(man)} paragraphs, tokens orig {len(po) + len(bo) + len(qo)} lower {len(pl) + len(bl) + len(ql)}")
+
 # selectors run end to end on two books (selection only; no reader). has = answer inside the selection,
 # chain = selection touches every supporting paragraph.
 for i, r in rows[:2]:
@@ -69,7 +85,9 @@ for i, r in rows[:2]:
     qs = r["question"].strip()
     import re
     mo = re.search(r"the (\w+)", qs); obj = mo.group(1).lower() if mo else ""
-    ss = g.sent_select(tok, body, starts, ends, qs, obj, 3, 16, 800, 0.3, 1)
+    ss = g.sent_select(tok, body, starts, ends, qs, obj, 3, 16, 800, 0.3, 1, extra=True)
+    ql = qs.lower(); ml = re.search(r"the (\w+)", ql)
+    ss.update({k + "_lcs": v for k, v in g.sent_select(tok, body, starts, ends, ql, ml.group(1) if ml else "", 3, 16, 800, 0.3, 1, lower=True).items()})
     gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
     print(f"  #{i} {len(ends)} sentences, selection {time.time() - t0:.0f}s, q={qs!r} ans={ans[0]!r} obj={obj!r}")
     for c, sp in ss.items():

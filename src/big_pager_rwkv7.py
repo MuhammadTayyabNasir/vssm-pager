@@ -1379,7 +1379,7 @@ def mf_notes2(tok, body, starts, ends, chunk, per_chunk, B, df_max, rank="idf", 
     return notes
 
 
-def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_max, nl_len=1):
+def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_max, nl_len=1, lower=False, extra=False):
     """Round 17d (2026-12-02, EXPLORATORY: designed after Round 17 showed sentence BM25+PRF beating graph_auto on qa3
     and diagnosed the native writer's coverage (47% of name sentences) as the bottleneck). The graph_auto rule run
     over every sentence of the book instead of the native notes (no writer, no seed). Returns spans per arm:
@@ -1387,9 +1387,13 @@ def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_ma
       sgfill   sg16, then more sentences of the linked words (most recent first), then more direct hits (most recent
                first), until `budget` reader tokens (sentence + separator)
       sb_m16   sentence BM25+PRF filled to sg16's own reader tokens (matched control for sg16)
-      sb_fill  sentence BM25+PRF filled to `budget` (matched control for sgfill; same as Round 17 sent_bm25prf)"""
+      sb_fill  sentence BM25+PRF filled to `budget` (matched control for sgfill; same as Round 17 sent_bm25prf)
+    Round 23 options (defaults keep the frozen behaviour): lower=True runs the rule on lower-cased sentence text (the
+    caller lower-cases qs); extra=True adds sg16_noobj (obj "") and sg16_noexp (direct hits only, no name expansion)."""
     sp = [(starts[k], ends[k]) for k in range(len(ends))]
     txt = [tok.decode(body[s:e]) for s, e in sp]
+    if lower:
+        txt = [t.lower() for t in txt]
     sn = []
     for (s, e), t in zip(sp, txt):
         c, th = auto_ents(t)
@@ -1404,6 +1408,9 @@ def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_ma
     ln = lambda i: sp[i][1] - sp[i][0] + nl_len
     k16 = ga_rule(sn, qs, obj, [], per_person, cap)
     out = {"sg16": [sp[i] for i in k16]}
+    if extra:
+        out["sg16_noobj"] = [sp[i] for i in ga_rule(sn, qs, "", [], per_person, cap)]
+        out["sg16_noexp"] = [sp[i] for i in ga_rule(sn, qs, obj, [], per_person, cap, expand=False)]
     # fill: linked words of the rule (as in ga_rule), all their sentences most recent first, then direct hits
     qcaps, qthings = auto_ents(qs)
     qthings = {obj} if obj else qthings
@@ -3197,38 +3204,81 @@ def stage_oprmsweep(ctx):
 
 
 # ---------------------------------------------------------------- MuSiQue at 128K (Round 23, 2026-12-09)
+# Revised the same day after Codex design review r6 (docs/review/review_r6_design.md, D1-D7), before pre-registration.
 MH_INSTR = ("I will give you context with paragraphs from Wikipedia and a question. You need to answer the question "
             "based only on the information from the paragraphs. Answer with a short phrase.\n\n<context>\n")
-MH_DEFAULT = {"dataset": "dgslibisey/MuSiQue", "split": "validation", "samples": [0, 3], "length": 131072,
-              "perm_seed": 23, "lower": False, "max_new": 10, "graph_cap": 16, "per_person": 3, "df_max": 0.3,
-              "sg_budget": 800, "oprm_chunks": [2048, 8192], "budget_s": 39000,
-              "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly", "oprm"]}
+MH_REV = "c8f4f8c9465fb69d31a8eae894c3fd509c4ca321"     # dgslibisey/MuSiQue, pinned (D4)
+MH_SENT = ("sg16", "sgfill", "sb_m16", "sb_fill")
+MH_DEFAULT = {"dataset": "dgslibisey/MuSiQue", "revision": MH_REV, "split": "validation", "pad_split": "train",
+              "samples": [0, 3], "skip": [], "length": 131072, "perm_seed": 23, "lower": False, "max_new": 24,
+              "graph_cap": 16, "per_person": 3, "df_max": 0.3, "sg_budget": 800, "oprm_chunks": [2048, 8192],
+              "budget_s": 39000, "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "lcs", "diag", "gold", "gold_m1",
+                                           "qonly", "oprm"]}
 
 
 def mh_norm(s):
     """SQuAD-style answer normalisation: lower case, no punctuation, no articles, single spaces."""
-    import re
     import string
     s = "".join(c for c in s.lower() if c not in set(string.punctuation))
     return " ".join(w for w in s.split() if w not in ("a", "an", "the"))
 
 
 def mh_ok(out, answers):
-    """1 if the normalised answer (or any alias) occurs as whole words in the normalised output (first max_new
-    generated tokens; the caller decodes only those)."""
+    """Legacy containment (secondary): the normalised answer or an alias occurs as whole words in out."""
     o = f" {mh_norm(out)} "
     return int(any(mh_norm(a) and f" {mh_norm(a)} " in o for a in answers))
 
 
+def mh_first_line(out):
+    for ln in out.split("\n"):
+        if ln.strip():
+            return ln.strip()
+    return ""
+
+
+def mh_score(tok, toks, answers):
+    """D2. em (PRIMARY): normalised first answer line equals the normalised answer or an alias. f1: best token F1 of
+    the first line against the answer and aliases. cont10: legacy containment in the first 10 generated tokens."""
+    out = tok.decode(toks)
+    line = mh_norm(mh_first_line(out))
+    golds = [mh_norm(a) for a in answers if mh_norm(a)]
+    f1 = 0.0
+    for g_ in golds:
+        p_, r_ = line.split(), g_.split()
+        common = sum(min(p_.count(w), r_.count(w)) for w in set(p_))
+        if common:
+            pr, rc = common / len(p_), common / len(r_)
+            f1 = max(f1, 2 * pr * rc / (pr + rc))
+    return {"em": int(line in golds), "f1": round(f1, 4), "cont10": mh_ok(tok.decode(toks[:10]), answers)}, out
+
+
+def mh_answer(model, tok, q, st, max_new):
+    """qa_ent's answer path (question from state st, greedy) with one stopping rule for every arm (D2): stop at the
+    first newline after some non-space text, or after max_new tokens. Returns (entropy of first token, tokens)."""
+    h, pkv, _ = R.run_segment(model, q, st)
+    lp_ = torch.log_softmax(model.lm_head(h[:, -1]).float(), -1)
+    ent, toks = float(-(lp_.exp() * lp_).sum()), []
+    for _ in range(max_new):
+        nxt = model.lm_head(h[:, -1:]).argmax(-1)
+        toks.append(int(nxt))
+        s = tok.decode(toks)
+        if "\n" in s and s.split("\n")[0].strip():
+            break
+        out = model.model(input_ids=nxt.to("cuda:0"), past_key_values=pkv, use_cache=True)
+        h, pkv = out.last_hidden_state, out.past_key_values
+    return ent, toks
+
+
 def mh_split(data, seed=23):
-    """Answerable question indices in a fixed random order: [:20] dev (OPRM chunk size only), [20:120] test."""
+    """Answerable question indices in a fixed random order: positions 0-19 dev (OPRM chunk size only), 20+ test."""
     idx = [i for i in range(len(data)) if data[i].get("answerable", True)]
     random.Random(seed).shuffle(idx)
     return idx
 
 
 def mh_pool(data):
-    """Distractor pool: every distinct (title, text) paragraph of the split, book order of first appearance."""
+    """Padding pool (D4: built from the TRAIN split, disjoint from the evaluated dev split): every distinct
+    (title, text) paragraph, in order of first appearance."""
     seen, pool = set(), []
     for r in data:
         for p in r["paragraphs"]:
@@ -3239,151 +3289,186 @@ def mh_pool(data):
     return pool
 
 
-def mh_book(tok, row, pool, length, seed, lower=False):
-    """One MuSiQue question as a 128K BABILong-style book. Its own 20 paragraphs (gold + MuSiQue's hard distractors)
-    plus paragraphs drawn at random (fixed seed) from other questions, never one whose title is among the question's
-    own titles or whose text contains the answer or an alias, until the book reaches `length` tokens with the prompt;
-    then all paragraphs are shuffled with the same seed (gold positions uniform in expectation). Each paragraph is
-    "Title: text" + blank line and is tokenized on its own, so its token span in the body is exact.
-    Returns pre, body, q (ids), answers, para (list of dicts: title, gold, s, e)."""
+def mh_manifest(tok, row, pool, length, seed):
+    """One ordered paragraph list per question, used for BOTH renderings (D3). The question's own 20 paragraphs
+    (gold + MuSiQue's hard distractors) plus padding drawn at random (fixed seed) from the pool, never a paragraph
+    whose title is among the question's own titles; no answer-based filter (D4: hits are counted, not removed).
+    A paragraph is added only if the ORIGINAL rendering still fits `length` tokens (the primary comparisons run on
+    it); the lower-cased rendering of the same list is about 5% longer, and its length is logged. Then all
+    paragraphs are shuffled with the same seed. Entries: (title, text, gold, src, idx)."""
     rng = random.Random(23000 + seed)
-    f = (lambda t: t.lower()) if lower else (lambda t: t)
-    answers = [row["answer"]] + list(row.get("answer_aliases") or [])
     own_t = {p["title"] for p in row["paragraphs"]}
-    na = [mh_norm(a) for a in answers if mh_norm(a)]
+    pre = R.prefix(tok) + R.enc(tok, MH_INSTR)
+    qx = row["question"].strip()
+    room = length - len(pre) - len(R.enc(tok, f"\n</context>\n\nQuestion: {qx}\nAnswer:"))
+    n = lambda t, x: len(R.enc(tok, f"{t}: {x}\n\n"))
+    man = [(p["title"], p["paragraph_text"], bool(p["is_supporting"]), "own", p["idx"]) for p in row["paragraphs"]]
+    uo = sum(n(e[0], e[1]) for e in man)
+    for k in rng.sample(range(len(pool)), len(pool)):
+        if room - uo < 200:
+            break
+        t, x = pool[k]
+        if t in own_t:
+            continue
+        a = n(t, x)
+        if uo + a > room:
+            continue
+        man.append((t, x, False, "pad", -1))
+        uo += a
+    rng.shuffle(man)
+    return man
+
+
+def mh_render(tok, row, man, lower):
+    """The manifest as prompt ids. Each paragraph "Title: text" + blank line is tokenized on its own, so its token
+    span in the body is exact. Returns pre, body, q, para (dicts: title, gold, src, idx, s, e)."""
+    f = (lambda t: t.lower()) if lower else (lambda t: t)
     pre = R.prefix(tok) + R.enc(tok, MH_INSTR)
     q = R.enc(tok, f"\n</context>\n\nQuestion: {f(row['question'].strip())}\nAnswer:")
-    room = length - len(pre) - len(q)
-    paras = [(p["title"], p["paragraph_text"], bool(p["is_supporting"])) for p in row["paragraphs"]]
-    enc = lambda t, x: R.enc(tok, f(f"{t}: {x}") + "\n\n")
-    ids = [enc(t, x) for t, x, _ in paras]
-    used = sum(map(len, ids))
-    for k in rng.sample(range(len(pool)), len(pool)):
-        t, x = pool[k]
-        if t in own_t or any(f" {a} " in f" {mh_norm(x)} " for a in na):
-            continue
-        e = enc(t, x)
-        if used + len(e) > room:
-            if room - used < 200:
-                break
-            continue
-        paras.append((t, x, False))
-        ids.append(e)
-        used += len(e)
-    order = list(range(len(paras)))
-    rng.shuffle(order)
     body, para = [], []
-    for k in order:
-        para.append({"title": paras[k][0], "gold": paras[k][2], "s": len(body), "e": len(body) + len(ids[k])})
-        body += ids[k]
-    return pre, body, q, answers, para
+    for t, x, g_, src, idx in man:
+        ids = R.enc(tok, f(f"{t}: {x}") + "\n\n")
+        para.append({"title": t, "gold": g_, "src": src, "idx": idx, "s": len(body), "e": len(body) + len(ids)})
+        body += ids
+    return pre, body, q, para
+
+
+def mh_book(tok, row, pool, length, seed, lower=False):
+    """Convenience: manifest + rendering. Returns pre, body, q, answers, para."""
+    pre, body, q, para = mh_render(tok, row, mh_manifest(tok, row, pool, length, seed), lower)
+    return pre, body, q, [row["answer"]] + list(row.get("answer_aliases") or []), para
 
 
 @torch.no_grad()
 def stage_mhqa(ctx):
-    """Round 23 (2026-12-09, Codex round 5's top request): replication on MuSiQue-Ans (dev split, answerable) padded
-    to 128K. Every reading arm is unchanged from BABILong: sentence selectors (sent_select, frozen since Round 17d;
-    obj = the word after "the" in the question, exactly as in stage_mfgold), the empty-state span read, and OPRM as in
-    stage_oprmsweep (chunk read alone from an empty state, lowest-entropy answer). New here: the book (mh_book), the
-    prompt (MH_INSTR) and the scorer (mh_ok). gold = the question's supporting paragraphs only (ceiling);
-    qonly = question only (world-knowledge leakage). lower=True lower-cases book and question (capitalisation cue
-    removed). Logs per sample: arms, outputs, has (answer in selection), chain (selection touches every supporting
-    paragraph), reader tokens, hops."""
+    """Round 23 (2026-12-09, Codex round 5's top request; revised after design review r6): replication on
+    MuSiQue-Ans (dev split, answerable, pinned revision) padded to 128K with train-split paragraphs. Reading arms
+    unchanged from BABILong: sentence selectors (sent_select, frozen since Round 17d; obj = the word after "the" in the
+    question, exactly as in stage_mfgold), the empty-state span read, OPRM as in stage_oprmsweep. New: the book
+    (mh_manifest / mh_render), the prompt (MH_INSTR), one answer rule for all arms (mh_answer: up to 24 tokens, stop
+    at the first line) and the scorer (mh_score: em primary, f1 and cont10 secondary).
+    Arms (original text): sg16 sgfill sb_m16 sb_fill; lcs = the same selectors run on lower-cased sentence text and
+    question, reading the ORIGINAL spans (case cue removed from selection only); diag = sg16_noobj (obj "") and
+    sg16_noexp (no name expansion); gold (supporting paragraphs; a reference, not a ceiling); gold_m1 (gold without the
+    first-hop paragraph); qonly; OPRM at each size in oprm_chunks (with _any = some chunk right and _allsup = some chunk
+    holds every supporting paragraph). lower=True renders the same manifest lower-cased (book, question, reader);
+    lower="both" runs the original pass, then the lower-cased pass with lower_conds. allsup_<arm> = the selection
+    touches every supporting paragraph (any overlap; not proof that the facts were read)."""
+    import hashlib
     import re
     from datasets import load_dataset
     model, tok = ctx.model, ctx.tok
     T = {**MH_DEFAULT, **(getattr(ctx, "mhqa", None) or {})}
-    if T["lower"] == "both":            # original pass, then the lower-cased pass (arms: lower_conds, default conds)
+    if T["lower"] == "both":
         for lw, cs in ((False, T["conds"]), (True, T.get("lower_conds") or T["conds"])):
             ctx.mhqa = {**T, "lower": lw, "conds": cs}
             stage_mhqa(ctx)
         return
     conds, mx = T["conds"], T["max_new"]
-    data = load_dataset(T["dataset"], split=T["split"])
-    print(f"[mhqa] {len(data)} questions, {sum(bool(r.get('answerable', True)) for r in data)} answerable", flush=True)
-    order, pool = mh_split(data, T["perm_seed"]), mh_pool(data)
+    data = load_dataset(T["dataset"], revision=T["revision"], split=T["split"])
+    pool = mh_pool(load_dataset(T["dataset"], revision=T["revision"], split=T["pad_split"]))
+    order = mh_split(data, T["perm_seed"])
+    print(f"[mhqa] {len(data)} questions ({len(order)} answerable), padding pool {len(pool)} paragraphs from "
+          f"{T['pad_split']}", flush=True)
     nl = R.enc(tok, "\n")
     task = "mhqa_lc" if T["lower"] else "mhqa"
-    onames = [f"oprm{c // 1024}k" for c in T["oprm_chunks"]]
+    onames = [f"oprm{c // 1024}k" for c in T["oprm_chunks"]] if "oprm" in conds else []
+    arms = ([c for c in MH_SENT if c in conds] + ([c + "_lcs" for c in MH_SENT] if "lcs" in conds else [])
+            + (["sg16_noobj", "sg16_noexp"] if "diag" in conds else [])
+            + [c for c in ("gold", "gold_m1", "qonly") if c in conds] + onames)
     t_start, rows = time.perf_counter(), []
     for pos in range(*T["samples"]):
+        if pos in T["skip"]:
+            continue
         if time.perf_counter() - t_start > T["budget_s"]:
             print(f"[mhqa] time budget reached after {len(rows)} samples", flush=True)
             break
         tp, j = time.perf_counter(), order[pos]
         r0 = data[j]
-        pre, body, q, answers, para = mh_book(tok, r0, pool, T["length"], j, T["lower"])
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        pre, body, q, para = mh_render(tok, r0, man, T["lower"])
         qs = (r0["question"].lower() if T["lower"] else r0["question"]).strip()
         mo = re.search(r"the (\w+)", qs)
         obj = mo.group(1).lower() if mo else ""
-        ok = lambda out: mh_ok(out, answers)
         gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+        hop1 = r0["question_decomposition"][0]["paragraph_support_idx"]
+        na = [mh_norm(a) for a in answers if mh_norm(a)]
+        hits = lambda src: sum(any(f" {a} " in f" {mh_norm(p['title'] + ' ' + x)} " for a in na)
+                               for p, (_, x, g_, s_, _i) in zip(para, man) if s_ == src and not g_)
         row = {"task": task, "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
                "target": r0["answer"], "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q),
-               "n_paras": len(para), "gold_pos": [round(s / len(body), 3) for s, _ in gsp]}
+               "n_paras": len(para), "gold_pos": [round(s / len(body), 3) for s, _ in gsp],
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16],
+               "ans_hits_native": hits("own"), "ans_hits_pad": hits("pad"), "settings_max_new": mx}
 
-        def span_read(spans):
+        def read(spans, name):
             ids = []
             for s_, e_ in sorted(spans):
                 ids += body[s_:e_] + nl
             _, _, cs = R.run_segment(model, pre + (ids or R.enc(tok, "Nothing.")), {})
-            _, t = qa_ent(model, q, cs, mx)
-            out = tok.decode(t)
-            return ok(out), out
+            _, t = mh_answer(model, tok, q, cs, mx)
+            sc, out = mh_score(tok, t, answers)
+            row[name], row[name + "_f1"], row[name + "_cont10"], row[name + "_out"] = sc["em"], sc["f1"], sc["cont10"], out
 
         rtok = lambda spans: sum(e_ - s_ for s_, e_ in spans) + len(nl) * len(spans)
         sel = {}
-        if any(c_ in conds for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill")):
+        if any(c_ in conds for c_ in MH_SENT + ("lcs", "diag")):
             sid, starts, ends = _sentences(tok, body)
             t_ss = time.perf_counter()
             ss = sent_select(tok, body, starts, ends, qs, obj, T["per_person"], T["graph_cap"], T["sg_budget"],
-                             T["df_max"], len(nl))
+                             T["df_max"], len(nl), extra="diag" in conds)
             row["sent_select_s"], row["n_sent"] = time.perf_counter() - t_ss, len(ends)
-            for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill"):
-                if c_ in conds:
+            if "lcs" in conds:
+                ql = qs.lower()
+                ml = re.search(r"the (\w+)", ql)
+                ls = sent_select(tok, body, starts, ends, ql, ml.group(1) if ml else "", T["per_person"],
+                                 T["graph_cap"], T["sg_budget"], T["df_max"], len(nl), lower=True)
+                ss.update({c_ + "_lcs": v for c_, v in ls.items()})
+            for c_ in arms:
+                if c_ in ss:
                     sel[c_] = ss[c_]
-                    row[c_], row[c_ + "_out"] = span_read(ss[c_])
-                    txt = " ".join(tok.decode(body[s_:e_]) for s_, e_ in ss[c_])
-                    row[c_ + "_has"] = mh_ok(txt, answers)
-                    row["chain_" + c_] = all(any(s_ < ge and e_ > gs for s_, e_ in ss[c_]) for gs, ge in gsp)
+                    read(ss[c_], c_)
+                    row[c_ + "_has"] = mh_ok(" ".join(tok.decode(body[s_:e_]) for s_, e_ in ss[c_]), answers)
+                    row["allsup_" + c_] = all(any(s_ < ge and e_ > gs for s_, e_ in ss[c_]) for gs, ge in gsp)
         if "gold" in conds:
-            row["gold"], row["gold_out"] = span_read(gsp)
+            read(gsp, "gold")
             row["gold_tokens"] = rtok(gsp)
+        if "gold_m1" in conds:
+            read([(p["s"], p["e"]) for p in para if p["gold"] and p["idx"] != hop1], "gold_m1")
         if "qonly" in conds:
-            row["qonly"], row["qonly_out"] = span_read([])
-        if "oprm" in conds:
-            for ch, n in zip(T["oprm_chunks"], onames):
-                tc = time.perf_counter()
-                cuts = list(range(0, len(body), ch))[1:] + [len(body)]
-                cand = []
-                for a, b in zip([0] + cuts[:-1], cuts):
-                    cst, _ = prefill(model, pre + body[a:b], len(pre) + b - a, None)
-                    e, t = qa_ent(model, q, cst, mx)
-                    cand.append((e, tok.decode(t)))
-                    del cst
-                best = min(range(len(cand)), key=lambda k: cand[k][0])
-                row[n], row[n + "_out"] = ok(cand[best][1]), cand[best][1]
-                row[n + "_any"], row[n + "_n"], row[n + "_chosen"] = any(ok(c[1]) for c in cand), len(cand), best
-                row[n + "_s"] = time.perf_counter() - tc
-                torch.cuda.empty_cache()
+            read([], "qonly")
+        for ch, n in zip(T["oprm_chunks"], onames):
+            tc = time.perf_counter()
+            cuts = list(range(0, len(body), ch))[1:] + [len(body)]
+            cand = []
+            for a, b in zip([0] + cuts[:-1], cuts):
+                cst, _ = prefill(model, pre + body[a:b], len(pre) + b - a, None)
+                e, t = mh_answer(model, tok, q, cst, mx)
+                cand.append((e, t, all(a <= gs and ge <= b for gs, ge in gsp)))
+                del cst
+            best = min(range(len(cand)), key=lambda k: cand[k][0])
+            sc, out = mh_score(tok, cand[best][1], answers)
+            row[n], row[n + "_f1"], row[n + "_cont10"], row[n + "_out"] = sc["em"], sc["f1"], sc["cont10"], out
+            row[n + "_any"] = any(mh_score(tok, c[1], answers)[0]["em"] for c in cand)
+            row[n + "_allsup"], row[n + "_n"], row[n + "_chosen"] = any(c[2] for c in cand), len(cand), best
+            row[n + "_s"] = time.perf_counter() - tc
+            torch.cuda.empty_cache()
         row["sel"], row["sel_tokens"] = sel, {c_: rtok(v) for c_, v in sel.items()}
         torch.cuda.empty_cache()
         row["wall_s"] = time.perf_counter() - tp
         rows.append(row)
         log(ctx, "mhqa_row", **row)
-        arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
         print(f"    [{len(rows)}] {task} #{pos} ({row['hops']}hop) want {r0['answer']!r} ({row['wall_s']:.0f}s) "
               + " ".join(f"{c}={row.get(c)}" for c in arms), flush=True)
         for c in arms:
-            if c + "_out" in row:
-                print(f"        {c}: {row[c + '_out']!r}", flush=True)
+            print(f"        {c}: {row[c + '_out']!r}", flush=True)
     if rows:
-        arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
         acc = {c: sum(r[c] for r in rows) / len(rows) for c in arms}
-        diag = {f"{c}_{k}": sum(r[f"{k}_{c}" if k == "chain" else f"{c}_{k}"] for r in rows) / len(rows)
-                for c in sel for k in ("has", "chain")}
+        diag = {f"{c}_{k}": sum(r[f"allsup_{c}" if k == "allsup" else f"{c}_{k}"] for r in rows) / len(rows)
+                for c in sel for k in ("has", "allsup")}
         diag.update({f"{c}_tokens": sum(r["sel_tokens"][c] for r in rows) / len(rows) for c in sel})
-        print(f"[mhqa] {task} n={len(rows)} ({time.perf_counter() - t_start:.0f}s): "
+        print(f"[mhqa] {task} n={len(rows)} ({time.perf_counter() - t_start:.0f}s) em: "
               + "  ".join(f"{c}:{a:.2f}" for c, a in acc.items()), flush=True)
         print("  diag: " + "  ".join(f"{k}:{v:.2f}" for k, v in diag.items()), flush=True)
         log(ctx, "mhqa", task=task, acc=acc, diag=diag, n=len(rows), settings=T, wall_s=time.perf_counter() - t_start)

@@ -373,6 +373,8 @@ JOBS = {
     # Smoke on permutation positions 200-202 (outside dev 0-19 and test 20-119), so no scored question is seen.
     "mqsmoke": ("Round 23 smoke: MuSiQue-Ans dev padded to 128K, perm positions 200-202, all arms incl. OPRM 2K/8K; then the lower-cased copy (sentence arms, gold, qonly)",
                 ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [200, 203], "lower": "both", "lower_conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly"], "budget_s": 5000})]),
+    "mqsmoke2": ("Round 23 smoke 2 (code revised after Codex design review r6): MuSiQue-Ans pinned revision, train-split padding, perm positions 200-202, all arms (sentence, lcs, diag, gold, gold_m1, qonly, OPRM 2K/8K; em/f1/cont10, 24-token answers cut at the first line); then the lower-cased copy",
+                 ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [200, 203], "lower": "both", "lower_conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "gold_m1", "qonly"], "budget_s": 6000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

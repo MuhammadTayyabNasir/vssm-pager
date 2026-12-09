@@ -78,3 +78,17 @@ Open (need work):
 - Q1 secondary pooled contrasts (sgfill +65/-10, sb_fill +60/-20) added to Sec. 5.6; "fresh" qualified (fresh for OPRM tuning and qa1/qa4/qa5 sentence runs; qa2/qa3 sentence answers known from Round 17e). FIXED.
 - q1 two broken \ref (Related work, Limitations). FIXED.
 - Single change most likely to raise the score: a pre-registered replication on a non-bAbI multi-hop benchmark where capitalisation does not identify the bridge entities. OPEN (needs a dataset choice; see novelty/plan).
+
+## Round 6 (design review of Round 23, 2026-12-09; docs/review/review_r6_design.md, prompt prompt_r6_design.md, medium effort)
+Verdict unchanged 4/5; both primaries winning after fixes -> 5/5; mixed or null with narrowed claims stays 4/5; overclaiming nulls -> 3/5.
+| # | Issue | Planned fix | Status |
+|---|---|---|---|
+| D1 | stats can certify an incomplete run (overwrites, dev n>=1, P2 alone if P1 missing, Holm with direction inside) | manifest of ids/book hashes; reject conflicting duplicates; require all 20 dev + all planned test pairs; two-sided Holm first, direction after | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D2 | 10-token containment scorer biased by answer length / contradictory outputs | audit alias token lengths; larger max_new, cut at first line; primary = normalised alias exact match on first line; F1 + containment secondary; blind smoke audit | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D3 | lower-cased copy changes which paragraphs fit | one paragraph manifest per question used for both; extra arm: select on lower-cased text, read original spans; say which lower contrasts run | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D4 | padding drawn from the evaluated split; answer-based padding filter | pin dataset revision; padding from the train split; report incidental answer hits | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D5 | P2 tests the whole frozen rule (obj heuristic, recency) | keep primary; add obj="" and expansion-off diagnostics; report token gaps, empty selections, fixed-budget BM25 | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D6 | P1 is a system comparison, not proof of multi-hop | gold-minus-one-support control; report OPRM *_any and chunk-with-all-supports; rename chain -> "all supports touched" | done 2026-12-09 (code/plan; awaits smoke 2) |
+| D7 | power: n=100 too small | 330 test questions for the cheap sentence arms (P2), 100 for OPRM (P1) | done 2026-12-09 (code/plan; awaits smoke 2) |
+| P | paper: scope to RWKV-7 7.2B; qualify the 0.5% efficiency figure; keep reset claims to matched-evidence comparisons | wording | done 2026-12-09 (abstract, contribution 1, conclusion, three new limitation items) |
+Notes on how the fixes were applied: D2 answer lengths audited with the RWKV tokenizer on all 2417 dev questions (shortest valid answer: median 3 tokens, p99 10, max 21; no empty target), so max_new = 24 for every arm with a first-line stop (mh_answer). D3: one paragraph list per question; it is fitted to 131072 tokens in the ORIGINAL rendering, and the lower-cased copy of the same list is about 5% longer (~137.5K), because fitting both would shorten the primary books to ~125K. D4: dataset pinned (c8f4f8c9...), padding from the train split; 206 of 330 test questions have a supporting paragraph whose text also occurs in train, but padding never uses a paragraph with one of the question's own titles, so no gold paragraph is duplicated. D7: test = 330 questions (P2), P1 = 100 of them.

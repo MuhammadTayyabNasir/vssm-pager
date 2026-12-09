@@ -24,6 +24,12 @@ Ali Behrouz, Zeman Li, Yuan Deng, Peilin Zhong, Meisam Razaviyayn, and Vahab
   Mirrokni.
 \newblock {Memory Caching: RNNs with Growing Memory}, 2026.
 
+\bibitem{benkish2025decimamba}
+Assaf Ben-Kish, Itamar Zimerman, Shady Abu-Hussein, Nadav Cohen, Amir
+  Globerson, Lior Wolf, and Raja Giryes.
+\newblock {DeciMamba: Exploring the Length Extrapolation Potential of Mamba}.
+\newblock In {\em International Conference on Learning Representations}, 2025.
+
 \bibitem{benkish2025oprm}
 Assaf Ben-Kish, Itamar Zimerman, M.~Jehanzeb Mirza, Lior Wolf, James Glass,
   Leonid Karlinsky, and Raja Giryes.
@@ -48,6 +54,15 @@ Darren Edge, Ha~Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody,
   Larson.
 \newblock {From Local to Global: A Graph RAG Approach to Query-Focused
   Summarization}, 2024.
+
+\bibitem{godbole2019entity}
+Ameya Godbole, Dilip Kavarthapu, Rajarshi Das, Zhiyu Gong, Abhishek Singhal,
+  Hamed Zamani, Mo~Yu, Tian Gao, Xiaoxiao Guo, Manzil Zaheer, and Andrew
+  McCallum.
+\newblock {Multi-step Entity-centric Information Retrieval for Multi-Hop
+  Question Answering}.
+\newblock In {\em Proceedings of the 2nd Workshop on Machine Reading for
+  Question Answering}, 2019.
 
 \bibitem{gutierrez2024hipporag}
 Bernal~Jiménez Gutiérrez, Yiheng Shu, Yu~Gu, Michihiro Yasunaga, and Yu~Su.
@@ -136,6 +151,12 @@ Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
   Knowledge-Intensive Multi-Step Questions}, 2022.
 \newblock Published at ACL 2023.
 
+\bibitem{yadav2019rocc}
+Vikas Yadav, Steven Bethard, and Mihai Surdeanu.
+\newblock {Quick and (not so) Dirty: Unsupervised Selection of Justification
+  Sentences for Multi-hop Question Answering}.
+\newblock In {\em Proceedings of EMNLP-IJCNLP}, 2019.
+
 \bibitem{yang2025gdn}
 Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
 \newblock {Gated Delta Networks: Improving Mamba2 with Delta Rule}, 2024.
@@ -146,6 +167,13 @@ Songlin Yang and Yu~Zhang.
 \newblock {FLA}: A {Triton}-based library for hardware-efficient
   implementations of linear attention mechanism.
 \newblock \url{https://github.com/fla-org/flash-linear-attention}, 2024.
+
+\bibitem{ye2025longmamba}
+Zhifan Ye, Kejing Xia, Yonggan Fu, Xin Dong, Jihoon Hong, Xiangchi Yuan, Shizhe
+  Diao, Jan Kautz, Pavlo Molchanov, and Yingyan~Celine Lin.
+\newblock {LongMamba: Enhancing Mamba's Long Context Capabilities via
+  Training-Free Receptive Field Enlargement}.
+\newblock In {\em International Conference on Learning Representations}, 2025.
 
 \bibitem{yuan2026diagnosing}
 Boqin Yuan, Yue Su, and Kun Yao.

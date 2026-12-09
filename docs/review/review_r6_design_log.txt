@@ -1,0 +1,598 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\dell\Downloads\research_paper\vssm_pager
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2593f-90a8-7581-a877-e5c1e3e69222
+--------
+user
+You are the same strict Reviewer 2 (round 6, design review). Your round-5 review is docs/review/review_r5.md; your top request was a pre-registered replication on a non-bAbI multi-hop benchmark where capitalisation does not identify bridge entities. The authors have built it but NOT yet pre-registered or run it (only a 3-question smoke run on questions outside dev/test is running). Review the DESIGN before they spend ~10 GPU-hours and freeze it.
+
+Read only: docs/plans/plan_round23.md; tools/stats/stats_r23.py; the last row of DATA.md (Round 23 smoke); and in src/big_pager_rwkv7.py the functions mh_norm, mh_ok, mh_split, mh_pool, mh_book, stage_mhqa (locate them with rg -n; do NOT read the whole 3400-line file; sent_select and ga_rule are the frozen selectors, read them only if needed). Skim paper/main.tex abstract and conclusion only to know what the claims are.
+
+Answer, concisely (under 900 words), in this structure:
+1. Fatal or major design flaws that would make you reject the replication (leakage, unfair comparisons, scoring bias, book construction, split, power, multiple testing, the "frozen" bAbI-specific obj heuristic on Wikipedia questions, long MuSiQue answers vs a 10-token containment scorer, world-knowledge leakage, etc.). For each: the concrete fix.
+2. Changes that are cheap and would clearly raise your score (each with a one-line reason).
+3. Is n=100 test enough given plausible effect sizes? Recommend n.
+4. Anything outside Round 23 that still blocks acceptance of the paper, in priority order (max 5 items).
+5. Verdict: if run as designed with your fixes, and the results come out either way, would the paper's score change, and how.
+Be specific: cite function names / line numbers. No praise.
+codex
+I’ll check the plan against the benchmark and statistics code, then assess what each possible result would support in the paper.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content tools/stats/stats_r23.py | ForEach-Object { $i++; "${i}: $_" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content DATA.md -Tail 1' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1734ms:
+1: """Round 23 statistics: MuSiQue-Ans (dev split, answerable) padded to 128K (written 2026-12-09 before any dev or test
+2: result; to be pre-registered in DATA.md with this file). Plan: docs/plans/plan_round23.md.
+3: Questions: a fixed permutation of the answerable dev questions (perm seed 23); positions 0-19 = DEV (only to choose
+4: OPRM's chunk size), positions 20-119 = TEST. Rows: every mhqa_row in results/raw/round23/<job>/ (smoke job excluded).
+5: OPRM size rule (DEV, original text): the size (2K or 8K) with the higher DEV accuracy; a tie goes to 8K.
+6: PRIMARY (TEST, original text, exact two-sided McNemar, Holm over the two at family alpha 0.05):
+7:   P1  sg16 vs OPRM at the DEV-chosen size     (re-reading selected sentences beats chunked prefill)
+8:   P2  sg16 vs sb_m16 (equal reader tokens)    (name links beat keyword search)
+9:   A claim holds only if sg16 is ahead and its Holm-adjusted test is significant; otherwise the paper says it did
+10:   not replicate on MuSiQue (P2 failing scopes the name-link claim to bAbI-style text).
+11: SECONDARY (reported, no claim): the same on the lower-cased copy; by hop count (2 vs 3-4); sgfill and sb_fill vs OPRM;
+12: sgfill vs sb_fill; P1 on questions qonly gets wrong; accuracies of gold and qonly; has / chain recall per arm.
+13: Usage: python tools/stats/stats_r23.py"""
+14: import glob, json, math, os
+15: 
+16: O = os.environ.get("R23_DIR", "results/raw/round23")   # override only for the synthetic self-check
+17: DEV, TEST = range(0, 20), range(20, 120)
+18: 
+19: 
+20: def mc(a, b):
+21:     w = sum(x and not y for x, y in zip(a, b)); l = sum(y and not x for x, y in zip(a, b)); n = w + l
+22:     p = min(1, 2 * sum(math.comb(n, k) for k in range(min(w, l) + 1)) / 2 ** n) if n else 1.0
+23:     N = len(a); d = (w - l) / N if N else 0.0
+24:     se = math.sqrt(max(0.0, (w + l) - (w - l) ** 2 / N)) / N if N else 0.0
+25:     return w, l, p, d, d - 1.96 * se, d + 1.96 * se
+26: 
+27: 
+28: def fmt(name, r, n):
+29:     w, l, p, d, lo, hi = r
+30:     return f"  {name:34s} n={n:3d} +{w}/-{l}  p={p:.2e}  diff={d:+.2f} [{lo:+.2f}, {hi:+.2f}]"
+31: 
+32: 
+33: rows = {}                                              # (task, position) -> merged row
+34: for f in sorted(glob.glob(f"{O}/*/screen/pager_rwkv7_out/pager_rwkv7.jsonl")):
+35:     if "/mqsmoke/" in f.replace("\\", "/"):
+36:         continue
+37:     for L in open(f, encoding="utf-8"):
+38:         r = json.loads(L)
+39:         if r.get("event") == "mhqa_row":
+40:             k = (r["task"], r["sample"])
+41:             if k in rows and rows[k]["id"] != r["id"]:
+42:                 raise SystemExit(f"question mismatch at {k}")
+43:             rows.setdefault(k, {}).update({a: v for a, v in r.items() if v is not None})
+44: 
+45: 
+46: def get(task, pos, arm):
+47:     return [rows[(task, p)][arm] for p in pos]
+48: 
+49: 
+50: def avail(task, positions, arms):
+51:     return [p for p in positions if (task, p) in rows and all(a in rows[(task, p)] for a in arms)]
+52: 
+53: 
+54: # ---- OPRM size from DEV
+55: dv = avail("mhqa", DEV, ["oprm2k", "oprm8k"])
+56: if not dv:
+57:     raise SystemExit("no DEV rows with both OPRM sizes yet")
+58: a2, a8 = (sum(get("mhqa", dv, n)) / len(dv) for n in ("oprm2k", "oprm8k"))
+59: SIZE = "oprm2k" if a2 > a8 else "oprm8k"
+60: print(f"DEV n={len(dv)}: OPRM 2K {a2:.2f}, 8K {a8:.2f} -> chosen {SIZE}" + ("" if len(dv) == 20 else "  (INCOMPLETE DEV)"))
+61: 
+62: for task in ("mhqa", "mhqa_lc"):
+63:     arms = ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "qonly", SIZE]
+64:     t = avail(task, TEST, ["sg16", "sb_m16"])
+65:     if not t:
+66:         print(f"\n{task}: no TEST rows"); continue
+67:     print(f"\n===== {task} TEST n={len(t)}" + ("" if len(t) == 100 else " (INCOMPLETE)"))
+68:     print("  accuracy: " + "  ".join(f"{a}={sum(get(task, avail(task, t, [a]), a)) / max(1, len(avail(task, t, [a]))):.2f}"
+69:                                        f"(n={len(avail(task, t, [a]))})" for a in arms))
+70:     print("  has:   " + "  ".join(f"{a}={sum(rows[(task, p)][a + '_has'] for p in t) / len(t):.2f}" for a in arms[:4]))
+71:     print("  chain: " + "  ".join(f"{a}={sum(rows[(task, p)]['chain_' + a] for p in t) / len(t):.2f}" for a in arms[:4]))
+72:     print("  reader tokens: " + "  ".join(f"{a}={sum(rows[(task, p)]['sel_tokens'][a] for p in t) / len(t):.0f}" for a in arms[:4]))
+73:     res = {}
+74:     t1 = avail(task, TEST, ["sg16", SIZE])
+75:     if t1:
+76:         res["P1 sg16 vs " + SIZE] = (mc(get(task, t1, "sg16"), get(task, t1, SIZE)), len(t1))
+77:     res["P2 sg16 vs sb_m16"] = (mc(get(task, t, "sg16"), get(task, t, "sb_m16")), len(t))
+78:     for name, (r, n) in res.items():
+79:         print(fmt(name, r, n))
+80:     if task == "mhqa":
+81:         print("  PRIMARY, Holm over P1 and P2 (family alpha 0.05):")
+82:         ps = sorted(res.items(), key=lambda kv: kv[1][0][2]); stop = False
+83:         for i, (name, (r, n)) in enumerate(ps):
+84:             thr = 0.05 / (len(ps) - i); ok = (not stop) and r[2] < thr and r[0] > r[1]; stop = stop or not ok
+85:             print(f"    {name}: p={r[2]:.2e} threshold {thr:.4f} -> {'HOLDS' if ok else 'does not replicate'}")
+86:         if len(res) < 2:
+87:             print("    (P1 missing: no OPRM rows at the chosen size on TEST)")
+88:     print("  secondary:")
+89:     for a, b in (("sgfill", SIZE), ("sb_fill", SIZE), ("sgfill", "sb_fill"), ("gold", "sg16")):
+90:         tt = avail(task, TEST, [a, b])
+91:         if tt:
+92:             print(fmt(f"{a} vs {b}", mc(get(task, tt, a), get(task, tt, b)), len(tt)))
+93:     for lab, hop in (("2-hop", lambda h: h == 2), ("3-4-hop", lambda h: h >= 3)):
+94:         for a, b in (("sg16", SIZE), ("sg16", "sb_m16")):
+95:             tt = [p for p in avail(task, TEST, [a, b]) if hop(rows[(task, p)]["hops"])]
+96:             if tt:
+97:                 print(fmt(f"{lab}: {a} vs {b}", mc(get(task, tt, a), get(task, tt, b)), len(tt)))
+98:     tt = [p for p in avail(task, TEST, ["sg16", SIZE, "qonly"]) if not rows[(task, p)]["qonly"]]
+99:     if tt:
+100:         print(fmt(f"qonly wrong: sg16 vs {SIZE}", mc(get(task, tt, "sg16"), get(task, tt, SIZE)), len(tt)))
+
+ succeeded in 1193ms:
+| Round 23 smoke (pushed 2026-12-09 09:52, account 1 justtayyab; user: "Yes, plan it" / "then do it now") | Plan docs/plans/plan_round23.md (MuSiQue-Ans at 128K, Codex r5 top request). NOT pre-registered yet; the smoke only checks the new code. New stage_mhqa in src/big_pager_rwkv7.py (book builder mh_book: the question's own 20 paragraphs + random paragraphs of other questions, none with the question's titles or containing the answer, to 131072 tokens, shuffled with seed 23000+index; prompt MH_INSTR; scorer mh_ok = SQuAD-normalised answer or alias inside the first 10 generated tokens). Reading arms unchanged (sent_select frozen since Round 17d, empty-state span read, OPRM as stage_oprmsweep). CPU test tools/tests/test_mhqa_builder.py passed on 193 rows outside dev/test (lengths 130.9K-131.1K, exact gold spans, no answer in distractors, deterministic, lower-cased copy). Job mqsmoke: permutation positions 200-202 (dev = 0-19, test = 20-119, perm seed 23, so no scored question), all arms incl. OPRM 2K and 8K, then the lower-cased copy (sentence arms, gold, qonly) | `big_pager_rwkv7.py` builder 0fef98e7dc529faf, `tools/kaggle/make_jobs.py` | `results/raw/round23/mqsmoke/` | pending |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'begin\\{abstract\\}|end\\{abstract\\}|section\\{Conclusion|"'^'"\\\\section' paper/main.tex" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '"'^def (mh_norm|mh_ok|mh_split|mh_pool|mh_book|stage_mhqa|sent_select|ga_rule)'"\\(' src/big_pager_rwkv7.py" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; Get-Content docs/plans/plan_round23.md | ForEach-Object { $i++; "${i}: $_" }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 939ms:
+1: # Round 23 plan: replication on a second, non-bAbI multi-hop dataset
+2: 
+3: Written 2026-12-09, after Codex review round 5 (docs/review/review_r5.md). Status: PLAN, not yet pre-registered.
+4: 
+5: ## Why
+6: 
+7: Codex (round 5, weak accept 4/5): the single change most likely to raise the score is "a preregistered replication on
+8: a non-bAbI multi-hop benchmark where capitalisation does not identify the bridge entities". It is also the professor
+9: question we already flagged (a second, real multi-hop dataset). Everything so far is BABILong/bAbI (plus RULER needles).
+10: 
+11: ## What we would claim, and what could go wrong
+12: 
+13: - The paper's main claims are (1) re-reading a few selected sentences from an empty state beats OPRM and in-state
+14:   memory, and (2) name links beat keyword search on bridge (two-/three-fact) questions.
+15: - On real Wikipedia text, (1) may well transfer; (2) may NOT: our link rule is built for bAbI (capitalised names, the
+16:   latest sentence per person, "the <object>"). On Wikipedia every sentence is full of capitalised names, so links may
+17:   fan out to noise. A failure is a real, reportable result; the paper would then scope claim (2) to bAbI-style text.
+18: - The rules stay FROZEN exactly as in Round 17e (no tuning on the new data). That is what makes it a replication.
+19: 
+20: ## Dataset (recommendation: MuSiQue-Ans; HotpotQA as an optional second)
+21: 
+22: | Option | Why | Against |
+23: |---|---|---|
+24: | **MuSiQue-Ans** (dgslibisey/MuSiQue, dev, ungated) | 2-4 hop questions built to block single-hop shortcuts; gold supporting paragraphs annotated, so chain recall and a gold reader work as in BABILong; widely used | Short contexts (20 paragraphs): we must pad to 128K with distractor paragraphs from other questions (RULER-style) |
+25: | HotpotQA distractor (hotpotqa/hotpot_qa) | The basis of RULER's qa_2 task, so comparable to long-context papers | Many questions are solvable in one hop; strong world-knowledge leakage for a 7B model |
+26: | 2WikiMultihopQA | Evidence triples, comparison/inference questions | Template questions; less standard for long context |
+27: | NoLiMa (2-hop, no literal match) | Exactly "keyword match fails" | Needs world knowledge; tiny; a 7B reader is likely at the floor |
+28: 
+29: Capitalisation: in MuSiQue padded to 128K, the bridge entities are capitalised but so are thousands of distractor
+30: entities, so capitalisation alone does not identify them. As a second arm we also run a lower-cased copy (as in
+31: Round 17e), which removes the cue entirely.
+32: 
+33: ## Design (to be pre-registered in DATA.md before any job is built)
+34: 
+35: - **Books:** for each MuSiQue dev question, its gold paragraphs plus randomly drawn paragraphs from other questions
+36:   (fixed seed), shuffled, until 128K RWKV tokens. Gold positions spread uniformly. Exact builder hashed and kept.
+37: - **Splits:** dev = 20 questions (only for choosing OPRM's chunk size among 2K and 8K, as Round 21 showed these two
+38:   matter); test = 100 different questions, 2-hop and 3-4-hop reported separately and pooled.
+39: - **Arms (all frozen):** sg16, sgfill (name links over sentences); sb_m16, sb_fill (sentence BM25+PRF); OPRM at the
+40:   dev-chosen size; gold reader (gold paragraphs only, ceiling); qonly (question only, measures world-knowledge leakage).
+41: - **Scoring:** normalised answer (or any listed alias) contained in the first 10 generated tokens; checked by hand on
+42:   20 outputs in the smoke test before the test runs.
+43: - **Primary tests (exact McNemar, Holm over the two):**
+44:   1. sg16 vs dev-chosen OPRM (does the re-read beat chunked prefill on real multi-hop text?)
+45:   2. sg16 vs sb_m16 at equal tokens (do name links beat keyword search here?)
+46: - **Secondary:** the same on the lower-cased copy; chain recall per arm; by hop count; sgfill / sb_fill pooled.
+47: - Report every outcome. If (2) fails, claim (2) is scoped to bAbI-style text in the abstract and conclusion.
+48: 
+49: ## Steps and cost
+50: 
+51: 1. **Novelty check 8** (web search + Codex, before pre-registration): training-free long-context memory for recurrent
+52:    LMs on MuSiQue / HotpotQA / RULER qa; OPRM results on real multi-hop text; papers citing NoteBank since Dec 6.
+53:    Record in docs/plans/plan_round07.md (novelty log) and docs/references.md. No GPU.
+54: 2. **Code:** new stage `mhqa` in src/big_pager_rwkv7.py: book builder, prompt, scorer; reuses the existing sentence
+55:    selectors, OPRM path and reader unchanged. Unit test of the builder on CPU with a few books (light, local).
+56: 3. **Smoke (Kaggle, ~0.5 GPU-h):** 3 questions, all arms; hand-check scoring and token lengths. Fits the quota left now.
+57: 4. **Pre-register** in DATA.md (with time) + write tools/stats/stats_r23.py before results.
+58: 5. **Runs (Kaggle, ~9-10 GPU-h, after the weekly quota reset):** dev OPRM 2K+8K on 20 questions (~2 h); test OPRM at
+59:    the chosen size on 100 (~4-6 h); sentence arms + gold + qonly, original and lower-cased (~1 h). Split over both accounts.
+60: 6. **Analysis, paper section, meeting notes, Codex review round 6.**
+61: 
+62: Rough timeline: steps 1-4 in 1-2 days; step 5 in one day once quota is back; step 6 half a day.
+63: 
+64: ## Decisions for the user / professor
+65: 
+66: - Dataset: MuSiQue-Ans (recommended) or HotpotQA, or both (both adds ~5 GPU-h).
+67: - n = 100 test questions (recommended; each extra 20 questions costs about 1.1 GPU-h for OPRM 2K).
+68: - Whether to wait for the professor's view on venue/second dataset before spending the GPU hours.
+
+ exited 1 in 10861ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n '^def (mh_norm|mh_ok|mh_split|mh_pool|mh_book|stage_mhqa|sent_s ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ exited 1 in 12346ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n 'begin\{abstract\}|end\{abstract\}|section\{Conclusion|^\\secti ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path src/big_pager_rwkv7.py -Pattern '"'^def (mh_norm|mh_ok|mh_split|mh_pool|mh_book|stage_mhqa|sent_select|ga_rule)'"\\('" in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path paper/main.tex -Pattern '\\\\begin\\{abstract\\}|\\\\end\\{abstract\\}|\\\\section\\{Conclusion|\\\\appendix|\\\\bibliography\\{'" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1802ms:
+
+paper\main.tex:30:\begin{abstract}
+paper\main.tex:34:\end{abstract}
+paper\main.tex:325:\section{Conclusion}
+paper\main.tex:328:\appendix
+paper\main.tex:385:\bibliography{references}
+
+
+
+ succeeded in 1894ms:
+
+src\big_pager_rwkv7.py:1284:def ga_rule(notes, qs, obj, seed, per_person, cap, expand=True):
+src\big_pager_rwkv7.py:1382:def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_max, 
+nl_len=1):
+src\big_pager_rwkv7.py:3208:def mh_norm(s):
+src\big_pager_rwkv7.py:3216:def mh_ok(out, answers):
+src\big_pager_rwkv7.py:3223:def mh_split(data, seed=23):
+src\big_pager_rwkv7.py:3230:def mh_pool(data):
+src\big_pager_rwkv7.py:3242:def mh_book(tok, row, pool, length, seed, lower=False):
+src\big_pager_rwkv7.py:3283:def stage_mhqa(ctx):
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; switch -File paper/main.tex { default { $i++; if (($i -ge 30 -and $i -le 34) -or ($i -ge 325 -and $i -le 327)) { "${i}: $_" } } }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1166ms:
+30: \begin{abstract}
+31: A recurrent language model compresses its whole input into a fixed-size state, and on 128K-token inputs it rarely answers questions about facts read early (0.00--0.05 on BABILong qa1--qa5 from the end state). We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 for qa2, qa3, qa5; 50 for qa1, qa4), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, at about 0.5\% of OPRM's per-question tokens on qa2 (measured there) after a single write pass. Re-reading selected \emph{sentences} instead of the model's notes extends the win to all five tasks: on qa1, qa4 and qa5 a sentence selection of 52--93 reader tokens on average scores 0.80/0.66/0.88, against 0.24/0.02/0.11 for NoteBank and 0.46/0.24/0.30 for OPRM with 8K chunks (all $p<0.01$). A pre-registered sweep of OPRM's chunk size (2K--32K) finds smaller chunks better than 8K on three of five tasks (qa3--qa5; a tie on qa2, worse on qa1); sentence selection scores higher than OPRM at its best size on every task, with the size chosen on the same questions, and beats it pooled over 100 questions (\mcn{40}{7}, $p\approx10^{-6}$). A pre-registered test on held-out questions not used to tune OPRM, with its chunk size frozen from that sweep, confirms the pooled result (\mcn{67}{13}, n=191, $p<10^{-9}$).
+32: 
+33: We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) Holding the four retrieved notes fixed, resetting the reader's state before reading them raises accuracy from 0.11 to 0.40 on qa5 and from 0.02 to 0.22 on qa4 (NoteBank already uses such a reset for Mamba-2). On the bridge tasks the reset helps on qa3 (0.00 to 0.16, \mcn{8}{0}, n=50) but not on qa2 (0.04 to 0.06), where the full selector over the same note bank (name links plus a different number of notes) adds the gain (0.06 to 0.24, \mcn{9}{0}). (ii) The model's own note writer is a bottleneck: the whole native note bank holds the complete supporting chain for only 16\% (qa3) and 22\% (qa2) of questions, so most chains are lost when the notes are written and selection loses only 8 more points. Sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{24}{11}, $p=0.041$; qa2 \mcn{36}{10}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; a pre-registered test on 100 held-out questions per task confirms it (0.41 vs 0.09 on qa3, \mcn{36}{4}; 0.57 vs 0.19 on qa2, \mcn{48}{10}; both $p<10^{-6}$), but it vanishes when names are lower-cased (0.11/0.05), while 800-token sentence BM25 changes little (0.37 to 0.34 on qa3, 0.40 to 0.40 on qa2). On qa1, qa4 and qa5, where the answer needs no hop, the name links do not beat sentence BM25 at equal tokens (pre-registered; qa1 0.80 vs 0.94, qa4 0.66 vs 0.64, qa5 0.88 vs 0.82). The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. All code and raw outputs are at \url{https://github.com/MuhammadTayyabNasir/vssm-pager}. We report every negative result (Appendix~\ref{app:log} lists every experiment), including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
+34: \end{abstract}
+325: \section{Conclusion}
+326: For a frozen recurrent LM facing a 128K-token input, keeping the words and re-reading a few of them from an empty state worked better in our tests than the state-fusion configuration we tried or re-reading every chunk. The careful part is choosing which words: the model's own note writer misses most multi-hop chains, while the sentence index keeps all of them, and a simple name-link rule over sentences finds the chain at a fraction of the tokens, on held-out questions as well. Where no hop is needed, plain keyword search over sentences does as well, and sentence selection scores higher than the model's own notes and OPRM on all five BABILong tasks, significantly so pooled over tasks against OPRM at its best chunk size, also on fresh questions. The rule's dependence on capitalised names marks where the next step lies: links that do not depend on surface form.
+327: 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$i=0; $show=$false; switch -File src/big_pager_rwkv7.py { default { $i++; if ($_ -match '"'"'^'"\\S') { "'$show=$_ -match '"'"'^def (mh_norm|mh_ok|mh_split|mh_pool|mh_book|stage_mhqa|sent_select|ga_rule)'"\\(' }; if ("'$show) { "${i}: $_" } } }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 596ms:
+1284: def ga_rule(notes, qs, obj, seed, per_person, cap, expand=True):
+1285:     """graph_auto's selection rule as a function (Round 17, 2026-12-01; the original inline code in stage_notes is
+1286:     unchanged and still produces graph_auto). seed = natively routed notes (may be empty); expand=False keeps only
+1287:     the direct hits (notes sharing the question's thing or capitalised words) + seed, no name expansion."""
+1288:     qcaps, qthings = auto_ents(qs)
+1289:     qthings = {obj} if obj else qthings
+1290:     hit = lambda n: bool(n["things"] & qthings) or bool(n["caps"] & qcaps)
+1291:     objn = sorted([i for i, n in enumerate(notes) if hit(n)], key=lambda i: notes[i]["s"])
+1292:     keep = set(objn[-6:]) | set(seed)
+1293:     if expand:
+1294:         agents = set(qcaps)
+1295:         for i in set(objn) | set(seed):
+1296:             if hit(notes[i]) or not qthings:
+1297:                 agents |= notes[i]["caps"]
+1298:         for p_ in agents:
+1299:             mine = sorted([i for i, n in enumerate(notes) if p_ in n["caps"]], key=lambda i: notes[i]["s"])
+1300:             keep |= set(mine[-per_person:])
+1301:     return sorted(keep, key=lambda i: notes[i]["s"])[-cap:]
+1302: 
+1303: 
+1382: def sent_select(tok, body, starts, ends, qs, obj, per_person, cap, budget, df_max, nl_len=1):
+1383:     """Round 17d (2026-12-02, EXPLORATORY: designed after Round 17 showed sentence BM25+PRF beating graph_auto on qa3
+1384:     and diagnosed the native writer's coverage (47% of name sentences) as the bottleneck). The graph_auto rule run
+1385:     over every sentence of the book instead of the native notes (no writer, no seed). Returns spans per arm:
+1386:       sg16     the frozen rule (ga_rule, cap 16 sentences)
+1387:       sgfill   sg16, then more sentences of the linked words (most recent first), then more direct hits (most recent
+1388:                first), until `budget` reader tokens (sentence + separator)
+1389:       sb_m16   sentence BM25+PRF filled to sg16's own reader tokens (matched control for sg16)
+1390:       sb_fill  sentence BM25+PRF filled to `budget` (matched control for sgfill; same as Round 17 sent_bm25prf)"""
+1391:     sp = [(starts[k], ends[k]) for k in range(len(ends))]
+1392:     txt = [tok.decode(body[s:e]) for s, e in sp]
+1393:     sn = []
+1394:     for (s, e), t in zip(sp, txt):
+1395:         c, th = auto_ents(t)
+1396:         sn.append({"s": s, "e": e, "caps": c, "things": th})
+1397:     dfc = {}
+1398:     for n in sn:
+1399:         for w in n["caps"]:
+1400:             dfc[w] = dfc.get(w, 0) + 1
+1401:     common = {w for w, c in dfc.items() if c > df_max * max(1, len(sn))}
+1402:     for n in sn:
+1403:         n["caps"] -= common
+1404:     ln = lambda i: sp[i][1] - sp[i][0] + nl_len
+1405:     k16 = ga_rule(sn, qs, obj, [], per_person, cap)
+1406:     out = {"sg16": [sp[i] for i in k16]}
+1407:     # fill: linked words of the rule (as in ga_rule), all their sentences most recent first, then direct hits
+1408:     qcaps, qthings = auto_ents(qs)
+1409:     qthings = {obj} if obj else qthings
+1410:     hit = lambda n: bool(n["things"] & qthings) or bool(n["caps"] & qcaps)
+1411:     objn = [i for i, n in enumerate(sn) if hit(n)]
+1412:     agents = set(qcaps)
+1413:     for i in objn:
+1414:         agents |= sn[i]["caps"]
+1415:     linked = sorted([i for i, n in enumerate(sn) if n["caps"] & agents], key=lambda i: -sp[i][0])
+1416:     pick, used = list(k16), sum(ln(i) for i in k16)
+1417:     for i in linked + sorted(objn, key=lambda i: -sp[i][0]):
+1418:         if i in pick or used + ln(i) > budget:
+1419:             continue
+1420:         pick.append(i)
+1421:         used += ln(i)
+1422:     out["sgfill"] = sorted(sp[i] for i in set(pick))
+1423:     docs = [bm25_terms(t) for t in txt]
+1424:     qt = bm25_terms(qs)
+1425:     o1 = bm25_rank(qt, docs)
+1426:     o2 = bm25_rank(qt + [w for i in o1[:3] for w in docs[i]], docs)
+1427: 
+1428:     def fill(b):
+1429:         p, u = [], 0
+1430:         for i in o2:
+1431:             if u + ln(i) > b:
+1432:                 continue
+1433:             p.append(sp[i])
+1434:             u += ln(i)
+1435:             if u >= b - 4:
+1436:                 break
+1437:         return sorted(p)
+1438:     out["sb_m16"] = fill(sum(ln(i) for i in k16))
+1439:     out["sb_fill"] = fill(budget)
+1440:     return out
+1441: 
+1442: 
+3208: def mh_norm(s):
+3209:     """SQuAD-style answer normalisation: lower case, no punctuation, no articles, single spaces."""
+3210:     import re
+3211:     import string
+3212:     s = "".join(c for c in s.lower() if c not in set(string.punctuation))
+3213:     return " ".join(w for w in s.split() if w not in ("a", "an", "the"))
+3214: 
+3215: 
+3216: def mh_ok(out, answers):
+3217:     """1 if the normalised answer (or any alias) occurs as whole words in the normalised output (first max_new
+3218:     generated tokens; the caller decodes only those)."""
+3219:     o = f" {mh_norm(out)} "
+3220:     return int(any(mh_norm(a) and f" {mh_norm(a)} " in o for a in answers))
+3221: 
+3222: 
+3223: def mh_split(data, seed=23):
+3224:     """Answerable question indices in a fixed random order: [:20] dev (OPRM chunk size only), [20:120] test."""
+3225:     idx = [i for i in range(len(data)) if data[i].get("answerable", True)]
+3226:     random.Random(seed).shuffle(idx)
+3227:     return idx
+3228: 
+3229: 
+3230: def mh_pool(data):
+3231:     """Distractor pool: every distinct (title, text) paragraph of the split, book order of first appearance."""
+3232:     seen, pool = set(), []
+3233:     for r in data:
+3234:         for p in r["paragraphs"]:
+3235:             k = (p["title"], p["paragraph_text"])
+3236:             if k not in seen:
+3237:                 seen.add(k)
+3238:                 pool.append(k)
+3239:     return pool
+3240: 
+3241: 
+3242: def mh_book(tok, row, pool, length, seed, lower=False):
+3243:     """One MuSiQue question as a 128K BABILong-style book. Its own 20 paragraphs (gold + MuSiQue's hard distractors)
+3244:     plus paragraphs drawn at random (fixed seed) from other questions, never one whose title is among the question's
+3245:     own titles or whose text contains the answer or an alias, until the book reaches `length` tokens with the prompt;
+3246:     then all paragraphs are shuffled with the same seed (gold positions uniform in expectation). Each paragraph is
+3247:     "Title: text" + blank line and is tokenized on its own, so its token span in the body is exact.
+3248:     Returns pre, body, q (ids), answers, para (list of dicts: title, gold, s, e)."""
+3249:     rng = random.Random(23000 + seed)
+3250:     f = (lambda t: t.lower()) if lower else (lambda t: t)
+3251:     answers = [row["answer"]] + list(row.get("answer_aliases") or [])
+3252:     own_t = {p["title"] for p in row["paragraphs"]}
+3253:     na = [mh_norm(a) for a in answers if mh_norm(a)]
+3254:     pre = R.prefix(tok) + R.enc(tok, MH_INSTR)
+3255:     q = R.enc(tok, f"\n</context>\n\nQuestion: {f(row['question'].strip())}\nAnswer:")
+3256:     room = length - len(pre) - len(q)
+3257:     paras = [(p["title"], p["paragraph_text"], bool(p["is_supporting"])) for p in row["paragraphs"]]
+3258:     enc = lambda t, x: R.enc(tok, f(f"{t}: {x}") + "\n\n")
+3259:     ids = [enc(t, x) for t, x, _ in paras]
+3260:     used = sum(map(len, ids))
+3261:     for k in rng.sample(range(len(pool)), len(pool)):
+3262:         t, x = pool[k]
+3263:         if t in own_t or any(f" {a} " in f" {mh_norm(x)} " for a in na):
+3264:             continue
+3265:         e = enc(t, x)
+3266:         if used + len(e) > room:
+3267:             if room - used < 200:
+3268:                 break
+3269:             continue
+3270:         paras.append((t, x, False))
+3271:         ids.append(e)
+3272:         used += len(e)
+3273:     order = list(range(len(paras)))
+3274:     rng.shuffle(order)
+3275:     body, para = [], []
+3276:     for k in order:
+3277:         para.append({"title": paras[k][0], "gold": paras[k][2], "s": len(body), "e": len(body) + len(ids[k])})
+3278:         body += ids[k]
+3279:     return pre, body, q, answers, para
+3280: 
+3281: 
+3283: def stage_mhqa(ctx):
+3284:     """Round 23 (2026-12-09, Codex round 5's top request): replication on MuSiQue-Ans (dev split, answerable) padded
+3285:     to 128K. Every reading arm is unchanged from BABILong: sentence selectors (sent_select, frozen since Round 17d;
+3286:     obj = the word after "the" in the question, exactly as in stage_mfgold), the empty-state span read, and OPRM as in
+3287:     stage_oprmsweep (chunk read alone from an empty state, lowest-entropy answer). New here: the book (mh_book), the
+3288:     prompt (MH_INSTR) and the scorer (mh_ok). gold = the question's supporting paragraphs only (ceiling);
+3289:     qonly = question only (world-knowledge leakage). lower=True lower-cases book and question (capitalisation cue
+3290:     removed). Logs per sample: arms, outputs, has (answer in selection), chain (selection touches every supporting
+3291:     paragraph), reader tokens, hops."""
+3292:     import re
+3293:     from datasets import load_dataset
+3294:     model, tok = ctx.model, ctx.tok
+3295:     T = {**MH_DEFAULT, **(getattr(ctx, "mhqa", None) or {})}
+3296:     if T["lower"] == "both":            # original pass, then the lower-cased pass (arms: lower_conds, default conds)
+3297:         for lw, cs in ((False, T["conds"]), (True, T.get("lower_conds") or T["conds"])):
+3298:             ctx.mhqa = {**T, "lower": lw, "conds": cs}
+3299:             stage_mhqa(ctx)
+3300:         return
+3301:     conds, mx = T["conds"], T["max_new"]
+3302:     data = load_dataset(T["dataset"], split=T["split"])
+3303:     print(f"[mhqa] {len(data)} questions, {sum(bool(r.get('answerable', True)) for r in data)} answerable", flush=True)
+3304:     order, pool = mh_split(data, T["perm_seed"]), mh_pool(data)
+3305:     nl = R.enc(tok, "\n")
+3306:     task = "mhqa_lc" if T["lower"] else "mhqa"
+3307:     onames = [f"oprm{c // 1024}k" for c in T["oprm_chunks"]]
+3308:     t_start, rows = time.perf_counter(), []
+3309:     for pos in range(*T["samples"]):
+3310:         if time.perf_counter() - t_start > T["budget_s"]:
+3311:             print(f"[mhqa] time budget reached after {len(rows)} samples", flush=True)
+3312:             break
+3313:         tp, j = time.perf_counter(), order[pos]
+3314:         r0 = data[j]
+3315:         pre, body, q, answers, para = mh_book(tok, r0, pool, T["length"], j, T["lower"])
+3316:         qs = (r0["question"].lower() if T["lower"] else r0["question"]).strip()
+3317:         mo = re.search(r"the (\w+)", qs)
+3318:         obj = mo.group(1).lower() if mo else ""
+3319:         ok = lambda out: mh_ok(out, answers)
+3320:         gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+3321:         row = {"task": task, "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+3322:                "target": r0["answer"], "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q),
+3323:                "n_paras": len(para), "gold_pos": [round(s / len(body), 3) for s, _ in gsp]}
+3324: 
+3325:         def span_read(spans):
+3326:             ids = []
+3327:             for s_, e_ in sorted(spans):
+3328:                 ids += body[s_:e_] + nl
+3329:             _, _, cs = R.run_segment(model, pre + (ids or R.enc(tok, "Nothing.")), {})
+3330:             _, t = qa_ent(model, q, cs, mx)
+3331:             out = tok.decode(t)
+3332:             return ok(out), out
+3333: 
+3334:         rtok = lambda spans: sum(e_ - s_ for s_, e_ in spans) + len(nl) * len(spans)
+3335:         sel = {}
+3336:         if any(c_ in conds for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill")):
+3337:             sid, starts, ends = _sentences(tok, body)
+3338:             t_ss = time.perf_counter()
+3339:             ss = sent_select(tok, body, starts, ends, qs, obj, T["per_person"], T["graph_cap"], T["sg_budget"],
+3340:                              T["df_max"], len(nl))
+3341:             row["sent_select_s"], row["n_sent"] = time.perf_counter() - t_ss, len(ends)
+3342:             for c_ in ("sg16", "sgfill", "sb_m16", "sb_fill"):
+3343:                 if c_ in conds:
+3344:                     sel[c_] = ss[c_]
+3345:                     row[c_], row[c_ + "_out"] = span_read(ss[c_])
+3346:                     txt = " ".join(tok.decode(body[s_:e_]) for s_, e_ in ss[c_])
+3347:                     row[c_ + "_has"] = mh_ok(txt, answers)
+3348:                     row["chain_" + c_] = all(any(s_ < ge and e_ > gs for s_, e_ in ss[c_]) for gs, ge in gsp)
+3349:         if "gold" in conds:
+3350:             row["gold"], row["gold_out"] = span_read(gsp)
+3351:             row["gold_tokens"] = rtok(gsp)
+3352:         if "qonly" in conds:
+3353:             row["qonly"], row["qonly_out"] = span_read([])
+3354:         if "oprm" in conds:
+3355:             for ch, n in zip(T["oprm_chunks"], onames):
+3356:                 tc = time.perf_counter()
+3357:                 cuts = list(range(0, len(body), ch))[1:] + [len(body)]
+3358:                 cand = []
+3359:                 for a, b in zip([0] + cuts[:-1], cuts):
+3360:                     cst, _ = prefill(model, pre + body[a:b], len(pre) + b - a, None)
+3361:                     e, t = qa_ent(model, q, cst, mx)
+3362:                     cand.append((e, tok.decode(t)))
+3363:                     del cst
+3364:                 best = min(range(len(cand)), key=lambda k: cand[k][0])
+3365:                 row[n], row[n + "_out"] = ok(cand[best][1]), cand[best][1]
+3366:                 row[n + "_any"], row[n + "_n"], row[n + "_chosen"] = any(ok(c[1]) for c in cand), len(cand), best
+3367:                 row[n + "_s"] = time.perf_counter() - tc
+3368:                 torch.cuda.empty_cache()
+3369:         row["sel"], row["sel_tokens"] = sel, {c_: rtok(v) for c_, v in sel.items()}
+3370:         torch.cuda.empty_cache()
+3371:         row["wall_s"] = time.perf_counter() - tp
+3372:         rows.append(row)
+3373:         log(ctx, "mhqa_row", **row)
+3374:         arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
+3375:         print(f"    [{len(rows)}] {task} #{pos} ({row['hops']}hop) want {r0['answer']!r} ({row['wall_s']:.0f}s) "
+3376:               + " ".join(f"{c}={row.get(c)}" for c in arms), flush=True)
+3377:         for c in arms:
+3378:             if c + "_out" in row:
+3379:                 print(f"        {c}: {row[c + '_out']!r}", flush=True)
+3380:     if rows:
+3381:         arms = [c for c in conds if c != "oprm"] + (onames if "oprm" in conds else [])
+3382:         acc = {c: sum(r[c] for r in rows) / len(rows) for c in arms}
+3383:         diag = {f"{c}_{k}": sum(r[f"{k}_{c}" if k == "chain" else f"{c}_{k}"] for r in rows) / len(rows)
+3384:                 for c in sel for k in ("has", "chain")}
+3385:         diag.update({f"{c}_tokens": sum(r["sel_tokens"][c] for r in rows) / len(rows) for c in sel})
+3386:         print(f"[mhqa] {task} n={len(rows)} ({time.perf_counter() - t_start:.0f}s): "
+3387:               + "  ".join(f"{c}:{a:.2f}" for c, a in acc.items()), flush=True)
+3388:         print("  diag: " + "  ".join(f"{k}:{v:.2f}" for k, v in diag.items()), flush=True)
+3389:         log(ctx, "mhqa", task=task, acc=acc, diag=diag, n=len(rows), settings=T, wall_s=time.perf_counter() - t_start)
+3390: 
+3391: 
+
+codex
+## 1. Major flaws to fix before freezing
+
+- **The analysis can certify an incomplete experiment.** `stats_r23.py:33–43,55–87` merges retries by overwriting fields, chooses OPRM’s size from as few as one dev pair, and tests P2 alone at .05 if P1 is missing. A later job can also overwrite the nested `sel_tokens` dictionary. Freeze a manifest of IDs, book hashes, settings and required arms. Reject conflicting duplicates, require all 20 dev pairs and every planned test pair, and resume missing rows before inference. Apply two-sided Holm to both p-values first, then check direction separately. Currently a significant OPRM win can incorrectly block a significant P2 win.
+- **Ten-token containment can reverse the ranking.** `mh_ok:3216–3220` credits a short alias inside a contradictory answer and cannot credit an answer whose shortest valid rendering exceeds the generation cap. Before freezing, audit shortest-alias lengths with the actual tokenizer and enumerate empty normalized targets. Give every arm the same adequate generation allowance and stopping rule. Use normalized alias exact match on the first answer line as primary, token F1 and legacy containment as secondary. Blind the smoke scoring audit to arm identity. Twenty outputs from three questions do not validate answer-length coverage.
+- **The lowercase condition changes the book.** `mh_book:3255–3278` tokenizes before deciding which paragraphs fit. Casing can change membership and shuffle order. Freeze one ordered paragraph manifest per question that fits both renderings. To isolate the selector’s dependence on case, lowercase its input and read the corresponding original spans. The current lowercase reader also changes answer generation. Specify which contrasts will actually run: the plan promises lowercase P1 but budgets no lowercase OPRM (`plan_round23.md:43–46,58–59`).
+- **The split separates row IDs only.** `mh_split`/`mh_pool:3223–3239` draw padding from the entire dev split, including evaluated questions. That exposes passages across partitions, though it does not directly feed test labels to the model. Pin the dataset revision, use a disjoint padding source, and audit shared component questions and supporting passages across smoke, tuning and test. `mh_book:3251–3265` also uses gold aliases to exclude padding by **body** while rendering **title and body**. Prefer answer-independent sampling and report incidental answer hits separately for native distractors and padding.
+- **P2 tests two selector packages.** `stage_mhqa:3316–3318` takes the first case-sensitive `the (\w+)` match. `ga_rule:1288–1301` lets that word override extracted things and favors the latest hits in a randomly ordered book. Keep this exact arm primary for transfer. Add frozen `obj=""` and expansion-off diagnostics. `sent_select:1428–1439` gives BM25 a ceiling determined by sg16, potentially zero, and whole-sentence packing can underspend it. Report paired token gaps, empty selections and fixed-budget BM25 accuracy. Attribute P2 to the complete rule unless the ablations isolate links.
+- **P1 cannot establish multi-hop reasoning or a reset effect.** OPRM answers one chunk at a time while sg16 can combine distant passages (`stage_mhqa:3325–3332,3354–3366`). Report P1 as a system comparison. Question-only failure does not exclude partial world knowledge. Add a paired gold-context control with one required supporting paragraph removed, and report its accuracy alongside full gold and question-only. Treat gold accuracy as a reference, not a mathematical ceiling.
+
+## 2. Cheap changes that would raise my score
+
+- Report OPRM’s already-logged `*_any` and whether any chunk contains all supports. These distinguish answer availability from entropy-ranking failure (`stage_mhqa:3360–3366`).
+- Rename `chain` to “all supporting paragraphs touched.” A one-token overlap qualifies. Blind-audit a sample for actual supporting facts (`stage_mhqa:3345–3348`).
+- Publish a timestamped protocol, code/config hashes, manifests, exclusions and decision rules before scored runs. Explicitly exclude smoke positions 200–202 if expanding test.
+
+## 3. Sample size
+
+**Recommend 330 independent test questions.** Assuming 30% discordant pairs, exact two-sided McNemar power at Holm’s conservative .025 threshold is **28%, 66% and 93%** at n=100 for 10-, 15- and 20-point advantages. At n=330, power for ten points is **85% per contrast**. If OPRM cost binds, preregister 330 for cheap P2 and 100 for P1. Interpret an inconclusive P1 through its paired interval. Keep hop strata descriptive.
+
+## 4. Remaining paper-level issues, in priority order
+
+1. Scope generalization to frozen RWKV-7 7.2B unless a second architecture is tested (`main.tex:31,326`).
+2. Qualify efficiency with index construction, retained text, retrieval time and queries per book. The abstract’s 0.5% measures per-question tokens on qa2 (`main.tex:31`).
+3. Keep causal claims about resetting the reader confined to matched-evidence comparisons (`main.tex:33`).
+
+## 5. Verdict
+
+**Current score 4/5.** Both primaries winning after these fixes would move me to **5/5** for cross-benchmark system transfer. A mixed result stays **4/5**, with only the winning comparison generalized. Two losses also stay **4/5** if the claims narrow to BABILong. Treating underpowered nulls as evidence of absence, or paragraph overlap as proof of reasoning, would lower my score to **3/5**.
+tokens used
+22,277
+## 1. Major flaws to fix before freezing
+
+- **The analysis can certify an incomplete experiment.** `stats_r23.py:33–43,55–87` merges retries by overwriting fields, chooses OPRM’s size from as few as one dev pair, and tests P2 alone at .05 if P1 is missing. A later job can also overwrite the nested `sel_tokens` dictionary. Freeze a manifest of IDs, book hashes, settings and required arms. Reject conflicting duplicates, require all 20 dev pairs and every planned test pair, and resume missing rows before inference. Apply two-sided Holm to both p-values first, then check direction separately. Currently a significant OPRM win can incorrectly block a significant P2 win.
+- **Ten-token containment can reverse the ranking.** `mh_ok:3216–3220` credits a short alias inside a contradictory answer and cannot credit an answer whose shortest valid rendering exceeds the generation cap. Before freezing, audit shortest-alias lengths with the actual tokenizer and enumerate empty normalized targets. Give every arm the same adequate generation allowance and stopping rule. Use normalized alias exact match on the first answer line as primary, token F1 and legacy containment as secondary. Blind the smoke scoring audit to arm identity. Twenty outputs from three questions do not validate answer-length coverage.
+- **The lowercase condition changes the book.** `mh_book:3255–3278` tokenizes before deciding which paragraphs fit. Casing can change membership and shuffle order. Freeze one ordered paragraph manifest per question that fits both renderings. To isolate the selector’s dependence on case, lowercase its input and read the corresponding original spans. The current lowercase reader also changes answer generation. Specify which contrasts will actually run: the plan promises lowercase P1 but budgets no lowercase OPRM (`plan_round23.md:43–46,58–59`).
+- **The split separates row IDs only.** `mh_split`/`mh_pool:3223–3239` draw padding from the entire dev split, including evaluated questions. That exposes passages across partitions, though it does not directly feed test labels to the model. Pin the dataset revision, use a disjoint padding source, and audit shared component questions and supporting passages across smoke, tuning and test. `mh_book:3251–3265` also uses gold aliases to exclude padding by **body** while rendering **title and body**. Prefer answer-independent sampling and report incidental answer hits separately for native distractors and padding.
+- **P2 tests two selector packages.** `stage_mhqa:3316–3318` takes the first case-sensitive `the (\w+)` match. `ga_rule:1288–1301` lets that word override extracted things and favors the latest hits in a randomly ordered book. Keep this exact arm primary for transfer. Add frozen `obj=""` and expansion-off diagnostics. `sent_select:1428–1439` gives BM25 a ceiling determined by sg16, potentially zero, and whole-sentence packing can underspend it. Report paired token gaps, empty selections and fixed-budget BM25 accuracy. Attribute P2 to the complete rule unless the ablations isolate links.
+- **P1 cannot establish multi-hop reasoning or a reset effect.** OPRM answers one chunk at a time while sg16 can combine distant passages (`stage_mhqa:3325–3332,3354–3366`). Report P1 as a system comparison. Question-only failure does not exclude partial world knowledge. Add a paired gold-context control with one required supporting paragraph removed, and report its accuracy alongside full gold and question-only. Treat gold accuracy as a reference, not a mathematical ceiling.
+
+## 2. Cheap changes that would raise my score
+
+- Report OPRM’s already-logged `*_any` and whether any chunk contains all supports. These distinguish answer availability from entropy-ranking failure (`stage_mhqa:3360–3366`).
+- Rename `chain` to “all supporting paragraphs touched.” A one-token overlap qualifies. Blind-audit a sample for actual supporting facts (`stage_mhqa:3345–3348`).
+- Publish a timestamped protocol, code/config hashes, manifests, exclusions and decision rules before scored runs. Explicitly exclude smoke positions 200–202 if expanding test.
+
+## 3. Sample size
+
+**Recommend 330 independent test questions.** Assuming 30% discordant pairs, exact two-sided McNemar power at Holm’s conservative .025 threshold is **28%, 66% and 93%** at n=100 for 10-, 15- and 20-point advantages. At n=330, power for ten points is **85% per contrast**. If OPRM cost binds, preregister 330 for cheap P2 and 100 for P1. Interpret an inconclusive P1 through its paired interval. Keep hop strata descriptive.
+
+## 4. Remaining paper-level issues, in priority order
+
+1. Scope generalization to frozen RWKV-7 7.2B unless a second architecture is tested (`main.tex:31,326`).
+2. Qualify efficiency with index construction, retained text, retrieval time and queries per book. The abstract’s 0.5% measures per-question tokens on qa2 (`main.tex:31`).
+3. Keep causal claims about resetting the reader confined to matched-evidence comparisons (`main.tex:33`).
+
+## 5. Verdict
+
+**Current score 4/5.** Both primaries winning after these fixes would move me to **5/5** for cross-benchmark system transfer. A mixed result stays **4/5**, with only the winning comparison generalized. Two losses also stay **4/5** if the claims narrow to BABILong. Treating underpowered nulls as evidence of absence, or paragraph overlap as proof of reasoning, would lower my score to **3/5**.

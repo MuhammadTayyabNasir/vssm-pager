@@ -1,0 +1,28 @@
+## 1. Major flaws to fix before freezing
+
+- **The analysis can certify an incomplete experiment.** `stats_r23.py:33–43,55–87` merges retries by overwriting fields, chooses OPRM’s size from as few as one dev pair, and tests P2 alone at .05 if P1 is missing. A later job can also overwrite the nested `sel_tokens` dictionary. Freeze a manifest of IDs, book hashes, settings and required arms. Reject conflicting duplicates, require all 20 dev pairs and every planned test pair, and resume missing rows before inference. Apply two-sided Holm to both p-values first, then check direction separately. Currently a significant OPRM win can incorrectly block a significant P2 win.
+- **Ten-token containment can reverse the ranking.** `mh_ok:3216–3220` credits a short alias inside a contradictory answer and cannot credit an answer whose shortest valid rendering exceeds the generation cap. Before freezing, audit shortest-alias lengths with the actual tokenizer and enumerate empty normalized targets. Give every arm the same adequate generation allowance and stopping rule. Use normalized alias exact match on the first answer line as primary, token F1 and legacy containment as secondary. Blind the smoke scoring audit to arm identity. Twenty outputs from three questions do not validate answer-length coverage.
+- **The lowercase condition changes the book.** `mh_book:3255–3278` tokenizes before deciding which paragraphs fit. Casing can change membership and shuffle order. Freeze one ordered paragraph manifest per question that fits both renderings. To isolate the selector’s dependence on case, lowercase its input and read the corresponding original spans. The current lowercase reader also changes answer generation. Specify which contrasts will actually run: the plan promises lowercase P1 but budgets no lowercase OPRM (`plan_round23.md:43–46,58–59`).
+- **The split separates row IDs only.** `mh_split`/`mh_pool:3223–3239` draw padding from the entire dev split, including evaluated questions. That exposes passages across partitions, though it does not directly feed test labels to the model. Pin the dataset revision, use a disjoint padding source, and audit shared component questions and supporting passages across smoke, tuning and test. `mh_book:3251–3265` also uses gold aliases to exclude padding by **body** while rendering **title and body**. Prefer answer-independent sampling and report incidental answer hits separately for native distractors and padding.
+- **P2 tests two selector packages.** `stage_mhqa:3316–3318` takes the first case-sensitive `the (\w+)` match. `ga_rule:1288–1301` lets that word override extracted things and favors the latest hits in a randomly ordered book. Keep this exact arm primary for transfer. Add frozen `obj=""` and expansion-off diagnostics. `sent_select:1428–1439` gives BM25 a ceiling determined by sg16, potentially zero, and whole-sentence packing can underspend it. Report paired token gaps, empty selections and fixed-budget BM25 accuracy. Attribute P2 to the complete rule unless the ablations isolate links.
+- **P1 cannot establish multi-hop reasoning or a reset effect.** OPRM answers one chunk at a time while sg16 can combine distant passages (`stage_mhqa:3325–3332,3354–3366`). Report P1 as a system comparison. Question-only failure does not exclude partial world knowledge. Add a paired gold-context control with one required supporting paragraph removed, and report its accuracy alongside full gold and question-only. Treat gold accuracy as a reference, not a mathematical ceiling.
+
+## 2. Cheap changes that would raise my score
+
+- Report OPRM’s already-logged `*_any` and whether any chunk contains all supports. These distinguish answer availability from entropy-ranking failure (`stage_mhqa:3360–3366`).
+- Rename `chain` to “all supporting paragraphs touched.” A one-token overlap qualifies. Blind-audit a sample for actual supporting facts (`stage_mhqa:3345–3348`).
+- Publish a timestamped protocol, code/config hashes, manifests, exclusions and decision rules before scored runs. Explicitly exclude smoke positions 200–202 if expanding test.
+
+## 3. Sample size
+
+**Recommend 330 independent test questions.** Assuming 30% discordant pairs, exact two-sided McNemar power at Holm’s conservative .025 threshold is **28%, 66% and 93%** at n=100 for 10-, 15- and 20-point advantages. At n=330, power for ten points is **85% per contrast**. If OPRM cost binds, preregister 330 for cheap P2 and 100 for P1. Interpret an inconclusive P1 through its paired interval. Keep hop strata descriptive.
+
+## 4. Remaining paper-level issues, in priority order
+
+1. Scope generalization to frozen RWKV-7 7.2B unless a second architecture is tested (`main.tex:31,326`).
+2. Qualify efficiency with index construction, retained text, retrieval time and queries per book. The abstract’s 0.5% measures per-question tokens on qa2 (`main.tex:31`).
+3. Keep causal claims about resetting the reader confined to matched-evidence comparisons (`main.tex:33`).
+
+## 5. Verdict
+
+**Current score 4/5.** Both primaries winning after these fixes would move me to **5/5** for cross-benchmark system transfer. A mixed result stays **4/5**, with only the winning comparison generalized. Two losses also stay **4/5** if the claims narrow to BABILong. Treating underpowered nulls as evidence of absence, or paragraph overlap as proof of reasoning, would lower my score to **3/5**.
