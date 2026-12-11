@@ -1,0 +1,307 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:11:25,  7.45s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:34, 26.62it/s]
+Loading weights:  19%|█▉        | 202/1059 [00:08<00:22, 37.64it/s]
+Loading weights:  23%|██▎       | 240/1059 [00:08<00:17, 45.90it/s]
+Loading weights:  25%|██▌       | 268/1059 [00:08<00:15, 51.18it/s]
+Loading weights:  28%|██▊       | 295/1059 [00:08<00:12, 60.65it/s]
+Loading weights:  31%|███       | 327/1059 [00:08<00:09, 76.40it/s]
+Loading weights:  33%|███▎      | 348/1059 [00:09<00:11, 62.79it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:11<00:23, 29.57it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:25, 26.59it/s]
+Loading weights:  38%|███▊      | 402/1059 [00:12<00:22, 28.69it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:30, 20.94it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:27, 21.73it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:28, 20.02it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:25, 21.35it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:25, 19.39it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 20.91it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:22, 19.63it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:19, 20.67it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:15, 23.82it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:27<00:10, 31.42it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:27<00:07, 38.40it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:27<00:05, 50.14it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:28<00:04, 56.53it/s]
+Loading weights:  81%|████████  | 855/1059 [00:28<00:02, 70.37it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:28<00:02, 73.54it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:28<00:01, 87.63it/s]
+Loading weights:  88%|████████▊ | 933/1059 [00:29<00:01, 89.19it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:29<00:01, 89.86it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:29<00:00, 89.89it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:29<00:00, 96.93it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:30<00:00, 104.42it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:30<00:00, 35.05it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 172s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13938.28 examples/s]
+Generating train split: 3454 examples [00:00, 13952.09 examples/s]
+Generating train split: 5311 examples [00:00, 15044.74 examples/s]
+Generating train split: 7134 examples [00:00, 15492.62 examples/s]
+Generating train split: 8912 examples [00:00, 15557.96 examples/s]
+Generating train split: 10700 examples [00:00, 15641.44 examples/s]
+Generating train split: 12481 examples [00:00, 15828.86 examples/s]
+Generating train split: 14201 examples [00:00, 16021.44 examples/s]
+Generating train split: 15875 examples [00:01, 15202.74 examples/s]
+Generating train split: 17544 examples [00:01, 14963.59 examples/s]
+Generating train split: 19119 examples [00:01, 14797.83 examples/s]
+Generating train split: 19938 examples [00:01, 15145.67 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 14072.89 examples/s]
+Generating validation split: 2417 examples [00:00, 14256.35 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #353 (3hop) want 'Soviet flag' (352s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: ' The Soviet president visiting the country of citizenship of Yasyn Khamid while the protests were taking place departed from the Kremlin'
+        sgfill: '\n\n<|Context|>\n<context>\nList of Old Scotch Collegians: This is a list of'
+        sb_m16: ' The demonstrations coincided with a visit to Ukraine by Soviet President Gorbachev.\n\n'
+        sb_fill: ' The demonstrations coincided with a visit to Ukraine by Soviet President Gorbachev.\n\n'
+        gold: ' The Soviet flag was lowered for the last time, and the Russian tricolor was raised in its place, symbolically marking'
+        gold_m1: ' The Soviet flag was lowered for the last time, and the Russian tricolor was raised in its place, symbolically marking'
+        qonly: '\n\nAssistant:'
+    [2] mhqa #354 (2hop) want 'City University of New York' (36s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: ' OU Medicine\n\n'
+        sgfill: '\n\n<|Contextual-Answer|>\n<|Contextual-Answer-Start|>\n<|Context'
+        sb_m16: '\n\n<|Context|>\n<context>\nAlbans School, an elite private school where he graduated in'
+        sb_fill: '\n\n<|Contextual Knowledge|>\n<|Context 0|>\n<|Context 1|>\n<'
+        gold: '\n\n<|Context|>\n<context>\n\nBrooklyn College: Brooklyn College is a public college in Brooklyn'
+        gold_m1: '\n\n<context>\n\nZena Tsarfin: Zena Tsarfin (born 1960) is an'
+        qonly: '\n\nA:\n'
+    [3] mhqa #355 (4hop) want '2013' (18s) sg16=0 sgfill=0 sb_m16=1 sb_fill=1 gold=1 gold_m1=1 qonly=0
+        sg16: '\n\nA: <think>'
+        sgfill: '\n\nA: <think>'
+        sb_m16: ' 2013\n\n'
+        sb_fill: ' 2013\n\n'
+        gold: ' 2013\n\n'
+        gold_m1: ' 2013\n\n'
+        qonly: '\n\nA: 2019\n\n'
+    [4] mhqa #356 (2hop) want 'latitude 90 ° North' (23s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\nAssistant:'
+        sgfill: '\n\nAssistant:'
+        sb_m16: '\n\nAssistant:'
+        sb_fill: ' The pole the balloon was supposed to pass over is located at the North Pole, which is the northernmost point on the'
+        gold: '\n\n<|Contextual Answer|>\nThe North Pole is located at the center of the Northern Hemisphere.\n'
+        gold_m1: '\n\nA:\n'
+        qonly: '\n\nAssistant:'
+    [5] mhqa #357 (3hop) want '1981' (21s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: ' The team that won the American League East in 2017 was the Boston Red Sox. The last time they met in the'
+        sgfill: ' 2017\n\n'
+        sb_m16: '\n\n<answer>\n2017\n'
+        sb_fill: ' 2017 World Series\n\n'
+        gold: ' 2004\n\n'
+        gold_m1: ' 2012\n\n'
+        qonly: '\n\nAssistant:'
+    [6] mhqa #358 (3hop) want 'South Central Coast' (31s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: ' The Zone 5 Military Museum is located in the city of Hanoi, which is in the Red River Delta region of northern'
+        sgfill: ' The Zone 5 Military Museum is located in the city of Hanoi, which is in the Red River Delta region of northern'
+        sb_m16: ' The city where the Zone 5 Military Museum can be found is Da Nang, which is located in the Central region of'
+        sb_fill: ' The city where the Zone 5 Military Museum can be found is Da Nang, which is located in the Central region of'
+        gold: ' South Central Coast\n\n'
+        gold_m1: ' South Central Coast\n\n'
+        qonly: '\n\nA: <think>'
+    [7] mhqa #359 (3hop) want '1 December 2010' (29s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<answer>\n1894–95 FA Cup\n'
+        sgfill: '\n\n<|Context1|>\n<context>\nTrevor Dark: Trevor Dark (born 19 March 1988'
+        sb_m16: '\n\n<|Context1|>\nThe FA Cup Final was a football match between Burnley and Liverpool on 25 April'
+        sb_fill: '\n\n<|Context1|>\nThe 2017 World Cup was the first in which all participating players were fully professional'
+        gold: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+        gold_m1: '\n\n<answer>\n</answer>'
+        qonly: '\n\nA: <think>'
+    [8] mhqa #360 (4hop) want '1943–1992' (47s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<|Contextual Knowledge|>\n<|Context 1|>\n<|Context 2|>\n<'
+        sgfill: '\n\n<|Contextual Knowledge|>\n<|Context 1|>\n<|Context 2|>\n<'
+        sb_m16: '\n\n<|Contextual Answer|>\n\n<|Locator|>\nThe unprepared country is Slovakia, and the'
+        sb_fill: '\n\n<|Contextual Answer|>\n\n<|Locator|>\nThe unprepared country is Slovakia, and the'
+        gold: ' 1939–1945\n\n'
+        gold_m1: ' 1939–1945\n\n'
+        qonly: '\n\nAssistant:'
+    [9] mhqa #361 (3hop) want 'the country of India' (23s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<answer>\n\nIslam\n\n'
+        sgfill: '\n\n<answer>\n\nIslam\n\n'
+        sb_m16: '\n\n<answer>\nIslam\n'
+        sb_fill: '\n\n<|Context1|>\n<context>\nThe word "Hindu" is derived from the Sans'
+        gold: ' Hindu\n\n'
+        gold_m1: '\n\n<answer>\nHindu\n'
+        qonly: '\n\nAssistant:'
+    [10] mhqa #362 (2hop) want 'physic' (28s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<answer>\nchemistry\n'
+        sgfill: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+        sb_m16: ' Home Economics\n\n'
+        sb_fill: ' Chemistry\n\n'
+        gold: ' Chemistry\n\n'
+        gold_m1: '\n\n<context>\n\nHydrogen: Hydrogen is a chemical element with symbol H and atomic number 1. With a'
+        qonly: '\n\nA: chemistry<|endoftext|>Q: You are a smart and cooperative assistant. Your goal is to understand and follow user instructions'
+    [11] mhqa #363 (2hop) want 'Carrie Hamilton' (20s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\nA:\n'
+        sgfill: '\n\n<|Contextual Answer|>\n<|Answer Start|>\n<|Answer End|>\n\n<'
+        sb_m16: " Carol Burnett's son Gary\n\n"
+        sb_fill: " Carol Burnett's son, Gary, helped adapt One More Time into a play.\n\n"
+        gold: '\n\n<answer>\nCarol Burnett\n'
+        gold_m1: '\n\n<context>\n\nThe play was adapted from Carol Burnett\'s memoir "One More Time".\n\n'
+        qonly: '\n\nA:\n'
+    [12] mhqa #364 (3hop) want 'South Central Coast' (22s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: ' The birthplace of John Phan is in the region of the country where Châu Đức is found.\n\n'
+        sgfill: ' Châu Đức is a town in Bà Rịa–Vũng Tàu Province, Vietnam. John'
+        sb_m16: ' The birthplace of John Phan is in the south of the West region of Nepal.\n\n'
+        sb_fill: ' The birthplace of John Phan is in the south of the West region of Nepal.\n\n'
+        gold: ' South Central Coast\n\n'
+        gold_m1: ' South Central Coast\n\n'
+        qonly: '\n\nA: <think>'
+    [13] mhqa #365 (2hop) want 'in Northern Florida' (23s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: '\n\n<context>\nTom Denney: Thomas Denney (born 1956) is an American politician and a Republican'
+        sgfill: '\n\n<context>\nTom Denney: Thomas Denney (born 1956) is an American politician and a Republican'
+        sb_m16: ' Ocala, Florida\n\n'
+        sb_fill: ' Ocala, Florida\n\n'
+        gold: ' Northern Florida\n\n'
+        gold_m1: ' Northern Florida\n\n'
+        qonly: '\n\nA:\n'
+    [14] mhqa #366 (2hop) want 'Egypt national football team' (25s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: "\n\n<context>\nPremier League: The Premier League is an English professional league for men's association football clubs."
+        sgfill: '\n\n<context>\n2016 Summer Olympics medal table: For the fifth time in the last six Games, the United'
+        sb_m16: '\n\n<|Context_1|>|\n'
+        sb_fill: ' Manchester United\n\n'
+        gold: ' Liverpool\n\n'
+        gold_m1: "\n\n<context>\n\nThe Premier League is an English professional league for men's association football clubs. At the top of"
+        qonly: '\n\nA:\n'
+    [15] mhqa #367 (2hop) want 'SR Serbia' (17s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<|Contextual Answer|>\n<|Start of excerpts|>\nSerbian and Croatian are'
+        sgfill: '\n\n<|Context1|>\nSerbian and Croatian are the official languages of the province.\n'
+        sb_m16: ' Serbia\n\n'
+        sb_fill: ' Serbia\n\n'
+        gold: ' Serbia\n\n'
+        gold_m1: '\n\n<answer>\nSerbia\n'
+        qonly: '\n\nAssistant:'
+    [16] mhqa #368 (3hop) want 'February 7, 2018' (28s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: '\n\n<context>\nThe network is owned by the Hearst Corporation, and is the flagship station of the Hearst'
+        sgfill: '\n\n<context>\nThe Chisholms: The Chisholms is a 2015 American drama film directed'
+        sb_m16: '\n\n<|Context Begin|>\n<context>\nBigg Boss: Bigg Boss is a Hindi (Bol'
+        sb_fill: '\n\n<|Context Begin|>\n<context>\nBigg Boss: Bigg Boss is a Hindi (Bol'
+        gold: ' February 7, 2018\n\n'
+        gold_m1: ' February 7, 2018\n\n'
+        qonly: '\n\nAssistant:'
+    [17] mhqa #369 (4hop) want '1,335,907' (20s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=1 qonly=0
+        sg16: '\n\nAssistant:'
+        sgfill: '\n\nAssistant:'
+        sb_m16: '\n\nAssistant:'
+        sb_fill: '\n\nAssistant:'
+        gold: '\n\nAssistant:'
+        gold_m1: '\n\n<answer>\n1,335,907\n'
+        qonly: '\n\nAssistant:'
+    [18] mhqa #370 (3hop) want 'Union of Soviet Socialist Republics' (25s) sg16=0 sgfill=0 sb_m16=1 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: '\n\n<context>\nThe Cold War: The Cold War was a state of geopolitical tension after World War II between'
+        sgfill: '\n\n<context>\nThe Cold War: The Cold War was a state of geopolitical tension after World War II between'
+        sb_m16: ' Soviet Union\n\n'
+        sb_fill: '\n\n<|Context1|>\nThe Cold War: The Cold War was a state of political and military tension after'
+        gold: '\n\n<answer>\nSoviet Union\n'
+        gold_m1: '\n\n<answer>\nSoviet Union\n'
+        qonly: '\n\nAssistant:'
+    [19] mhqa #371 (2hop) want 'January 19, 2018' (22s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\nAssistant:'
+        sgfill: '\n\n<context>\nThe New New Rules: The New New Rules is a 2018 American comedy film directed by David'
+        sb_m16: '\n\n<thought>\nThe context mentions that the author of The New New Rules, Bill Maher, has a book'
+        sb_fill: '\n\n<answer>\nThe author of The New New Rules, Bill Maher, has a show called "Real Time'
+        gold: '\n\nAssistant:'
+        gold_m1: '\n\nAssistant:'
+        qonly: '\n\nAssistant:'
+    [20] mhqa #372 (4hop) want 'The dynasty regrouped and defeated the Portuguese' (21s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: ' The people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire were expelled'
+        sgfill: '\n\n<answer>\n\nThe people from whom the new coins were a proclamation of independence by the Somali Muslim'
+        sb_m16: '\n\n<answer>\nOttoman Empire\n'
+        sb_fill: '\n\n<|Context1|>\nThe Somali Muslim Ajuran Empire, allied with the Ottomans, defied'
+        gold: ' Portuguese\n\n'
+        gold_m1: ' Portuguese\n\n'
+        qonly: '\n\nAssistant:'
+    [21] mhqa #373 (2hop) want '1738' (20s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\nA: 1871<|endoftext|>Q: <context>\n'
+        sgfill: '\n\nA: 1871<|endoftext|>Q: <context>\n'
+        sb_m16: ' 1920\n\n'
+        sb_fill: ' 1813\n\n'
+        gold: '\n\nA: 1815<|endoftext|>Q: What is the answer to the following math word problem, with the given hint?'
+        gold_m1: '\n\nA: 1815<|endoftext|>Q: You will be given a definition of a task first, then some input of the'
+        qonly: '\n\nA:\n'
+    [22] mhqa #374 (3hop) want 'The dynasty regrouped and defeated the Portuguese' (22s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: ' The Ajuran Empire declared independence from the Sultanate of Mogadishu by minting coins.\n\n'
+        sgfill: ' The Ajuran Empire declared independence from the Sultanate of Mogadishu by minting coins.\n\n'
+        sb_m16: ' The Ajuran Empire declared independence from the Sultanate of Mogadishu by minting coins.\n\n'
+        sb_fill: ' The people that the Ajuran Empire declared independence from by minting coins were expelled from Somalia.\n\n'
+        gold: '\n\nAssistant:'
+        gold_m1: '\n\nAssistant:'
+        qonly: '\n\nAssistant:'
+    [23] mhqa #375 (4hop) want 'Green Bay' (22s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: ' Muleshoe\n\n'
+        sgfill: ' Muleshoe\n\n'
+        sb_m16: '\n\n<|Contextual Answer|>\n\n<|Locator|>\n[Context]: "The county borders around the'
+        sb_fill: '\n\nA: <think>'
+        gold: '\n\n<answer>\nGreen Bay\n'
+        gold_m1: '\n\n<answer>\nGreen Bay\n'
+        qonly: '\n\nA:\n'
+    [24] mhqa #376 (2hop) want 'Vito Corleone' (24s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=0 qonly=0
+        sg16: '\n\nA: <think>'
+        sgfill: '\n\n<|Context|>\n<context>\nThe Godfather: The Godfather is a 1972 American crime'
+        sb_m16: '\n\n<|Contextual Answer|>\n\n<|Generator|>\n\n<|Start|>\n<answer>'
+        sb_fill: '\n\n<context>\n The film was released in the United States on December 25, 2014.\n'
+        gold: ' Vito Corleone\n\n'
+        gold_m1: '\n\n<context>\n\nThe Godfather: The Godfather is a 1972 American crime film directed by Francis Ford Cop'
+        qonly: '\n\nA:\n'
+    [25] mhqa #377 (3hop) want 'for the conclave in Rome' (31s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nThe Battle of the Somme (French: Bataille de la Somme, German: Schl'
+        sgfill: '\n\n<context>\nThe Battle of the Somme (French: Bataille de la Somme, German: Schl'
+        sb_m16: " He left the place where Crucifixion's creator died because he was sent a letter by Cardinal Eugenio Pac"
+        sb_fill: ' He was sent a letter by Cardinal Eugenio Pacelli, and Roncalli later recalled that it was probably the'
+        gold: '\n\n<answer>\nRoncalli left Venice for the conclave in Rome well aware that he was papabile'
+        gold_m1: '\n\nA:\n'
+        qonly: '\n\nA:\n'
+    [26] mhqa #378 (3hop) want 'built on 16-bit architectures and offered improved graphics and sound' (29s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nGenesis (spacecraft): The Genesis spacecraft was a NASA robotic space probe designed to collect solar'
+        sgfill: '\n\n<context>\nGenesis (band): Genesis are an English rock band formed in 1967 in London.\n'
+        sb_m16: '\n\n<|Contextual Answer|>\n\n<|Start|>\nThe Genesis was a console that was released in'
+        sb_fill: '\n\n<|Contextual Answer|>\n\n<|Start|>\nThe Genesis was a console that was released in'
+        gold: '\n\n<answer>\nThe Genesis had better graphics and sound than the NES.\n'
+        gold_m1: '\n\n<answer>\nThe Genesis had a three letter abbreviation and was also the platform for Star Voyager.\n'
+        qonly: '\n\nAssistant:'
+    [27] mhqa #379 (2hop) want 'March 11, 2011' (26s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=0 qonly=0
+        sg16: '\n\n<context>\nOn and On and Beyond: On and On and Beyond is the second studio album by American rapper'
+        sgfill: '\n\n<context>\nOn and On and Beyond: On and On and Beyond is the second studio album by American rapper'
+        sb_m16: '\n\n<|Context|>\n<context>\nTears of a Clown (album): Tears of a'
+        sb_fill: '\n\n<|Context|>\n<context>\nTears of a Clown (album): Tears of a'
+        gold: ' March 11, 2011\n\n'
+        gold_m1: '\n\n<context>\n\nOn and On and Beyond is the fourth mixtape by American rapper Mac Miller. This mix'
+        qonly: '\n\nAssistant:'
+    [28] mhqa #380 (2hop) want 'Qatar Stars League' (19s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: '\n\n<answer>\nAl Janoub Stadium is part of the Qatar Stars League.\n'
+        sgfill: '\n\n<answer>\nLeague 1.\n'
+        sb_m16: '\n\n<answer>\nAl Janoub Stadium is a multi-purpose stadium in Al Wakrah, Qatar.\n'
+        sb_fill: '\n\n<answer>\nAl-Duhail SC\n'
+        gold: ' Qatar Stars League\n\n'
+        gold_m1: ' Qatar Stars League\n\n'
+        qonly: '\n\nAssistant:'
+    [29] mhqa #381 (2hop) want 'Great American Bash' (23s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=1 gold_m1=1 qonly=0
+        sg16: " The author won the 2008 National Jewish Book Award for Children's Literature.\n\n"
+        sgfill: " The author of A Lion's Tale: Around the World in Spandex won the 2008 National Book Award for Young People"
+        sb_m16: "\n\n<answer>\nThe author of A Lion's Tale: Around the World in Spandex, Chris Jericho,"
+        sb_fill: "\n\n<answer>\nThe author of A Lion's Tale: Around the World in Spandex, Chris Jericho,"
+        gold: ' Great American Bash\n\n'
+        gold_m1: ' Great American Bash\n\n'
+        qonly: '\n\nA:\n'
+    [30] mhqa #382 (2hop) want 'Alfred Gough' (27s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 gold_m1=0 qonly=0
+        sg16: '\n\n<|Context1|>\nDoctor Fate: BULLET::::- Actor Brent Stait played Kent Nelson/'
+        sgfill: '\n\n<|Context1|>\nDoctor Fate: BULLET::::- Actor Brent Stait played Kent Nelson/'
+        sb_m16: '\n\n<answer>\nAgatha Christie\n'
+        sb_fill: '\n\n<context>\nThe series was created by the British writer and producer Russell T Davies and produced by the BBC.'
+        gold: '\n\n<context>\n\nSmallville: Smallville is an American television series developed by writer-producers Alfred Gough'
+        gold_m1: '\n\n<context>\n\nDoctor Fate: Doctor Fate is a fictional superhero appearing in American comic books published by DC Comics.'
+        qonly: '\n\nA: <think>'
+[mhqa] mhqa n=30 (1073s) em: sg16:0.00  sgfill:0.00  sb_m16:0.07  sb_fill:0.03  gold:0.37  gold_m1:0.33  qonly:0.00
+  diag: sg16_has:0.03  sg16_allsup:0.00  sgfill_has:0.03  sgfill_allsup:0.00  sb_m16_has:0.27  sb_m16_allsup:0.20  sb_fill_has:0.30  sb_fill_allsup:0.37  sg16_tokens:571.13  sgfill_tokens:777.77  sb_m16_tokens:569.73  sb_fill_tokens:798.67
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

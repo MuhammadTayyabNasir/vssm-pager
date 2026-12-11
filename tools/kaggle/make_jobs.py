@@ -377,6 +377,17 @@ JOBS = {
                  ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [200, 203], "lower": "both", "lower_conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "gold_m1", "qonly"], "budget_s": 6000})]),
     "mqpilot": ("Round 23 pilot (after smoke 2; decision rule in DATA.md): MuSiQue-Ans perm positions 353-382 (outside dev/test/smoke), sentence arms, gold, gold_m1, qonly; no OPRM",
                 ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [353, 383], "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "gold_m1", "qonly"], "budget_s": 5400})]),
+    # Round 23 main runs (pre-registered in DATA.md; pushed by tools/kaggle/round23_runner.sh after the quota reset).
+    "mqdev": ("Round 23 dev: OPRM 2K and 8K on MuSiQue-Ans perm positions 0-19 (chooses OPRM's size for P1)",
+              ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [0, 20], "conds": ["oprm"], "oprm_chunks": [2048, 8192], "budget_s": 40000})]),
+    **{j: (f"Round 23 test: all non-OPRM arms, then the lower-cased copy, MuSiQue-Ans perm positions {a}-{b - 1} (smoke 200-202 skipped)",
+           ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [a, b], "skip": [200, 201, 202], "lower": "both",
+                                                     "conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "lcs", "diag", "gold", "gold_m1", "qonly"],
+                                                     "lower_conds": ["sg16", "sgfill", "sb_m16", "sb_fill", "gold", "gold_m1", "qonly"], "budget_s": 19000})])
+       for j, a, b in (("mqs1", 20, 131), ("mqs2", 131, 242), ("mqs3", 242, 353))},
+    **{j: (f"Round 23 P1: OPRM at the dev-chosen size ({os.environ.get('R23_SIZE', 'unset')}), MuSiQue-Ans perm positions {a}-{b - 1}",
+           ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [a, b], "conds": ["oprm"], "oprm_chunks": [int(os.environ.get("R23_SIZE", "0"))], "budget_s": 40000})])
+       for j, a, b in (("mqp1a", 20, 70), ("mqp1b", 70, 120))},
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
