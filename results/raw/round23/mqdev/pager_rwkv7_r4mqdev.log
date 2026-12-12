@@ -1,0 +1,125 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:18:12,  7.84s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:36, 25.40it/s]
+Loading weights:  20%|█▉        | 207/1059 [00:08<00:23, 35.82it/s]
+Loading weights:  23%|██▎       | 247/1059 [00:08<00:17, 45.53it/s]
+Loading weights:  26%|██▋       | 279/1059 [00:09<00:14, 53.73it/s]
+Loading weights:  29%|██▉       | 305/1059 [00:09<00:13, 56.38it/s]
+Loading weights:  32%|███▏      | 341/1059 [00:09<00:11, 60.15it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:12<00:23, 29.45it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:23, 28.53it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:27, 22.91it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.93it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:27, 20.71it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:23, 22.57it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:25, 19.85it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:21, 21.54it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:22, 19.65it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:19, 21.13it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:28<00:19, 19.40it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:16, 20.80it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:31<00:13, 22.15it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:32<00:12, 22.27it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:34<00:11, 20.93it/s]
+Loading weights:  78%|███████▊  | 825/1059 [00:34<00:11, 21.11it/s]
+Loading weights:  81%|████████  | 855/1059 [00:35<00:09, 20.90it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:37<00:08, 20.46it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:39<00:06, 20.62it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:40<00:05, 20.33it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:42<00:03, 20.15it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:44<00:01, 20.27it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:45<00:00, 23.45it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:45<00:00, 23.48it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 193s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 12674.44 examples/s]
+Generating train split: 3454 examples [00:00, 12507.85 examples/s]
+Generating train split: 5311 examples [00:00, 14080.26 examples/s]
+Generating train split: 7134 examples [00:00, 14386.51 examples/s]
+Generating train split: 8912 examples [00:00, 14802.87 examples/s]
+Generating train split: 10700 examples [00:00, 14135.95 examples/s]
+Generating train split: 12481 examples [00:00, 14641.33 examples/s]
+Generating train split: 14201 examples [00:01, 14132.77 examples/s]
+Generating train split: 15875 examples [00:01, 13829.90 examples/s]
+Generating train split: 17544 examples [00:01, 14030.32 examples/s]
+Generating train split: 19119 examples [00:01, 13845.57 examples/s]
+Generating train split: 19938 examples [00:01, 14066.43 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 14056.08 examples/s]
+Generating validation split: 2417 examples [00:00, 14432.44 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #0 (2hop) want '551-600' (849s) oprm2k=0 oprm8k=0
+        oprm2k: '\n<|Context7|>\n<|Q|>\nAccording to QS World University Rankings, what is'
+        oprm8k: '\n\n<tool_output>\n{"results": [{"name": "University of California, Berkeley", "rank":'
+    [2] mhqa #1 (4hop) want 'Green Bay' (521s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<|Context1|>\n<context>\nThe city of New York is the most populous city in'
+        oprm8k: "\n\nPlease answer with one of the following options: 'Yes', 'No', or 'Not sure'.\n"
+    [3] mhqa #2 (2hop) want 'Clatskanie' (475s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<tool_output>\n</tool_output>\n\n<tool_output>\n</tool_output>'
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Elephant author born'
+    [4] mhqa #3 (2hop) want 'James Howard Meredith' (506s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<tool_output>\n</tool_output>\n\nAnswer: The first African American student at the university Robert'
+        oprm8k: '\n\n<|im_start|>system\n'
+    [5] mhqa #4 (2hop) want 'Nissan Altima' (390s) oprm2k=1 oprm8k=1
+        oprm2k: ' Nissan Altima\n\n'
+        oprm8k: ' Nissan Altima\n\n'
+    [6] mhqa #5 (2hop) want 'Claudia Wells' (474s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<answer>\n</answer>'
+        oprm8k: '\n\n<context>\n\nThe film was released on DVD and Blu-ray on October 26, 2013.\n\n'
+    [7] mhqa #6 (3hop) want 'February 7, 2018' (498s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<|Context1|>\nThe network which, along with ABC and the network which released Stand Against Fear,'
+        oprm8k: '\n\n<context-paragraph>\nCelebrity Big Brother (American TV series): Celebrity Big Brother is an'
+    [8] mhqa #7 (2hop) want 'Julie Dawn Cole' (482s) oprm2k=1 oprm8k=1
+        oprm2k: ' Julie Dawn Cole\n\n'
+        oprm8k: ' Julie Dawn Cole\n\n'
+    [9] mhqa #8 (2hop) want 'three different relationships he had in the past' (476s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\nPlease answer the above question considering the context.\n\n'
+        oprm8k: '\n\nPlease write a short abstract for the previous song:\n'
+    [10] mhqa #9 (2hop) want 'Yang Xingmi' (507s) oprm2k=0 oprm8k=0
+        oprm2k: ' Emperor Jing of Han\n\n'
+        oprm8k: '\n\nAssistant:'
+    [11] mhqa #10 (2hop) want '10 February 1763' (475s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<|Context1|>\n<context>\nThe French and Indian War (1754–1763)'
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe French and Indian War ended in 1763.\n\n'
+    [12] mhqa #11 (2hop) want 'January 19, 2018' (495s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\nPlease write a program to solve this task.\n\n'
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\n<tool_code>\nsearch(query="real'
+    [13] mhqa #12 (2hop) want 'Honorable Justice Abiodun Smith' (485s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<context>\nGloria Kemasuode: Gloria Kemasuode (born 1970) is a Nigerian politician'
+        oprm8k: "\n\n<thought>\nThe question asks for the chief judge at Gloria Kemasuode's birthplace. To answer this"
+    [14] mhqa #13 (3hop) want 'Casa Loma' (492s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<answer>\n</answer>'
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Dragon Dreams performer birth'
+    [15] mhqa #14 (3hop) want '5am' (454s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<tool_response>\n{"tool_call_id": "call_b5c1f5b'
+        oprm8k: '\n\n<tool_response>\nThe fictional Gilead is located in the state of Maine, which is the largest state'
+    [16] mhqa #15 (2hop) want 'McDonald County' (496s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\nPlease answer the question by rephrasing it, then answer the question, and finally provide the context used to answer'
+        oprm8k: '\n\n<solution>\nTim Dubois was born in the county of Saint-Domingue.\n\n'
+    [17] mhqa #16 (2hop) want 'consisting largely of World War I veterans' (511s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<|Context1|>\n<context>\n-wife of Lamar Collins, enrolled at Hillman at'
+        oprm8k: '\n\n<tool_call>\n{"name": "visit", "arguments": {"url": ["https://en.'
+    [18] mhqa #17 (3hop) want 'built in the 15th century' (488s) oprm2k=0 oprm8k=0
+        oprm2k: ' The Palau de la Generalitat was constructed in the 15th century.\n\n'
+        oprm8k: '\n\n<thought>\nThe question asks for the construction date of the Palau de la Generalitat in the city where'
+    [19] mhqa #18 (2hop) want 'the Red Sea was parted by God' (491s) oprm2k=0 oprm8k=0
+        oprm2k: ' God parted the sea to allow the Israelites to cross on dry land.\n\n'
+        oprm8k: ' God parted the sea to allow the Israelites to cross, and the waters returned to their place, trapping the Egyptian army'
+    [20] mhqa #19 (3hop) want 'rises in northern Minnesota and meanders slowly southwards' (468s) oprm2k=0 oprm8k=0
+        oprm2k: '\n\n<answer>\n\n</answer>'
+        oprm8k: '\n\n<context>\nThe River Thames (/θæmz/; ) is a river that flows through southern England'
+[mhqa] mhqa n=20 (10036s) em: oprm2k:0.10  oprm8k:0.10
+  diag: 
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

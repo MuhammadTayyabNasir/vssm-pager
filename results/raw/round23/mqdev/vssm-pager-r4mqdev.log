@@ -1,0 +1,140 @@
+[{"stream_name":"stdout","time":1.7898080840000001,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.790209814,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.791158755,"data":"big_pager_rwkv7.py a35a9fa513e7af0a\n"}
+,{"stream_name":"stdout","time":1.791383464,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.791610192,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.791681698,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.791931076,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":8.40498593,"data":"GPU 0: Tesla T4 (UUID: GPU-06e8720c-24ec-a081-4d3d-6b2a596c91ab)\n"}
+,{"stream_name":"stdout","time":8.40502339,"data":"GPU 1: Tesla T4 (UUID: GPU-514d2d6c-57d0-d20e-a95a-44a80a63ebef)\n"}
+,{"stream_name":"stdout","time":119.069677729,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":160.856494304,"data":"\n"}
+,{"stream_name":"stdout","time":168.694246159,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":168.827416666,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:18:12,  7.84s/it]\n"}
+,{"stream_name":"stdout","time":169.470984584,"data":"Loading weights:  14%|█▎        | 143/1059 [00:07\u003c00:36, 25.40it/s]\n"}
+,{"stream_name":"stdout","time":169.664172372,"data":"Loading weights:  20%|█▉        | 207/1059 [00:08\u003c00:23, 35.82it/s]\n"}
+,{"stream_name":"stdout","time":169.899930623,"data":"Loading weights:  23%|██▎       | 247/1059 [00:08\u003c00:17, 45.53it/s]\n"}
+,{"stream_name":"stdout","time":170.272298648,"data":"Loading weights:  26%|██▋       | 279/1059 [00:09\u003c00:14, 53.73it/s]\n"}
+,{"stream_name":"stdout","time":170.773769294,"data":"Loading weights:  29%|██▉       | 305/1059 [00:09\u003c00:13, 56.38it/s]\n"}
+,{"stream_name":"stdout","time":172.910914591,"data":"Loading weights:  32%|███▏      | 341/1059 [00:09\u003c00:11, 60.15it/s]\n"}
+,{"stream_name":"stdout","time":174.148028297,"data":"Loading weights:  34%|███▍      | 360/1059 [00:12\u003c00:23, 29.45it/s]\n"}
+,{"stream_name":"stdout","time":176.229238249,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:23, 28.53it/s]\n"}
+,{"stream_name":"stdout","time":177.467963406,"data":"Loading weights:  40%|████      | 426/1059 [00:15\u003c00:27, 22.91it/s]\n"}
+,{"stream_name":"stdout","time":179.554165702,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:25, 23.93it/s]\n"}
+,{"stream_name":"stdout","time":180.712734293,"data":"Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:27, 20.71it/s]\n"}
+,{"stream_name":"stdout","time":182.840335358,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:23, 22.57it/s]\n"}
+,{"stream_name":"stdout","time":184.068094799,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:25, 19.85it/s]\n"}
+,{"stream_name":"stdout","time":186.090272773,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:23\u003c00:21, 21.54it/s]\n"}
+,{"stream_name":"stdout","time":187.378989466,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:25\u003c00:22, 19.65it/s]\n"}
+,{"stream_name":"stdout","time":189.403931776,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:26\u003c00:19, 21.13it/s]\n"}
+,{"stream_name":"stdout","time":190.725064619,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:28\u003c00:19, 19.40it/s]\n"}
+,{"stream_name":"stdout","time":191.988321289,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:29\u003c00:16, 20.80it/s]\n"}
+,{"stream_name":"stdout","time":193.450702105,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:31\u003c00:13, 22.15it/s]\n"}
+,{"stream_name":"stdout","time":195.250003961,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:32\u003c00:12, 22.27it/s]\n"}
+,{"stream_name":"stdout","time":195.360195593,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:34\u003c00:11, 20.93it/s]\n"}
+,{"stream_name":"stdout","time":196.82252702,"data":"Loading weights:  78%|███████▊  | 825/1059 [00:34\u003c00:11, 21.11it/s]\n"}
+,{"stream_name":"stdout","time":198.498083696,"data":"Loading weights:  81%|████████  | 855/1059 [00:35\u003c00:09, 20.90it/s]\n"}
+,{"stream_name":"stdout","time":200.073379346,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:37\u003c00:08, 20.46it/s]\n"}
+,{"stream_name":"stdout","time":201.743085694,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:39\u003c00:06, 20.62it/s]\n"}
+,{"stream_name":"stdout","time":203.413670284,"data":"Loading weights:  90%|█████████ | 954/1059 [00:40\u003c00:05, 20.33it/s]\n"}
+,{"stream_name":"stdout","time":205.019855432,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:42\u003c00:03, 20.15it/s]\n"}
+,{"stream_name":"stdout","time":205.930312715,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:44\u003c00:01, 20.27it/s]\n"}
+,{"stream_name":"stdout","time":205.958711866,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:45\u003c00:00, 23.45it/s]\n"}
+,{"stream_name":"stdout","time":205.958858116,"data":"Loading weights: 100%|██████████| 1059/1059 [00:45\u003c00:00, 23.48it/s]\n"}
+,{"stream_name":"stdout","time":206.757515608,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":206.757543399,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":206.757548778,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":207.980821181,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 193s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":207.98086836,"data":"\n"}
+,{"stream_name":"stdout","time":207.980873964,"data":"===== stage: mhqa =====\n"}
+,{"stream_name":"stdout","time":214.627150824,"data":"\n"}
+,{"stream_name":"stdout","time":214.76415021,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":214.902933458,"data":"Generating train split: 1734 examples [00:00, 12674.44 examples/s]\n"}
+,{"stream_name":"stdout","time":215.016454973,"data":"Generating train split: 3454 examples [00:00, 12507.85 examples/s]\n"}
+,{"stream_name":"stdout","time":215.139121869,"data":"Generating train split: 5311 examples [00:00, 14080.26 examples/s]\n"}
+,{"stream_name":"stdout","time":215.252909341,"data":"Generating train split: 7134 examples [00:00, 14386.51 examples/s]\n"}
+,{"stream_name":"stdout","time":215.390632785,"data":"Generating train split: 8912 examples [00:00, 14802.87 examples/s]\n"}
+,{"stream_name":"stdout","time":215.503149754,"data":"Generating train split: 10700 examples [00:00, 14135.95 examples/s]\n"}
+,{"stream_name":"stdout","time":215.634234713,"data":"Generating train split: 12481 examples [00:00, 14641.33 examples/s]\n"}
+,{"stream_name":"stdout","time":215.7614727,"data":"Generating train split: 14201 examples [00:01, 14132.77 examples/s]\n"}
+,{"stream_name":"stdout","time":215.87628237,"data":"Generating train split: 15875 examples [00:01, 13829.90 examples/s]\n"}
+,{"stream_name":"stdout","time":215.993824252,"data":"Generating train split: 17544 examples [00:01, 14030.32 examples/s]\n"}
+,{"stream_name":"stdout","time":216.044652135,"data":"Generating train split: 19119 examples [00:01, 13845.57 examples/s]\n"}
+,{"stream_name":"stdout","time":216.044691506,"data":"Generating train split: 19938 examples [00:01, 14066.43 examples/s]\n"}
+,{"stream_name":"stdout","time":216.04514876,"data":"\n"}
+,{"stream_name":"stdout","time":216.167183573,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":216.212819905,"data":"Generating validation split: 1712 examples [00:00, 14056.08 examples/s]\n"}
+,{"stream_name":"stdout","time":216.212844775,"data":"Generating validation split: 2417 examples [00:00, 14432.44 examples/s]\n"}
+,{"stream_name":"stdout","time":223.142461344,"data":"[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train\n"}
+,{"stream_name":"stdout","time":1072.553373025,"data":"    [1] mhqa #0 (2hop) want '551-600' (849s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1072.553417656,"data":"        oprm2k: '\\n\u003c|Context7|\u003e\\n\u003c|Q|\u003e\\nAccording to QS World University Rankings, what is'\n"}
+,{"stream_name":"stdout","time":1072.553424775,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n{\"results\": [{\"name\": \"University of California, Berkeley\", \"rank\":'\n"}
+,{"stream_name":"stdout","time":1593.560184972,"data":"    [2] mhqa #1 (4hop) want 'Green Bay' (521s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":1593.560220703,"data":"        oprm2k: '\\n\\n\u003c|Context1|\u003e\\n\u003ccontext\u003e\\nThe city of New York is the most populous city in'\n"}
+,{"stream_name":"stdout","time":1593.560230682,"data":"        oprm8k: \"\\n\\nPlease answer with one of the following options: 'Yes', 'No', or 'Not sure'.\\n\"\n"}
+,{"stream_name":"stdout","time":2068.776723751,"data":"    [3] mhqa #2 (2hop) want 'Clatskanie' (475s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2068.776789057,"data":"        oprm2k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e'\n"}
+,{"stream_name":"stdout","time":2068.776796014,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e\\n{\"name\": \"search\", \"arguments\": {\"query\": [\"Elephant author born'\n"}
+,{"stream_name":"stdout","time":2574.659908967,"data":"    [4] mhqa #3 (2hop) want 'James Howard Meredith' (506s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":2574.6599569,"data":"        oprm2k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\nAnswer: The first African American student at the university Robert'\n"}
+,{"stream_name":"stdout","time":2574.659963763,"data":"        oprm8k: '\\n\\n\u003c|im_start|\u003esystem\\n'\n"}
+,{"stream_name":"stdout","time":2964.811347338,"data":"    [5] mhqa #4 (2hop) want 'Nissan Altima' (390s) oprm2k=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":2964.811380273,"data":"        oprm2k: ' Nissan Altima\\n\\n'\n"}
+,{"stream_name":"stdout","time":2964.811386247,"data":"        oprm8k: ' Nissan Altima\\n\\n'\n"}
+,{"stream_name":"stdout","time":3439.28326449,"data":"    [6] mhqa #5 (2hop) want 'Claudia Wells' (474s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3439.283307602,"data":"        oprm2k: '\\n\\n\u003canswer\u003e\\n\u003c/answer\u003e'\n"}
+,{"stream_name":"stdout","time":3439.283313071,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\n\\nThe film was released on DVD and Blu-ray on October 26, 2013.\\n\\n'\n"}
+,{"stream_name":"stdout","time":3937.414725523,"data":"    [7] mhqa #6 (3hop) want 'February 7, 2018' (498s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":3937.414776686,"data":"        oprm2k: '\\n\\n\u003c|Context1|\u003e\\nThe network which, along with ABC and the network which released Stand Against Fear,'\n"}
+,{"stream_name":"stdout","time":3937.414782041,"data":"        oprm8k: '\\n\\n\u003ccontext-paragraph\u003e\\nCelebrity Big Brother (American TV series): Celebrity Big Brother is an'\n"}
+,{"stream_name":"stdout","time":4419.896969067,"data":"    [8] mhqa #7 (2hop) want 'Julie Dawn Cole' (482s) oprm2k=1 oprm8k=1\n"}
+,{"stream_name":"stdout","time":4419.897014301,"data":"        oprm2k: ' Julie Dawn Cole\\n\\n'\n"}
+,{"stream_name":"stdout","time":4419.8970221,"data":"        oprm8k: ' Julie Dawn Cole\\n\\n'\n"}
+,{"stream_name":"stdout","time":4895.885300468,"data":"    [9] mhqa #8 (2hop) want 'three different relationships he had in the past' (476s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":4895.885336759,"data":"        oprm2k: '\\n\\nPlease answer the above question considering the context.\\n\\n'\n"}
+,{"stream_name":"stdout","time":4895.885342516,"data":"        oprm8k: '\\n\\nPlease write a short abstract for the previous song:\\n'\n"}
+,{"stream_name":"stdout","time":5403.238035362,"data":"    [10] mhqa #9 (2hop) want 'Yang Xingmi' (507s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5403.238084603,"data":"        oprm2k: ' Emperor Jing of Han\\n\\n'\n"}
+,{"stream_name":"stdout","time":5403.238093202,"data":"        oprm8k: '\\n\\nAssistant:'\n"}
+,{"stream_name":"stdout","time":5878.654542096,"data":"    [11] mhqa #10 (2hop) want '10 February 1763' (475s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":5878.654582071,"data":"        oprm2k: '\\n\\n\u003c|Context1|\u003e\\n\u003ccontext\u003e\\nThe French and Indian War (1754–1763)'\n"}
+,{"stream_name":"stdout","time":5878.65459031,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\nThe French and Indian War ended in 1763.\\n\\n'\n"}
+,{"stream_name":"stdout","time":6373.914210917,"data":"    [12] mhqa #11 (2hop) want 'January 19, 2018' (495s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6373.914263602,"data":"        oprm2k: '\\n\\nPlease write a program to solve this task.\\n\\n'\n"}
+,{"stream_name":"stdout","time":6373.914270787,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\n\u003ctool_code\u003e\\nsearch(query=\"real'\n"}
+,{"stream_name":"stdout","time":6858.904778808,"data":"    [13] mhqa #12 (2hop) want 'Honorable Justice Abiodun Smith' (485s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":6858.904841131,"data":"        oprm2k: '\\n\\n\u003ccontext\u003e\\nGloria Kemasuode: Gloria Kemasuode (born 1970) is a Nigerian politician'\n"}
+,{"stream_name":"stdout","time":6858.904848502,"data":"        oprm8k: \"\\n\\n\u003cthought\u003e\\nThe question asks for the chief judge at Gloria Kemasuode's birthplace. To answer this\"\n"}
+,{"stream_name":"stdout","time":7350.508206164,"data":"    [14] mhqa #13 (3hop) want 'Casa Loma' (492s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":7350.508247678,"data":"        oprm2k: '\\n\\n\u003canswer\u003e\\n\u003c/answer\u003e'\n"}
+,{"stream_name":"stdout","time":7350.508254097,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e\\n{\"name\": \"search\", \"arguments\": {\"query\": [\"Dragon Dreams performer birth'\n"}
+,{"stream_name":"stdout","time":7804.338745899,"data":"    [15] mhqa #14 (3hop) want '5am' (454s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":7804.338781532,"data":"        oprm2k: '\\n\\n\u003ctool_response\u003e\\n{\"tool_call_id\": \"call_b5c1f5b'\n"}
+,{"stream_name":"stdout","time":7804.338797775,"data":"        oprm8k: '\\n\\n\u003ctool_response\u003e\\nThe fictional Gilead is located in the state of Maine, which is the largest state'\n"}
+,{"stream_name":"stdout","time":8300.043507873,"data":"    [16] mhqa #15 (2hop) want 'McDonald County' (496s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":8300.043545388,"data":"        oprm2k: '\\n\\nPlease answer the question by rephrasing it, then answer the question, and finally provide the context used to answer'\n"}
+,{"stream_name":"stdout","time":8300.043552248,"data":"        oprm8k: '\\n\\n\u003csolution\u003e\\nTim Dubois was born in the county of Saint-Domingue.\\n\\n'\n"}
+,{"stream_name":"stdout","time":8810.979400059,"data":"    [17] mhqa #16 (2hop) want 'consisting largely of World War I veterans' (511s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":8810.979442764,"data":"        oprm2k: '\\n\\n\u003c|Context1|\u003e\\n\u003ccontext\u003e\\n-wife of Lamar Collins, enrolled at Hillman at'\n"}
+,{"stream_name":"stdout","time":8810.979450238,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e\\n{\"name\": \"visit\", \"arguments\": {\"url\": [\"https://en.'\n"}
+,{"stream_name":"stdout","time":9299.074096271,"data":"    [18] mhqa #17 (3hop) want 'built in the 15th century' (488s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":9299.074132592,"data":"        oprm2k: ' The Palau de la Generalitat was constructed in the 15th century.\\n\\n'\n"}
+,{"stream_name":"stdout","time":9299.074138863,"data":"        oprm8k: '\\n\\n\u003cthought\u003e\\nThe question asks for the construction date of the Palau de la Generalitat in the city where'\n"}
+,{"stream_name":"stdout","time":9790.383178024,"data":"    [19] mhqa #18 (2hop) want 'the Red Sea was parted by God' (491s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":9790.383223722,"data":"        oprm2k: ' God parted the sea to allow the Israelites to cross on dry land.\\n\\n'\n"}
+,{"stream_name":"stdout","time":9790.383229099,"data":"        oprm8k: ' God parted the sea to allow the Israelites to cross, and the waters returned to their place, trapping the Egyptian army'\n"}
+,{"stream_name":"stdout","time":10258.778720281,"data":"    [20] mhqa #19 (3hop) want 'rises in northern Minnesota and meanders slowly southwards' (468s) oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":10258.778802143,"data":"        oprm2k: '\\n\\n\u003canswer\u003e\\n\\n\u003c/answer\u003e'\n"}
+,{"stream_name":"stdout","time":10258.77880668,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe River Thames (/θæmz/; ) is a river that flows through southern England'\n"}
+,{"stream_name":"stdout","time":10258.778810502,"data":"[mhqa] mhqa n=20 (10036s) em: oprm2k:0.10  oprm8k:0.10\n"}
+,{"stream_name":"stdout","time":10258.778813418,"data":"  diag: \n"}
+,{"stream_name":"stdout","time":10258.806588193,"data":"\n"}
+,{"stream_name":"stdout","time":10258.806631716,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":10265.000653971,"data":"exit code 0 10257s\n"}
+,{"stream_name":"stderr","time":10267.318271492,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10267.318307494,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10267.593604717,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10267.593634241,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10268.45609523,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10269.502759983,"data":"[NbConvertApp] Writing 369882 bytes to __results__.html\n"}
+]

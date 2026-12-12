@@ -46,7 +46,7 @@ def fmt(name, r, n):
 
 rows = {}
 for f in sorted(glob.glob(f"{O}/*/screen/pager_rwkv7_out/pager_rwkv7.jsonl")):
-    if "/mqsmoke" in f.replace("\\", "/"):
+    if any(x in f.replace("\\", "/") for x in ("/mqsmoke", "/mqpilot")):   # smoke and pilot runs never enter the analysis
         continue
     for L in open(f, encoding="utf-8"):
         r = json.loads(L)
