@@ -388,6 +388,10 @@ JOBS = {
     **{j: (f"Round 23 P1: OPRM at the dev-chosen size ({os.environ.get('R23_SIZE', 'unset')}), MuSiQue-Ans perm positions {a}-{b - 1}",
            ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [a, b], "conds": ["oprm"], "oprm_chunks": [int(os.environ.get("R23_SIZE", "0"))], "budget_s": 40000})])
        for j, a, b in (("mqp1a", 20, 70), ("mqp1b", 70, 120))},
+    # Round 23 P1 split (2026-12-12, user: use all four Kaggle slots): mqp1a/mqp1b (queued, never started) replaced by four jobs of 25.
+    **{j: (f"Round 23 P1: OPRM at the dev-chosen size ({os.environ.get('R23_SIZE', 'unset')}), MuSiQue-Ans perm positions {a}-{b - 1}",
+           ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [a, b], "conds": ["oprm"], "oprm_chunks": [int(os.environ.get("R23_SIZE", "0"))], "budget_s": 40000})])
+       for j, a, b in (("mqq1", 20, 45), ("mqq2", 45, 70), ("mqq3", 70, 95), ("mqq4", 95, 120))},
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
