@@ -18,6 +18,7 @@ push() { r=$(k $1 kernels push -p "$(cygpath -w tools/kaggle/k$1/vssm-pager-r4$2
          echo "$r" | grep -q "successfully pushed"; }
 declare -A acc=([mqdev]=1 [mqs1]=1 [mqs2]=2 [mqs3]=2 [mqp1a]=1 [mqp1b]=2)
 declare -A pushed done
+for j in $PUSHED; do pushed[$j]=1; done      # jobs already pushed by hand (e.g. PUSHED="mqdev mqs1 mqs2 mqs3"); not pushed again
 now=$(date +%s); [ "$1" -gt "$now" ] && { echo "$(date '+%m-%d %H:%M') sleeping $(( ($1 - now) / 60 )) min until the quota reset"; sleep $(( $1 - now )); }
 size=""
 while :; do
