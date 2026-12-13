@@ -1,0 +1,118 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:14:38,  7.64s/it]
+Loading weights:   9%|▉         | 96/1059 [00:08<00:58, 16.58it/s] 
+Loading weights:  14%|█▎        | 143/1059 [00:08<00:33, 27.26it/s]
+Loading weights:  16%|█▌        | 166/1059 [00:08<00:28, 31.19it/s]
+Loading weights:  20%|█▉        | 209/1059 [00:08<00:18, 47.13it/s]
+Loading weights:  22%|██▏       | 231/1059 [00:08<00:16, 51.73it/s]
+Loading weights:  25%|██▍       | 261/1059 [00:09<00:13, 59.65it/s]
+Loading weights:  28%|██▊       | 295/1059 [00:09<00:10, 73.28it/s]
+Loading weights:  31%|███       | 327/1059 [00:09<00:07, 94.76it/s]
+Loading weights:  33%|███▎      | 347/1059 [00:10<00:09, 78.44it/s]
+Loading weights:  34%|███▍      | 362/1059 [00:12<00:25, 27.76it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:25, 26.47it/s]
+Loading weights:  40%|████      | 426/1059 [00:15<00:29, 21.40it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.18it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:28, 20.17it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:23, 22.30it/s]
+Loading weights:  51%|█████     | 535/1059 [00:20<00:21, 24.60it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:26, 18.75it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:22, 20.70it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:25<00:23, 18.77it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:18, 21.18it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:27<00:14, 25.98it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:27<00:10, 32.15it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:28<00:08, 34.09it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:29<00:08, 31.74it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:31<00:08, 26.64it/s]
+Loading weights:  81%|████████  | 855/1059 [00:31<00:06, 32.57it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:32<00:04, 39.91it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:32<00:02, 50.28it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:32<00:01, 56.90it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:33<00:01, 66.31it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:33<00:00, 76.02it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:33<00:00, 85.18it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:33<00:00, 31.29it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 169s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13800.77 examples/s]
+Generating train split: 3454 examples [00:00, 13847.49 examples/s]
+Generating train split: 5311 examples [00:00, 14660.89 examples/s]
+Generating train split: 7134 examples [00:00, 14912.49 examples/s]
+Generating train split: 8912 examples [00:00, 15122.31 examples/s]
+Generating train split: 10700 examples [00:00, 15148.07 examples/s]
+Generating train split: 12481 examples [00:00, 15348.82 examples/s]
+Generating train split: 14201 examples [00:00, 14768.59 examples/s]
+Generating train split: 15875 examples [00:01, 14515.32 examples/s]
+Generating train split: 17544 examples [00:01, 13921.36 examples/s]
+Generating train split: 19119 examples [00:01, 13616.16 examples/s]
+Generating train split: 19938 examples [00:01, 14398.05 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 15230.11 examples/s]
+Generating validation split: 2417 examples [00:00, 14645.61 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #70 (2hop) want 'the Austrian government' (484s) oprm8k=0
+        oprm8k: '\n\n<context-enriched query>\nWho did Hayek work for upon being hired by the author of Omni'
+    [2] mhqa #71 (2hop) want 'trying to find a potential buyer for all of its operations in Finland' (172s) oprm8k=0
+        oprm8k: '\n\n<context: The company was founded in 1947 by M. King Hubbert, who was employed by Shell Oil'
+    [3] mhqa #72 (4hop) want 'Mario Andretti' (172s) oprm8k=0
+        oprm8k: '\n\n<context>\n\nThe 2016 United States presidential election in New York was held on Tuesday, November 8, 20'
+    [4] mhqa #73 (2hop) want 'River Great Ouse' (173s) oprm8k=0
+        oprm8k: '\n\nProvide concise, accurate answers based on your knowledge.\n\n'
+    [5] mhqa #74 (3hop) want '1981' (161s) oprm8k=0
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Nissan Hin'
+    [6] mhqa #75 (4hop) want 'third-largest' (170s) oprm8k=0
+        oprm8k: '\n\n<tools>\n{"type": "function", "function": {"name": "search_wikipedia", "description'
+    [7] mhqa #76 (3hop) want '1970s' (162s) oprm8k=0
+        oprm8k: '\n\nPlease provide your response and explain your answer.\n\n'
+    [8] mhqa #77 (4hop) want 'Saxony-Anhalt' (173s) oprm8k=0
+        oprm8k: '\n\n<context>\nEgidio Vagnozzi: Egidio Vagnozzi (1675–'
+    [9] mhqa #78 (2hop) want 'season five' (163s) oprm8k=0
+        oprm8k: '\n\n<context-enriched query>\nWhat season was the performer of Addicted a part of?\n'
+    [10] mhqa #79 (3hop) want 'rises in northern Minnesota and meanders slowly southwards' (173s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe Econlockhatchee River flows northward.'
+    [11] mhqa #80 (2hop) want 'East Dorset' (161s) oprm8k=0
+        oprm8k: "\n\n<context>\nJulia's House: Julia's House is a non-profit organization in the United States that"
+    [12] mhqa #81 (2hop) want 'anti-slavery activists, modernizers, ex Whigs and ex Free Soilers' (170s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe leaders of the opposition party that was created as a'
+    [13] mhqa #82 (2hop) want 'continental treble' (172s) oprm8k=0
+        oprm8k: "\n\nPlease answer with the final answer in the below format: 'the final answer is: $\\boxed{answer}$"
+    [14] mhqa #83 (3hop) want 'one-party' (170s) oprm8k=0
+        oprm8k: '\n\n<context>\n: The city of Rome was founded in 753 BC, and became the capital of the Roman'
+    [15] mhqa #84 (2hop) want 'Lucy Mack Smith' (169s) oprm8k=0
+        oprm8k: '\n\nProvide concise, accurate answers based only on the context.\n\n'
+    [16] mhqa #85 (2hop) want 'Benny Beaver' (167s) oprm8k=0
+        oprm8k: '\n\n<context-to-knowledge>\nThe University of Wisconsin–Madison is a public research university in Madison,'
+    [17] mhqa #86 (3hop) want '22' (165s) oprm8k=0
+        oprm8k: '\n\n<context-index>\n0:\n'
+    [18] mhqa #87 (2hop) want 'Karen Fairchild' (157s) oprm8k=0
+        oprm8k: '\n\nPlease answer the question by rephrasing it.\n\n'
+    [19] mhqa #88 (2hop) want 'Genesis 3:15' (138s) oprm8k=0
+        oprm8k: ' The document references the "Ineffabilis Deus" encyclical, which is a part of the religious scripture'
+    [20] mhqa #89 (3hop) want 'built on 16-bit architectures and offered improved graphics and sound' (157s) oprm8k=0
+        oprm8k: '\n\nAssistant:'
+    [21] mhqa #90 (3hop) want '22' (170s) oprm8k=0
+        oprm8k: '\n\n<tools>\n{"name": "search_wikipedia", "description": "Search Wikipedia for a given query and'
+    [22] mhqa #91 (2hop) want 'St Jerome' (167s) oprm8k=0
+        oprm8k: '\n\n<|Generator|>:\n\n'
+    [23] mhqa #92 (2hop) want 'Sanjib Chandra' (168s) oprm8k=0
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Kapalkundal'
+    [24] mhqa #93 (3hop) want 'Al - Aqsa Mosque' (138s) oprm8k=0
+        oprm8k: ' Hagia Sophia\n\n'
+    [25] mhqa #94 (3hop) want 'permanent members of the United Nations Security Council' (173s) oprm8k=0
+        oprm8k: '\n\n<tool_response>\nThe victors of the conflict active when Hayek began "Abuse of power"'
+[mhqa] mhqa n=25 (4443s) em: oprm8k:0.00
+  diag: 
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

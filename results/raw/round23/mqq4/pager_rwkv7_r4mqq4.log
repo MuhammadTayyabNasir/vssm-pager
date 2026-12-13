@@ -1,0 +1,114 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:14:29,  7.63s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:07<00:34, 26.34it/s]
+Loading weights:  20%|██        | 217/1059 [00:08<00:21, 39.71it/s]
+Loading weights:  25%|██▍       | 263/1059 [00:08<00:16, 47.25it/s]
+Loading weights:  29%|██▉       | 308/1059 [00:08<00:11, 62.78it/s]
+Loading weights:  32%|███▏      | 344/1059 [00:09<00:12, 59.12it/s]
+Loading weights:  35%|███▍      | 370/1059 [00:11<00:18, 36.61it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:23, 28.65it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:25, 24.59it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.90it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:25, 21.85it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.68it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.81it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 20.85it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 20.12it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:18, 22.16it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:26<00:13, 27.55it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:27<00:10, 30.70it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:28<00:09, 31.79it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:29<00:09, 27.78it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:30<00:09, 26.24it/s]
+Loading weights:  78%|███████▊  | 826/1059 [00:31<00:08, 26.60it/s]
+Loading weights:  81%|████████  | 855/1059 [00:32<00:09, 21.57it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:33<00:06, 26.17it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:34<00:03, 35.20it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:34<00:02, 46.17it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:34<00:01, 54.56it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:35<00:00, 60.91it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:35<00:00, 76.74it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:35<00:00, 30.08it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 174s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13532.81 examples/s]
+Generating train split: 3454 examples [00:00, 13844.21 examples/s]
+Generating train split: 5311 examples [00:00, 15358.63 examples/s]
+Generating train split: 7134 examples [00:00, 15549.18 examples/s]
+Generating train split: 8912 examples [00:00, 15720.27 examples/s]
+Generating train split: 10700 examples [00:00, 15300.51 examples/s]
+Generating train split: 12481 examples [00:00, 15897.87 examples/s]
+Generating train split: 14201 examples [00:00, 15740.42 examples/s]
+Generating train split: 15875 examples [00:01, 14811.32 examples/s]
+Generating train split: 17544 examples [00:01, 14832.40 examples/s]
+Generating train split: 19119 examples [00:01, 14332.37 examples/s]
+Generating train split: 19938 examples [00:01, 15021.65 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 16057.91 examples/s]
+Generating validation split: 2417 examples [00:00, 16046.98 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #95 (2hop) want 'Plymouth Notch' (465s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe President of the United States (POTUS) is the head of state and head of'
+    [2] mhqa #96 (4hop) want 'third-largest' (162s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n{"name": "KnowledgeBaseQA", "arguments": {"question": "Among'
+    [3] mhqa #97 (3hop) want 'Sales began worldwide in April 2012' (159s) oprm8k=0
+        oprm8k: '\n\nPlease answer the question by rephrasing it.\n\n'
+    [4] mhqa #98 (2hop) want 'Jamie Murray' (163s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n{"name": "context-to-text", "content": "The 2016'
+    [5] mhqa #99 (3hop) want 'the Politburo' (160s) oprm8k=0
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Vladimir Age'
+    [6] mhqa #100 (4hop) want 'Rio Linda' (160s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n{"type": "text", "text": "Context: The Shakespeare Bridge is a'
+    [7] mhqa #101 (4hop) want 'third-largest' (159s) oprm8k=0
+        oprm8k: '\n\n<context: Alexander Golitzen (May 12, 1913 – July 19, 1991) was an American'
+    [8] mhqa #102 (2hop) want 'Harold Stanley' (157s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe company preceding Metalmark Capital was named after the founder'
+    [9] mhqa #103 (3hop) want '1964' (158s) oprm8k=0
+        oprm8k: '\n\n<context>\n\nThe Things They Carried: The Things They Carried is a 1990 collection of linked short'
+    [10] mhqa #104 (3hop) want 'Wazir-e-Azam' (135s) oprm8k=0
+        oprm8k: ' Premier\n\n'
+    [11] mhqa #105 (2hop) want '323–272 BC' (160s) oprm8k=0
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Pyrrhic victory'
+    [12] mhqa #106 (2hop) want 'nearly 25,000' (164s) oprm8k=0
+        oprm8k: '\n\n<context-paragraph>\nThe University of Wisconsin–Madison (also UW–Madison, or simply UW'
+    [13] mhqa #107 (2hop) want 'three different relationships he had in the past' (152s) oprm8k=0
+        oprm8k: '\n\n<context: Beyoncé: In 2003, Beyoncé signed a contract with Columbia Records to provide her vocals for'
+    [14] mhqa #108 (2hop) want "Hudson's Bay" (154s) oprm8k=0
+        oprm8k: ' The river that the Kettle Generating Station is located on a tributary of is the Nelson River.\n\n'
+    [15] mhqa #109 (4hop) want 'Walter Sabo' (158s) oprm8k=0
+        oprm8k: '\n\n<context-answer>\n</context-answer>\n\n<|im_end|> \n<|im'
+    [16] mhqa #110 (2hop) want 'Kaliningrad Oblast' (163s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe United States of America (USA), commonly known as the United States (U.S.)'
+    [17] mhqa #111 (3hop) want 'South Central Coast' (164s) oprm8k=0
+        oprm8k: '\n\n<thought>\nThe question asks for the region of the country that contains Phu Luong, and then the'
+    [18] mhqa #112 (2hop) want 'Sheila Hancock' (157s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\n<tool_output>\n</tool_output>'
+    [19] mhqa #113 (2hop) want 'Keturah' (132s) oprm8k=0
+        oprm8k: ' Hagar\n\n'
+    [20] mhqa #114 (2hop) want '5am' (157s) oprm8k=0
+        oprm8k: '\n\n<thought>\nThe question asks about the time of day when alcohol can be purchased in a specific state, which'
+    [21] mhqa #115 (2hop) want '1786' (157s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe 1st Governor-General of India was appointed by the British government in London. The first'
+    [22] mhqa #116 (4hop) want 'Green Bay' (160s) oprm8k=0
+        oprm8k: '\n\nPlease answer the question by rephrasing it.\n\n'
+    [23] mhqa #117 (3hop) want 'Medieval Latin' (154s) oprm8k=0
+        oprm8k: '\n\n<context>\nSylvester I: Sylvester I (Latin: Sylvester I; c. 304'
+    [24] mhqa #118 (2hop) want 'Yongjia County' (158s) oprm8k=0
+        oprm8k: '\n\n<context:\n\n'
+    [25] mhqa #119 (2hop) want 'Deanna Russo' (164s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe X-Files: The X-Files is an American science fiction drama television series created by'
+[mhqa] mhqa n=25 (4232s) em: oprm8k:0.00
+  diag: 
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

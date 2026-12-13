@@ -1,0 +1,166 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:56:09,  6.59s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:30, 30.26it/s]
+Loading weights:  21%|██        | 223/1059 [00:07<00:17, 46.47it/s]
+Loading weights:  26%|██▌       | 273/1059 [00:07<00:14, 54.93it/s]
+Loading weights:  29%|██▉       | 308/1059 [00:07<00:11, 66.00it/s]
+Loading weights:  32%|███▏      | 338/1059 [00:08<00:09, 73.64it/s]
+Loading weights:  34%|███▍      | 363/1059 [00:10<00:20, 34.49it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:22, 29.08it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:25, 25.01it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:25, 23.88it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:25, 21.96it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:17<00:21, 24.90it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:18<00:15, 31.62it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:18<00:11, 41.89it/s]
+Loading weights:  57%|█████▋    | 601/1059 [00:18<00:10, 42.92it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:18<00:08, 53.43it/s]
+Loading weights:  60%|█████▉    | 635/1059 [00:18<00:07, 56.83it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:19<00:06, 64.46it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:19<00:05, 71.82it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:19<00:04, 73.94it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:20<00:03, 89.58it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:20<00:03, 83.28it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:20<00:02, 105.01it/s]
+Loading weights:  80%|███████▉  | 843/1059 [00:20<00:01, 116.86it/s]
+Loading weights:  81%|████████  | 859/1059 [00:21<00:02, 95.30it/s] 
+Loading weights:  84%|████████▍ | 889/1059 [00:21<00:01, 123.89it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:21<00:01, 117.99it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:21<00:00, 123.50it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:22<00:00, 114.08it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:22<00:00, 128.73it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:22<00:00, 142.50it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:22<00:00, 46.98it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 157s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13578.13 examples/s]
+Generating train split: 3454 examples [00:00, 13756.07 examples/s]
+Generating train split: 5311 examples [00:00, 14988.23 examples/s]
+Generating train split: 7134 examples [00:00, 15740.10 examples/s]
+Generating train split: 8912 examples [00:00, 15907.94 examples/s]
+Generating train split: 10700 examples [00:00, 16106.49 examples/s]
+Generating train split: 12481 examples [00:00, 16070.83 examples/s]
+Generating train split: 14201 examples [00:00, 15348.90 examples/s]
+Generating train split: 15875 examples [00:01, 14831.23 examples/s]
+Generating train split: 17544 examples [00:01, 14978.89 examples/s]
+Generating train split: 19119 examples [00:01, 14921.87 examples/s]
+Generating train split: 19938 examples [00:01, 15245.72 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 15835.35 examples/s]
+Generating validation split: 2417 examples [00:00, 15968.80 examples/s]
+[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train
+    [1] mhqa #20 (2hop) want 'a Western District uniformed officer' (457s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe Wire: The Wire is an American crime drama television series created and primarily written by David Simon'
+    [2] mhqa #21 (2hop) want 'in the north-east of the country south of the Caspian Sea' (156s) oprm8k=0
+        oprm8k: ' Minudasht County is located in the northwest of Mazandaran Province, Iran.\n\n'
+    [3] mhqa #22 (2hop) want 'Jessie Woodrow Wilson' (154s) oprm8k=0
+        oprm8k: '\n\n<context>\nTheodore Roosevelt: Theodore Roosevelt Jr. (October 27, 1858 – January 6, 19'
+    [4] mhqa #23 (3hop) want 'Pristina' (147s) oprm8k=0
+        oprm8k: '\n\nProvide the context for the question.\n\n'
+    [5] mhqa #24 (4hop) want "75% of the world's teak" (143s) oprm8k=0
+        oprm8k: '\n\nProvide concise, accurate responses. Do not hallucinate.\n\n'
+    [6] mhqa #25 (3hop) want '$59,039' (151s) oprm8k=0
+        oprm8k: '\n\n<context-enriched query>\naverage salary of a working person of the same nationality as MacGruder and'
+    [7] mhqa #26 (2hop) want '2005' (140s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe group who performed "Attics To Eden" was'
+    [8] mhqa #27 (2hop) want 'Kicking Mule Records' (147s) oprm8k=0
+        oprm8k: '\n\n<context:>\nDelta Hardware: Delta Hardware is a 1999 album by the American rock band The Black Crow'
+    [9] mhqa #28 (2hop) want 'King Cheng of Zhou' (151s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nShu Yu was the younger brother of Emperor Shun'
+    [10] mhqa #29 (3hop) want 'The dynasty regrouped and defeated the Portuguese' (151s) oprm8k=0
+        oprm8k: '\n\nPlease answer the question by reproducing the provided answer.\n\n'
+    [11] mhqa #30 (2hop) want 'Tom Hood' (157s) oprm8k=0
+        oprm8k: "\n\n<context>\nThe first of these was the 1992 film ``The Last of the Mohicans ''(19"
+    [12] mhqa #31 (2hop) want 'Lana Wood' (152s) oprm8k=0
+        oprm8k: '\n\n<context>\n\nThe Miracle on 34th Street (1947 film): The Miracle on 34th Street'
+    [13] mhqa #32 (2hop) want 'City University of New York' (139s) oprm8k=0
+        oprm8k: "\n\n<context-enriched query>\nMarie Rutkoski is an American children's writer, and the author of"
+    [14] mhqa #33 (3hop) want '22' (156s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe plague is a disease caused by the bacterium Yersinia pestis, which is transmitted'
+    [15] mhqa #34 (3hop) want 'continental treble' (155s) oprm8k=0
+        oprm8k: '\n\n<context: "2009–10 UEFA Champions League: The 2009–10 UEFA Champions League was the 55'
+    [16] mhqa #35 (2hop) want 'Walt Disney' (156s) oprm8k=0
+        oprm8k: '\n\n<tool_call>\n{"name": "search", "arguments": {"query": ["Mickey\'s saf'
+    [17] mhqa #36 (2hop) want '1 January 1986' (148s) oprm8k=0
+        oprm8k: '\n\nProvide concise, factual answers.\n\n'
+    [18] mhqa #37 (2hop) want 'La Goulette' (139s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe city of Paris is the capital and most populous city of France. With an official estimated'
+    [19] mhqa #38 (3hop) want 'through the Florida Straits' (147s) oprm8k=0
+        oprm8k: '\n\n<context>\nMiami: Miami is located on the Miami River, which drains into Biscayne Bay,'
+    [20] mhqa #39 (2hop) want 'northeastern Africa' (156s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\nThe river that the engine pumped water from is located in'
+    [21] mhqa #40 (3hop) want '26' (159s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe 2017–18 season is the 110th season in the history of the Bulgarian Football'
+    [22] mhqa #41 (2hop) want 'Chen Zheng' (155s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n{"type": "text", "text": "The Battle of Shanhai Pass was'
+    [23] mhqa #42 (3hop) want 'Lemuel P. Grant, a successful engineer and businessman' (152s) oprm8k=0
+        oprm8k: '\n\n<context>\nGrant Park, Chicago: Grant Park is a public park in the Loop community area of Chicago,'
+    [24] mhqa #43 (2hop) want 'Van Horn' (156s) oprm8k=0
+        oprm8k: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+    [25] mhqa #44 (2hop) want 'October' (144s) oprm8k=0
+        oprm8k: '\n\nPlease provide your answer, and indicate your sources using the format "Answer: [answer] ([source])", e'
+    [26] mhqa #45 (3hop) want '1952' (145s) oprm8k=0
+        oprm8k: '\n\n<thought>\nThe question asks for the last year of the Governor post for the city which contains the basilica'
+    [27] mhqa #46 (2hop) want '1986' (134s) oprm8k=0
+        oprm8k: '\n\nProvide concise, factual answers. Do not execute.\n\n'
+    [28] mhqa #47 (2hop) want 'The Australian Ballet' (149s) oprm8k=0
+        oprm8k: '\n\n<context>\nThe top bauxite producing country is Guinea.\n\n'
+    [29] mhqa #48 (2hop) want 'International Federation of Association Football' (148s) oprm8k=0
+        oprm8k: ' The abbreviated name of the organization that includes the Scottish Football Association as a member is FIFA.\n\n'
+    [30] mhqa #49 (4hop) want 'NBC' (142s) oprm8k=0
+        oprm8k: '\n\n<context-paragraph>\nThe Biggest Loser is an American reality television competition series that premiered on NBC on'
+    [31] mhqa #50 (3hop) want 'Francisco Guterres' (144s) oprm8k=0
+        oprm8k: '\n\n<context>\n2009 BCS National Championship Game: The 2009 BCS National Championship Game was a college'
+    [32] mhqa #51 (2hop) want 'third generation' (145s) oprm8k=0
+        oprm8k: ' The second\n\n'
+    [33] mhqa #52 (2hop) want '1898 and 1959' (143s) oprm8k=0
+        oprm8k: '\n\nProvide concise answers to the following questions. The answers should be concise and accurate.\n\n'
+    [34] mhqa #53 (3hop) want 'Sea, Air, and Land' (146s) oprm8k=0
+        oprm8k: '\n\n<tools>\n{"type": "function", "function": {"name": "get_definitions", "'
+    [35] mhqa #54 (2hop) want 'September 2013' (153s) oprm8k=0
+        oprm8k: '\n\n<tool_response>\nThe version of the browser that GNU IceCat is based on was made accessible on Windows'
+    [36] mhqa #55 (4hop) want '1930' (153s) oprm8k=0
+        oprm8k: '\n\n<tool_response>\nThe region immediately north of the region where the country that secured southern Lebanon is located and'
+    [37] mhqa #56 (2hop) want 'Nightwing / Dick Grayson' (155s) oprm8k=0
+        oprm8k: '\n<context>\n- The film was released on DVD and Blu-ray on October 30, 2013.\n\n'
+    [38] mhqa #57 (2hop) want 'Louis Chedid' (147s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\n<tool_code>\nsearch(query="Je'
+    [39] mhqa #58 (2hop) want '1848' (149s) oprm8k=0
+        oprm8k: '\n\nPlease answer the above question by replying with the correct answer.\n\n'
+    [40] mhqa #59 (3hop) want '1981' (152s) oprm8k=0
+        oprm8k: '\n<tool_output>\n{"type":"text","text":"1983","annotations":null,"meta":null'
+    [41] mhqa #60 (3hop) want 'Treaty of Paris' (140s) oprm8k=0
+        oprm8k: '\n\nPlease answer with the correct option.\n\n'
+    [42] mhqa #61 (3hop) want 'five' (154s) oprm8k=0
+        oprm8k: '\n\n<|Context1|>\n<|Context2|>\n<|Context3|>\n<|'
+    [43] mhqa #62 (2hop) want 'Queen dowager Clarisse Renaldi' (149s) oprm8k=0
+        oprm8k: '\n\nPlease answer the question by rephrasing it.\n\n'
+    [44] mhqa #63 (4hop) want '1932' (154s) oprm8k=0
+        oprm8k: '\n\nPlease answer the above question based on the context. The answer should be an exact text span from either the context or'
+    [45] mhqa #64 (2hop) want 'Royal Borough of Greenwich' (149s) oprm8k=0
+        oprm8k: '\n\n<context>Mycenae: Mycenae (Greek: Μυκήνη, Mykē'
+    [46] mhqa #65 (2hop) want 'Queen dowager Clarisse Renaldi' (119s) oprm8k=0
+        oprm8k: ' Mia Thermopolis\n\n'
+    [47] mhqa #66 (2hop) want 'Matt Bennett' (151s) oprm8k=0
+        oprm8k: '\n\n<context-processor>\n- Extract all entities and their types from the context.\n'
+    [48] mhqa #67 (2hop) want 'Maria Bello' (151s) oprm8k=0
+        oprm8k: '\n\n<tool_output>\n</tool_output>\n\n<tool_output>\n</tool_output>'
+    [49] mhqa #68 (2hop) want 'Karen Fairchild' (151s) oprm8k=0
+        oprm8k: '\n\n<context>\n"Home Alone Tonight" is a song written by John Prine and performed by Prine'
+    [50] mhqa #69 (2hop) want 'Canyon County' (151s) oprm8k=0
+        oprm8k: '\n\nPlease reason step by step, and put your final answer within \\boxed{}.\n\n'
+[mhqa] mhqa n=50 (7743s) em: oprm8k:0.00
+  diag: 
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

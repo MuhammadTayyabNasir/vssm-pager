@@ -1,0 +1,60 @@
+DEV n=20/20: OPRM 2K em 0.10, 8K em 0.10 -> oprm8k
+
+===== PRIMARY (mhqa, em)
+  P1 sg16 vs oprm8k                      n=100 +2/-0  p=5.00e-01  diff=+0.020 [-0.007, +0.047]
+  P2 sg16 vs sb_m16                      n=330 +4/-31  p=3.47e-06  diff=-0.082 [-0.116, -0.048]
+  Holm-adjusted (two-sided, family alpha 0.05), direction read after:
+    P1 sg16 vs oprm8k: adjusted p=5.00e-01 -> not significant
+    P2 sg16 vs sb_m16: adjusted p=6.93e-06 -> reversed
+
+===== SECONDARY mhqa (test n=330)
+  em: sg16=0.02(n=330)  sgfill=0.00(n=330)  sb_m16=0.10(n=330)  sb_fill=0.11(n=330)  sg16_lcs=0.01(n=330)  sgfill_lcs=0.02(n=330)  sb_m16_lcs=0.05(n=330)  sb_fill_lcs=0.11(n=330)  sg16_noobj=0.02(n=330)  sg16_noexp=0.03(n=330)  gold=0.32(n=330)  gold_m1=0.25(n=330)  qonly=0.00(n=330)  oprm8k=0.00(n=100)
+  f1: sg16=0.06(n=330)  sgfill=0.04(n=330)  sb_m16=0.17(n=330)  sb_fill=0.17(n=330)  sg16_lcs=0.04(n=330)  sgfill_lcs=0.05(n=330)  sb_m16_lcs=0.09(n=330)  sb_fill_lcs=0.17(n=330)  sg16_noobj=0.06(n=330)  sg16_noexp=0.06(n=330)  gold=0.40(n=330)  gold_m1=0.32(n=330)  qonly=0.01(n=330)  oprm8k=0.02(n=100)
+  cont10: sg16=0.02(n=330)  sgfill=0.01(n=330)  sb_m16=0.11(n=330)  sb_fill=0.13(n=330)  sg16_lcs=0.02(n=330)  sgfill_lcs=0.02(n=330)  sb_m16_lcs=0.05(n=330)  sb_fill_lcs=0.13(n=330)  sg16_noobj=0.02(n=330)  sg16_noexp=0.03(n=330)  gold=0.35(n=330)  gold_m1=0.28(n=330)  qonly=0.00(n=330)  oprm8k=0.00(n=100)
+  answer in selection: sg16=0.09  sgfill=0.10  sb_m16=0.40  sb_fill=0.49  sg16_lcs=0.05  sgfill_lcs=0.08  sb_m16_lcs=0.15  sb_fill_lcs=0.49  sg16_noobj=0.08  sg16_noexp=0.10
+  all supports touched: sg16=0.03  sgfill=0.03  sb_m16=0.31  sb_fill=0.39  sg16_lcs=0.00  sgfill_lcs=0.00  sb_m16_lcs=0.07  sb_fill_lcs=0.39  sg16_noobj=0.02  sg16_noexp=0.01
+  reader tokens: sg16=568  sgfill=771  sb_m16=566  sb_fill=798  sg16_lcs=118  sgfill_lcs=266  sb_m16_lcs=117  sb_fill_lcs=798  sg16_noobj=579  sg16_noexp=209
+  empty selections: sg16=8  sgfill=8  sb_m16=8  sb_fill=0  sg16_lcs=82  sgfill_lcs=82  sb_m16_lcs=82  sb_fill_lcs=0  sg16_noobj=4  sg16_noexp=8
+  token gap sg16 - sb_m16: mean +1.7, min 0, max 4
+  incidental answer hits (non-gold paragraphs containing an answer): native mean 0.48, padding mean 13.65
+  sg16 vs oprm8k                         n=100 +2/-0  p=5.00e-01  diff=+0.020 [-0.007, +0.047]
+  sg16_cont10 vs oprm8k_cont10           n=100 +2/-0  p=5.00e-01  diff=+0.020 [-0.007, +0.047]
+  sg16_f1 vs oprm8k_f1: n=100 mean diff +0.028
+  sg16 vs sb_m16                         n=330 +4/-31  p=3.47e-06  diff=-0.082 [-0.116, -0.048]
+  sg16_cont10 vs sb_m16_cont10           n=330 +3/-34  p=1.23e-07  diff=-0.094 [-0.129, -0.059]
+  sg16_f1 vs sb_m16_f1: n=330 mean diff -0.113
+  sg16_lcs vs sb_m16_lcs                 n=330 +2/-14  p=4.18e-03  diff=-0.036 [-0.060, -0.013]
+  sg16_lcs vs oprm8k                     n=100 +0/-0  p=1.00e+00  diff=+0.000 [+0.000, +0.000]
+  sg16_noobj vs sb_m16                   n=330 +3/-31  p=7.66e-07  diff=-0.085 [-0.118, -0.051]
+  sg16_noexp vs sb_m16                   n=330 +6/-30  p=6.96e-05  diff=-0.073 [-0.107, -0.038]
+  sgfill vs oprm8k                       n=100 +0/-0  p=1.00e+00  diff=+0.000 [+0.000, +0.000]
+  sb_fill vs oprm8k                      n=100 +13/-0  p=2.44e-04  diff=+0.130 [+0.064, +0.196]
+  sgfill vs sb_fill                      n=330 +0/-35  p=5.82e-11  diff=-0.106 [-0.139, -0.073]
+  gold vs gold_m1                        n=330 +44/-21  p=5.92e-03  diff=+0.070 [+0.022, +0.117]
+  gold vs sg16                           n=330 +100/-2  p=2.07e-27  diff=+0.297 [+0.246, +0.348]
+  2-hop: sg16 vs oprm8k                  n= 59 +2/-0  p=5.00e-01  diff=+0.034 [-0.012, +0.080]
+  2-hop: sg16 vs sb_m16                  n=189 +3/-20  p=4.88e-04  diff=-0.090 [-0.138, -0.042]
+  3-4-hop: sg16 vs oprm8k                n= 41 +0/-0  p=1.00e+00  diff=+0.000 [+0.000, +0.000]
+  3-4-hop: sg16 vs sb_m16                n=141 +1/-11  p=6.35e-03  diff=-0.071 [-0.118, -0.024]
+  qonly wrong: sg16 vs oprm8k            n=100 +2/-0  p=5.00e-01  diff=+0.020 [-0.007, +0.047]
+  oprm2k (n=20): em 0.10, some chunk right 0.25, some chunk holds all supports 0.00
+  oprm8k (n=120): em 0.02, some chunk right 0.02, some chunk holds all supports 0.02
+
+===== SECONDARY mhqa_lc (test n=330)
+  em: sg16=0.01(n=330)  sgfill=0.00(n=330)  sb_m16=0.01(n=330)  sb_fill=0.04(n=330)  gold=0.25(n=330)  gold_m1=0.20(n=330)  qonly=0.00(n=330)
+  f1: sg16=0.02(n=330)  sgfill=0.02(n=330)  sb_m16=0.04(n=330)  sb_fill=0.09(n=330)  gold=0.32(n=330)  gold_m1=0.28(n=330)  qonly=0.01(n=330)
+  cont10: sg16=0.01(n=330)  sgfill=0.00(n=330)  sb_m16=0.01(n=330)  sb_fill=0.04(n=330)  gold=0.28(n=330)  gold_m1=0.24(n=330)  qonly=0.00(n=330)
+  answer in selection: sg16=0.05  sgfill=0.08  sb_m16=0.16  sb_fill=0.48
+  all supports touched: sg16=0.00  sgfill=0.00  sb_m16=0.07  sb_fill=0.38
+  reader tokens: sg16=123  sgfill=272  sb_m16=122  sb_fill=798
+  empty selections: sg16=82  sgfill=82  sb_m16=82  sb_fill=0
+  token gap sg16 - sb_m16: mean +1.2, min 0, max 4
+  incidental answer hits (non-gold paragraphs containing an answer): native mean 0.48, padding mean 13.65
+  sg16 vs sb_m16                         n=330 +2/-4  p=6.88e-01  diff=-0.006 [-0.021, +0.008]
+  sg16_cont10 vs sb_m16_cont10           n=330 +2/-4  p=6.88e-01  diff=-0.006 [-0.021, +0.008]
+  sg16_f1 vs sb_m16_f1: n=330 mean diff -0.017
+  sgfill vs sb_fill                      n=330 +0/-13  p=2.44e-04  diff=-0.039 [-0.060, -0.018]
+  gold vs gold_m1                        n=330 +32/-17  p=4.44e-02  diff=+0.045 [+0.004, +0.087]
+  gold vs sg16                           n=330 +79/-0  p=3.31e-24  diff=+0.239 [+0.193, +0.285]
+  2-hop: sg16 vs sb_m16                  n=189 +2/-3  p=1.00e+00  diff=-0.005 [-0.028, +0.018]
+  3-4-hop: sg16 vs sb_m16                n=141 +0/-1  p=1.00e+00  diff=-0.007 [-0.021, +0.007]

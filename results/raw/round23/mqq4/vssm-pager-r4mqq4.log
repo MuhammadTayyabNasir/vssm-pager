@@ -1,0 +1,129 @@
+[{"stream_name":"stdout","time":0.788620292,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":0.789011891,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":0.789856473,"data":"big_pager_rwkv7.py a35a9fa513e7af0a\n"}
+,{"stream_name":"stdout","time":0.790098919,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":0.790367668,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":0.790442094,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":0.790636284,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":6.441783769,"data":"GPU 0: Tesla T4 (UUID: GPU-6f7f65fb-e245-d826-a537-33caed417e33)\n"}
+,{"stream_name":"stdout","time":6.441821779,"data":"GPU 1: Tesla T4 (UUID: GPU-26271891-df3f-f771-8acc-092768c8f84d)\n"}
+,{"stream_name":"stdout","time":109.653081234,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":147.875544222,"data":"\n"}
+,{"stream_name":"stdout","time":155.503022701,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":155.618877202,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:14:29,  7.63s/it]\n"}
+,{"stream_name":"stdout","time":156.176399861,"data":"Loading weights:  14%|█▎        | 144/1059 [00:07\u003c00:34, 26.34it/s]\n"}
+,{"stream_name":"stdout","time":156.656980174,"data":"Loading weights:  20%|██        | 217/1059 [00:08\u003c00:21, 39.71it/s]\n"}
+,{"stream_name":"stdout","time":156.759877075,"data":"Loading weights:  25%|██▍       | 263/1059 [00:08\u003c00:16, 47.25it/s]\n"}
+,{"stream_name":"stdout","time":157.48071463,"data":"Loading weights:  29%|██▉       | 308/1059 [00:08\u003c00:11, 62.78it/s]\n"}
+,{"stream_name":"stdout","time":159.280091369,"data":"Loading weights:  32%|███▏      | 344/1059 [00:09\u003c00:12, 59.12it/s]\n"}
+,{"stream_name":"stdout","time":160.776992311,"data":"Loading weights:  35%|███▍      | 370/1059 [00:11\u003c00:18, 36.61it/s]\n"}
+,{"stream_name":"stdout","time":162.581722271,"data":"Loading weights:  37%|███▋      | 393/1059 [00:12\u003c00:23, 28.65it/s]\n"}
+,{"stream_name":"stdout","time":164.055643271,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:25, 24.59it/s]\n"}
+,{"stream_name":"stdout","time":165.874271746,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:25, 23.90it/s]\n"}
+,{"stream_name":"stdout","time":167.4242599,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:25, 21.85it/s]\n"}
+,{"stream_name":"stdout","time":169.159327965,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:24, 21.68it/s]\n"}
+,{"stream_name":"stdout","time":170.735458065,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:24, 20.81it/s]\n"}
+,{"stream_name":"stdout","time":172.509201955,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:22, 20.85it/s]\n"}
+,{"stream_name":"stdout","time":173.644878089,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:24\u003c00:21, 20.12it/s]\n"}
+,{"stream_name":"stdout","time":174.162272423,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:25\u003c00:18, 22.16it/s]\n"}
+,{"stream_name":"stdout","time":174.949415426,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:26\u003c00:13, 27.55it/s]\n"}
+,{"stream_name":"stdout","time":175.901454197,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:27\u003c00:10, 30.70it/s]\n"}
+,{"stream_name":"stdout","time":177.439906761,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:28\u003c00:09, 31.79it/s]\n"}
+,{"stream_name":"stdout","time":178.860400275,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:29\u003c00:09, 27.78it/s]\n"}
+,{"stream_name":"stdout","time":178.970029742,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:30\u003c00:09, 26.24it/s]\n"}
+,{"stream_name":"stdout","time":180.811471408,"data":"Loading weights:  78%|███████▊  | 826/1059 [00:31\u003c00:08, 26.60it/s]\n"}
+,{"stream_name":"stdout","time":181.585280997,"data":"Loading weights:  81%|████████  | 855/1059 [00:32\u003c00:09, 21.57it/s]\n"}
+,{"stream_name":"stdout","time":181.883222455,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:33\u003c00:06, 26.17it/s]\n"}
+,{"stream_name":"stdout","time":182.134974433,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:34\u003c00:03, 35.20it/s]\n"}
+,{"stream_name":"stdout","time":182.502351102,"data":"Loading weights:  90%|█████████ | 954/1059 [00:34\u003c00:02, 46.17it/s]\n"}
+,{"stream_name":"stdout","time":182.907964123,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:34\u003c00:01, 54.56it/s]\n"}
+,{"stream_name":"stdout","time":183.083634637,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:35\u003c00:00, 60.91it/s]\n"}
+,{"stream_name":"stdout","time":183.08427024,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:35\u003c00:00, 76.74it/s]\n"}
+,{"stream_name":"stdout","time":183.084290506,"data":"Loading weights: 100%|██████████| 1059/1059 [00:35\u003c00:00, 30.08it/s]\n"}
+,{"stream_name":"stdout","time":184.286563395,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":184.286640374,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":184.286646057,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":186.13125397,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 174s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":186.13130335,"data":"\n"}
+,{"stream_name":"stdout","time":186.131308235,"data":"===== stage: mhqa =====\n"}
+,{"stream_name":"stdout","time":196.914662906,"data":"\n"}
+,{"stream_name":"stdout","time":197.042925762,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":197.165213113,"data":"Generating train split: 1734 examples [00:00, 13532.81 examples/s]\n"}
+,{"stream_name":"stdout","time":197.271706305,"data":"Generating train split: 3454 examples [00:00, 13844.21 examples/s]\n"}
+,{"stream_name":"stdout","time":197.386580163,"data":"Generating train split: 5311 examples [00:00, 15358.63 examples/s]\n"}
+,{"stream_name":"stdout","time":197.49747665,"data":"Generating train split: 7134 examples [00:00, 15549.18 examples/s]\n"}
+,{"stream_name":"stdout","time":197.620337627,"data":"Generating train split: 8912 examples [00:00, 15720.27 examples/s]\n"}
+,{"stream_name":"stdout","time":197.723321831,"data":"Generating train split: 10700 examples [00:00, 15300.51 examples/s]\n"}
+,{"stream_name":"stdout","time":197.835055311,"data":"Generating train split: 12481 examples [00:00, 15897.87 examples/s]\n"}
+,{"stream_name":"stdout","time":197.963544349,"data":"Generating train split: 14201 examples [00:00, 15740.42 examples/s]\n"}
+,{"stream_name":"stdout","time":198.075667309,"data":"Generating train split: 15875 examples [00:01, 14811.32 examples/s]\n"}
+,{"stream_name":"stdout","time":198.194696101,"data":"Generating train split: 17544 examples [00:01, 14832.40 examples/s]\n"}
+,{"stream_name":"stdout","time":198.242071898,"data":"Generating train split: 19119 examples [00:01, 14332.37 examples/s]\n"}
+,{"stream_name":"stdout","time":198.242093688,"data":"Generating train split: 19938 examples [00:01, 15021.65 examples/s]\n"}
+,{"stream_name":"stdout","time":198.242578949,"data":"\n"}
+,{"stream_name":"stdout","time":198.349439,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":198.393399906,"data":"Generating validation split: 1712 examples [00:00, 16057.91 examples/s]\n"}
+,{"stream_name":"stdout","time":198.393420749,"data":"Generating validation split: 2417 examples [00:00, 16046.98 examples/s]\n"}
+,{"stream_name":"stdout","time":205.87466589,"data":"[mhqa] 2417 questions (2417 answerable), padding pool 84559 paragraphs from train\n"}
+,{"stream_name":"stdout","time":670.697358488,"data":"    [1] mhqa #95 (2hop) want 'Plymouth Notch' (465s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":670.697404651,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe President of the United States (POTUS) is the head of state and head of'\n"}
+,{"stream_name":"stdout","time":832.744941026,"data":"    [2] mhqa #96 (4hop) want 'third-largest' (162s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":832.744981201,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n{\"name\": \"KnowledgeBaseQA\", \"arguments\": {\"question\": \"Among'\n"}
+,{"stream_name":"stdout","time":992.037113427,"data":"    [3] mhqa #97 (3hop) want 'Sales began worldwide in April 2012' (159s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":992.037155929,"data":"        oprm8k: '\\n\\nPlease answer the question by rephrasing it.\\n\\n'\n"}
+,{"stream_name":"stdout","time":1155.074928142,"data":"    [4] mhqa #98 (2hop) want 'Jamie Murray' (163s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1155.074964016,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n{\"name\": \"context-to-text\", \"content\": \"The 2016'\n"}
+,{"stream_name":"stdout","time":1314.672578977,"data":"    [5] mhqa #99 (3hop) want 'the Politburo' (160s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1314.672608321,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e\\n{\"name\": \"search\", \"arguments\": {\"query\": [\"Vladimir Age'\n"}
+,{"stream_name":"stdout","time":1474.331649076,"data":"    [6] mhqa #100 (4hop) want 'Rio Linda' (160s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1474.331679592,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n{\"type\": \"text\", \"text\": \"Context: The Shakespeare Bridge is a'\n"}
+,{"stream_name":"stdout","time":1633.531461351,"data":"    [7] mhqa #101 (4hop) want 'third-largest' (159s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1633.531487535,"data":"        oprm8k: '\\n\\n\u003ccontext: Alexander Golitzen (May 12, 1913 – July 19, 1991) was an American'\n"}
+,{"stream_name":"stdout","time":1790.154205122,"data":"    [8] mhqa #102 (2hop) want 'Harold Stanley' (157s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1790.154244762,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\nThe company preceding Metalmark Capital was named after the founder'\n"}
+,{"stream_name":"stdout","time":1948.449447397,"data":"    [9] mhqa #103 (3hop) want '1964' (158s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":1948.449495219,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\n\\nThe Things They Carried: The Things They Carried is a 1990 collection of linked short'\n"}
+,{"stream_name":"stdout","time":2083.628833169,"data":"    [10] mhqa #104 (3hop) want 'Wazir-e-Azam' (135s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2083.628873254,"data":"        oprm8k: ' Premier\\n\\n'\n"}
+,{"stream_name":"stdout","time":2243.724232531,"data":"    [11] mhqa #105 (2hop) want '323–272 BC' (160s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2243.724270806,"data":"        oprm8k: '\\n\\n\u003ctool_call\u003e\\n{\"name\": \"search\", \"arguments\": {\"query\": [\"Pyrrhic victory'\n"}
+,{"stream_name":"stdout","time":2407.311921039,"data":"    [12] mhqa #106 (2hop) want 'nearly 25,000' (164s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2407.311962331,"data":"        oprm8k: '\\n\\n\u003ccontext-paragraph\u003e\\nThe University of Wisconsin–Madison (also UW–Madison, or simply UW'\n"}
+,{"stream_name":"stdout","time":2558.860206161,"data":"    [13] mhqa #107 (2hop) want 'three different relationships he had in the past' (152s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2558.860246009,"data":"        oprm8k: '\\n\\n\u003ccontext: Beyoncé: In 2003, Beyoncé signed a contract with Columbia Records to provide her vocals for'\n"}
+,{"stream_name":"stdout","time":2713.243677975,"data":"    [14] mhqa #108 (2hop) want \"Hudson's Bay\" (154s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2713.243708229,"data":"        oprm8k: ' The river that the Kettle Generating Station is located on a tributary of is the Nelson River.\\n\\n'\n"}
+,{"stream_name":"stdout","time":2871.188445707,"data":"    [15] mhqa #109 (4hop) want 'Walter Sabo' (158s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":2871.188494793,"data":"        oprm8k: '\\n\\n\u003ccontext-answer\u003e\\n\u003c/context-answer\u003e\\n\\n\u003c|im_end|\u003e \\n\u003c|im'\n"}
+,{"stream_name":"stdout","time":3034.226655405,"data":"    [16] mhqa #110 (2hop) want 'Kaliningrad Oblast' (163s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3034.226694042,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe United States of America (USA), commonly known as the United States (U.S.)'\n"}
+,{"stream_name":"stdout","time":3198.450698361,"data":"    [17] mhqa #111 (3hop) want 'South Central Coast' (164s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3198.450731595,"data":"        oprm8k: '\\n\\n\u003cthought\u003e\\nThe question asks for the region of the country that contains Phu Luong, and then the'\n"}
+,{"stream_name":"stdout","time":3355.217099906,"data":"    [18] mhqa #112 (2hop) want 'Sheila Hancock' (157s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3355.217139106,"data":"        oprm8k: '\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e\\n\\n\u003ctool_output\u003e\\n\u003c/tool_output\u003e'\n"}
+,{"stream_name":"stdout","time":3486.898333887,"data":"    [19] mhqa #113 (2hop) want 'Keturah' (132s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3486.898370012,"data":"        oprm8k: ' Hagar\\n\\n'\n"}
+,{"stream_name":"stdout","time":3644.215608497,"data":"    [20] mhqa #114 (2hop) want '5am' (157s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3644.215638582,"data":"        oprm8k: '\\n\\n\u003cthought\u003e\\nThe question asks about the time of day when alcohol can be purchased in a specific state, which'\n"}
+,{"stream_name":"stdout","time":3800.960639915,"data":"    [21] mhqa #115 (2hop) want '1786' (157s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3800.960697186,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe 1st Governor-General of India was appointed by the British government in London. The first'\n"}
+,{"stream_name":"stdout","time":3961.323137757,"data":"    [22] mhqa #116 (4hop) want 'Green Bay' (160s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":3961.323203356,"data":"        oprm8k: '\\n\\nPlease answer the question by rephrasing it.\\n\\n'\n"}
+,{"stream_name":"stdout","time":4115.625966405,"data":"    [23] mhqa #117 (3hop) want 'Medieval Latin' (154s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":4115.626026355,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nSylvester I: Sylvester I (Latin: Sylvester I; c. 304'\n"}
+,{"stream_name":"stdout","time":4273.88188923,"data":"    [24] mhqa #118 (2hop) want 'Yongjia County' (158s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":4273.881937257,"data":"        oprm8k: '\\n\\n\u003ccontext:\\n\\n'\n"}
+,{"stream_name":"stdout","time":4437.872772269,"data":"    [25] mhqa #119 (2hop) want 'Deanna Russo' (164s) oprm8k=0\n"}
+,{"stream_name":"stdout","time":4437.872813655,"data":"        oprm8k: '\\n\\n\u003ccontext\u003e\\nThe X-Files: The X-Files is an American science fiction drama television series created by'\n"}
+,{"stream_name":"stdout","time":4437.872823395,"data":"[mhqa] mhqa n=25 (4232s) em: oprm8k:0.00\n"}
+,{"stream_name":"stdout","time":4437.872826485,"data":"  diag: \n"}
+,{"stream_name":"stdout","time":4437.896670221,"data":"\n"}
+,{"stream_name":"stdout","time":4437.896689459,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":4442.609408771,"data":"exit code 0 4436s\n"}
+,{"stream_name":"stderr","time":4444.635864256,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4444.635898318,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4444.836741366,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4444.836764866,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4445.560247418,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4446.432942157,"data":"[NbConvertApp] Writing 423239 bytes to __results__.html\n"}
+]
