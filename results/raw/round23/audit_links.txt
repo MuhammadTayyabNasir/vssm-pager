@@ -1,0 +1,16 @@
+Round 23 link audit: 330 test questions, 522 later-hop links (missing 0)
+How the bridge entity reaches the sentence that holds this hop's answer (selector sentence units):
+  same_sentence       384  74%
+  same_sentence_ci      0  0%
+  title_only           30  6%
+  other_sentence       26  5%
+  absent               68  13%
+  no_answer_sent       14  3%
+questions with at least one link not in the answer sentence: 114/330
+bridge entities with no capital letter: 1/522 (0%)
+answer-sentence opener when the link is not in it (category, opener): absent/other 57, absent/pronoun 3, absent/the_X 8, other_sentence/other 19, other_sentence/pronoun 4, other_sentence/the_X 3, title_only/other 11, title_only/pronoun 10, title_only/the_X 9
+one example per category (question | sub-question | bridge | title | answer sentence):
+  [title_only] Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic? | #1 is the co-official language of what country? | Serbian | Serbian language |  It is the official language of Serbia, co-official in the territory of Kosovo, and one of the three official languages of Bosnia and Herzegovina.
+  [absent] Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic? | Radio Television of #2 >> headquarters location | Kosovo | Media in Pristina | Media in Pristina: Media in Pristina have followed all elections held in Kosova, especially a great impact was noted in Kosova local elections, 2013,where media
+  [no_answer_sent] Who is Grant Park, in the largest city by population in the state where WEKL is found, named after? | who is grant park in #2 named after | Atlanta | Grant Park, Atlanta | 
+  [other_sentence] What does SEAL stand for in the military group that is part of the military branch that operates USS Dour? | what does seal stand for in #2 seals | U.S. Navy | United States Navy SEALs | United States Navy SEALs: The United States Navy's ``Sea, Air, and Land ''Teams, commonly abbreviated as the Navy SEALs, are the U.
