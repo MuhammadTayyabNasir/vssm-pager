@@ -1,0 +1,73 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:06,  7.66s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:35, 25.93it/s]
+Loading weights:  19%|█▉        | 204/1059 [00:08<00:23, 36.99it/s]
+Loading weights:  23%|██▎       | 243/1059 [00:08<00:18, 45.02it/s]
+Loading weights:  26%|██▌       | 271/1059 [00:08<00:14, 54.33it/s]
+Loading weights:  28%|██▊       | 298/1059 [00:09<00:12, 59.97it/s]
+Loading weights:  31%|███       | 327/1059 [00:09<00:10, 70.36it/s]
+Loading weights:  33%|███▎      | 346/1059 [00:09<00:11, 61.55it/s]
+Loading weights:  34%|███▍      | 361/1059 [00:11<00:23, 29.22it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:26, 25.18it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:27, 23.08it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:27, 22.16it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:26, 21.69it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:21, 25.36it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:19<00:17, 29.39it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:19<00:12, 38.08it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:20<00:09, 45.15it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:20<00:07, 54.52it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:20<00:05, 62.10it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:21<00:04, 72.36it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:21<00:04, 73.74it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:21<00:02, 90.78it/s]
+Loading weights:  76%|███████▋  | 810/1059 [00:21<00:02, 100.28it/s]
+Loading weights:  78%|███████▊  | 824/1059 [00:22<00:02, 80.63it/s] 
+Loading weights:  82%|████████▏ | 870/1059 [00:22<00:01, 126.01it/s]
+Loading weights:  84%|████████▍ | 891/1059 [00:22<00:01, 101.59it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:22<00:01, 122.94it/s]
+Loading weights:  89%|████████▉ | 940/1059 [00:22<00:00, 130.39it/s]
+Loading weights:  90%|█████████ | 958/1059 [00:23<00:00, 113.96it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:23<00:00, 104.34it/s]
+Loading weights:  96%|█████████▋| 1021/1059 [00:23<00:00, 133.62it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:23<00:00, 139.50it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:23<00:00, 44.50it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 179s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mhqa =====
+
+Generating train split:   0%|          | 0/19938 [00:00<?, ? examples/s]
+Generating train split:   4%|▍         | 864/19938 [00:00<00:03, 5829.85 examples/s]
+Generating train split:  13%|█▎        | 2589/19938 [00:00<00:01, 10072.62 examples/s]
+Generating train split:  22%|██▏       | 4340/19938 [00:00<00:01, 12148.52 examples/s]
+Generating train split:  31%|███       | 6229/19938 [00:00<00:01, 13496.67 examples/s]
+Generating train split:  40%|████      | 8006/19938 [00:00<00:00, 14104.05 examples/s]
+Generating train split:  49%|████▉     | 9797/19938 [00:00<00:00, 14724.45 examples/s]
+Generating train split:  58%|█████▊    | 11616/19938 [00:00<00:00, 15373.89 examples/s]
+Generating train split:  67%|██████▋   | 13376/19938 [00:00<00:00, 15498.65 examples/s]
+Generating train split:  76%|███████▌  | 15055/19938 [00:01<00:00, 15029.08 examples/s]
+Generating train split:  84%|████████▍ | 16725/19938 [00:01<00:00, 14785.72 examples/s]
+Generating train split:  92%|█████████▏| 18341/19938 [00:01<00:00, 14467.50 examples/s]
+Generating train split: 100%|██████████| 19938/19938 [00:01<00:00, 14587.80 examples/s]
+Generating train split: 100%|██████████| 19938/19938 [00:01<00:00, 14015.51 examples/s]
+
+Generating validation split:   0%|          | 0/2417 [00:00<?, ? examples/s]
+Generating validation split:  71%|███████   | 1712/2417 [00:00<00:00, 15425.70 examples/s]
+Generating validation split: 100%|██████████| 2417/2417 [00:00<00:00, 13070.33 examples/s]
+[mhqa] 2417 questions, 2417 answerable
+    [1] mhqa #200 (3hop) want 'January 2015' (727s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context>\nThe 1954 elections were'
+        sgfill: '\n\n<context>\nThe United States House of'
+        sb_m16: '\n\n<answer>\n1954\n</answer'
+        sb_fill: '\n\n<answer>\n1954\n</answer'
+        gold: '\n\n<answer>\nThe party with majorities'
+        qonly: '\n\nAssistant: <think>Okay, let'
+        oprm2k: '\n\nPlease answer the question by rephrasing it'
+        oprm8k: '\n<tool_output>\n</tool_'

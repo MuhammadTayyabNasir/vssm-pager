@@ -1,0 +1,81 @@
+[{"stream_name":"stdout","time":2.84200953,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":2.8429085560000003,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":2.843430075,"data":"big_pager_rwkv7.py 0fef98e7dc529faf\n"}
+,{"stream_name":"stdout","time":2.843655285,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":2.843885736,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":2.843989181,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":2.8442237649999997,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":11.213000978,"data":"GPU 0: Tesla T4 (UUID: GPU-28221de5-5259-e25c-75c1-42cbf0b0f361)\n"}
+,{"stream_name":"stdout","time":11.213036102,"data":"GPU 1: Tesla T4 (UUID: GPU-2691711e-307f-1242-5c1b-51c2202c6cd2)\n"}
+,{"stream_name":"stdout","time":138.422204012,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":177.353028548,"data":"\n"}
+,{"stream_name":"stdout","time":185.015129404,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":185.154552524,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:15:06,  7.66s/it]\n"}
+,{"stream_name":"stdout","time":185.651677282,"data":"Loading weights:  14%|█▎        | 143/1059 [00:07\u003c00:35, 25.93it/s]\n"}
+,{"stream_name":"stdout","time":185.977490261,"data":"Loading weights:  19%|█▉        | 204/1059 [00:08\u003c00:23, 36.99it/s]\n"}
+,{"stream_name":"stdout","time":186.086229701,"data":"Loading weights:  23%|██▎       | 243/1059 [00:08\u003c00:18, 45.02it/s]\n"}
+,{"stream_name":"stdout","time":186.374177484,"data":"Loading weights:  26%|██▌       | 271/1059 [00:08\u003c00:14, 54.33it/s]\n"}
+,{"stream_name":"stdout","time":186.577966975,"data":"Loading weights:  28%|██▊       | 298/1059 [00:09\u003c00:12, 59.97it/s]\n"}
+,{"stream_name":"stdout","time":187.048465107,"data":"Loading weights:  31%|███       | 327/1059 [00:09\u003c00:10, 70.36it/s]\n"}
+,{"stream_name":"stdout","time":188.801421736,"data":"Loading weights:  33%|███▎      | 346/1059 [00:09\u003c00:11, 61.55it/s]\n"}
+,{"stream_name":"stdout","time":190.395429076,"data":"Loading weights:  34%|███▍      | 361/1059 [00:11\u003c00:23, 29.22it/s]\n"}
+,{"stream_name":"stdout","time":192.055089569,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:26, 25.18it/s]\n"}
+,{"stream_name":"stdout","time":193.665580194,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:27, 23.08it/s]\n"}
+,{"stream_name":"stdout","time":195.256586903,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:27, 22.16it/s]\n"}
+,{"stream_name":"stdout","time":196.074030166,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:26, 21.69it/s]\n"}
+,{"stream_name":"stdout","time":196.79844109,"data":"Loading weights:  50%|████▉     | 525/1059 [00:18\u003c00:21, 25.36it/s]\n"}
+,{"stream_name":"stdout","time":197.084755221,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:19\u003c00:17, 29.39it/s]\n"}
+,{"stream_name":"stdout","time":197.505745921,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:19\u003c00:12, 38.08it/s]\n"}
+,{"stream_name":"stdout","time":197.821765411,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:20\u003c00:09, 45.15it/s]\n"}
+,{"stream_name":"stdout","time":198.182812676,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:20\u003c00:07, 54.52it/s]\n"}
+,{"stream_name":"stdout","time":198.464080507,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:20\u003c00:05, 62.10it/s]\n"}
+,{"stream_name":"stdout","time":198.894266226,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:21\u003c00:04, 72.36it/s]\n"}
+,{"stream_name":"stdout","time":199.059778228,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:21\u003c00:04, 73.74it/s]\n"}
+,{"stream_name":"stdout","time":199.194762558,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:21\u003c00:02, 90.78it/s]\n"}
+,{"stream_name":"stdout","time":199.529510791,"data":"Loading weights:  76%|███████▋  | 810/1059 [00:21\u003c00:02, 100.28it/s]\n"}
+,{"stream_name":"stdout","time":199.636342812,"data":"Loading weights:  78%|███████▊  | 824/1059 [00:22\u003c00:02, 80.63it/s] \n"}
+,{"stream_name":"stdout","time":199.981617653,"data":"Loading weights:  82%|████████▏ | 870/1059 [00:22\u003c00:01, 126.01it/s]\n"}
+,{"stream_name":"stdout","time":200.113606745,"data":"Loading weights:  84%|████████▍ | 891/1059 [00:22\u003c00:01, 101.59it/s]\n"}
+,{"stream_name":"stdout","time":200.232174461,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:22\u003c00:01, 122.94it/s]\n"}
+,{"stream_name":"stdout","time":200.452730091,"data":"Loading weights:  89%|████████▉ | 940/1059 [00:22\u003c00:00, 130.39it/s]\n"}
+,{"stream_name":"stdout","time":200.774840156,"data":"Loading weights:  90%|█████████ | 958/1059 [00:23\u003c00:00, 113.96it/s]\n"}
+,{"stream_name":"stdout","time":200.906281678,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:23\u003c00:00, 104.34it/s]\n"}
+,{"stream_name":"stdout","time":201.115475588,"data":"Loading weights:  96%|█████████▋| 1021/1059 [00:23\u003c00:00, 133.62it/s]\n"}
+,{"stream_name":"stdout","time":201.148245729,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:23\u003c00:00, 139.50it/s]\n"}
+,{"stream_name":"stdout","time":201.148339774,"data":"Loading weights: 100%|██████████| 1059/1059 [00:23\u003c00:00, 44.50it/s] \n"}
+,{"stream_name":"stdout","time":201.883270688,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":201.883292908,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":201.883296984,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":202.999705393,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 179s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":202.999729597,"data":"\n"}
+,{"stream_name":"stdout","time":202.99973338,"data":"===== stage: mhqa =====\n"}
+,{"stream_name":"stdout","time":209.496130494,"data":"\n"}
+,{"stream_name":"stdout","time":209.644572531,"data":"Generating train split:   0%|          | 0/19938 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":209.772130805,"data":"Generating train split:   4%|▍         | 864/19938 [00:00\u003c00:03, 5829.85 examples/s]\n"}
+,{"stream_name":"stdout","time":209.88860626,"data":"Generating train split:  13%|█▎        | 2589/19938 [00:00\u003c00:01, 10072.62 examples/s]\n"}
+,{"stream_name":"stdout","time":210.009278759,"data":"Generating train split:  22%|██▏       | 4340/19938 [00:00\u003c00:01, 12148.52 examples/s]\n"}
+,{"stream_name":"stdout","time":210.125617027,"data":"Generating train split:  31%|███       | 6229/19938 [00:00\u003c00:01, 13496.67 examples/s]\n"}
+,{"stream_name":"stdout","time":210.237223628,"data":"Generating train split:  40%|████      | 8006/19938 [00:00\u003c00:00, 14104.05 examples/s]\n"}
+,{"stream_name":"stdout","time":210.345304738,"data":"Generating train split:  49%|████▉     | 9797/19938 [00:00\u003c00:00, 14724.45 examples/s]\n"}
+,{"stream_name":"stdout","time":210.456814008,"data":"Generating train split:  58%|█████▊    | 11616/19938 [00:00\u003c00:00, 15373.89 examples/s]\n"}
+,{"stream_name":"stdout","time":210.576401904,"data":"Generating train split:  67%|██████▋   | 13376/19938 [00:00\u003c00:00, 15498.65 examples/s]\n"}
+,{"stream_name":"stdout","time":210.693710922,"data":"Generating train split:  76%|███████▌  | 15055/19938 [00:01\u003c00:00, 15029.08 examples/s]\n"}
+,{"stream_name":"stdout","time":210.811112631,"data":"Generating train split:  84%|████████▍ | 16725/19938 [00:01\u003c00:00, 14785.72 examples/s]\n"}
+,{"stream_name":"stdout","time":210.918386253,"data":"Generating train split:  92%|█████████▏| 18341/19938 [00:01\u003c00:00, 14467.50 examples/s]\n"}
+,{"stream_name":"stdout","time":210.918738505,"data":"Generating train split: 100%|██████████| 19938/19938 [00:01\u003c00:00, 14587.80 examples/s]\n"}
+,{"stream_name":"stdout","time":210.918751896,"data":"Generating train split: 100%|██████████| 19938/19938 [00:01\u003c00:00, 14015.51 examples/s]\n"}
+,{"stream_name":"stdout","time":210.919161613,"data":"\n"}
+,{"stream_name":"stdout","time":211.03045894,"data":"Generating validation split:   0%|          | 0/2417 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":211.104409393,"data":"Generating validation split:  71%|███████   | 1712/2417 [00:00\u003c00:00, 15425.70 examples/s]\n"}
+,{"stream_name":"stdout","time":211.104431712,"data":"Generating validation split: 100%|██████████| 2417/2417 [00:00\u003c00:00, 13070.33 examples/s]\n"}
+,{"stream_name":"stdout","time":211.739192152,"data":"[mhqa] 2417 questions, 2417 answerable\n"}
+,{"stream_name":"stdout","time":940.180954788,"data":"    [1] mhqa #200 (3hop) want 'January 2015' (727s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 qonly=0 oprm2k=0 oprm8k=0\n"}
+,{"stream_name":"stdout","time":940.180996594,"data":"        sg16: '\\n\\n\u003ccontext\u003e\\nThe 1954 elections were'\n"}
+,{"stream_name":"stdout","time":940.181002884,"data":"        sgfill: '\\n\\n\u003ccontext\u003e\\nThe United States House of'\n"}
+,{"stream_name":"stdout","time":940.181007694,"data":"        sb_m16: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer'\n"}
+,{"stream_name":"stdout","time":940.181011971,"data":"        sb_fill: '\\n\\n\u003canswer\u003e\\n1954\\n\u003c/answer'\n"}
+,{"stream_name":"stdout","time":940.181016473,"data":"        gold: '\\n\\n\u003canswer\u003e\\nThe party with majorities'\n"}
+,{"stream_name":"stdout","time":940.18102115,"data":"        qonly: '\\n\\nAssistant: \u003cthink\u003eOkay, let'\n"}
+,{"stream_name":"stdout","time":940.181025797,"data":"        oprm2k: '\\n\\nPlease answer the question by rephrasing it'\n"}
+,{"stream_name":"stdout","time":940.181030288,"data":"        oprm8k: '\\n\u003ctool_output\u003e\\n\u003c/tool_'\n"}
+]

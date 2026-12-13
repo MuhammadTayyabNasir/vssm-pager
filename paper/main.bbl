@@ -151,6 +151,12 @@ Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
   Knowledge-Intensive Multi-Step Questions}, 2022.
 \newblock Published at ACL 2023.
 
+\bibitem{trivedi2022musique}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {MuSiQue: Multihop Questions via Single-hop Question Composition}.
+\newblock {\em Transactions of the Association for Computational Linguistics},
+  10, 2022.
+
 \bibitem{yadav2019rocc}
 Vikas Yadav, Steven Bethard, and Mihai Surdeanu.
 \newblock {Quick and (not so) Dirty: Unsupervised Selection of Justification
