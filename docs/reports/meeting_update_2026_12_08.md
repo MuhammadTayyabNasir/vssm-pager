@@ -34,7 +34,7 @@ Covers everything since the 4th meeting (Nov 17, 2026). Detailed results are in 
 - **Repository:** reorganised, README and MIT licence added; public now (github.com/MuhammadTayyabNasir/vssm-pager).
 
 ## 5. Where We Are Moving
-- **This week:** Rounds 21–23 are finished and in the paper; the 7th review round is running; then polishing for submission.
+- **This week:** Rounds 21–23 are finished and in the paper; the 7th review (Codex) said weak accept, 4/5, with wording fixes only, all applied; then polishing for submission.
 - **Possible additions (need your input):** a link rule that does not depend on capital letters (for example, entities found with the model's own features), tested again on MuSiQue after a novelty check; the sentence method on a second architecture; or submit now as a focused workshop paper with the narrowed claims.
 
 ## 6. Questions He Might Ask (with short answers)
@@ -53,4 +53,4 @@ Covers everything since the 4th meeting (Nov 17, 2026). Detailed results are in 
 - **What happens without capitalised names, for example lower-case text?** The name links collapse (qa3 0.47 to 0.11) while keyword search is unaffected. We report it as a limitation. A possible fix is to find entities with the model's own features, which needs a novelty check first.
 - **Is comparing against OPRM at different token budgets fair?** Against keyword search we match reader tokens exactly. OPRM reads all 128K tokens in chunks, so it uses far more compute than our method; winning with fewer tokens is the point, not a hidden advantage.
 - **Can others reproduce it?** Yes. All code, the exact code of every run, raw outputs and the job builder are in the public GitHub repo with a README and MIT licence. Runs use free Kaggle T4 GPUs.
-- **When can you submit?** About a week: Rounds 21–23 are finished and in the paper, the 5th review said weak accept, and the 7th review is running; what remains is polishing. It depends on the venue and on whether we first try a link rule that does not use capital letters.
+- **When can you submit?** About a week: Rounds 21–23 are finished and in the paper, the 7th review said weak accept (4/5) with wording fixes only, now applied; what remains is polishing. It depends on the venue and on whether we first try a link rule that does not use capital letters.

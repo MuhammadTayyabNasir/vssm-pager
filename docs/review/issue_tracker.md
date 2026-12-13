@@ -92,3 +92,14 @@ Verdict unchanged 4/5; both primaries winning after fixes -> 5/5; mixed or null 
 | D7 | power: n=100 too small | 330 test questions for the cheap sentence arms (P2), 100 for OPRM (P1) | done 2026-12-09 (code/plan; awaits smoke 2) |
 | P | paper: scope to RWKV-7 7.2B; qualify the 0.5% efficiency figure; keep reset claims to matched-evidence comparisons | wording | done 2026-12-09 (abstract, contribution 1, conclusion, three new limitation items) |
 Notes on how the fixes were applied: D2 answer lengths audited with the RWKV tokenizer on all 2417 dev questions (shortest valid answer: median 3 tokens, p99 10, max 21; no empty target), so max_new = 24 for every arm with a first-line stop (mh_answer). D3: one paragraph list per question; it is fitted to 131072 tokens in the ORIGINAL rendering, and the lower-cased copy of the same list is about 5% longer (~137.5K), because fitting both would shorten the primary books to ~125K. D4: dataset pinned (c8f4f8c9...), padding from the train split; 206 of 330 test questions have a supporting paragraph whose text also occurs in train, but padding never uses a paragraph with one of the question's own titles, so no gold paragraph is duplicated. D7: test = 330 questions (P2), P1 = 100 of them.
+
+## Round 7 (Codex, gpt-6.2-astra medium, 2026-12-13): review of the paper after the MuSiQue replication
+Verdict: weak accept, 4/5, confidence 4/5. No deviation invalidates the replication; no rerun needed. Review: docs/review/review_r7.md.
+| # | Issue | Fix | Status |
+|---|---|---|---|
+| R7.1 | Scope still loose: "does not transfer to real text" (Intro); Conclusion "worked better in our tests"; Claim 1 mixes RULER note result with BABILong sentence claim; Limitations "positive multi-hop results" | Intro now "the frozen selector lost to matched BM25+PRF on padded MuSiQue-Ans"; Conclusion limited to BABILong (and RULER with notes); Claim 1 separates notes (RULER) from sentences; Limitations says "positive name-link results" | done |
+| R7.2 | Unsupported mechanism claims: "questions do need more than one hop", "links fan out" stated as fact, secondary inference "fresh-state re-read still helps" | Rewritten as the measured drop (0.32 to 0.25); fan-out labelled a hypothesis without a fact-level audit; padding answer hits (13.65 per book) reported; secondary sentence ends at the paired result | done |
+| R7.3 | OPRM diagnostic mixed two marginals over 120 dev+test questions | Recomputed on the 100 P1 questions from raw rows: right answer in some chunk 0/100, chunk with all supports 2/100 | done |
+| R7.4 | Equivalence language ("keyword search does as well"); P1 interval missing | "no advantage of the name-link rule detected on qa1, qa4, qa5"; P1 interval [-0.007, +0.047] added; secondary p labelled unadjusted | done |
+| R7.5 | 5/5 would need a pre-registered positive result on natural multi-hop text with a reader above floor | Not done; noted as future work | open |
+
