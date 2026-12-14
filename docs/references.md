@@ -74,6 +74,12 @@ Working tagline: *Remember the words, not the state: training-free multi-hop mem
 | C31 | Read the Route / HyperAddress (Liu, Chen, Yuan) | arXiv 2610.35412 | ok (arXiv API 2026-12-14) | LLM addressing heads steer PPR multi-hop retrieval; MuSiQue/2Wiki/HotpotQA; closest prior art to model-internal linking |
 | C32 | Beyond State Capacity: Why Retrieval Breaks in Mamba (Yarden et al.) | arXiv 2610.19709 | ok (arXiv API 2026-12-14) | Linear probes on Mamba recurrent states for retrieval |
 | C33 | Lost in State Space: Probing Frozen Mamba Representations | arXiv 2605.00253 | ok (arXiv API 2026-12-14) | Frozen Mamba token outputs as sentence features |
+| C34 | Retrieval Augmented Generation or Long-Context LLMs? / Self-Route (Li et al.) | arXiv 2407.16833 | ok (arXiv API 2026-12-14) | RAG vs long context for transformers; hybrid router. Not recurrent |
+| C35 | Long Context vs. RAG for LLMs: An Evaluation and Revisits (Li et al.) | arXiv 2501.01880 | ok (arXiv API 2026-12-14) | RAG vs long-context survey/eval, transformers |
+| C36 | The Bottleneck Is Retrieval, Not Reading (EBG) | arXiv 2610.26951 | ok (arXiv API 2026-12-14) | Similarity retrieval finds any relevant chunk far more often than all chunks a multi-fact query needs; long-context transformers avoid this |
+| C37 | When Less Memory Helps: Selective Recall and Compression Pressure in Recurrent Models | arXiv 2611.40596 | ok (arXiv API 2026-12-14) | RWKV-7 cued recall works mostly by token matching; question-first helps |
+| C38 | PRECOG: Structured Memory for Edge LMs via O(1) SSM State Injection | arXiv 2608.02560 | ok (arXiv API 2026-12-14) | Opposite thesis: inject stored SSM states instead of re-reading; matches in-context RAG at 1.2B |
+| C39 | Q-RAG: Long Context Multi-step Retrieval | arXiv 2511.07328 | ok (arXiv API 2026-12-14) | Learned multi-step retriever for long-context multi-hop QA; candidate strong picker |
 
 ## D. Models, benchmarks, tools, statistics
 | # | Paper | ID | Check | Note |
