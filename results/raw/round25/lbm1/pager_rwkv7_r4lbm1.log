@@ -1,0 +1,451 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:10,  7.67s/it]
+Loading weights:  14%|█▎        | 144/1059 [00:07<00:34, 26.28it/s]
+Loading weights:  21%|██▏       | 227/1059 [00:08<00:19, 41.71it/s]
+Loading weights:  26%|██▋       | 279/1059 [00:08<00:15, 51.92it/s]
+Loading weights:  30%|██▉       | 316/1059 [00:09<00:12, 60.27it/s]
+Loading weights:  32%|███▏      | 344/1059 [00:09<00:12, 55.40it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:11<00:20, 33.47it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:23, 27.98it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:24, 25.39it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:25, 23.51it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:25, 22.11it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:24, 21.78it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.78it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 20.72it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:20, 21.18it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:16, 24.39it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:25<00:11, 31.60it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:25<00:08, 39.11it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:26<00:06, 50.49it/s]
+Loading weights:  73%|███████▎  | 777/1059 [00:26<00:04, 58.55it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:26<00:05, 53.06it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:26<00:03, 74.64it/s]
+Loading weights:  79%|███████▉  | 836/1059 [00:26<00:02, 77.34it/s]
+Loading weights:  81%|████████  | 855/1059 [00:27<00:02, 76.79it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:27<00:02, 81.15it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:27<00:01, 87.79it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:28<00:01, 85.61it/s]
+Loading weights:  95%|█████████▍| 1001/1059 [00:28<00:00, 119.53it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:28<00:00, 107.40it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:28<00:00, 121.77it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:28<00:00, 36.65it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 170s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: lbmus =====
+[lbmus] LongBench musique: 200 rows, sha16 4ac69b91281c4ec6
+    [1] #0 16224 tok want ['Maria Bello'] (478s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nAnswer:\nPatricia Collinge'
+        oprm_f1k: '\n\nPassage 1:\nGrown Ups\nGrown Ups is a 2010 American'
+        oprm_f2k: ' Fatima Sheikh'
+        oprm_f3k: "\n<think>Okay, let's see. The user is asking who plays the wife of the"
+        oprm_nf: '\nSalma Hayek'
+    [2] #1 15905 tok want ['Manhattan Project'] (165s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.50 oprm_nf=0.25
+        vanilla: '\nThe person who provided evidence to suggest the existence of the neutron was a participant of the Cavend'
+        oprm_f1k: '\nThe discovery of the neutron and its properties was central to the extraordinary developments in atomic physics in the'
+        oprm_f2k: '\nThe discovery of the neutron and its properties was central to the extraordinary developments in atomic physics in the'
+        oprm_f3k: ' Chadwick was a participant of the Manhattan Project.'
+        oprm_nf: ' The person who provided evidence to suggest the existence of the neutron was a participant of the Manhattan Project.'
+    [3] #2 15878 tok want ['Knowsley', 'Metropolitan Borough of Knowsley'] (119s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.12
+        vanilla: '\nPassage 1:\nCallum McManaman\nCallum McManaman (born 1'
+        oprm_f1k: ''
+        oprm_f2k: ''
+        oprm_f3k: '\nPassage 1:\nThe Nationality and Borders Bill\nThe Nationality and Borders'
+        oprm_nf: '\nPassage 1:\nBritish nationality law\nBritish nationality law is the law of the United Kingdom'
+    [4] #3 16216 tok want ['Sebastian Cabot'] (135s) vanilla=1.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=0.00
+        vanilla: ' Sebastian Cabot'
+        oprm_f1k: ' Sebastian Cabot'
+        oprm_f2k: ' Sebastian Cabot'
+        oprm_f3k: ' Sebastian Cabot'
+        oprm_nf: " <think>\nOkay, let's tackle this question. The user is asking about the child of"
+    [5] #4 16640 tok want ['Sherry Boucher'] (130s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nRed River (1948 film)\nRed River is a 1948'
+        oprm_f1k: ' '
+        oprm_f2k: ' '
+        oprm_f3k: '\nAnswer:\nError'
+        oprm_nf: ' '
+    [6] #5 15938 tok want ['1 December 2010'] (119s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: "\nThe last time Peter Till's sports team beat the winner of the 1894-95 FA Cup"
+        oprm_f1k: ' 1894-95 FA Cup'
+        oprm_f2k: ' 1894-95 FA Cup'
+        oprm_f3k: ' '
+        oprm_nf: ' 2005-2010'
+    [7] #6 16251 tok want ["Tatum O'Neal"] (119s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nGreen Ice (soundtrack)\nGreen Ice is the soundtrack to the'
+        oprm_f1k: ''
+        oprm_f2k: ''
+        oprm_f3k: ''
+        oprm_nf: ' '
+    [8] #7 16241 tok want ['22'] (124s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nLa Silvia\nLa Silvia is a dramatic comedy in three acts'
+        oprm_f1k: '\nError'
+        oprm_f2k: '\nError'
+        oprm_f3k: '\nError'
+        oprm_nf: '\n2'
+    [9] #8 15076 tok want ['1912'] (108s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\n1879'
+        oprm_f1k: ' 1912'
+        oprm_f2k: ' 1912'
+        oprm_f3k: ' 1921'
+        oprm_nf: ' 1912'
+    [10] #9 16036 tok want ['ATS - 6 (Applications Technology Satellite - 6)', 'ATS-6'] (126s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 11:\nINSAT-4CR\nINSAT-4CR is an experimental'
+        oprm_f1k: ' LEO'
+        oprm_f2k: ' ATS-6'
+        oprm_f3k: '\nError'
+        oprm_nf: ' Project West Ford'
+    [11] #10 16532 tok want ['James Howard Meredith', 'James Meredith'] (125s) vanilla=1.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nJames Meredith'
+        oprm_f1k: ' James Meredith'
+        oprm_f2k: ' James Meredith'
+        oprm_f3k: ' '
+        oprm_nf: ' James Meredith'
+    [12] #11 15914 tok want ['University of Cambridge', 'Cambridge'] (116s) vanilla=0.13 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.29 oprm_nf=0.00
+        vanilla: '\nThe prize named after the author of Lectures on Jurisprudence is awarded by the Royal'
+        oprm_f1k: ' Gyldendal Norsk Forlag'
+        oprm_f2k: ' '
+        oprm_f3k: '\nThe Royal Society of Edinburgh'
+        oprm_nf: ' '
+    [13] #12 16495 tok want ['Tom Hood', 'Thomas Hood'] (145s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nPassage 15:\nThe Battle of the Somme\nThe Battle of the Somme ('
+        oprm_f1k: ' Tom Hood'
+        oprm_f2k: "\n<think>Okay, let's see. The user is asking who Frances Freeling Broder"
+        oprm_f3k: ' '
+        oprm_nf: ' Tom Hood'
+    [14] #13 16190 tok want ['Jennifer Connelly'] (141s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nEmily Johnson'
+        oprm_f1k: ' Emily Johnson'
+        oprm_f2k: ' Emily Johnson'
+        oprm_f3k: ' LaTanya Richardson'
+        oprm_nf: ' Emily Johnson'
+    [15] #14 13058 tok want ['Thaba Putsoa'] (124s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe source of the river that is the mouth of the Caledon River is the confluen'
+        oprm_f1k: ''
+        oprm_f2k: ''
+        oprm_f3k: '\n\nThe source of the river that is the mouth of the Caledon River is the Drakens'
+        oprm_nf: ' '
+    [16] #15 16125 tok want ['Rialto Bridge', 'Ponte di Rialto'] (139s) vanilla=0.00 oprm_f1k=0.40 oprm_f2k=0.50 oprm_f3k=0.00 oprm_nf=0.50
+        vanilla: '\nMariefred Charterhouse'
+        oprm_f1k: ' Royal Albert Bridge'
+        oprm_f2k: '\nThe Goodpasture Bridge'
+        oprm_f3k: ' '
+        oprm_nf: '\nThe Goodpasture Bridge'
+    [17] #16 16395 tok want ['January 2015'] (140s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe party that gained control of Congress in the midterm elections in 1946 was the Republican Party'
+        oprm_f1k: '\n1947'
+        oprm_f2k: ' '
+        oprm_f3k: ' '
+        oprm_nf: '\nThe party that gained control of Congress in the midterm elections in 1946 was the Republican Party'
+    [18] #17 16471 tok want ['Clifton College'] (144s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe producer of Julius Caesar, John Houseman, studied at the University of California, Berkeley,'
+        oprm_f1k: '\nThe Juilliard School'
+        oprm_f2k: '\nThe producer of Julius Caesar, George Clooney, studied at the University of California, Los Angeles'
+        oprm_f3k: '\nThe producer of Julius Caesar, John Houseman, studied at the University of California, Berkeley,'
+        oprm_nf: '\nThe producer of Julius Caesar studied or worked at the University of California, Berkeley.'
+    [19] #18 16384 tok want ['Malko Tarnovo Municipality'] (112s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nPassage 1:\nMehmet Hayri Tarhan\nMehmet Hayri Tar'
+        oprm_f1k: '\nMalko Tarnovo Municipality'
+        oprm_f2k: '\nMalko Tarnovo Municipality'
+        oprm_f3k: '\nError'
+        oprm_nf: '\nMalko Tarnovo Municipality'
+    [20] #19 16538 tok want ['Natalie Albino', 'Nina Sky'] (132s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.31
+        vanilla: '\nPassage 1:\nHeartbeat (in the Brain)\nHeartbeat in the Brain is'
+        oprm_f1k: "\n\nAssistant: <think>\nOkay, let's tackle this question. The user is asking"
+        oprm_f2k: ' '
+        oprm_f3k: ''
+        oprm_nf: ' The performer of Heartbeat is named after the song "Heartbeat" by Nina Sky.'
+    [21] #20 16187 tok want ['University of Toronto', 'UT'] (130s) vanilla=1.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nUniversity of Toronto'
+        oprm_f1k: ' '
+        oprm_f2k: '\nPassage 3:\nAlgernon Methuen\nSir Algernon Marshall Stedman Meth'
+        oprm_f3k: '\nPassage 1:\nAlgernon Methuen\nSir Algernon Marshall Stedman Meth'
+        oprm_nf: ' '
+    [22] #21 16339 tok want ['1986'] (112s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\n1984'
+        oprm_f1k: ' 1984'
+        oprm_f2k: ' 1984'
+        oprm_f3k: ' 1998'
+        oprm_nf: ' 1984'
+    [23] #22 16526 tok want ['Food Safety Modernization Act (FSMA)'] (141s) vanilla=0.22 oprm_f1k=0.00 oprm_f2k=0.20 oprm_f3k=0.21 oprm_nf=0.20
+        vanilla: '\nThe Food and Drug Administration (FDA) is the agency responsible for regulating the safety and efficacy'
+        oprm_f1k: '\n\nError'
+        oprm_f2k: ' The food safety system of the agency that has the authority to decide if a drug is marketed otc'
+        oprm_f3k: ' The Food and Drug Administration (FDA) is the agency responsible for regulating the safety and efficacy of'
+        oprm_nf: ' The food safety system of the agency that has the authority to decide if a drug is marketed otc'
+    [24] #23 15701 tok want ['Francisco Guterres'] (158s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\n<think>We need to answer the question: "Who is the president of the newly declared'
+        oprm_f1k: ' Xanana Gusmão'
+        oprm_f2k: ' Xanana Gusmão'
+        oprm_f3k: " <think>Okay, let's tackle this question. The user is asking about the president of the"
+        oprm_nf: " <think>Okay, let's see. The user is asking about the president of the newly declared"
+    [25] #24 16438 tok want ['General Edward Pakenham', 'Edward Pakenham'] (132s) vanilla=0.00 oprm_f1k=0.40 oprm_f2k=0.40 oprm_f3k=0.40 oprm_nf=0.40
+        vanilla: '\nPassage 1:\nBattle of New Orleans\nThe Battle of New Orleans was fought on January'
+        oprm_f1k: ' General Wolfe'
+        oprm_f2k: ' General Wolfe'
+        oprm_f3k: ' General Wolfe'
+        oprm_nf: ' General Wolfe'
+    [26] #25 15538 tok want ['in Northern Florida', 'Northern Florida'] (113s) vanilla=0.40 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nSean Hampton was born in Miami, Florida.'
+        oprm_f1k: ' Ocala'
+        oprm_f2k: ' Ocala'
+        oprm_f3k: '\nOcala'
+        oprm_nf: ' Ocala'
+    [27] #26 16370 tok want ['Thomas Bach'] (114s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nKim Un-yong is the president of the World Taekwondo Federation.'
+        oprm_f1k: ' World Taekwondo Federation'
+        oprm_f2k: ' World Taekwondo Federation'
+        oprm_f3k: ' Kim Un-yong is the president of the Korean Taekwondo Association.'
+        oprm_nf: ' '
+    [28] #27 15842 tok want ['1964'] (108s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00
+        vanilla: '\n1916'
+        oprm_f1k: ' 1964'
+        oprm_f2k: ' 1964'
+        oprm_f3k: ' 1964'
+        oprm_nf: ' 1964'
+    [29] #28 15549 tok want ['Francisco Guterres'] (154s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nThe president of the new country is Xanana Gusmão.'
+        oprm_f1k: ' Susilo Bambang Yudhoyono'
+        oprm_f2k: " <think>Okay, let's see. The user is asking about the president of the new country"
+        oprm_f3k: ' '
+        oprm_nf: ' Francisco Guterres'
+    [30] #29 15459 tok want ['Philip Mountbatten'] (120s) vanilla=0.00 oprm_f1k=0.67 oprm_f2k=0.29 oprm_f3k=0.29 oprm_nf=0.31
+        vanilla: '\nCharles III'
+        oprm_f1k: ' Philip'
+        oprm_f2k: ' <think>The passage states: "Elizabeth was married to Philip Mountbatten, Duke of Edinburgh'
+        oprm_f3k: ' Prince Philip, Duke of Edinburgh'
+        oprm_nf: ' <think>The passage states: "Elizabeth married Philip Mountbatten, Duke of Edinburgh, on'
+    [31] #30 10348 tok want ['1065'] (78s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00
+        vanilla: '\n1836'
+        oprm_f1k: ' 1065'
+        oprm_f2k: ' 1065'
+        oprm_f3k: ' 1065'
+        oprm_nf: ' 1065'
+    [32] #31 16059 tok want ['trying to find a potential buyer for all of its operations in Finland', 'FIN', 'fi', 'Finland'] (163s) vanilla=0.15 oprm_f1k=0.00 oprm_f2k=0.24 oprm_f3k=0.08 oprm_nf=0.24
+        vanilla: '\nIn April 2010, Shell announced that it would cut its annual-report spending by 20%.'
+        oprm_f1k: ' Shell'
+        oprm_f2k: '\nShell announced it was in the process of doing a major restructuring of its business.'
+        oprm_f3k: '\nShell plc is a British multinational oil and gas company headquartered in London, England'
+        oprm_nf: '\nShell announced it was in the process of doing a major restructuring of its business.'
+    [33] #32 16467 tok want ['Keturah'] (125s) vanilla=0.17 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=1.00 oprm_nf=0.00
+        vanilla: '\nThe person considered the founder of three major monotheistic religions, Abraham, married Keturah'
+        oprm_f1k: ' Keturah'
+        oprm_f2k: ' Hagar'
+        oprm_f3k: ' Keturah'
+        oprm_nf: ' Hagar'
+    [34] #33 15421 tok want ['South Central Coast'] (127s) vanilla=0.18 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nS-Fone\nS-Fone was a South Korean wireless'
+        oprm_f1k: ' Khong Island'
+        oprm_f2k: ' Khong Island'
+        oprm_f3k: ''
+        oprm_nf: ' Khong Island'
+    [35] #34 16243 tok want ['Michael Bublé'] (150s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nAdult contemporary music\nAdult contemporary music (AC) is a'
+        oprm_f1k: ' Michael Bublé'
+        oprm_f2k: '\nPassage 5:\nCloser (Josh Groban album)\nCloser is the second'
+        oprm_f3k: '\nPassage 1:\nAdult contemporary\nAdult contemporary (AC) is a radio format'
+        oprm_nf: " <think>Okay, let's see. The question is asking which notable pop artist started out on"
+    [36] #35 13144 tok want ['Fair Trade Services'] (100s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nMCA Records'
+        oprm_f1k: ' Fair Trade Services'
+        oprm_f2k: ' Fair Trade Services'
+        oprm_f3k: ' '
+        oprm_nf: ' Fair Trade Services'
+    [37] #36 16199 tok want ['Svante Stensson Sture'] (146s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: "\nSigrid Eskilsdotter's child is Christina Gyllenstierna."
+        oprm_f1k: '\nSigrid Eskilsdotter (Banér) (died 1527), was a'
+        oprm_f2k: ' '
+        oprm_f3k: " <think>Okay, let's see. The question is asking who is the child of Sigrid"
+        oprm_nf: '\nSigrid Eskilsdotter (Banér) (died 1527), was a'
+    [38] #37 11386 tok want ['TML Entertainment'] (94s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nMetalworks Studios\nMetalworks Studios is an American record label and studio'
+        oprm_f1k: ' Equity Music Group'
+        oprm_f2k: '\nEquity Music Group'
+        oprm_f3k: ' '
+        oprm_nf: ' Stillborn Records'
+    [39] #38 15205 tok want ['Francisco Guterres'] (149s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00
+        vanilla: '\nThe president of the new country that jointly established a Commission of Truth and Friendship with the country'
+        oprm_f1k: ' Francisco Guterres'
+        oprm_f2k: ' Francisco Guterres'
+        oprm_f3k: " <think>Okay, let's tackle this question. The user is asking for the name of the"
+        oprm_nf: ' Francisco Guterres'
+    [40] #39 16276 tok want ['22'] (134s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: "\nThe plague occurred in the city where Titian's painter died twice."
+        oprm_f1k: '\nError'
+        oprm_f2k: ' '
+        oprm_f3k: ' '
+        oprm_nf: ' '
+    [41] #40 14543 tok want ['Green Bay'] (115s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nValley New School\nValley New School is a public high school'
+        oprm_f1k: ' Appleton'
+        oprm_f2k: ' '
+        oprm_f3k: '\n\nPassage 1:\nValley New School\nValley New School is a private, co'
+        oprm_nf: ' Lyon'
+    [42] #41 16477 tok want ['Fort Davis'] (139s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nList of U.S. state and territory cities, towns, and'
+        oprm_f1k: '\n\nPassage 1:\nList of U.S. states and territories by elevation\nThis list'
+        oprm_f2k: '\n\nPassage 1:\nList of U.S. states and territories by elevation\nThis list'
+        oprm_f3k: '\n\nPassage 1:\nList of U.S. states and territories by elevation\nThis list'
+        oprm_nf: '\n\nAustin'
+    [43] #42 15058 tok want ['Claudia Wells'] (137s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: "\n<think>Okay, let's see. The user is asking who played the girlfriend of the"
+        oprm_f1k: '\nJennifer Parker'
+        oprm_f2k: '\nJennifer Parker'
+        oprm_f3k: " <think>Okay, let's see. The user is asking who played the girlfriend of the actor"
+        oprm_nf: "\n<think>Okay, let's see. The user is asking who played the girlfriend of who"
+    [44] #43 16058 tok want ['Genesis 3:15'] (161s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe passage does not provide information about the specific part of the book where the quote "by the'
+        oprm_f1k: '\nPassage 3'
+        oprm_f2k: '\nPassage 1'
+        oprm_f3k: '\nThe passage does not provide a specific reference for the book where the quote "by the skin of'
+        oprm_nf: ' The specific part of the book where the quote "by the skin of your teeth" comes from is'
+    [45] #44 16320 tok want ['Green Bay'] (127s) vanilla=1.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nGreen Bay'
+        oprm_f1k: ' Bartoszyce'
+        oprm_f2k: '\nAppleton'
+        oprm_f3k: '\nPassage 1:\nThe county seat of the county is the city of Sioux Falls.'
+        oprm_nf: '\nKaohsiung'
+    [46] #45 16204 tok want ['22'] (128s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe passage does not provide information about the number of times plague occurred in the place where Titian'
+        oprm_f1k: ' '
+        oprm_f2k: '\n3'
+        oprm_f3k: '\nError'
+        oprm_nf: '\nThe passage does not provide information about the number of times plague occurred in the place where Venus with'
+    [47] #46 16365 tok want ['Thaba Putsoa'] (123s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe Orange River'
+        oprm_f1k: ' The source of the river Orlam clans crossed to migrate to Namibia is the Orange River.'
+        oprm_f2k: ' '
+        oprm_f3k: '\nThe river Orlam'
+        oprm_nf: ' '
+    [48] #47 16507 tok want ['crystallized the rebellious demand for independence from Great Britain', 'Great Britain'] (171s) vanilla=0.33 oprm_f1k=0.00 oprm_f2k=0.25 oprm_f3k=0.52 oprm_nf=0.00
+        vanilla: '\nCommon Sense was an important work because it was a pamphlet that advocated for American independence from Britain'
+        oprm_f1k: " Paine's attack on monarchy in Common Sense is essentially an attack on George III. Whereas colonial"
+        oprm_f2k: ' Common Sense was an important work because it crystallized sentiment for independence in 1776, with common sense'
+        oprm_f3k: '\nCommon Sense was an important work because it crystallized sentiment for independence from Great Britain, spread the'
+        oprm_nf: " Common Sense was an important work because it was the first to seriously damage Burke's case and to restore"
+    [49] #48 15958 tok want ['Pearl River County', 'Pearl River County, Mississippi'] (122s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.40 oprm_f3k=0.00 oprm_nf=0.40
+        vanilla: "\nPassage 1:\nLarkin's Hundred\nLarkin's Hundred (also known as Lar"
+        oprm_f1k: ' Harrison'
+        oprm_f2k: ' Mississippi'
+        oprm_f3k: ' Harrison'
+        oprm_nf: ' Mississippi'
+    [50] #49 16491 tok want ['The African Queen'] (146s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00
+        vanilla: '\nThe Little Tough Guy'
+        oprm_f1k: ' The African Queen'
+        oprm_f2k: ' The African Queen'
+        oprm_f3k: ' The African Queen'
+        oprm_nf: ' The African Queen'
+    [51] #50 16550 tok want ['The African Queen'] (127s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe Thin Man'
+        oprm_f1k: ' The African Queen'
+        oprm_f2k: ' The Treasure of the Sierra Madre'
+        oprm_f3k: '\nThe Passages:\n84th Academy Awards\nThe 84th Academy Awards ceremony, presented by'
+        oprm_nf: ' The Treasure of the Sierra Madre'
+    [52] #51 15529 tok want ['Egypt national football team'] (117s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.14 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nList of La Liga top scorers\nLa Liga all-time top'
+        oprm_f1k: ' Manchester City'
+        oprm_f2k: ' Manchester City'
+        oprm_f3k: " <think>Okay, let's see. The question is asking which team the all-time top"
+        oprm_nf: ' Manchester City'
+    [53] #52 9853 tok want ['in the north-east of the country south of the Caspian Sea', 'Caspian Sea'] (73s) vanilla=0.50 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nGonbad-e Qabus County is located in the northeast of the country and southeast of'
+        oprm_f1k: '\nError'
+        oprm_f2k: ' '
+        oprm_f3k: '\nIran'
+        oprm_nf: '\nIran'
+    [54] #53 16447 tok want ['John D. Loudermilk'] (145s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nTurn Me On (song)\n"Turn Me On" is a'
+        oprm_f1k: ' Bill Oddie'
+        oprm_f2k: ''
+        oprm_f3k: '\n<think>Okay, let\'s see. The user is asking who wrote the song "Turn'
+        oprm_nf: ' Bill Oddie'
+    [55] #54 16374 tok want ['National Institute of Dramatic Art', 'NIDA'] (139s) vanilla=0.20 oprm_f1k=0.22 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.13
+        vanilla: '\nThe University of California, Los Angeles'
+        oprm_f1k: ' University of Western Australia'
+        oprm_f2k: '\n\nError'
+        oprm_f3k: ' '
+        oprm_nf: "\n\n<think>Okay, let's see. The user is asking which institute the actor who played"
+    [56] #55 15233 tok want ['Abu Ubaidah'] (109s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nMawdud'
+        oprm_f1k: ' Khalid ibn Walid'
+        oprm_f2k: ' Khalid ibn al-Walid'
+        oprm_f3k: ' Khalid ibn Walid'
+        oprm_nf: ' Khalid ibn al-Walid'
+    [57] #56 13991 tok want ['River Thames'] (99s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nPassage 1:\nGeorge Mills (American football)\nGeorge Mills (born September 12,'
+        oprm_f1k: ' Golfo Nuevo and Golfo San José'
+        oprm_f2k: ' '
+        oprm_f3k: '\nError'
+        oprm_nf: ' '
+    [58] #57 15874 tok want ['January 2015'] (134s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe party who gained control of Congress in the midterm elections in 1946, the Republicans,'
+        oprm_f1k: ''
+        oprm_f2k: ''
+        oprm_f3k: '\nThe passage does not provide information about the party who gained control of congress in the midterm elections'
+        oprm_nf: '\nThe Republican Party'
+    [59] #58 16399 tok want ['Nightwing / Dick Grayson', 'Nightwing', 'Dick Grayson', 'Batman', 'Robin'] (136s) vanilla=0.14 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe Nothing Suits Me Like a Suit artist plays the role of the Joker in Batman Under the'
+        oprm_f1k: ''
+        oprm_f2k: ''
+        oprm_f3k: ''
+        oprm_nf: ' Jason Todd'
+    [60] #59 16430 tok want ['1989'] (128s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00
+        vanilla: '\n\nThe death penalty was abolished in the country near the country where the writer of The Book Thief'
+        oprm_f1k: ' 1989'
+        oprm_f2k: ' 1989'
+        oprm_f3k: ' 1989'
+        oprm_nf: ' 1989'
+    [61] #60 10884 tok want ['Green Bay'] (88s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe seat of the county sharing a border with the county in which Miller Electric is headquartered'
+        oprm_f1k: ' Pécs'
+        oprm_f2k: ' Pécs'
+        oprm_f3k: '\nAppleton'
+        oprm_nf: ' Pécs'
+    [62] #61 15360 tok want ['Matthew Lawrence'] (128s) vanilla=0.00 oprm_f1k=0.50 oprm_f2k=0.50 oprm_f3k=0.50 oprm_nf=0.50
+        vanilla: "\nPassage 1:\nCan't Go for That\nCan't Go for That is a song"
+        oprm_f1k: ' Joey Lawrence'
+        oprm_f2k: ' Joey Lawrence'
+        oprm_f3k: ' Joey Lawrence'
+        oprm_nf: ' Joey Lawrence'
+    [63] #62 16420 tok want ['Matthew Lawrence'] (128s) vanilla=0.00 oprm_f1k=0.40 oprm_f2k=0.50 oprm_f3k=0.00 oprm_nf=0.50
+        vanilla: '\nPassage 1:\nThe Melissa & Joey Theme Song\nThe Melissa & Joey Theme Song is'
+        oprm_f1k: '\n\nResponse: Joey Lawrence'
+        oprm_f2k: ' Joey Lawrence'
+        oprm_f3k: '\nJoe Longo'
+        oprm_nf: '\n\nJoey Lawrence'
+    [64] #63 16077 tok want ['1 December 2010'] (127s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe last time the team that Arthur James was a member of beat the 1894-95 FA'
+        oprm_f1k: "\n\nAssistant: <think>Okay, let's tackle this question. The user is asking when"
+        oprm_f2k: '\n\n1894-95 FA Cup'
+        oprm_f3k: '\n1894-95 FA Cup winner was Aston Villa.\nArthur James was a member of Aston'
+        oprm_nf: ' 1993'
+    [65] #64 16575 tok want ['Richard Stallman', 'rms'] (142s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\nThe Free Software Foundation (FSF) is a 501(c)(3) non-'
+        oprm_f1k: ' Richard Stallman'
+        oprm_f2k: ' The Free Software Foundation (FSF)'
+        oprm_f3k: "\n<think>Okay, let's see. The question is asking who started the foundation that developed"
+        oprm_nf: ' The Free Software Foundation (FSF)'
+    [66] #65 16657 tok want ['ancient Egyptian religion'] (150s) vanilla=0.40 oprm_f1k=0.40 oprm_f2k=0.29 oprm_f3k=0.00 oprm_nf=0.29
+        vanilla: '\nThe Egyptian pantheon'
+        oprm_f1k: ' The Egyptian pantheon.'
+        oprm_f2k: ' The God of the underworld in ancient Egypt is a part of the Egyptian pantheon.'
+        oprm_f3k: ' '
+        oprm_nf: ' The God of the underworld in ancient Egypt is a part of the Egyptian pantheon.'
+    [67] #66 16232 tok want ['Plymouth Notch'] (121s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00
+        vanilla: '\n\nPassage 1:\nGeorge Washington\nGeorge Washington (February 22, 1732 – December 14'
+        oprm_f1k: ' '
+        oprm_f2k: ' '
+        oprm_f3k: ' '
+        oprm_nf: ' '
+[lbmus] n=67 (8948s) LongBench F1 x100: vanilla:10.20  oprm_f1k:26.85  oprm_f2k:21.73  oprm_f3k:13.32  oprm_nf:22.59
+  em (first line): vanilla:0.060  oprm_f1k:0.224  oprm_f2k:0.164  oprm_f3k:0.090  oprm_nf:0.164
+  oprm_f diag: oprm_f1k: Error share 0.11, best kept chunk F1 52.9  oprm_f2k: Error share 0.06, best kept chunk F1 39.8  oprm_f3k: Error share 0.04, best kept chunk F1 33.3
+  A2 rule (partial data if n<200): best oprm_f 26.85 vs vanilla 10.20 -> PASS
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

@@ -113,3 +113,8 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
 - Change before pre-registration: Stage B will use OPRM's own LongBench musique prompt (with the Error sentence) for
   EVERY arm instead of MH_INSTR + Error sentence, so OPRM runs exactly as published and the arms still differ only
   in what is read. stage_ofdev (A3) already does this. Not pushed yet: A3 waits for the A2 result.
+- Stage A2 result (2026-12-14 15:44 PKT, all 3 jobs done, n=200): LongBench F1 x100 vanilla 11.02, oprm_f 1K 25.22,
+  2K 19.49, 3K 14.62, no-filter 2K 22.70. A2 PASS: the rebuild reproduces OPRM's published gain on its own task
+  (their Table 13, Falcon-Mamba: 8.53 -> 20.52). 1K chunks were best; the Error filter did not help here
+  (post-hoc, f1k vs nf p=0.31). Round 23's 0.00 for OPRM is therefore a setting effect (8K chunks, 128K, our
+  prompt), not a broken method. Next: A3 (dev 500-539 at 128K), which needs the user's go-ahead (about 13 GPU-h).

@@ -1,0 +1,465 @@
+[{"stream_name":"stdout","time":0.870095791,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":0.870478252,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":0.871606883,"data":"big_pager_rwkv7.py 01ec6f0247fc3be2\n"}
+,{"stream_name":"stdout","time":0.87177679,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":0.872046691,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":0.872173942,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":0.872385909,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":6.574446192,"data":"GPU 0: Tesla T4 (UUID: GPU-99043130-c967-9df5-520c-01314dc2156a)\n"}
+,{"stream_name":"stdout","time":6.574483889,"data":"GPU 1: Tesla T4 (UUID: GPU-4a4cdc46-30b6-1ec2-86ed-61289bb49fcd)\n"}
+,{"stream_name":"stdout","time":106.70410746,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":145.084223185,"data":"\n"}
+,{"stream_name":"stdout","time":151.671392052,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":151.779237018,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c1:56:09,  6.59s/it]\n"}
+,{"stream_name":"stdout","time":152.312250095,"data":"Loading weights:  14%|█▎        | 143/1059 [00:06\u003c00:30, 30.24it/s]\n"}
+,{"stream_name":"stdout","time":152.796458836,"data":"Loading weights:  21%|██        | 221/1059 [00:07\u003c00:18, 46.37it/s]\n"}
+,{"stream_name":"stdout","time":153.137112285,"data":"Loading weights:  25%|██▌       | 270/1059 [00:07\u003c00:14, 54.75it/s]\n"}
+,{"stream_name":"stdout","time":153.661997987,"data":"Loading weights:  29%|██▊       | 304/1059 [00:08\u003c00:12, 60.78it/s]\n"}
+,{"stream_name":"stdout","time":155.760791155,"data":"Loading weights:  32%|███▏      | 341/1059 [00:08\u003c00:11, 62.94it/s]\n"}
+,{"stream_name":"stdout","time":156.972537325,"data":"Loading weights:  34%|███▍      | 360/1059 [00:10\u003c00:21, 32.55it/s]\n"}
+,{"stream_name":"stdout","time":158.998863878,"data":"Loading weights:  37%|███▋      | 393/1059 [00:11\u003c00:21, 30.86it/s]\n"}
+,{"stream_name":"stdout","time":160.302943025,"data":"Loading weights:  40%|████      | 426/1059 [00:13\u003c00:25, 24.57it/s]\n"}
+,{"stream_name":"stdout","time":162.39538084,"data":"Loading weights:  43%|████▎     | 459/1059 [00:15\u003c00:24, 24.78it/s]\n"}
+,{"stream_name":"stdout","time":163.541073453,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:26, 21.23it/s]\n"}
+,{"stream_name":"stdout","time":165.306369466,"data":"Loading weights:  50%|████▉     | 525/1059 [00:18\u003c00:23, 23.01it/s]\n"}
+,{"stream_name":"stdout","time":165.494784255,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:20\u003c00:23, 21.54it/s]\n"}
+,{"stream_name":"stdout","time":165.909784089,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:20\u003c00:16, 29.15it/s]\n"}
+,{"stream_name":"stdout","time":166.170049672,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:20\u003c00:12, 35.93it/s]\n"}
+,{"stream_name":"stdout","time":166.572825942,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:21\u003c00:08, 45.71it/s]\n"}
+,{"stream_name":"stdout","time":166.778704123,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:21\u003c00:06, 52.73it/s]\n"}
+,{"stream_name":"stdout","time":166.921409428,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:21\u003c00:05, 65.91it/s]\n"}
+,{"stream_name":"stdout","time":167.220066046,"data":"Loading weights:  70%|███████   | 744/1059 [00:21\u003c00:04, 74.81it/s]\n"}
+,{"stream_name":"stdout","time":167.421081149,"data":"Loading weights:  71%|███████▏  | 757/1059 [00:22\u003c00:04, 67.07it/s]\n"}
+,{"stream_name":"stdout","time":167.837480032,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:22\u003c00:03, 84.64it/s]\n"}
+,{"stream_name":"stdout","time":168.091648493,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:22\u003c00:02, 82.70it/s]\n"}
+,{"stream_name":"stdout","time":168.460636939,"data":"Loading weights:  81%|████████  | 855/1059 [00:23\u003c00:02, 93.98it/s]\n"}
+,{"stream_name":"stdout","time":168.570592559,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:23\u003c00:01, 92.47it/s]\n"}
+,{"stream_name":"stdout","time":168.841066563,"data":"Loading weights:  88%|████████▊ | 936/1059 [00:23\u003c00:00, 135.06it/s]\n"}
+,{"stream_name":"stdout","time":169.09370974,"data":"Loading weights:  90%|█████████ | 957/1059 [00:23\u003c00:00, 117.64it/s]\n"}
+,{"stream_name":"stdout","time":169.400777336,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:24\u003c00:00, 117.96it/s]\n"}
+,{"stream_name":"stdout","time":169.505655996,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:24\u003c00:00, 114.76it/s]\n"}
+,{"stream_name":"stdout","time":169.50633848,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:24\u003c00:00, 142.33it/s]\n"}
+,{"stream_name":"stdout","time":169.50635092,"data":"Loading weights: 100%|██████████| 1059/1059 [00:24\u003c00:00, 43.36it/s] \n"}
+,{"stream_name":"stdout","time":169.965117389,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":169.965140145,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":169.965144909,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":170.81110558,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 158s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":170.811136031,"data":"\n"}
+,{"stream_name":"stdout","time":170.811139122,"data":"===== stage: lbmus =====\n"}
+,{"stream_name":"stdout","time":172.278773896,"data":"[lbmus] LongBench musique: 200 rows, sha16 4ac69b91281c4ec6\n"}
+,{"stream_name":"stdout","time":600.424266589,"data":"    [1] #67 15953 tok want ['Claudia Wells'] (428s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":600.424312346,"data":"        vanilla: \"\\n\u003cthink\u003eOkay, let's see. The user is asking who plays Marty's girlfriend in\"\n"}
+,{"stream_name":"stdout","time":600.424318468,"data":"        oprm_f1k: ' Jennifer Parker'\n"}
+,{"stream_name":"stdout","time":600.424323112,"data":"        oprm_f2k: ' Jennifer Parker'\n"}
+,{"stream_name":"stdout","time":600.424327439,"data":"        oprm_f3k: ' Jennifer Parker'\n"}
+,{"stream_name":"stdout","time":600.424331769,"data":"        oprm_nf: ' Jennifer Parker'\n"}
+,{"stream_name":"stdout","time":668.7686736,"data":"    [2] #68 6401 tok want ['Kanine Records'] (68s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":668.768716561,"data":"        vanilla: ' Surfer Blood'\n"}
+,{"stream_name":"stdout","time":668.768721969,"data":"        oprm_f1k: ' Surfer Blood'\n"}
+,{"stream_name":"stdout","time":668.768737395,"data":"        oprm_f2k: \" \u003cthink\u003eOkay, let's see. The user is asking for the record label of the band\"\n"}
+,{"stream_name":"stdout","time":668.768754733,"data":"        oprm_f3k: ' Surfer Blood'\n"}
+,{"stream_name":"stdout","time":668.768758661,"data":"        oprm_nf: ' Surfer Blood'\n"}
+,{"stream_name":"stdout","time":815.007364799,"data":"    [3] #69 16428 tok want ['Charles University'] (146s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":815.007434999,"data":"        vanilla: \" Passage 1:\\nEinstein's general theory of relativity\\nEinstein's theory of general\"\n"}
+,{"stream_name":"stdout","time":815.007458216,"data":"        oprm_f1k: \" The employer of the person Mach's principle was named after is the Confederation of Finnish Industries (EK\"\n"}
+,{"stream_name":"stdout","time":815.00746397,"data":"        oprm_f2k: '\\nThe Confederation of Finnish Industries'\n"}
+,{"stream_name":"stdout","time":815.007468717,"data":"        oprm_f3k: \" The employer of the person Mach's principle was named after is the Confederation of Finnish Industries.\"\n"}
+,{"stream_name":"stdout","time":815.007473511,"data":"        oprm_nf: \" The employer of the person Mach's principle was named after is the Confederation of Finnish Industries.\"\n"}
+,{"stream_name":"stdout","time":969.859283877,"data":"    [4] #70 15384 tok want ['average lifespan at 9.4 years'] (155s) vanilla=0.00 oprm_f1k=0.22 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":969.859321219,"data":"        vanilla: '\\nPassage 1:\\nPatuxent River\\nThe Patuxent River is a tidal est'\n"}
+,{"stream_name":"stdout","time":969.859325341,"data":"        oprm_f1k: ' 12 to 13 years'\n"}
+,{"stream_name":"stdout","time":969.859328498,"data":"        oprm_f2k: ' The life expectancy of the type of retriever named after the body of water the Patuxent River'\n"}
+,{"stream_name":"stdout","time":969.859331896,"data":"        oprm_f3k: '\\nThe life expectancy of the type of retriever named after the body of water the Patuxent'\n"}
+,{"stream_name":"stdout","time":969.859335223,"data":"        oprm_nf: ' The life expectancy of the type of retriever named after the body of water the Patuxent River'\n"}
+,{"stream_name":"stdout","time":1142.863316666,"data":"    [5] #71 15887 tok want ['Francisco Guterres'] (173s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":1142.863353485,"data":"        vanilla: '\\nPassage 1:\\nEast Timor\\nEast Timor ( Portuguese: Timor-Les'\n"}
+,{"stream_name":"stdout","time":1142.863359852,"data":"        oprm_f1k: ' Francisco Guterres'\n"}
+,{"stream_name":"stdout","time":1142.863364247,"data":"        oprm_f2k: ' Francisco Guterres'\n"}
+,{"stream_name":"stdout","time":1142.863368525,"data":"        oprm_f3k: \" \u003cthink\u003eOkay, let's tackle this question. The user is asking for the name of the\"\n"}
+,{"stream_name":"stdout","time":1142.86337948,"data":"        oprm_nf: ' \u003cthink\u003eThe question asks for the president of the newly declared independent country that is part of the'\n"}
+,{"stream_name":"stdout","time":1253.74785568,"data":"    [6] #72 15972 tok want ['Aden'] (111s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":1253.74788246,"data":"        vanilla: '\\nMersin'\n"}
+,{"stream_name":"stdout","time":1253.747905685,"data":"        oprm_f1k: ' Georgetown'\n"}
+,{"stream_name":"stdout","time":1253.747910515,"data":"        oprm_f2k: ' Georgetown'\n"}
+,{"stream_name":"stdout","time":1253.747914844,"data":"        oprm_f3k: ' Georgetown'\n"}
+,{"stream_name":"stdout","time":1253.747919593,"data":"        oprm_nf: ' Georgetown'\n"}
+,{"stream_name":"stdout","time":1378.994783716,"data":"    [7] #73 16663 tok want ['sports league', 'Sports league', 'league'] (125s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":1378.99481868,"data":"        vanilla: '\\nPassage 1:\\nThursday Night Football\\nThursday Night Football (often abbreviated as TNF)'\n"}
+,{"stream_name":"stdout","time":1378.994824313,"data":"        oprm_f1k: ' NFL'\n"}
+,{"stream_name":"stdout","time":1378.994828716,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":1378.994833024,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":1378.994837407,"data":"        oprm_nf: ' NFL'\n"}
+,{"stream_name":"stdout","time":1529.927091697,"data":"    [8] #74 16248 tok want ['Scottish clan'] (151s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":1529.927134106,"data":"        vanilla: '\\nPassage 1:\\nBattle of Brechin\\nThe Battle of Brechin was fought in the'\n"}
+,{"stream_name":"stdout","time":1529.927141507,"data":"        oprm_f1k: \" \u003cthink\u003eOkay, let's see. The question is asking what a participant of the Battle of\"\n"}
+,{"stream_name":"stdout","time":1529.927146799,"data":"        oprm_f2k: '\\nError'\n"}
+,{"stream_name":"stdout","time":1529.927151076,"data":"        oprm_f3k: ' ✿text1✿User: You are given a passage. You need to construct a question in'\n"}
+,{"stream_name":"stdout","time":1529.927156024,"data":"        oprm_nf: ' ✿text1✿User: Answer the question based on the given passages. Only give me the'\n"}
+,{"stream_name":"stdout","time":1669.910450769,"data":"    [9] #75 16566 tok want ['fleur - de-lis', 'Fleur-de-lis', 'fleur-de-lis'] (140s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.29 oprm_f3k=0.17 oprm_nf=0.40\n"}
+,{"stream_name":"stdout","time":1669.910487016,"data":"        vanilla: \"\\nThe symbol of the Saints from the city that is the location of Blanton's manufacturer's headquarters\"\n"}
+,{"stream_name":"stdout","time":1669.910492666,"data":"        oprm_f1k: ' Billiken'\n"}
+,{"stream_name":"stdout","time":1669.910497206,"data":"        oprm_f2k: '\\n\\nPassage 1:\\nThe fleur-de-lis (, French for \"lily'\n"}
+,{"stream_name":"stdout","time":1669.910502038,"data":"        oprm_f3k: '\\nThe fleur-de-lis is used by a number of sports teams, especially when it'\n"}
+,{"stream_name":"stdout","time":1669.910506759,"data":"        oprm_nf: '\\nThe fleur de lis'\n"}
+,{"stream_name":"stdout","time":1780.424772404,"data":"    [10] #76 13320 tok want ['Greek mythology'] (111s) vanilla=0.67 oprm_f1k=0.67 oprm_f2k=0.67 oprm_f3k=0.67 oprm_nf=0.67\n"}
+,{"stream_name":"stdout","time":1780.424805139,"data":"        vanilla: '\\nGreek'\n"}
+,{"stream_name":"stdout","time":1780.424810165,"data":"        oprm_f1k: ' Greek'\n"}
+,{"stream_name":"stdout","time":1780.424814599,"data":"        oprm_f2k: ' Greek'\n"}
+,{"stream_name":"stdout","time":1780.424818894,"data":"        oprm_f3k: ' Greek'\n"}
+,{"stream_name":"stdout","time":1780.424823174,"data":"        oprm_nf: ' Greek'\n"}
+,{"stream_name":"stdout","time":1902.805285934,"data":"    [11] #77 16406 tok want ['College of Charles Towne', 'Charles Towne'] (122s) vanilla=0.57 oprm_f1k=0.50 oprm_f2k=0.00 oprm_f3k=0.12 oprm_nf=0.50\n"}
+,{"stream_name":"stdout","time":1902.805327337,"data":"        vanilla: '\\nCollege of Charleston'\n"}
+,{"stream_name":"stdout","time":1902.805332915,"data":"        oprm_f1k: '\\n\\nResponse: The College of Charleston.'\n"}
+,{"stream_name":"stdout","time":1902.805337584,"data":"        oprm_f2k: '\\n\\nError'\n"}
+,{"stream_name":"stdout","time":1902.805342105,"data":"        oprm_f3k: \" \u003cthink\u003eOkay, let's tackle this question. The user is asking for the oldest college in\"\n"}
+,{"stream_name":"stdout","time":1902.805359162,"data":"        oprm_nf: '\\n\\nAnswer: College of Charleston'\n"}
+,{"stream_name":"stdout","time":2046.768311813,"data":"    [12] #78 16506 tok want ['Cabarrus County'] (144s) vanilla=0.00 oprm_f1k=0.17 oprm_f2k=0.15 oprm_f3k=0.17 oprm_nf=0.14\n"}
+,{"stream_name":"stdout","time":2046.768345842,"data":"        vanilla: '\\nPassage 1:\\nNever Gonna Fall in Love Again\\n\"Never Gonna Fall in'\n"}
+,{"stream_name":"stdout","time":2046.768351613,"data":"        oprm_f1k: '\\nPassage 1:\\nThe county is bordered by the following counties:\\nPassage 2'\n"}
+,{"stream_name":"stdout","time":2046.76835651,"data":"        oprm_f2k: '\\nPassage 1:\\nThe county of Westmeath is a county in Ireland. It is'\n"}
+,{"stream_name":"stdout","time":2046.768361222,"data":"        oprm_f3k: '\\nPassage 1:\\nThe county is bordered by the following counties:\\nTo the north'\n"}
+,{"stream_name":"stdout","time":2046.768365966,"data":"        oprm_nf: '\\nThe county that shares a border with the other county, that contains the city, that is the'\n"}
+,{"stream_name":"stdout","time":2176.636481784,"data":"    [13] #79 16430 tok want ['Clatskanie', 'Clatskanie, Oregon'] (130s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":2176.636557536,"data":"        vanilla: '\\nSyracuse, New York'\n"}
+,{"stream_name":"stdout","time":2176.636566341,"data":"        oprm_f1k: ' Clatskanie, Oregon'\n"}
+,{"stream_name":"stdout","time":2176.636570774,"data":"        oprm_f2k: ' Clatskanie, Oregon'\n"}
+,{"stream_name":"stdout","time":2176.636574964,"data":"        oprm_f3k: ' Clatskanie, Oregon'\n"}
+,{"stream_name":"stdout","time":2176.636579208,"data":"        oprm_nf: ' Albuquerque'\n"}
+,{"stream_name":"stdout","time":2325.879282599,"data":"    [14] #80 16328 tok want ['Manhattan Project'] (149s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":2325.87931932,"data":"        vanilla: '\\nThe periodic table'\n"}
+,{"stream_name":"stdout","time":2325.879323855,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":2325.879342436,"data":"        oprm_f2k: \" Moseley's work on X-ray spectra.\"\n"}
+,{"stream_name":"stdout","time":2325.879347684,"data":"        oprm_f3k: \" The person who discovered that the number of protons in each element's atoms is unique is Henry Mosele\"\n"}
+,{"stream_name":"stdout","time":2325.879352945,"data":"        oprm_nf: \" The person who discovered that the number of protons in each element's atoms is unique was Moseley\"\n"}
+,{"stream_name":"stdout","time":2489.184002571,"data":"    [15] #81 16203 tok want ['the novel of the same name by Robert Ludlum', 'Robert Ludlum'] (163s) vanilla=0.12 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.10\n"}
+,{"stream_name":"stdout","time":2489.184049688,"data":"        vanilla: '\\nThe Bourne Deception is a 2007 action-thriller film directed by Paul Green'\n"}
+,{"stream_name":"stdout","time":2489.184056632,"data":"        oprm_f1k: ' Bourne was forced to volunteer for Treadstone.'\n"}
+,{"stream_name":"stdout","time":2489.184061929,"data":"        oprm_f2k: \" Bourne's identity\"\n"}
+,{"stream_name":"stdout","time":2489.184067185,"data":"        oprm_f3k: '\\nThe Bourne Ultimatum'\n"}
+,{"stream_name":"stdout","time":2489.184072507,"data":"        oprm_nf: \" The story of this guy's search for his identity, is an expansion or a reveal. Jason Bour\"\n"}
+,{"stream_name":"stdout","time":2645.213756008,"data":"    [16] #82 15959 tok want ['ease of use and enhanced support for Plug and Play'] (156s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.08\n"}
+,{"stream_name":"stdout","time":2645.213786581,"data":"        vanilla: '\\nThe person who had the biggest net worth in 2017 was Mark Zuckerberg, the co-found'\n"}
+,{"stream_name":"stdout","time":2645.213806935,"data":"        oprm_f1k: \" \u003cthink\u003eOkay, let's see. The question is asking which two features were played up by\"\n"}
+,{"stream_name":"stdout","time":2645.213811718,"data":"        oprm_f2k: ' The person who had the biggest net worth in 2017 was Elon Musk. He played up the features'\n"}
+,{"stream_name":"stdout","time":2645.213815713,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":2645.21381923,"data":"        oprm_nf: ' The person who had the biggest net worth in 2017 played up the features of Windows 98 Second Edition'\n"}
+,{"stream_name":"stdout","time":2775.295054313,"data":"    [17] #83 16639 tok want ['Aaron Benward'] (130s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":2775.295085473,"data":"        vanilla: '\\nPassage 1:\\nGood Little Girls (song)\\n\"Good Little Girls\" is a'\n"}
+,{"stream_name":"stdout","time":2775.295091119,"data":"        oprm_f1k: ' Aaron Benward'\n"}
+,{"stream_name":"stdout","time":2775.295095761,"data":"        oprm_f2k: ' Aaron Benward'\n"}
+,{"stream_name":"stdout","time":2775.295100137,"data":"        oprm_f3k: ' Aaron Benward'\n"}
+,{"stream_name":"stdout","time":2775.295104424,"data":"        oprm_nf: ' Aaron Benward'\n"}
+,{"stream_name":"stdout","time":2902.120558371,"data":"    [18] #84 16249 tok want ['22'] (127s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":2902.120591981,"data":"        vanilla: '\\nThe composer of the opera was born in Elazığ, Turkey. The passage states that the'\n"}
+,{"stream_name":"stdout","time":2902.120596358,"data":"        oprm_f1k: '\\nError'\n"}
+,{"stream_name":"stdout","time":2902.120599345,"data":"        oprm_f2k: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking how many times the\"\n"}
+,{"stream_name":"stdout","time":2902.120603063,"data":"        oprm_f3k: '\\nThe composer of Bajazet was born in Venice, Italy. According to the passages, the'\n"}
+,{"stream_name":"stdout","time":2902.120606099,"data":"        oprm_nf: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking how many times the\"\n"}
+,{"stream_name":"stdout","time":3011.214910221,"data":"    [19] #85 15474 tok want ['1986'] (109s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=1.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3011.21494765,"data":"        vanilla: '\\n1999'\n"}
+,{"stream_name":"stdout","time":3011.214951925,"data":"        oprm_f1k: ' 1999'\n"}
+,{"stream_name":"stdout","time":3011.214954933,"data":"        oprm_f2k: ' 1983'\n"}
+,{"stream_name":"stdout","time":3011.214957923,"data":"        oprm_f3k: ' 1986'\n"}
+,{"stream_name":"stdout","time":3011.214960747,"data":"        oprm_nf: ' 1983'\n"}
+,{"stream_name":"stdout","time":3128.777190041,"data":"    [20] #86 15629 tok want ['Johanne Luise Heiberg'] (118s) vanilla=0.00 oprm_f1k=0.67 oprm_f2k=0.00 oprm_f3k=1.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3128.77722348,"data":"        vanilla: \"\\nHansen's problem\"\n"}
+,{"stream_name":"stdout","time":3128.777228852,"data":"        oprm_f1k: ' Johanne Luise Pätges'\n"}
+,{"stream_name":"stdout","time":3128.777233997,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":3128.777238286,"data":"        oprm_f3k: '\\nJohanne Luise Heiberg'\n"}
+,{"stream_name":"stdout","time":3128.777251741,"data":"        oprm_nf: ' '\n"}
+,{"stream_name":"stdout","time":3273.985402278,"data":"    [21] #87 16101 tok want ['Dottie Hinson'] (145s) vanilla=0.40 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3273.985451341,"data":"        vanilla: '\\nDoris \"Dottie\" Hinton'\n"}
+,{"stream_name":"stdout","time":3273.985456088,"data":"        oprm_f1k: \"\\n\\nResponse: \u003cthink\u003eOkay, let's see. The user is asking which character in A\"\n"}
+,{"stream_name":"stdout","time":3273.985460618,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":3273.985464019,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":3273.985467469,"data":"        oprm_nf: ' \u003cthink\u003eOkay, let\\'s see. The user is asking which character in \"A League of'\n"}
+,{"stream_name":"stdout","time":3410.321673684,"data":"    [22] #88 16753 tok want ['NES', 'Family Computer', 'Famicom', 'Nintendo Entertainment System'] (136s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":3410.321772293,"data":"        vanilla: '\\nPassage 1:\\nLegal Help Desk\\nLegal Help Desk (abbreviated as'\n"}
+,{"stream_name":"stdout","time":3410.321780853,"data":"        oprm_f1k: ' '\n"}
+,{"stream_name":"stdout","time":3410.321785313,"data":"        oprm_f2k: '\\nNFL'\n"}
+,{"stream_name":"stdout","time":3410.321789698,"data":"        oprm_f3k: '\\nNFL'\n"}
+,{"stream_name":"stdout","time":3410.321793976,"data":"        oprm_nf: ' NES'\n"}
+,{"stream_name":"stdout","time":3535.87672253,"data":"    [23] #89 16101 tok want ['1 December 2010'] (126s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3535.876755739,"data":"        vanilla: '\\n1894–95 FA Cup\\nThe 1894–95 FA Cup was the 24th season'\n"}
+,{"stream_name":"stdout","time":3535.876762082,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":3535.876766613,"data":"        oprm_f2k: ' 1894-95 FA cup'\n"}
+,{"stream_name":"stdout","time":3535.87677103,"data":"        oprm_f3k: ' 1894-95'\n"}
+,{"stream_name":"stdout","time":3535.876775485,"data":"        oprm_nf: ' 1894-95'\n"}
+,{"stream_name":"stdout","time":3650.779085261,"data":"    [24] #90 15807 tok want ['Amy Poehler'] (115s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3650.779122284,"data":"        vanilla: '\\nRobin'\n"}
+,{"stream_name":"stdout","time":3650.779126345,"data":"        oprm_f1k: '\\nError'\n"}
+,{"stream_name":"stdout","time":3650.779129469,"data":"        oprm_f2k: '\\nError'\n"}
+,{"stream_name":"stdout","time":3650.779132389,"data":"        oprm_f3k: '\\nAnswer:\\nBatman: Gotham County Line\\nBatman: Gotham County Line is'\n"}
+,{"stream_name":"stdout","time":3650.779135584,"data":"        oprm_nf: \"\\n\u003cthink\u003eOkay, let's see. The user is asking who is the spouse of the\"\n"}
+,{"stream_name":"stdout","time":3768.476238081,"data":"    [25] #91 14461 tok want ['30% to 65%'] (118s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":3768.47627614,"data":"        vanilla: '\\nThe population of the region where Baton a feu originated reduced by about half.'\n"}
+,{"stream_name":"stdout","time":3768.4762822,"data":"        oprm_f1k: '\\nPassage 1:\\nSaint-Laurent-des-Bâtons\\nSaint-La'\n"}
+,{"stream_name":"stdout","time":3768.476288346,"data":"        oprm_f2k: '\\nPassage 1:\\nSaint-Laurent-des-Bâtons\\nSaint-La'\n"}
+,{"stream_name":"stdout","time":3768.47629293,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":3768.476297653,"data":"        oprm_nf: ' '\n"}
+,{"stream_name":"stdout","time":3912.195872176,"data":"    [26] #92 16495 tok want ['August 3, 1769'] (144s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.50\n"}
+,{"stream_name":"stdout","time":3912.195932687,"data":"        vanilla: \"\\n\\nThe explorer reached the headquarters location of the group Con-Test's record label is part of in\"\n"}
+,{"stream_name":"stdout","time":3912.195949034,"data":"        oprm_f1k: '\\n\\nResponse: 1985'\n"}
+,{"stream_name":"stdout","time":3912.195953591,"data":"        oprm_f2k: '\\n1983'\n"}
+,{"stream_name":"stdout","time":3912.195957176,"data":"        oprm_f3k: '\\n1985'\n"}
+,{"stream_name":"stdout","time":3912.195963014,"data":"        oprm_nf: '\\n1769'\n"}
+,{"stream_name":"stdout","time":4040.96357738,"data":"    [27] #93 15761 tok want ['Casa Loma'] (129s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4040.963633922,"data":"        vanilla: '\\nPassage 1:\\nKrimulda Castle\\nKrimulda Castle (German:'\n"}
+,{"stream_name":"stdout","time":4040.963638395,"data":"        oprm_f1k: ' Casa Loma'\n"}
+,{"stream_name":"stdout","time":4040.963641438,"data":"        oprm_f2k: '\\nFramlingham Castle'\n"}
+,{"stream_name":"stdout","time":4040.963644514,"data":"        oprm_f3k: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking for the name of\"\n"}
+,{"stream_name":"stdout","time":4040.96364802,"data":"        oprm_nf: \" \u003cthink\u003eOkay, let's see. The user is asking for the name of the castle in\"\n"}
+,{"stream_name":"stdout","time":4203.969766991,"data":"    [28] #94 16509 tok want ['Min Zhou', 'Carl L. Bankston'] (163s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4203.96980261,"data":"        vanilla: '\\nThe Wild Women of Chastity Gulch is a 1918 American silent Western film directed by'\n"}
+,{"stream_name":"stdout","time":4203.969807907,"data":"        oprm_f1k: \"\\n\\nAssistant: \u003cthink\u003eOkay, let's tackle this question. The user is asking who\"\n"}
+,{"stream_name":"stdout","time":4203.969813477,"data":"        oprm_f2k: '\\n\\nError'\n"}
+,{"stream_name":"stdout","time":4203.969818007,"data":"        oprm_f3k: ' is for Bible\\nis for Faith\\nis for Grace\\nis for Heaven\\nis for You\\n'\n"}
+,{"stream_name":"stdout","time":4203.969822813,"data":"        oprm_nf: \"\\n\\n\u003cthink\u003e\\nOkay, let's tackle this question. The user is asking who wrote a\"\n"}
+,{"stream_name":"stdout","time":4332.487385534,"data":"    [29] #95 16547 tok want ['Meg Ryan'] (129s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4332.48742014,"data":"        vanilla: '\\nPassage 1:\\nPassage 2:\\nPassage 3:\\nPassage 4:'\n"}
+,{"stream_name":"stdout","time":4332.487425596,"data":"        oprm_f1k: ' Elizabeth Montgomery'\n"}
+,{"stream_name":"stdout","time":4332.487430142,"data":"        oprm_f2k: ' Hannah'\n"}
+,{"stream_name":"stdout","time":4332.48743454,"data":"        oprm_f3k: ' Elizabeth Montgomery'\n"}
+,{"stream_name":"stdout","time":4332.48743911,"data":"        oprm_nf: ' Hannah'\n"}
+,{"stream_name":"stdout","time":4483.867790534,"data":"    [30] #96 16531 tok want ['Andrew Scheer'] (151s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4483.867823796,"data":"        vanilla: '\\nPassage 1:\\nCongress of the New Right\\nCongress of the New Right (Polish'\n"}
+,{"stream_name":"stdout","time":4483.86782958,"data":"        oprm_f1k: ' Stephen Harper'\n"}
+,{"stream_name":"stdout","time":4483.867833907,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":4483.867845416,"data":"        oprm_f3k: '\\nPierre-Hugues Boisvenu is a member of the Conservative Party of Canada.'\n"}
+,{"stream_name":"stdout","time":4483.867849566,"data":"        oprm_nf: ' '\n"}
+,{"stream_name":"stdout","time":4619.369799099,"data":"    [31] #97 15256 tok want ['24:00'] (136s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4619.36984354,"data":"        vanilla: '\\nPassage 1:\\nDaylight saving time (DST) is the practice of setting the'\n"}
+,{"stream_name":"stdout","time":4619.369848415,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":4619.369851889,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":4619.369855328,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":4619.369858923,"data":"        oprm_nf: '\\nThe passage does not provide information about the local time in the country where Fuser and Alberto meet'\n"}
+,{"stream_name":"stdout","time":4738.875186993,"data":"    [32] #98 16529 tok want ['1970s'] (120s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4738.875223946,"data":"        vanilla: '\\n1989'\n"}
+,{"stream_name":"stdout","time":4738.875228679,"data":"        oprm_f1k: ' 1968'\n"}
+,{"stream_name":"stdout","time":4738.875231714,"data":"        oprm_f2k: '\\n1992'\n"}
+,{"stream_name":"stdout","time":4738.875234877,"data":"        oprm_f3k: ' 1838-1839'\n"}
+,{"stream_name":"stdout","time":4738.875238134,"data":"        oprm_nf: '\\n1992'\n"}
+,{"stream_name":"stdout","time":4851.933600297,"data":"    [33] #99 15735 tok want ['1 December 2010'] (113s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4851.933640628,"data":"        vanilla: '\\n1998'\n"}
+,{"stream_name":"stdout","time":4851.933645887,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":4851.933650267,"data":"        oprm_f2k: ' 1933–34'\n"}
+,{"stream_name":"stdout","time":4851.933654915,"data":"        oprm_f3k: ' 1914 FA Cup Final'\n"}
+,{"stream_name":"stdout","time":4851.933659136,"data":"        oprm_nf: ' 1946-47'\n"}
+,{"stream_name":"stdout","time":4971.725101763,"data":"    [34] #100 16729 tok want ['2005'] (120s) vanilla=1.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=1.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":4971.725132654,"data":"        vanilla: '\\n2005'\n"}
+,{"stream_name":"stdout","time":4971.725146286,"data":"        oprm_f1k: ' 2005'\n"}
+,{"stream_name":"stdout","time":4971.72515179,"data":"        oprm_f2k: ' 2004'\n"}
+,{"stream_name":"stdout","time":4971.725156338,"data":"        oprm_f3k: ' 2005'\n"}
+,{"stream_name":"stdout","time":4971.725161086,"data":"        oprm_nf: ' 2004'\n"}
+,{"stream_name":"stdout","time":5103.016850632,"data":"    [35] #101 16281 tok want ['Benny Beaver'] (131s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":5103.016888593,"data":"        vanilla: '\\nGoss Stadium at Coleman Field is a college baseball stadium in Gainesville, Florida on the'\n"}
+,{"stream_name":"stdout","time":5103.016893962,"data":"        oprm_f1k: \"\\n\\nResponse: Ramblin' Wreck\"\n"}
+,{"stream_name":"stdout","time":5103.016898675,"data":"        oprm_f2k: \"\\n\\n\u003cthink\u003e\\nOkay, let's tackle this question. The user is asking for the masc\"\n"}
+,{"stream_name":"stdout","time":5103.016903943,"data":"        oprm_f3k: \"\\n\\nAssistant: \u003cthink\u003e\\nOkay, let's tackle this question. The user is asking\"\n"}
+,{"stream_name":"stdout","time":5103.016926518,"data":"        oprm_nf: ' Beavers'\n"}
+,{"stream_name":"stdout","time":5229.810428849,"data":"    [36] #102 16832 tok want ['Jennifer Connelly'] (127s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":5229.810485847,"data":"        vanilla: '\\nAnswer:\\nThe spouse of the actor who plays Vision in Avengers: Age of Ultron is'\n"}
+,{"stream_name":"stdout","time":5229.810516152,"data":"        oprm_f1k: ' Jennifer Connelly'\n"}
+,{"stream_name":"stdout","time":5229.810559212,"data":"        oprm_f2k: ' Jennifer Connelly'\n"}
+,{"stream_name":"stdout","time":5229.810563381,"data":"        oprm_f3k: ' Jennifer Connelly'\n"}
+,{"stream_name":"stdout","time":5229.810566865,"data":"        oprm_nf: ' Jennifer Connelly'\n"}
+,{"stream_name":"stdout","time":5357.843895335,"data":"    [37] #103 16628 tok want ['Laurence Olivier'] (128s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":5357.843931348,"data":"        vanilla: '\\nVivien Leigh'\n"}
+,{"stream_name":"stdout","time":5357.84393658,"data":"        oprm_f1k: ' Melanie Hamilton'\n"}
+,{"stream_name":"stdout","time":5357.843941074,"data":"        oprm_f2k: '\\n\\nAnswer: Vivien Leigh'\n"}
+,{"stream_name":"stdout","time":5357.843945721,"data":"        oprm_f3k: '\\nPassage 1:\\nFire Over England\\nFire Over England is a 1937 London Film Productions'\n"}
+,{"stream_name":"stdout","time":5357.843950502,"data":"        oprm_nf: ' Irene Selznick'\n"}
+,{"stream_name":"stdout","time":5485.830542262,"data":"    [38] #104 16547 tok want ['Lucy Mack Smith'] (128s) vanilla=0.15 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.40 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":5485.830574833,"data":"        vanilla: '\\nPassage 1:\\nJoseph Smith, Sr.\\nJoseph Smith, Sr. (November 30'\n"}
+,{"stream_name":"stdout","time":5485.830580351,"data":"        oprm_f1k: ' Lucy Mack Smith'\n"}
+,{"stream_name":"stdout","time":5485.830584806,"data":"        oprm_f2k: ' Lucy Mack Smith'\n"}
+,{"stream_name":"stdout","time":5485.830589202,"data":"        oprm_f3k: ' Emma Smith'\n"}
+,{"stream_name":"stdout","time":5485.830593359,"data":"        oprm_nf: ' Lucy Mack Smith'\n"}
+,{"stream_name":"stdout","time":5603.281658281,"data":"    [39] #105 15847 tok want ['Lance Bottoms'] (117s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":5603.281699276,"data":"        vanilla: '\\nRafał Trzaskowski'\n"}
+,{"stream_name":"stdout","time":5603.281706907,"data":"        oprm_f1k: ' Jacek Majchrowski'\n"}
+,{"stream_name":"stdout","time":5603.281712115,"data":"        oprm_f2k: ' Jacek Majchrowski'\n"}
+,{"stream_name":"stdout","time":5603.281716837,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":5603.281721373,"data":"        oprm_nf: ' Jacek Majchrowski'\n"}
+,{"stream_name":"stdout","time":5741.823618639,"data":"    [40] #106 16307 tok want ['Cabarrus County'] (139s) vanilla=1.00 oprm_f1k=0.67 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":5741.823662393,"data":"        vanilla: '\\nCabarrus County'\n"}
+,{"stream_name":"stdout","time":5741.823667877,"data":"        oprm_f1k: ' Cabarrus'\n"}
+,{"stream_name":"stdout","time":5741.823672351,"data":"        oprm_f2k: ' Cabarrus County'\n"}
+,{"stream_name":"stdout","time":5741.823677371,"data":"        oprm_f3k: '\\nPassage 1:\\nShe Did It\\n\"She Did It\" is a song written and'\n"}
+,{"stream_name":"stdout","time":5741.823682313,"data":"        oprm_nf: ' Cabarrus County'\n"}
+,{"stream_name":"stdout","time":5872.340926431,"data":"    [41] #107 16380 tok want ['ATS - 6 (Applications Technology Satellite - 6)', 'ATS-6'] (131s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":5872.34095923,"data":"        vanilla: '\\nPassage 1:\\nTDRS-6\\nTDRS-6, also known as INS'\n"}
+,{"stream_name":"stdout","time":5872.340964754,"data":"        oprm_f1k: ' ATS-6'\n"}
+,{"stream_name":"stdout","time":5872.34096934,"data":"        oprm_f2k: ' ATS-6'\n"}
+,{"stream_name":"stdout","time":5872.340973819,"data":"        oprm_f3k: ' ATS-6'\n"}
+,{"stream_name":"stdout","time":5872.340993166,"data":"        oprm_nf: ' ATS-6'\n"}
+,{"stream_name":"stdout","time":5960.829090268,"data":"    [42] #108 9269 tok want ['Hunter River'] (88s) vanilla=0.15 oprm_f1k=1.00 oprm_f2k=0.14 oprm_f3k=0.14 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":5960.829122717,"data":"        vanilla: '\\nThe Lostock Dam is located on the Lostock River, which is a tributary of the'\n"}
+,{"stream_name":"stdout","time":5960.8291282,"data":"        oprm_f1k: ' The Hunter River'\n"}
+,{"stream_name":"stdout","time":5960.829132715,"data":"        oprm_f2k: ' The Paterson River is the mouth of the river on which the Lostock Dam is located.'\n"}
+,{"stream_name":"stdout","time":5960.829137335,"data":"        oprm_f3k: ' The river on which the Lostock Dam is located the mouth of is the River Tyne.'\n"}
+,{"stream_name":"stdout","time":5960.829141786,"data":"        oprm_nf: ' The Hunter River.'\n"}
+,{"stream_name":"stdout","time":6085.785508261,"data":"    [43] #109 16494 tok want ['1,335,907'] (125s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":6085.785559481,"data":"        vanilla: '\\nThe population of Maine is 1,331,479.'\n"}
+,{"stream_name":"stdout","time":6085.785565868,"data":"        oprm_f1k: ' 9,000'\n"}
+,{"stream_name":"stdout","time":6085.785570365,"data":"        oprm_f2k: '\\nError'\n"}
+,{"stream_name":"stdout","time":6085.785574718,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":6085.785579158,"data":"        oprm_nf: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking for the population of\"\n"}
+,{"stream_name":"stdout","time":6201.056941434,"data":"    [44] #110 15811 tok want ['Green Bay'] (115s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":6201.056999201,"data":"        vanilla: '\\nPassage 1:\\nBoone County, Iowa\\nBoone County is a county located in'\n"}
+,{"stream_name":"stdout","time":6201.057006954,"data":"        oprm_f1k: ' Pécs'\n"}
+,{"stream_name":"stdout","time":6201.057012471,"data":"        oprm_f2k: ' Pécs'\n"}
+,{"stream_name":"stdout","time":6201.057016747,"data":"        oprm_f3k: ' Potes'\n"}
+,{"stream_name":"stdout","time":6201.057021007,"data":"        oprm_nf: ' Pécs'\n"}
+,{"stream_name":"stdout","time":6352.437388421,"data":"    [45] #111 15148 tok want ['Francisco Guterres'] (151s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":6352.43744317,"data":"        vanilla: \"\\n\u003cthink\u003e\\nOkay, let's tackle this question. The user is asking about Kiwil\"\n"}
+,{"stream_name":"stdout","time":6352.437447585,"data":"        oprm_f1k: ' Susilo Bambang Yudhoyono'\n"}
+,{"stream_name":"stdout","time":6352.437450475,"data":"        oprm_f2k: ' Susilo Bambang Yudhoyono'\n"}
+,{"stream_name":"stdout","time":6352.437453326,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":6352.437456178,"data":"        oprm_nf: ' Susilo Bambang Yudhoyono'\n"}
+,{"stream_name":"stdout","time":6483.074319028,"data":"    [46] #112 16173 tok want ['Anthony Ainley'] (131s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.50\n"}
+,{"stream_name":"stdout","time":6483.074350543,"data":"        vanilla: '\\nPassage 1:\\nList of Blackadder cast members\\nBlackadder is a British comedy television'\n"}
+,{"stream_name":"stdout","time":6483.074356877,"data":"        oprm_f1k: '\\n(1)'\n"}
+,{"stream_name":"stdout","time":6483.074444498,"data":"        oprm_f2k: '\\n\\nPassage 1:\\nThe Money (film)\\nThe Money is a 1921 American silent'\n"}
+,{"stream_name":"stdout","time":6483.074467438,"data":"        oprm_f3k: ''\n"}
+,{"stream_name":"stdout","time":6483.074485396,"data":"        oprm_nf: '\\nHenry Ainley'\n"}
+,{"stream_name":"stdout","time":6621.737786139,"data":"    [47] #113 16591 tok want ['fleur - de-lis', 'Fleur-de-lis', 'fleur-de-lis'] (139s) vanilla=0.13 oprm_f1k=0.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":6621.737827688,"data":"        vanilla: \"\\nThe symbol of the Saints from the headquarters location of Ten High's manufacturer is called the fleur\"\n"}
+,{"stream_name":"stdout","time":6621.737834633,"data":"        oprm_f1k: ' Billiken'\n"}
+,{"stream_name":"stdout","time":6621.737839245,"data":"        oprm_f2k: ' fleur-de-lis'\n"}
+,{"stream_name":"stdout","time":6621.737843475,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":6621.737847752,"data":"        oprm_nf: ' fleur-de-lis'\n"}
+,{"stream_name":"stdout","time":6725.089018739,"data":"    [48] #114 14914 tok want ['Tanzania'] (103s) vanilla=1.00 oprm_f1k=0.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":6725.089048503,"data":"        vanilla: '\\nTanzania'\n"}
+,{"stream_name":"stdout","time":6725.089059233,"data":"        oprm_f1k: ' Kenya'\n"}
+,{"stream_name":"stdout","time":6725.089062503,"data":"        oprm_f2k: ' Tanzania'\n"}
+,{"stream_name":"stdout","time":6725.089065355,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":6725.089068131,"data":"        oprm_nf: ' Tanzania'\n"}
+,{"stream_name":"stdout","time":6875.218149868,"data":"    [49] #115 16495 tok want ['Michael Bublé'] (150s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":6875.21818531,"data":"        vanilla: '\\nThe subject of The One That Got Away is the song \"The One That Got Away\" by'\n"}
+,{"stream_name":"stdout","time":6875.218191144,"data":"        oprm_f1k: '\\n\\nResponse:'\n"}
+,{"stream_name":"stdout","time":6875.218195768,"data":"        oprm_f2k: '\\n\\nAnswer: Johnny Cash'\n"}
+,{"stream_name":"stdout","time":6875.218200399,"data":"        oprm_f3k: '\\nPassage 1:\\nAdult contemporary music\\nAdult contemporary music (AC) is a'\n"}
+,{"stream_name":"stdout","time":6875.218291568,"data":"        oprm_nf: \"\\n\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking about a notable pop\"\n"}
+,{"stream_name":"stdout","time":7013.479779007,"data":"    [50] #116 16435 tok want ['Andrew Scheer'] (138s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7013.479812113,"data":"        vanilla: '\\nPassage 1:\\nFranck Biancheri\\nFranck Biancheri (11 March'\n"}
+,{"stream_name":"stdout","time":7013.479817676,"data":"        oprm_f1k: ' Andrew Scheer'\n"}
+,{"stream_name":"stdout","time":7013.479822297,"data":"        oprm_f2k: '\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer'\n"}
+,{"stream_name":"stdout","time":7013.479827075,"data":"        oprm_f3k: \"\\n\u003cthink\u003eOkay, let's see. The user is asking who the federal leader of the\"\n"}
+,{"stream_name":"stdout","time":7013.479832402,"data":"        oprm_nf: '\\nStephen Harper'\n"}
+,{"stream_name":"stdout","time":7152.402947461,"data":"    [51] #117 16355 tok want ['central Atlantic Ocean', 'Atlantic Ocean', 'Atlantic'] (139s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7152.402982996,"data":"        vanilla: '\\nCabo Verde'\n"}
+,{"stream_name":"stdout","time":7152.402988333,"data":"        oprm_f1k: '\\n\\nPassage 1:\\nISO 3166-2:CV\\nISO 3166-2:'\n"}
+,{"stream_name":"stdout","time":7152.402993124,"data":"        oprm_f2k: '\\n\\nPassage 1:\\nThe following are given passages.\\n The following changes to the entry have'\n"}
+,{"stream_name":"stdout","time":7152.403011072,"data":"        oprm_f3k: '\\n\\nError\\n\\nPassage 1:\\nISO 3166-2:CV\\nISO 3166-'\n"}
+,{"stream_name":"stdout","time":7152.403015251,"data":"        oprm_nf: '\\n\\nCape Verde'\n"}
+,{"stream_name":"stdout","time":7268.134862457,"data":"    [52] #118 15738 tok want [\"Fred O'Bannion\"] (116s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7268.134899296,"data":"        vanilla: '\\nGal Gadot'\n"}
+,{"stream_name":"stdout","time":7268.134905383,"data":"        oprm_f1k: ' '\n"}
+,{"stream_name":"stdout","time":7268.134916494,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":7268.134920377,"data":"        oprm_f3k: ' Ben Affleck'\n"}
+,{"stream_name":"stdout","time":7268.134923773,"data":"        oprm_nf: ' '\n"}
+,{"stream_name":"stdout","time":7415.919320303,"data":"    [53] #119 16545 tok want ['Nightwing / Dick Grayson', 'Nightwing', 'Dick Grayson', 'Batman', 'Robin'] (148s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=0.17 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7415.919383781,"data":"        vanilla: '\\nThe actor of Barney Stinson from How I Met Your Mother plays the role of Jason Todd'\n"}
+,{"stream_name":"stdout","time":7415.919405366,"data":"        oprm_f1k: ' Dick Grayson (Nightwing)'\n"}
+,{"stream_name":"stdout","time":7415.919410428,"data":"        oprm_f2k: \" \u003cthink\u003eOkay, let's see. The user is asking in Batman Under the Red Hood,\"\n"}
+,{"stream_name":"stdout","time":7415.919415595,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":7415.919419942,"data":"        oprm_nf: \" \u003cthink\u003eOkay, let's see. The user is asking about the actor who played Barney\"\n"}
+,{"stream_name":"stdout","time":7532.90874881,"data":"    [54] #120 12561 tok want ['for Best Performance by a Leading Actress in a Play in Ondine', 'leading role', 'star', 'leading actress', 'lead'] (117s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.10 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7532.908807616,"data":"        vanilla: '\\nPassage 1:\\nBreakfast at Tiffany\\'s (song)\\n\"Breakfast at Tiffany'\n"}
+,{"stream_name":"stdout","time":7532.908815193,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":7532.90881981,"data":"        oprm_f2k: '\\n\\nPassage 1:\\nBreakfast at Tiffany\\'s (song)\\n\"Breakfast at Tiffany'\n"}
+,{"stream_name":"stdout","time":7532.908825406,"data":"        oprm_f3k: '\\n\\nThe singer of \"Moon River\" in the movie Breakfast at Tiffany, Audrey Hepburn,'\n"}
+,{"stream_name":"stdout","time":7532.908830773,"data":"        oprm_nf: '\\n\\nOn Stage'\n"}
+,{"stream_name":"stdout","time":7655.797611904,"data":"    [55] #121 15723 tok want ['Pristina'] (123s) vanilla=1.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=1.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":7655.797650604,"data":"        vanilla: '\\nPristina'\n"}
+,{"stream_name":"stdout","time":7655.797655759,"data":"        oprm_f1k: ' Pristina'\n"}
+,{"stream_name":"stdout","time":7655.797671926,"data":"        oprm_f2k: ' Pristina'\n"}
+,{"stream_name":"stdout","time":7655.797675401,"data":"        oprm_f3k: ' Pristina'\n"}
+,{"stream_name":"stdout","time":7655.797678199,"data":"        oprm_nf: ' Pristina'\n"}
+,{"stream_name":"stdout","time":7777.303050819,"data":"    [56] #122 11359 tok want ['Thaba Putsoa'] (122s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7777.303083584,"data":"        vanilla: '\\nPassage 1:\\nKraai River\\nThe Kraai River is a river in the'\n"}
+,{"stream_name":"stdout","time":7777.303089244,"data":"        oprm_f1k: '\\nThe source of the river of which Kraai River is a tributary is the confluence'\n"}
+,{"stream_name":"stdout","time":7777.303107182,"data":"        oprm_f2k: '\\nThe source of the river of which Kraai River is a tributary is the confluence'\n"}
+,{"stream_name":"stdout","time":7777.303111194,"data":"        oprm_f3k: '\\n\\nThe source of the river of which Kraai River is a tributary is the confluence'\n"}
+,{"stream_name":"stdout","time":7777.303115036,"data":"        oprm_nf: ' The source of the river of which Kraai River is a tributary is the Uls, which'\n"}
+,{"stream_name":"stdout","time":7915.97734096,"data":"    [57] #123 16469 tok want ['Claudia Wells'] (139s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":7915.977381587,"data":"        vanilla: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking who played the girlfriend\"\n"}
+,{"stream_name":"stdout","time":7915.977389859,"data":"        oprm_f1k: ' Elisabeth Shue'\n"}
+,{"stream_name":"stdout","time":7915.977394999,"data":"        oprm_f2k: ' Lorraine Baines-McFly'\n"}
+,{"stream_name":"stdout","time":7915.977400022,"data":"        oprm_f3k: '\\nLorraine Baines-McFly'\n"}
+,{"stream_name":"stdout","time":7915.977404998,"data":"        oprm_nf: ' Elisabeth Shue'\n"}
+,{"stream_name":"stdout","time":8044.649267301,"data":"    [58] #124 16506 tok want ['Mr. Lawrence', 'Doug Lawrence'] (129s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":8044.649302044,"data":"        vanilla: '\\nTom Kenny'\n"}
+,{"stream_name":"stdout","time":8044.649307255,"data":"        oprm_f1k: ' Mary Jo Catlett'\n"}
+,{"stream_name":"stdout","time":8044.649311789,"data":"        oprm_f2k: '\\nDerek Drymon'\n"}
+,{"stream_name":"stdout","time":8044.649316227,"data":"        oprm_f3k: '\\nDerek Drymon'\n"}
+,{"stream_name":"stdout","time":8044.649320604,"data":"        oprm_nf: ' Mary Jo Catlett'\n"}
+,{"stream_name":"stdout","time":8183.449655276,"data":"    [59] #125 16457 tok want ['323–272 BC'] (139s) vanilla=0.00 oprm_f1k=0.50 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":8183.449735256,"data":"        vanilla: '\\nPassage 1:\\nBattle of Szikszó\\nThe third and largest Battle of Sziks'\n"}
+,{"stream_name":"stdout","time":8183.44974251,"data":"        oprm_f1k: ' 279 BC'\n"}
+,{"stream_name":"stdout","time":8183.449746894,"data":"        oprm_f2k: \" \u003cthink\u003eOkay, let's see. The question is asking between which years the war with the\"\n"}
+,{"stream_name":"stdout","time":8183.449751969,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":8183.449756104,"data":"        oprm_nf: \" \u003cthink\u003eOkay, let's see. The question is asking between which years war with the person\"\n"}
+,{"stream_name":"stdout","time":8342.853058932,"data":"    [60] #126 16244 tok want ['trying to find a potential buyer for all of its operations in Finland', 'FIN', 'fi', 'Finland'] (159s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.17 oprm_f3k=0.00 oprm_nf=0.09\n"}
+,{"stream_name":"stdout","time":8342.853100125,"data":"        vanilla: '\\nMV Miralda was a tanker owned by Royal Dutch Shell plc. It was a'\n"}
+,{"stream_name":"stdout","time":8342.8531056,"data":"        oprm_f1k: \" \u003cthink\u003eOkay, let's see. The question is asking what MV Miralda's owner\"\n"}
+,{"stream_name":"stdout","time":8342.853110974,"data":"        oprm_f2k: '\\n\u003cAnalyze\u003e\\nTo answer the question, I need to identify the owner of MV Mira'\n"}
+,{"stream_name":"stdout","time":8342.853115922,"data":"        oprm_f3k: '\\nreleasing the ship'\n"}
+,{"stream_name":"stdout","time":8342.853120353,"data":"        oprm_nf: '\\n\u003cAnalyze\u003e\\nTo answer the question \"MV Miralda\\'s owner announced it was'\n"}
+,{"stream_name":"stdout","time":8480.067220802,"data":"    [61] #127 16195 tok want ['15 February 1942'] (137s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":8480.067253367,"data":"        vanilla: \"\\nThe Battle at Choo Hoey's birthplace ended on 1 May, 1861.\"\n"}
+,{"stream_name":"stdout","time":8480.067259005,"data":"        oprm_f1k: \" \u003cthink\u003eOkay, let's see. The user is asking when the Battle at Choo Ho\"\n"}
+,{"stream_name":"stdout","time":8480.067264165,"data":"        oprm_f2k: \" \u003cthink\u003eOkay, let's see. The user is asking when the Battle at Choo Ho\"\n"}
+,{"stream_name":"stdout","time":8480.067268897,"data":"        oprm_f3k: '\\nThe Battle of Puebla took place on May 5, 1862, at the Mexican city'\n"}
+,{"stream_name":"stdout","time":8480.067273447,"data":"        oprm_nf: \" \u003cthink\u003eOkay, let's see. The user is asking when the Battle at Choo Ho\"\n"}
+,{"stream_name":"stdout","time":8631.155818428,"data":"    [62] #128 15819 tok want ['Francisco Guterres'] (151s) vanilla=0.00 oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":8631.155853306,"data":"        vanilla: '\\nJosé Ramos-Horta'\n"}
+,{"stream_name":"stdout","time":8631.155859371,"data":"        oprm_f1k: ' Francisco Guterres'\n"}
+,{"stream_name":"stdout","time":8631.155863842,"data":"        oprm_f2k: ' Francisco Guterres'\n"}
+,{"stream_name":"stdout","time":8631.155868316,"data":"        oprm_f3k: \" \u003cthink\u003eOkay, let's tackle this question. The user is asking for the president of the\"\n"}
+,{"stream_name":"stdout","time":8631.155875319,"data":"        oprm_nf: ' Francisco Guterres'\n"}
+,{"stream_name":"stdout","time":8776.375066389,"data":"    [63] #129 16316 tok want ['Phil Hanseroth'] (145s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":8776.375098503,"data":"        vanilla: '\\nPassage 1:\\nGive Up the Ghost\\n\"Give Up the Ghost\" is a song'\n"}
+,{"stream_name":"stdout","time":8776.3751041,"data":"        oprm_f1k: ' Charlie Daniels'\n"}
+,{"stream_name":"stdout","time":8776.375108595,"data":"        oprm_f2k: '\\nPassage 1:\\nThe Story\\n\"The Story\" is a song by American rock band'\n"}
+,{"stream_name":"stdout","time":8776.375113613,"data":"        oprm_f3k: '\\nPassage 1:\\nThe Story\\n\"The Story\" is a song written by American country'\n"}
+,{"stream_name":"stdout","time":8776.37511844,"data":"        oprm_nf: '\\n\u003cthink\u003eOkay, let\\'s see. The user is asking who wrote the song \"The'\n"}
+,{"stream_name":"stdout","time":8899.670497477,"data":"    [64] #130 16368 tok want ['Ko Phi Phi Leh', 'Ko Phi Phi Le'] (123s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":8899.670544587,"data":"        vanilla: '\\nThailand'\n"}
+,{"stream_name":"stdout","time":8899.670551183,"data":"        oprm_f1k: ' Thailand'\n"}
+,{"stream_name":"stdout","time":8899.670555652,"data":"        oprm_f2k: ' Thailand'\n"}
+,{"stream_name":"stdout","time":8899.67055996,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":8899.67056436,"data":"        oprm_nf: ' Thailand'\n"}
+,{"stream_name":"stdout","time":9015.790645369,"data":"    [65] #131 15761 tok want ['Min Zhou', 'Carl L. Bankston'] (116s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":9015.790785811,"data":"        vanilla: '\\nPassage 17:\\nThe Last of the Mohicans (1992 film)\\nThe Last'\n"}
+,{"stream_name":"stdout","time":9015.790798879,"data":"        oprm_f1k: ' American'\n"}
+,{"stream_name":"stdout","time":9015.790803879,"data":"        oprm_f2k: ' Ilyasah Shabazz'\n"}
+,{"stream_name":"stdout","time":9015.790822586,"data":"        oprm_f3k: ' Shabazz'\n"}
+,{"stream_name":"stdout","time":9015.79082615,"data":"        oprm_nf: ' Ilyasah Shabazz'\n"}
+,{"stream_name":"stdout","time":9159.042567767,"data":"    [66] #132 16044 tok want ['Kenton County', 'Kenton County, Kentucky'] (143s) vanilla=0.00 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=1.00\n"}
+,{"stream_name":"stdout","time":9159.042603058,"data":"        vanilla: '\\nPassage 1:\\nSnappy Tomato Pizza\\nSnappy Tomato Pizza is an American'\n"}
+,{"stream_name":"stdout","time":9159.042608615,"data":"        oprm_f1k: ''\n"}
+,{"stream_name":"stdout","time":9159.042613187,"data":"        oprm_f2k: '\\n\\nError'\n"}
+,{"stream_name":"stdout","time":9159.042617691,"data":"        oprm_f3k: '\\nPassage 1:\\nHenbury Meteorites Conservation Reserve\\nHenbury Meteorites Conservation Reserve is'\n"}
+,{"stream_name":"stdout","time":9159.042622496,"data":"        oprm_nf: ' Kenton County'\n"}
+,{"stream_name":"stdout","time":9301.059022343,"data":"    [67] #133 16461 tok want ['nominated for an Academy Award for Best Supporting Actor', 'Academy Award for Best Supporting Actor'] (142s) vanilla=0.52 oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 oprm_nf=0.00\n"}
+,{"stream_name":"stdout","time":9301.059063132,"data":"        vanilla: '\\nThe Academy Award for Best Actor in 2006 was won by Philip Seymour Hoffman for his'\n"}
+,{"stream_name":"stdout","time":9301.059069332,"data":"        oprm_f1k: ' '\n"}
+,{"stream_name":"stdout","time":9301.059073967,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":9301.059082145,"data":"        oprm_f3k: ' '\n"}
+,{"stream_name":"stdout","time":9301.059085148,"data":"        oprm_nf: ' '\n"}
+,{"stream_name":"stdout","time":9301.059356041,"data":"[lbmus] n=67 (9129s) LongBench F1 x100: vanilla:10.03  oprm_f1k:24.46  oprm_f2k:18.78  oprm_f3k:14.57  oprm_nf:22.35\n"}
+,{"stream_name":"stdout","time":9301.059368555,"data":"  em (first line): vanilla:0.060  oprm_f1k:0.179  oprm_f2k:0.164  oprm_f3k:0.119  oprm_nf:0.179\n"}
+,{"stream_name":"stdout","time":9301.059656715,"data":"  oprm_f diag: oprm_f1k: Error share 0.12, best kept chunk F1 49.1  oprm_f2k: Error share 0.05, best kept chunk F1 40.2  oprm_f3k: Error share 0.04, best kept chunk F1 33.7\n"}
+,{"stream_name":"stdout","time":9301.059687378,"data":"  A2 rule (partial data if n\u003c200): best oprm_f 24.46 vs vanilla 10.03 -\u003e PASS\n"}
+,{"stream_name":"stdout","time":9301.060815278,"data":"\n"}
+,{"stream_name":"stdout","time":9301.060827214,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":9305.888709039,"data":"exit code 0 9299s\n"}
+,{"stream_name":"stderr","time":9307.896050284,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9307.896094166,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9308.093284667,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9308.093314501,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9308.811670633,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9309.691966664,"data":"[NbConvertApp] Writing 845078 bytes to __results__.html\n"}
+]
