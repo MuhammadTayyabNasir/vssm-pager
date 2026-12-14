@@ -3501,10 +3501,137 @@ def stage_mhqa(ctx):
         log(ctx, "mhqa", task=task, acc=acc, diag=diag, n=len(rows), settings=T, wall_s=time.perf_counter() - t_start)
 
 
+# --------------------------------------------------------------------------
+# Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
+# --------------------------------------------------------------------------
+RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
+
+
+def rp_f1(y, p):
+    """F1 of the positive class (y, p: 0/1 sequences)."""
+    tp = sum(1 for a, b in zip(y, p) if a and b)
+    fp = sum(1 for a, b in zip(y, p) if (not a) and b)
+    fn = sum(1 for a, b in zip(y, p) if a and (not b))
+    return 2 * tp / (2 * tp + fp + fn) if tp else 0.0
+
+
+def rp_proto_fit(X, y):
+    """No-gradient tagger: standardise with the fit statistics, then the positive and negative class means."""
+    import numpy as np
+    mu, sd = X.mean(0), X.std(0) + 1e-6
+    Z = (X - mu) / sd
+    yb = np.asarray(y, bool)
+    return mu, sd, Z[yb].mean(0), Z[~yb].mean(0)
+
+
+def rp_proto_predict(m, X):
+    import numpy as np
+    mu, sd, cp, cn = m
+    Z = (X - mu) / sd
+    Z = Z / (np.linalg.norm(Z, axis=1, keepdims=True) + 1e-9)
+    return (Z @ (cp / np.linalg.norm(cp)) > Z @ (cn / np.linalg.norm(cn))).astype(int)
+
+
+def rp_logreg_fit(X, y):
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    sc = StandardScaler().fit(X)
+    return sc, LogisticRegression(C=1.0, class_weight="balanced", max_iter=500).fit(sc.transform(X), y)
+
+
+def rp_logreg_predict(m, X):
+    sc, lr = m
+    return lr.predict(sc.transform(X)).astype(int)
+
+
+@torch.no_grad()
+def rp_vectors(model, ids_list, prefix=None):
+    """Residual-stream output of RP_LAYERS at given token positions. ids_list: [(ids, positions)]. With prefix, each
+    paragraph is read after the prefix tokens (one fresh read per paragraph). Returns {layer: float16 array [N, D]}."""
+    import numpy as np
+    blocks = model.model.layers
+    grab, out = {}, {li: [] for li in RP_LAYERS}
+
+    def hook(li):
+        def fn(mod, args, res):
+            h = res[0] if isinstance(res, tuple) else res
+            grab[li] = h[0]
+        return fn
+    hs = [blocks[li].register_forward_hook(hook(li)) for li in RP_LAYERS]
+    try:
+        for ids, pos in ids_list:
+            off = len(prefix) if prefix else 0
+            R.reset()
+            model.model(input_ids=torch.tensor([(prefix or []) + ids], device="cuda:0"), use_cache=False)
+            for li in RP_LAYERS:
+                out[li].append(grab[li][[off + p for p in pos]].float().cpu().numpy().astype(np.float16))
+            grab.clear()
+    finally:
+        for h in hs:
+            h.remove()
+        R.reset()
+    return {li: np.concatenate(v) for li, v in out.items()}
+
+
+def stage_roleprobe(ctx):
+    """Round 24 feasibility: can the frozen reader's own token vectors tag NAME / SUBJ / OBJ / VERB (silver spaCy
+    labels), with no gradient (proto) or a small trained probe (logreg), on lower-cased text and inside a long read?
+    Data, controls and the rule: roleprobe_data.json (tools/stats/make_roleprobe_data.py), docs/plans/plan_round24.md."""
+    import numpy as np
+    model, tok = ctx.model, ctx.tok
+    T = {"data": "roleprobe_data.json", "quick": 0, **(getattr(ctx, "roleprobe", None) or {})}
+    D = json.load(open(T["data"], encoding="utf-8"))
+    fit, test, labels = D["fit"], D["test"], D["labels"]
+    if T["quick"]:
+        fit, test = fit[:T["quick"]], test[:T["quick"]]
+    for p in fit[:5] + test[:5]:     # the embedded ids must match this tokenizer
+        assert R.enc(tok, p["text"]) == p["orig"]["ids"] and R.enc(tok, p["text"].lower()) == p["lower"]["ids"]
+    t0 = time.perf_counter()
+    Y = lambda S: {lab: [w[lab] for p in S for w in p["words"]] for lab in labels}
+    yf, yt = Y(fit), Y(test)
+    V = {"fit": rp_vectors(model, [(p["orig"]["ids"], p["orig"]["tok"]) for p in fit]),
+         "test_orig": rp_vectors(model, [(p["orig"]["ids"], p["orig"]["tok"]) for p in test]),
+         "test_lower": rp_vectors(model, [(p["lower"]["ids"], p["lower"]["tok"]) for p in test]),
+         "test_deep": rp_vectors(model, [(p["orig"]["ids"], p["orig"]["tok"]) for p in test], D["prefix_ids"])}
+    print(f"[roleprobe] vectors: fit {len(yf[labels[0]])} words, test {len(yt[labels[0]])} words, "
+          f"{time.perf_counter() - t0:.0f}s", flush=True)
+    # layer choice on a fixed 20% of FIT paragraphs (every 5th paragraph), original case, short read
+    cut = np.concatenate([[k % 5 == 4] * len(p["words"]) for k, p in enumerate(fit)]).astype(bool)
+    taggers = {"proto": (rp_proto_fit, rp_proto_predict), "logreg": (rp_logreg_fit, rp_logreg_predict)}
+    res = {"controls": D["controls"], "n_fit_words": len(yf[labels[0]]), "n_test_words": len(yt[labels[0]]),
+           "n_fit_paragraphs": len(fit), "n_test_paragraphs": len(test), "layers": list(RP_LAYERS)}
+    for lab in labels:
+        y = np.asarray(yf[lab])
+        for tg, (fitf, pred) in taggers.items():
+            sel = {}
+            for li in RP_LAYERS:
+                X = V["fit"][li].astype(np.float32)
+                m = fitf(X[~cut], y[~cut])
+                sel[li] = rp_f1(y[cut], pred(m, X[cut]))
+            best = max(RP_LAYERS, key=lambda li: sel[li])
+            m = fitf(V["fit"][best].astype(np.float32), y)
+            r = {"layer": best, "select_f1": {str(k): round(v, 4) for k, v in sel.items()}}
+            for cond in ("test_orig", "test_lower", "test_deep"):
+                r[cond] = round(rp_f1(yt[lab], pred(m, V[cond][best].astype(np.float32))), 4)
+            res[f"{lab}_{tg}"] = r
+            print(f"  {lab:4s} {tg:6s} layer {best:2d}  orig {r['test_orig']:.3f}  lower {r['test_lower']:.3f}  "
+                  f"deep {r['test_deep']:.3f}   (word identity {D['controls'][f'word_identity_{lab}']:.3f})", flush=True)
+    for tg in taggers:
+        g_ = {"name": res[f"NAME_{tg}"]["test_lower"] >= 0.80}
+        for lab in ("SUBJ", "OBJ"):
+            g_[lab.lower()] = (res[f"{lab}_{tg}"]["test_lower"] >= 0.70 and
+                               res[f"{lab}_{tg}"]["test_lower"] >= D["controls"][f"word_identity_{lab}"] + 0.05)
+        g_["deep"] = all(abs(res[f"{lab}_{tg}"]["test_deep"] - res[f"{lab}_{tg}"]["test_orig"]) <= 0.05
+                         for lab in ("NAME", "SUBJ", "OBJ"))
+        res[f"go_{tg}"] = {**g_, "all": all(g_.values())}
+        print(f"  rule ({tg}): {g_} -> {'GO' if all(g_.values()) else 'no'}", flush=True)
+    log(ctx, "roleprobe", **res, wall_s=time.perf_counter() - t0)
+
+
 STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
-          "mhqa": stage_mhqa}
+          "mhqa": stage_mhqa, "roleprobe": stage_roleprobe}
 
 
 def main(argv=None):
@@ -3531,6 +3658,7 @@ def main(argv=None):
     ap.add_argument("--cost", help='JSON overrides for cost, e.g. {"config": "128k", "tasks": ["qa2"], "samples": [0, 6]}')
     ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
     ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
+    ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
     ap.add_argument("--oprm", help='JSON overrides for oprm, e.g. {"chunks": [8192, 32768]}')
     ap.add_argument("--spacing", type=int, help="anchor spacing for every stage (default 2048)")
     args = ap.parse_args(argv)
@@ -3561,6 +3689,7 @@ def main(argv=None):
     ctx.mfgold = json.loads(args.mfgold) if args.mfgold else None
     ctx.oprmsweep = json.loads(args.oprmsweep) if args.oprmsweep else None
     ctx.mhqa = json.loads(args.mhqa) if args.mhqa else None
+    ctx.roleprobe = json.loads(args.roleprobe) if args.roleprobe else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

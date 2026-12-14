@@ -5,7 +5,7 @@ owner), with the code from src/ embedded (lzma + base64) and hash-checked. Push 
 import base64, hashlib, json, lzma, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TMPL = open(os.path.join(ROOT, "tools/kaggle/kernels_built/vssm-pager-port3hybfresh/kg_hybfresh_template.py")).read()
-EMB = ["big_pager_rwkv7.py", "big_rwkv7.py", "thresholds_step3e.json", "notes_fla.py"]
+EMB = ["big_pager_rwkv7.py", "big_rwkv7.py", "thresholds_step3e.json", "notes_fla.py", "roleprobe_data.json"]  # last: Round 24 data
 PF = {"opt": {"topk": 1, "gate": "win", "W": 64}, "q": "w64:0.99", "gamma": 0.6}
 HYB = [["hyb_head90", {"topk": 1, "gate": "head"}, 0.9], ["hyb_head97", {"topk": 1, "gate": "head"}, 0.97]]
 def prompts(seeds): return json.dumps([[d, i] for d in (0.1, 0.3, 0.5, 0.7, 0.9) for i in seeds])
@@ -392,6 +392,9 @@ JOBS = {
     **{j: (f"Round 23 P1: OPRM at the dev-chosen size ({os.environ.get('R23_SIZE', 'unset')}), MuSiQue-Ans perm positions {a}-{b - 1}",
            ["--stages", "mhqa", "--mhqa", json.dumps({"samples": [a, b], "conds": ["oprm"], "oprm_chunks": [int(os.environ.get("R23_SIZE", "0"))], "budget_s": 40000})])
        for j, a, b in (("mqq1", 20, 45), ("mqq2", 45, 70), ("mqq3", 70, 95), ("mqq4", 95, 120))},
+    # Round 24 (2026-12-14, user: "Yes, build it"): role-probe feasibility, plan docs/plans/plan_round24.md
+    "rprobe": ("Round 24 feasibility: NAME/SUBJ/OBJ/VERB tagging from RWKV-7 token vectors (proto and logreg), MuSiQue dev positions 400-499",
+               ["--stages", "roleprobe"]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
