@@ -1,0 +1,155 @@
+[{"stream_name":"stdout","time":2.509697393,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":2.510174805,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":2.511173007,"data":"big_pager_rwkv7.py 01ec6f0247fc3be2\n"}
+,{"stream_name":"stdout","time":2.511445604,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":2.511713889,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":2.511803281,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":2.512010288,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":10.957701714,"data":"GPU 0: Tesla T4 (UUID: GPU-872fa210-6fd4-be6e-df9c-a14fb74e39fa)\n"}
+,{"stream_name":"stdout","time":10.957732042,"data":"GPU 1: Tesla T4 (UUID: GPU-eceae39e-7955-94d0-fe08-6310fac210a3)\n"}
+,{"stream_name":"stdout","time":140.046092535,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":180.875283756,"data":"\n"}
+,{"stream_name":"stdout","time":187.793312765,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":187.932488057,"data":"Loading weights:   0%|          | 1/1059 [00:06\u003c2:01:58,  6.92s/it]\n"}
+,{"stream_name":"stdout","time":188.50230803,"data":"Loading weights:  14%|█▎        | 143/1059 [00:07\u003c00:31, 28.64it/s]\n"}
+,{"stream_name":"stdout","time":188.828379581,"data":"Loading weights:  19%|█▉        | 203/1059 [00:07\u003c00:21, 39.41it/s]\n"}
+,{"stream_name":"stdout","time":189.181541607,"data":"Loading weights:  23%|██▎       | 241/1059 [00:07\u003c00:17, 47.44it/s]\n"}
+,{"stream_name":"stdout","time":189.332430286,"data":"Loading weights:  25%|██▌       | 269/1059 [00:08\u003c00:15, 51.71it/s]\n"}
+,{"stream_name":"stdout","time":189.563733436,"data":"Loading weights:  29%|██▉       | 308/1059 [00:08\u003c00:11, 67.70it/s]\n"}
+,{"stream_name":"stdout","time":190.084178542,"data":"Loading weights:  31%|███▏      | 331/1059 [00:08\u003c00:10, 72.30it/s]\n"}
+,{"stream_name":"stdout","time":191.837436837,"data":"Loading weights:  33%|███▎      | 350/1059 [00:09\u003c00:11, 60.93it/s]\n"}
+,{"stream_name":"stdout","time":193.326039221,"data":"Loading weights:  34%|███▍      | 364/1059 [00:10\u003c00:24, 28.92it/s]\n"}
+,{"stream_name":"stdout","time":195.15979944,"data":"Loading weights:  37%|███▋      | 393/1059 [00:12\u003c00:26, 24.93it/s]\n"}
+,{"stream_name":"stdout","time":196.623962006,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:28, 21.97it/s]\n"}
+,{"stream_name":"stdout","time":198.474642994,"data":"Loading weights:  43%|████▎     | 459/1059 [00:15\u003c00:27, 22.15it/s]\n"}
+,{"stream_name":"stdout","time":199.884991086,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:27, 20.55it/s]\n"}
+,{"stream_name":"stdout","time":201.704213028,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:24, 21.37it/s]\n"}
+,{"stream_name":"stdout","time":201.825223091,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:20\u003c00:24, 20.25it/s]\n"}
+,{"stream_name":"stdout","time":203.238839574,"data":"Loading weights:  53%|█████▎    | 561/1059 [00:20\u003c00:24, 20.39it/s]\n"}
+,{"stream_name":"stdout","time":204.997529427,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:22, 20.68it/s]\n"}
+,{"stream_name":"stdout","time":205.849439956,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:24\u003c00:21, 19.95it/s]\n"}
+,{"stream_name":"stdout","time":206.10815357,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:24\u003c00:16, 23.89it/s]\n"}
+,{"stream_name":"stdout","time":206.548470422,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:25\u003c00:11, 32.49it/s]\n"}
+,{"stream_name":"stdout","time":206.776019884,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:25\u003c00:08, 39.63it/s]\n"}
+,{"stream_name":"stdout","time":207.249563357,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:25\u003c00:05, 51.25it/s]\n"}
+,{"stream_name":"stdout","time":207.435547288,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:26\u003c00:04, 55.81it/s]\n"}
+,{"stream_name":"stdout","time":207.572897529,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:26\u003c00:03, 70.61it/s]\n"}
+,{"stream_name":"stdout","time":207.948962999,"data":"Loading weights:  80%|███████▉  | 843/1059 [00:26\u003c00:02, 79.98it/s]\n"}
+,{"stream_name":"stdout","time":208.073758096,"data":"Loading weights:  81%|████████  | 856/1059 [00:27\u003c00:03, 65.99it/s]\n"}
+,{"stream_name":"stdout","time":208.218570169,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:27\u003c00:01, 90.25it/s]\n"}
+,{"stream_name":"stdout","time":208.512995852,"data":"Loading weights:  86%|████████▌ | 909/1059 [00:27\u003c00:01, 99.82it/s]\n"}
+,{"stream_name":"stdout","time":208.904470332,"data":"Loading weights:  87%|████████▋ | 924/1059 [00:27\u003c00:01, 83.38it/s]\n"}
+,{"stream_name":"stdout","time":209.163162446,"data":"Loading weights:  90%|█████████ | 954/1059 [00:28\u003c00:01, 80.90it/s]\n"}
+,{"stream_name":"stdout","time":209.537364928,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:28\u003c00:00, 93.28it/s]\n"}
+,{"stream_name":"stdout","time":209.692430107,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:28\u003c00:00, 91.68it/s]\n"}
+,{"stream_name":"stdout","time":209.693105527,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:28\u003c00:00, 112.55it/s]\n"}
+,{"stream_name":"stdout","time":209.69312347,"data":"Loading weights: 100%|██████████| 1059/1059 [00:28\u003c00:00, 36.75it/s] \n"}
+,{"stream_name":"stdout","time":210.403933298,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":210.403968173,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":210.403972992,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":211.455779141,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 187s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":211.455804638,"data":"\n"}
+,{"stream_name":"stdout","time":211.455809395,"data":"===== stage: ofdev =====\n"}
+,{"stream_name":"stdout","time":217.499969686,"data":"\n"}
+,{"stream_name":"stdout","time":217.641187761,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":217.771094276,"data":"Generating train split: 1734 examples [00:00, 12312.26 examples/s]\n"}
+,{"stream_name":"stdout","time":217.886898095,"data":"Generating train split: 3454 examples [00:00, 12829.48 examples/s]\n"}
+,{"stream_name":"stdout","time":217.995807018,"data":"Generating train split: 5311 examples [00:00, 14176.75 examples/s]\n"}
+,{"stream_name":"stdout","time":218.110888104,"data":"Generating train split: 7134 examples [00:00, 15098.76 examples/s]\n"}
+,{"stream_name":"stdout","time":218.220840392,"data":"Generating train split: 8912 examples [00:00, 15227.50 examples/s]\n"}
+,{"stream_name":"stdout","time":218.339095053,"data":"Generating train split: 10700 examples [00:00, 15563.75 examples/s]\n"}
+,{"stream_name":"stdout","time":218.467032955,"data":"Generating train split: 12481 examples [00:00, 15395.22 examples/s]\n"}
+,{"stream_name":"stdout","time":218.587473522,"data":"Generating train split: 14201 examples [00:00, 14729.95 examples/s]\n"}
+,{"stream_name":"stdout","time":218.697426815,"data":"Generating train split: 15875 examples [00:01, 14470.81 examples/s]\n"}
+,{"stream_name":"stdout","time":218.810254489,"data":"Generating train split: 17544 examples [00:01, 14679.06 examples/s]\n"}
+,{"stream_name":"stdout","time":218.858990841,"data":"Generating train split: 19119 examples [00:01, 14461.90 examples/s]\n"}
+,{"stream_name":"stdout","time":218.859024356,"data":"Generating train split: 19938 examples [00:01, 14672.73 examples/s]\n"}
+,{"stream_name":"stdout","time":218.859497281,"data":"\n"}
+,{"stream_name":"stdout","time":218.973376779,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":219.019509439,"data":"Generating validation split: 1712 examples [00:00, 15065.33 examples/s]\n"}
+,{"stream_name":"stdout","time":219.019531594,"data":"Generating validation split: 2417 examples [00:00, 15115.88 examples/s]\n"}
+,{"stream_name":"stdout","time":1138.804777532,"data":"    [1] #510 (4hop) want 'Kaliningrad Oblast' (913s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1138.804832777,"data":"        oprm_f1k: ' Poland'\n"}
+,{"stream_name":"stdout","time":1138.80496968,"data":"        oprm_f2k: ' Poland'\n"}
+,{"stream_name":"stdout","time":1138.804991133,"data":"        oprm_f3k: ' Poland'\n"}
+,{"stream_name":"stdout","time":1138.804995714,"data":"        sb_fill: ' Poland'\n"}
+,{"stream_name":"stdout","time":1138.805000752,"data":"        gold: ' Poland'\n"}
+,{"stream_name":"stdout","time":1138.805005334,"data":"        qonly: '\\n\\nResponse:\\nPoland'\n"}
+,{"stream_name":"stdout","time":1952.361483987,"data":"    [2] #511 (2hop) want 'Martin Marietta' (814s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=1.00 gold=0.50 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1952.361535019,"data":"        oprm_f1k: ' American Stores'\n"}
+,{"stream_name":"stdout","time":1952.361539055,"data":"        oprm_f2k: ' Teledyne'\n"}
+,{"stream_name":"stdout","time":1952.36154221,"data":"        oprm_f3k: '\\n\\nError'\n"}
+,{"stream_name":"stdout","time":1952.361545364,"data":"        sb_fill: ' Martin Marietta'\n"}
+,{"stream_name":"stdout","time":1952.361548427,"data":"        gold: ' Lockheed Martin'\n"}
+,{"stream_name":"stdout","time":1952.361551445,"data":"        qonly: '\\n\\nResponse: The company that built ASM-N-5 Gorgon V was formed after a'\n"}
+,{"stream_name":"stdout","time":2545.538110699,"data":"    [3] #512 (4hop) want '1932' (593s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":2545.538153654,"data":"        oprm_f1k: ' 1859'\n"}
+,{"stream_name":"stdout","time":2545.538157332,"data":"        oprm_f2k: ' 1859'\n"}
+,{"stream_name":"stdout","time":2545.53816031,"data":"        oprm_f3k: ' 1774'\n"}
+,{"stream_name":"stdout","time":2545.538163135,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":2545.538165908,"data":"        gold: ' 1902'\n"}
+,{"stream_name":"stdout","time":2545.538168682,"data":"        qonly: ' The region immediately north of the region where the country that secured southern Lebanon is located and the Persian Gulf'\n"}
+,{"stream_name":"stdout","time":3240.80218876,"data":"    [4] #513 (2hop) want 'Academy Award for Best Documentary (Short Subject)' (695s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=1.00 sb_fill=0.40 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":3240.802223198,"data":"        oprm_f1k: ' Robert Root-Bernstein'\n"}
+,{"stream_name":"stdout","time":3240.802230292,"data":"        oprm_f2k: ' '\n"}
+,{"stream_name":"stdout","time":3240.80223559,"data":"        oprm_f3k: ' Academy Award for Best Documentary (Short Subject)'\n"}
+,{"stream_name":"stdout","time":3240.802241362,"data":"        sb_fill: ' Best Documentary Feature'\n"}
+,{"stream_name":"stdout","time":3240.802246037,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":3240.802250198,"data":"        qonly: ''\n"}
+,{"stream_name":"stdout","time":3826.956981057,"data":"    [5] #514 (4hop) want '1839' (586s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":3826.957042024,"data":"        oprm_f1k: ' 1982'\n"}
+,{"stream_name":"stdout","time":3826.95704965,"data":"        oprm_f2k: ' 1907'\n"}
+,{"stream_name":"stdout","time":3826.957055422,"data":"        oprm_f3k: ' 1895'\n"}
+,{"stream_name":"stdout","time":3826.957060407,"data":"        sb_fill: ' 1834'\n"}
+,{"stream_name":"stdout","time":3826.957065135,"data":"        gold: ' 1839'\n"}
+,{"stream_name":"stdout","time":3826.957070698,"data":"        qonly: ' 1923'\n"}
+,{"stream_name":"stdout","time":4410.18167068,"data":"    [6] #515 (2hop) want '10 June 1819' (583s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.50 qonly=0.00\n"}
+,{"stream_name":"stdout","time":4410.181714799,"data":"        oprm_f1k: ' 1831'\n"}
+,{"stream_name":"stdout","time":4410.181720666,"data":"        oprm_f2k: ' 1831'\n"}
+,{"stream_name":"stdout","time":4410.181724628,"data":"        oprm_f3k: ' 1831'\n"}
+,{"stream_name":"stdout","time":4410.181728658,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":4410.181732898,"data":"        gold: ' 1819'\n"}
+,{"stream_name":"stdout","time":4410.181737115,"data":"        qonly: '\\n\\nResponse: 1860-01-01'\n"}
+,{"stream_name":"stdout","time":4937.745293624,"data":"    [7] #516 (3hop) want '22' (528s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":4937.745327534,"data":"        oprm_f1k: ' 16'\n"}
+,{"stream_name":"stdout","time":4937.745332887,"data":"        oprm_f2k: ' 3'\n"}
+,{"stream_name":"stdout","time":4937.745337299,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":4937.745341076,"data":"        sb_fill: ' 30'\n"}
+,{"stream_name":"stdout","time":4937.745345197,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":4937.745349287,"data":"        qonly: ' The passage does not provide information about the number of times plague occurred in the place where Venus with a'\n"}
+,{"stream_name":"stdout","time":5847.157727983,"data":"    [8] #517 (3hop) want 'built on 16-bit architectures and offered improved graphics and sound' (909s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.08 sb_fill=0.08 gold=0.83 qonly=0.16\n"}
+,{"stream_name":"stdout","time":5847.157761345,"data":"        oprm_f1k: \" The Genesis's advantages over the platform that plays Sunman were due to the release of high profile titles\"\n"}
+,{"stream_name":"stdout","time":5847.157767489,"data":"        oprm_f2k: ' The Genesis had a number of advantages over the Super Nintendo Entertainment System (SNES), including a faster'\n"}
+,{"stream_name":"stdout","time":5847.157772343,"data":"        oprm_f3k: ' The Genesis was a 16 - bit home video game console developed and manufactured by Sega. The Genesis'\n"}
+,{"stream_name":"stdout","time":5847.15778659,"data":"        sb_fill: ' The Genesis was considered superior to its PS3 counterparts in 2006 and 2007, due in part'\n"}
+,{"stream_name":"stdout","time":5847.157790531,"data":"        gold: ' The Genesis was built on 16-bit architectures and offered improved graphics and sound over the 8-bit'\n"}
+,{"stream_name":"stdout","time":5847.157794196,"data":"        qonly: ' The Genesis was a more powerful and versatile platform than the Sunman, and it was also more widely'\n"}
+,{"stream_name":"stdout","time":6423.283724577,"data":"    [9] #518 (3hop) want '1981' (576s) oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":6423.283904492,"data":"        oprm_f1k: ' 1981'\n"}
+,{"stream_name":"stdout","time":6423.283914387,"data":"        oprm_f2k: ' 2001'\n"}
+,{"stream_name":"stdout","time":6423.283919043,"data":"        oprm_f3k: ' 2017'\n"}
+,{"stream_name":"stdout","time":6423.283923441,"data":"        sb_fill: ' 1990'\n"}
+,{"stream_name":"stdout","time":6423.283928103,"data":"        gold: ' 1981'\n"}
+,{"stream_name":"stdout","time":6423.283932619,"data":"        qonly: ' 2005'\n"}
+,{"stream_name":"stdout","time":7333.027567311,"data":"    [10] #519 (2hop) want 'Katharine Ross' (910s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":7333.027627689,"data":"        oprm_f1k: ' Ryan Hurst'\n"}
+,{"stream_name":"stdout","time":7333.027631681,"data":"        oprm_f2k: ' Ryan Hurst'\n"}
+,{"stream_name":"stdout","time":7333.02763462,"data":"        oprm_f3k: '\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer'\n"}
+,{"stream_name":"stdout","time":7333.027637863,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":7333.027640694,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":7333.027643465,"data":"        qonly: '\\n\\nResponse: Answer: The spouse of the person who played the sergeant major in We Were Soldiers'\n"}
+,{"stream_name":"stdout","time":7333.027658224,"data":"[ofdev] n=10 (7108s) F1 x100: oprm_f1k:10.00  oprm_f2k:0.00  oprm_f3k:10.83  sb_fill:14.80  gold:38.33  qonly:1.60\n"}
+,{"stream_name":"stdout","time":7333.028271183,"data":"  em: oprm_f1k:0.100  oprm_f2k:0.000  oprm_f3k:0.100  sb_fill:0.100  gold:0.200  qonly:0.000\n"}
+,{"stream_name":"stdout","time":7333.028300427,"data":"  oprm_f1k: Error share 0.23, chosen chunk has a support 0.30, best kept-chunk F1 39.4\n"}
+,{"stream_name":"stdout","time":7333.028305288,"data":"  oprm_f2k: Error share 0.18, chosen chunk has a support 0.30, best kept-chunk F1 29.5\n"}
+,{"stream_name":"stdout","time":7333.028309599,"data":"  oprm_f3k: Error share 0.15, chosen chunk has a support 0.30, best kept-chunk F1 21.7\n"}
+,{"stream_name":"stdout","time":7333.052086356,"data":"\n"}
+,{"stream_name":"stdout","time":7333.05210589,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":7341.575980078,"data":"exit code 0 7331s\n"}
+,{"stream_name":"stderr","time":7344.151409455,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7344.151440471,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7344.574795894,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7344.57483454,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7345.496411527,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7346.926406707,"data":"[NbConvertApp] Writing 791699 bytes to __results__.html\n"}
+]

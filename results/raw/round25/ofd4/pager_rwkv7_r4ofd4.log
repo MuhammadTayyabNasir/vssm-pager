@@ -1,0 +1,140 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:15:14,  7.67s/it]
+Loading weights:  10%|█         | 110/1059 [00:07<00:47, 20.06it/s]
+Loading weights:  16%|█▋        | 174/1059 [00:08<00:26, 32.91it/s]
+Loading weights:  20%|██        | 216/1059 [00:08<00:20, 42.02it/s]
+Loading weights:  23%|██▎       | 246/1059 [00:08<00:16, 48.00it/s]
+Loading weights:  25%|██▌       | 269/1059 [00:09<00:13, 57.01it/s]
+Loading weights:  28%|██▊       | 293/1059 [00:09<00:11, 69.33it/s]
+Loading weights:  30%|██▉       | 316/1059 [00:09<00:10, 72.25it/s]
+Loading weights:  32%|███▏      | 335/1059 [00:09<00:09, 78.47it/s]
+Loading weights:  33%|███▎      | 351/1059 [00:10<00:11, 60.26it/s]
+Loading weights:  34%|███▍      | 364/1059 [00:11<00:26, 26.01it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:13<00:30, 22.10it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:29, 21.42it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:16<00:28, 20.90it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:18<00:27, 20.37it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:25, 20.61it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.14it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:23<00:22, 20.47it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 19.83it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:26<00:19, 20.28it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:28<00:18, 19.76it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:15, 21.44it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:29<00:10, 27.93it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:30<00:07, 34.77it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:30<00:05, 44.53it/s]
+Loading weights:  81%|████████  | 855/1059 [00:30<00:03, 51.27it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:31<00:02, 62.84it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:31<00:01, 69.11it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:31<00:01, 78.00it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:32<00:00, 77.81it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:32<00:00, 94.46it/s]
+Loading weights:  98%|█████████▊| 1033/1059 [00:32<00:00, 97.87it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:32<00:00, 99.82it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:32<00:00, 32.34it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 175s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: ofdev =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 13157.49 examples/s]
+Generating train split: 3454 examples [00:00, 13607.63 examples/s]
+Generating train split: 5311 examples [00:00, 14992.88 examples/s]
+Generating train split: 7134 examples [00:00, 15528.49 examples/s]
+Generating train split: 8912 examples [00:00, 15780.80 examples/s]
+Generating train split: 10700 examples [00:00, 15869.85 examples/s]
+Generating train split: 12481 examples [00:00, 15770.87 examples/s]
+Generating train split: 14201 examples [00:00, 15215.83 examples/s]
+Generating train split: 15875 examples [00:01, 14714.54 examples/s]
+Generating train split: 17544 examples [00:01, 14799.44 examples/s]
+Generating train split: 19119 examples [00:01, 14667.83 examples/s]
+Generating train split: 19938 examples [00:01, 15049.53 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 15193.83 examples/s]
+Generating validation split: 2417 examples [00:00, 15426.05 examples/s]
+    [1] #530 (3hop) want '11 February 1929' (937s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.50 qonly=0.00
+        oprm_f1k: ' 1991'
+        oprm_f2k: ' 1991'
+        oprm_f3k: ' 1962'
+        sb_fill: ' Error'
+        gold: ' 1929'
+        qonly: '\n\nResponse: The city where the author of Pacem in Terris died became its own country in'
+    [2] #531 (2hop) want 'in Northern Florida' (619s) oprm_f1k=0.50 oprm_f2k=0.50 oprm_f3k=0.50 sb_fill=0.50 gold=0.50 qonly=0.00
+        oprm_f1k: ' Ocala, Florida'
+        oprm_f2k: ' Ocala, Florida'
+        oprm_f3k: ' Ocala, Florida'
+        sb_fill: ' Ocala, Florida'
+        gold: ' Ocala, Florida'
+        qonly: '\n\nResponse:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer:\nAnswer'
+    [3] #532 (2hop) want 'Andrew Scheer' (693s) oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=1.00 gold=1.00 qonly=0.00
+        oprm_f1k: ' Andrew Scheer'
+        oprm_f2k: ' Stephen Harper'
+        oprm_f3k: ' Stephen Harper'
+        sb_fill: ' Andrew Scheer'
+        gold: ' Andrew Scheer'
+        qonly: " <think>Okay, let's see. The question is asking who is the federal leader of the"
+    [4] #533 (3hop) want 'Tucson Raceway Park' (741s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00
+        oprm_f1k: '\n\nResponse:\nError'
+        oprm_f2k: '\n\nResponse: Error'
+        oprm_f3k: '\n\nError'
+        sb_fill: '\n\nResponse: Error'
+        gold: '\n\nResponse: Pima County Natural Resources, Parks and Recreation'
+        qonly: '\n\nResponse:\nError'
+    [5] #534 (2hop) want '30 November 1999' (582s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.50
+        oprm_f1k: ' 1989'
+        oprm_f2k: ' 1989'
+        oprm_f3k: ' 1998'
+        sb_fill: ' 1989'
+        gold: ' Error'
+        qonly: ' 1999'
+    [6] #535 (3hop) want 'the 2010 election' (619s) oprm_f1k=0.67 oprm_f2k=0.00 oprm_f3k=0.67 sb_fill=0.67 gold=0.67 qonly=0.00
+        oprm_f1k: ' 2010'
+        oprm_f2k: ' 2014'
+        oprm_f3k: ' 2010'
+        sb_fill: ' 2010'
+        gold: ' 2010'
+        qonly: ' The majority party in the body which determines rules of the US House and US Senate gained control of the'
+    [7] #536 (2hop) want 'Lucy Mack Smith' (969s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.15
+        oprm_f1k: ' Minnie Cumnock Blodgett'
+        oprm_f2k: ' Caroline Bright'
+        oprm_f3k: ' Katharine Blodgett Hadley'
+        sb_fill: ' Error'
+        gold: ' Lucy Mack Smith'
+        qonly: " Katharine Smith Salisbury's brother's mother is Katharine Smith Salisbury's mother."
+    [8] #537 (4hop) want 'Mario Andretti' (677s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00
+        oprm_f1k: ' Logan Gomez'
+        oprm_f2k: " <think>Okay, let's tackle this question step by step. The user is asking who won"
+        oprm_f3k: " <think>Okay, let's tackle this question step by step. The user is asking who won"
+        sb_fill: '\nLogan Gomez'
+        gold: ' Mario Andretti'
+        qonly: ''
+    [9] #538 (3hop) want '1952' (608s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00
+        oprm_f1k: ' 1838'
+        oprm_f2k: ' 1836'
+        oprm_f3k: ' 1836'
+        sb_fill: ' 1811'
+        gold: ' Error'
+        qonly: ' The position of Governor ended in the city that houses the head of Catholicism, and the basilica'
+    [10] #539 (2hop) want 'John D. Loudermilk' (876s) oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=1.00 sb_fill=0.00 gold=0.00 qonly=0.00
+        oprm_f1k: ' John D. Loudermilk'
+        oprm_f2k: "\n<think>Okay, let's tackle this question. The user is asking who wrote the song"
+        oprm_f3k: ' John D. Loudermilk'
+        sb_fill: ' Norah Jones'
+        gold: ' Lee Alexander'
+        qonly: " <think>Okay, let's tackle this question. The user wants to know who wrote the song"
+[ofdev] n=10 (7321s) F1 x100: oprm_f1k:31.67  oprm_f2k:5.00  oprm_f3k:21.67  sb_fill:21.67  gold:46.67  qonly:6.54
+  em: oprm_f1k:0.200  oprm_f2k:0.000  oprm_f3k:0.100  sb_fill:0.100  gold:0.300  qonly:0.000
+  oprm_f1k: Error share 0.06, chosen chunk has a support 0.50, best kept-chunk F1 64.2
+  oprm_f2k: Error share 0.03, chosen chunk has a support 0.30, best kept-chunk F1 50.7
+  oprm_f3k: Error share 0.02, chosen chunk has a support 0.40, best kept-chunk F1 46.7
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

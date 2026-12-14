@@ -118,3 +118,7 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   (their Table 13, Falcon-Mamba: 8.53 -> 20.52). 1K chunks were best; the Error filter did not help here
   (post-hoc, f1k vs nf p=0.31). Round 23's 0.00 for OPRM is therefore a setting effect (8K chunks, 128K, our
   prompt), not a broken method. Next: A3 (dev 500-539 at 128K), which needs the user's go-ahead (about 13 GPU-h).
+- Stage A3 result (2026-12-15 03:02 PKT, n=40, dev 500-539 at 128K): F1 x100 oprm_f 1K 20.50, 2K 10.00, 3K 15.62;
+  sb_fill 18.92; gold 45.23; qonly 4.01. Rule -> L = 1000 for Stage B (also best in A2). OPRM 1K costs about 335 s
+  per question at 128K (sb_fill 2 s), so Stage B's OPRM arm alone is about 19 GPU-h at n=200. Next: write the
+  remaining Stage B code (dense_fill, bm25_chunk, oprm_cc, sb_L, manifest, stats), smoke it, pre-register, push.

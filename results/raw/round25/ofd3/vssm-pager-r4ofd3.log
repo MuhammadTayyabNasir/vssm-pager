@@ -1,0 +1,152 @@
+[{"stream_name":"stdout","time":1.063077762,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.063152113,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.063163214,"data":"big_pager_rwkv7.py 01ec6f0247fc3be2\n"}
+,{"stream_name":"stdout","time":1.063172686,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.063181973,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.063191018,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.063200222,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":6.6915752699999995,"data":"GPU 0: Tesla T4 (UUID: GPU-906c68c3-b22c-4665-ac0c-005254bce494)\n"}
+,{"stream_name":"stdout","time":6.691607838,"data":"GPU 1: Tesla T4 (UUID: GPU-81f8a226-b78a-a346-db6d-183fd4c972eb)\n"}
+,{"stream_name":"stdout","time":112.070488399,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":151.110871648,"data":"\n"}
+,{"stream_name":"stdout","time":158.763497512,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":158.863699588,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:14:55,  7.65s/it]\n"}
+,{"stream_name":"stdout","time":159.64198332,"data":"Loading weights:  14%|█▎        | 144/1059 [00:07\u003c00:34, 26.33it/s]\n"}
+,{"stream_name":"stdout","time":159.836614366,"data":"Loading weights:  22%|██▏       | 228/1059 [00:08\u003c00:20, 40.16it/s]\n"}
+,{"stream_name":"stdout","time":160.125142604,"data":"Loading weights:  26%|██▋       | 279/1059 [00:08\u003c00:14, 52.78it/s]\n"}
+,{"stream_name":"stdout","time":160.754529174,"data":"Loading weights:  30%|███       | 320/1059 [00:09\u003c00:11, 62.49it/s]\n"}
+,{"stream_name":"stdout","time":162.572989654,"data":"Loading weights:  33%|███▎      | 352/1059 [00:09\u003c00:11, 59.47it/s]\n"}
+,{"stream_name":"stdout","time":163.984413799,"data":"Loading weights:  35%|███▌      | 375/1059 [00:11\u003c00:19, 35.65it/s]\n"}
+,{"stream_name":"stdout","time":165.823068476,"data":"Loading weights:  37%|███▋      | 393/1059 [00:12\u003c00:24, 27.38it/s]\n"}
+,{"stream_name":"stdout","time":166.899876333,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:26, 23.59it/s]\n"}
+,{"stream_name":"stdout","time":168.430126235,"data":"Loading weights:  43%|████▎     | 459/1059 [00:15\u003c00:23, 25.37it/s]\n"}
+,{"stream_name":"stdout","time":169.831679075,"data":"Loading weights:  46%|████▋     | 492/1059 [00:17\u003c00:23, 24.08it/s]\n"}
+,{"stream_name":"stdout","time":171.772829705,"data":"Loading weights:  50%|████▉     | 525/1059 [00:18\u003c00:22, 23.92it/s]\n"}
+,{"stream_name":"stdout","time":173.154274994,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:20\u003c00:23, 21.30it/s]\n"}
+,{"stream_name":"stdout","time":175.085692868,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:21, 22.02it/s]\n"}
+,{"stream_name":"stdout","time":176.423446831,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:23\u003c00:21, 20.26it/s]\n"}
+,{"stream_name":"stdout","time":178.379583083,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:25\u003c00:18, 21.41it/s]\n"}
+,{"stream_name":"stdout","time":179.709319448,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:27\u003c00:18, 19.81it/s]\n"}
+,{"stream_name":"stdout","time":181.050868946,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:28\u003c00:15, 21.09it/s]\n"}
+,{"stream_name":"stdout","time":181.268060751,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:29\u003c00:13, 22.03it/s]\n"}
+,{"stream_name":"stdout","time":181.402482443,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:30\u003c00:09, 29.66it/s]\n"}
+,{"stream_name":"stdout","time":181.676691785,"data":"Loading weights:  76%|███████▋  | 810/1059 [00:30\u003c00:06, 35.85it/s]\n"}
+,{"stream_name":"stdout","time":181.926276895,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:30\u003c00:06, 36.85it/s]\n"}
+,{"stream_name":"stdout","time":182.295878253,"data":"Loading weights:  81%|████████  | 855/1059 [00:30\u003c00:04, 50.21it/s]\n"}
+,{"stream_name":"stdout","time":182.733278197,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:31\u003c00:02, 59.15it/s]\n"}
+,{"stream_name":"stdout","time":182.937935627,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:31\u003c00:02, 63.88it/s]\n"}
+,{"stream_name":"stdout","time":183.390874611,"data":"Loading weights:  90%|█████████ | 954/1059 [00:31\u003c00:01, 78.93it/s]\n"}
+,{"stream_name":"stdout","time":183.566433774,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:32\u003c00:00, 76.92it/s]\n"}
+,{"stream_name":"stdout","time":183.71160921,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:32\u003c00:00, 94.15it/s]\n"}
+,{"stream_name":"stdout","time":183.897071427,"data":"Loading weights:  98%|█████████▊| 1041/1059 [00:32\u003c00:00, 102.03it/s]\n"}
+,{"stream_name":"stdout","time":183.897606142,"data":"Loading weights: 100%|█████████▉| 1055/1059 [00:32\u003c00:00, 96.11it/s] \n"}
+,{"stream_name":"stdout","time":183.89761693,"data":"Loading weights: 100%|██████████| 1059/1059 [00:32\u003c00:00, 32.30it/s]\n"}
+,{"stream_name":"stdout","time":184.932891432,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":184.93291695,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":184.932925362,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":186.267799926,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 173s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":186.267823153,"data":"\n"}
+,{"stream_name":"stdout","time":186.267825956,"data":"===== stage: ofdev =====\n"}
+,{"stream_name":"stdout","time":193.017957267,"data":"\n"}
+,{"stream_name":"stdout","time":193.147510372,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":193.2887073,"data":"Generating train split: 1734 examples [00:00, 13412.05 examples/s]\n"}
+,{"stream_name":"stdout","time":193.400570843,"data":"Generating train split: 3454 examples [00:00, 12654.17 examples/s]\n"}
+,{"stream_name":"stdout","time":193.516208086,"data":"Generating train split: 5311 examples [00:00, 14265.63 examples/s]\n"}
+,{"stream_name":"stdout","time":193.63661806,"data":"Generating train split: 7134 examples [00:00, 14828.03 examples/s]\n"}
+,{"stream_name":"stdout","time":193.750241662,"data":"Generating train split: 8912 examples [00:00, 14807.06 examples/s]\n"}
+,{"stream_name":"stdout","time":193.858600945,"data":"Generating train split: 10700 examples [00:00, 15112.09 examples/s]\n"}
+,{"stream_name":"stdout","time":193.964995375,"data":"Generating train split: 12481 examples [00:00, 15516.80 examples/s]\n"}
+,{"stream_name":"stdout","time":194.097435173,"data":"Generating train split: 14201 examples [00:00, 15712.45 examples/s]\n"}
+,{"stream_name":"stdout","time":194.271837248,"data":"Generating train split: 15875 examples [00:01, 14641.12 examples/s]\n"}
+,{"stream_name":"stdout","time":194.378759511,"data":"Generating train split: 18341 examples [00:01, 14441.81 examples/s]\n"}
+,{"stream_name":"stdout","time":194.379028708,"data":"Generating train split: 19938 examples [00:01, 14569.31 examples/s]\n"}
+,{"stream_name":"stdout","time":194.379037628,"data":"Generating train split: 19938 examples [00:01, 14648.25 examples/s]\n"}
+,{"stream_name":"stdout","time":194.37945332,"data":"\n"}
+,{"stream_name":"stdout","time":194.49709756,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":194.542683007,"data":"Generating validation split: 1712 examples [00:00, 14593.12 examples/s]\n"}
+,{"stream_name":"stdout","time":194.542706647,"data":"Generating validation split: 2417 examples [00:00, 14827.52 examples/s]\n"}
+,{"stream_name":"stdout","time":1146.81842735,"data":"    [1] #520 (3hop) want 'Medieval Latin' (946s) oprm_f1k=0.50 oprm_f2k=0.67 oprm_f3k=0.67 sb_fill=0.67 gold=0.50 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1146.818509138,"data":"        oprm_f1k: ' Classical Latin'\n"}
+,{"stream_name":"stdout","time":1146.818545153,"data":"        oprm_f2k: ' Latin'\n"}
+,{"stream_name":"stdout","time":1146.81855167,"data":"        oprm_f3k: ' Latin'\n"}
+,{"stream_name":"stdout","time":1146.818556268,"data":"        sb_fill: ' Latin'\n"}
+,{"stream_name":"stdout","time":1146.818560612,"data":"        gold: ' Classical Latin'\n"}
+,{"stream_name":"stdout","time":1146.818564912,"data":"        qonly: ' '\n"}
+,{"stream_name":"stdout","time":1780.324517004,"data":"    [2] #521 (3hop) want 'Warner Bros. Records' (634s) oprm_f1k=0.40 oprm_f2k=0.40 oprm_f3k=0.40 sb_fill=0.25 gold=0.86 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1780.324550963,"data":"        oprm_f1k: ' Jive Records'\n"}
+,{"stream_name":"stdout","time":1780.324556201,"data":"        oprm_f2k: ' Jive Records'\n"}
+,{"stream_name":"stdout","time":1780.324560292,"data":"        oprm_f3k: ' Jive Records'\n"}
+,{"stream_name":"stdout","time":1780.324564278,"data":"        sb_fill: ' High Street Records/Windham Hill Records'\n"}
+,{"stream_name":"stdout","time":1780.324568546,"data":"        gold: ' Warner Bros. Records Nashville'\n"}
+,{"stream_name":"stdout","time":1780.324572521,"data":"        qonly: '\\n\\nResponse:'\n"}
+,{"stream_name":"stdout","time":2560.530178335,"data":"    [3] #522 (2hop) want 'Johan Remkes' (780s) oprm_f1k=0.31 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":2560.530248566,"data":"        oprm_f1k: \" The King's Commissioner of North Holland is Johan Remkes, serving since 2010.\"\n"}
+,{"stream_name":"stdout","time":2560.530253442,"data":"        oprm_f2k: ' Groenedijk'\n"}
+,{"stream_name":"stdout","time":2560.530256972,"data":"        oprm_f3k: ' Groenedijk'\n"}
+,{"stream_name":"stdout","time":2560.530260282,"data":"        sb_fill: \" The capital and seat of the provincial government is Haarlem, and the province's largest city is\"\n"}
+,{"stream_name":"stdout","time":2560.530263684,"data":"        gold: ' Johan Remkes'\n"}
+,{"stream_name":"stdout","time":2560.530266945,"data":"        qonly: '\\n\\nResponse: The text does not provide information about who was in charge of the province where Scherm'\n"}
+,{"stream_name":"stdout","time":3152.579426706,"data":"    [4] #523 (2hop) want '1786' (592s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":3152.579470334,"data":"        oprm_f1k: ' 1868'\n"}
+,{"stream_name":"stdout","time":3152.579486337,"data":"        oprm_f2k: ' 1858'\n"}
+,{"stream_name":"stdout","time":3152.579490128,"data":"        oprm_f3k: ' 1858'\n"}
+,{"stream_name":"stdout","time":3152.579493783,"data":"        sb_fill: ' 1788'\n"}
+,{"stream_name":"stdout","time":3152.579496904,"data":"        gold: ' 1788'\n"}
+,{"stream_name":"stdout","time":3152.579500188,"data":"        qonly: \" \u003cthink\u003eOkay, let's see. The user is asking when Q1 was impeached in\"\n"}
+,{"stream_name":"stdout","time":3856.524646298,"data":"    [5] #524 (2hop) want 'Lance Bottoms' (704s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":3856.524681357,"data":"        oprm_f1k: ' Christopher Taylor'\n"}
+,{"stream_name":"stdout","time":3856.524686986,"data":"        oprm_f2k: ' Marty Walsh'\n"}
+,{"stream_name":"stdout","time":3856.524691035,"data":"        oprm_f3k: ' Christopher Taylor'\n"}
+,{"stream_name":"stdout","time":3856.524695386,"data":"        sb_fill: ' Mayor Bertrand Delanoë'\n"}
+,{"stream_name":"stdout","time":3856.52470027,"data":"        gold: ' Lance Bottoms'\n"}
+,{"stream_name":"stdout","time":3856.524704643,"data":"        qonly: \" \u003cthink\u003eOkay, let's see. The user is asking who the mayor is now in the\"\n"}
+,{"stream_name":"stdout","time":4465.05379185,"data":"    [6] #525 (4hop) want 'The dynasty regrouped and defeated the Portuguese' (609s) oprm_f1k=0.00 oprm_f2k=0.13 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":4465.053839799,"data":"        oprm_f1k: '\\nError'\n"}
+,{"stream_name":"stdout","time":4465.053947879,"data":"        oprm_f2k: \" expelled from the natural boundary between Thailand and Vat Yotkeo's country\"\n"}
+,{"stream_name":"stdout","time":4465.053957715,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":4465.053962543,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":4465.053966743,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":4465.053971311,"data":"        qonly: ' The people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran'\n"}
+,{"stream_name":"stdout","time":5073.940320923,"data":"    [7] #526 (2hop) want 'nearly 25,000' (609s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.67 qonly=0.22\n"}
+,{"stream_name":"stdout","time":5073.940357258,"data":"        oprm_f1k: ' 1,787'\n"}
+,{"stream_name":"stdout","time":5073.940363138,"data":"        oprm_f2k: ' 8,000'\n"}
+,{"stream_name":"stdout","time":5073.940367396,"data":"        oprm_f3k: '\\nError'\n"}
+,{"stream_name":"stdout","time":5073.94037149,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":5073.940375793,"data":"        gold: ' 25,000'\n"}
+,{"stream_name":"stdout","time":5073.940379691,"data":"        qonly: ' The passage does not provide information about the number of students attending the university employing Marie Theres Fög'\n"}
+,{"stream_name":"stdout","time":6090.831278198,"data":"    [8] #527 (2hop) want 'lava samples have been dated at 341 to 335 million years old' (1017s) oprm_f1k=0.16 oprm_f2k=0.13 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":6090.831312527,"data":"        oprm_f1k: ' The last three eruptions at Mount Hood occurred within the past 1,800 years from vents'\n"}
+,{"stream_name":"stdout","time":6090.831318829,"data":"        oprm_f2k: ' 630,000 years ago'\n"}
+,{"stream_name":"stdout","time":6090.8313463,"data":"        oprm_f3k: ' 1826'\n"}
+,{"stream_name":"stdout","time":6090.831357692,"data":"        sb_fill: ' It last erupted during the Pleistocene epoch.'\n"}
+,{"stream_name":"stdout","time":6090.831373537,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":6090.831377219,"data":"        qonly: '\\n\\nResponse: The volcano, named after the legendary King featured in Historia Regum Britanniae,'\n"}
+,{"stream_name":"stdout","time":6695.750759018,"data":"    [9] #528 (2hop) want 'Nissan Altima' (605s) oprm_f1k=0.67 oprm_f2k=0.67 oprm_f3k=0.00 sb_fill=1.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":6695.750828281,"data":"        oprm_f1k: ' Nissan'\n"}
+,{"stream_name":"stdout","time":6695.750835059,"data":"        oprm_f2k: ' Nissan'\n"}
+,{"stream_name":"stdout","time":6695.750839574,"data":"        oprm_f3k: ' Datsun'\n"}
+,{"stream_name":"stdout","time":6695.750941391,"data":"        sb_fill: ' Nissan Altima'\n"}
+,{"stream_name":"stdout","time":6695.750948613,"data":"        gold: '\\nNissan Altima'\n"}
+,{"stream_name":"stdout","time":6695.750953161,"data":"        qonly: ' Datsun'\n"}
+,{"stream_name":"stdout","time":7324.14751226,"data":"    [10] #529 (2hop) want 'United Soccer League' (628s) oprm_f1k=1.00 oprm_f2k=1.00 oprm_f3k=0.33 sb_fill=0.67 gold=0.67 qonly=0.15\n"}
+,{"stream_name":"stdout","time":7324.147554666,"data":"        oprm_f1k: ' Southwest Independent Soccer League'\n"}
+,{"stream_name":"stdout","time":7324.14756084,"data":"        oprm_f2k: ' Southwest Independent Soccer League'\n"}
+,{"stream_name":"stdout","time":7324.147565249,"data":"        oprm_f3k: ' Major League Baseball'\n"}
+,{"stream_name":"stdout","time":7324.147569377,"data":"        sb_fill: ' Major League Soccer'\n"}
+,{"stream_name":"stdout","time":7324.147573565,"data":"        gold: ' SISL, USISL and United Soccer Leagues'\n"}
+,{"stream_name":"stdout","time":7324.147577852,"data":"        qonly: ' Jose Miranda played for the New York Yankees in the American League.'\n"}
+,{"stream_name":"stdout","time":7324.147959324,"data":"[ofdev] n=10 (7123s) F1 x100: oprm_f1k:30.34  oprm_f2k:30.00  oprm_f3k:14.00  sb_fill:25.83  gold:56.90  qonly:3.76\n"}
+,{"stream_name":"stdout","time":7324.147980078,"data":"  em: oprm_f1k:0.100  oprm_f2k:0.100  oprm_f3k:0.000  sb_fill:0.100  gold:0.300  qonly:0.000\n"}
+,{"stream_name":"stdout","time":7324.147985585,"data":"  oprm_f1k: Error share 0.23, chosen chunk has a support 0.40, best kept-chunk F1 61.3\n"}
+,{"stream_name":"stdout","time":7324.147990107,"data":"  oprm_f2k: Error share 0.14, chosen chunk has a support 0.50, best kept-chunk F1 48.2\n"}
+,{"stream_name":"stdout","time":7324.147995137,"data":"  oprm_f3k: Error share 0.11, chosen chunk has a support 0.40, best kept-chunk F1 42.7\n"}
+,{"stream_name":"stdout","time":7324.172488765,"data":"\n"}
+,{"stream_name":"stdout","time":7324.172506088,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":7329.245243348,"data":"exit code 0 7323s\n"}
+,{"stream_name":"stderr","time":7331.281255711,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7331.281282584,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7331.479196565,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7331.479222273,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7332.207708464,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7333.119274507,"data":"[NbConvertApp] Writing 845071 bytes to __results__.html\n"}
+]

@@ -1,0 +1,155 @@
+[{"stream_name":"stdout","time":1.249580617,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.249860788,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.250820712,"data":"big_pager_rwkv7.py 01ec6f0247fc3be2\n"}
+,{"stream_name":"stdout","time":1.251071625,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.251312448,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.251382869,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.251609758,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":8.248702845,"data":"GPU 0: Tesla T4 (UUID: GPU-a8dfcdef-86ff-76c3-661d-f17d5a2c7d05)\n"}
+,{"stream_name":"stdout","time":8.248735273,"data":"GPU 1: Tesla T4 (UUID: GPU-150c9fc1-7408-cae0-8cc6-b243e9a468ff)\n"}
+,{"stream_name":"stdout","time":114.34922691,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":154.921884224,"data":"\n"}
+,{"stream_name":"stdout","time":162.592224953,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":162.692993243,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:15:14,  7.67s/it]\n"}
+,{"stream_name":"stdout","time":163.143565689,"data":"Loading weights:  10%|█         | 110/1059 [00:07\u003c00:47, 20.06it/s]\n"}
+,{"stream_name":"stdout","time":163.494093496,"data":"Loading weights:  16%|█▋        | 174/1059 [00:08\u003c00:26, 32.91it/s]\n"}
+,{"stream_name":"stdout","time":163.826161051,"data":"Loading weights:  20%|██        | 216/1059 [00:08\u003c00:20, 42.02it/s]\n"}
+,{"stream_name":"stdout","time":163.933064104,"data":"Loading weights:  23%|██▎       | 246/1059 [00:08\u003c00:16, 48.00it/s]\n"}
+,{"stream_name":"stdout","time":164.03312643,"data":"Loading weights:  25%|██▌       | 269/1059 [00:09\u003c00:13, 57.01it/s]\n"}
+,{"stream_name":"stdout","time":164.3095275,"data":"Loading weights:  28%|██▊       | 293/1059 [00:09\u003c00:11, 69.33it/s]\n"}
+,{"stream_name":"stdout","time":164.478506429,"data":"Loading weights:  30%|██▉       | 316/1059 [00:09\u003c00:10, 72.25it/s]\n"}
+,{"stream_name":"stdout","time":164.974995974,"data":"Loading weights:  32%|███▏      | 335/1059 [00:09\u003c00:09, 78.47it/s]\n"}
+,{"stream_name":"stdout","time":166.635688729,"data":"Loading weights:  33%|███▎      | 351/1059 [00:10\u003c00:11, 60.26it/s]\n"}
+,{"stream_name":"stdout","time":168.263608461,"data":"Loading weights:  34%|███▍      | 364/1059 [00:11\u003c00:26, 26.01it/s]\n"}
+,{"stream_name":"stdout","time":169.879608898,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:30, 22.10it/s]\n"}
+,{"stream_name":"stdout","time":171.528325715,"data":"Loading weights:  40%|████      | 426/1059 [00:14\u003c00:29, 21.42it/s]\n"}
+,{"stream_name":"stdout","time":173.228173851,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:28, 20.90it/s]\n"}
+,{"stream_name":"stdout","time":174.791564825,"data":"Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:27, 20.37it/s]\n"}
+,{"stream_name":"stdout","time":176.509185968,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:25, 20.61it/s]\n"}
+,{"stream_name":"stdout","time":178.062495552,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:24, 20.14it/s]\n"}
+,{"stream_name":"stdout","time":179.845532679,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:23\u003c00:22, 20.47it/s]\n"}
+,{"stream_name":"stdout","time":181.388584504,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:24\u003c00:21, 19.83it/s]\n"}
+,{"stream_name":"stdout","time":183.15499992,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:26\u003c00:19, 20.28it/s]\n"}
+,{"stream_name":"stdout","time":184.394512856,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:28\u003c00:18, 19.76it/s]\n"}
+,{"stream_name":"stdout","time":184.748970591,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:29\u003c00:15, 21.44it/s]\n"}
+,{"stream_name":"stdout","time":185.158756169,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:29\u003c00:10, 27.93it/s]\n"}
+,{"stream_name":"stdout","time":185.416127429,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:30\u003c00:07, 34.77it/s]\n"}
+,{"stream_name":"stdout","time":185.83383862,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:30\u003c00:05, 44.53it/s]\n"}
+,{"stream_name":"stdout","time":186.082427414,"data":"Loading weights:  81%|████████  | 855/1059 [00:30\u003c00:03, 51.27it/s]\n"}
+,{"stream_name":"stdout","time":186.449723232,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:31\u003c00:02, 62.84it/s]\n"}
+,{"stream_name":"stdout","time":186.745313207,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:31\u003c00:01, 69.11it/s]\n"}
+,{"stream_name":"stdout","time":187.172226437,"data":"Loading weights:  90%|█████████ | 954/1059 [00:31\u003c00:01, 78.00it/s]\n"}
+,{"stream_name":"stdout","time":187.346678034,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:32\u003c00:00, 77.81it/s]\n"}
+,{"stream_name":"stdout","time":187.451017323,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:32\u003c00:00, 94.46it/s]\n"}
+,{"stream_name":"stdout","time":187.638974918,"data":"Loading weights:  98%|█████████▊| 1033/1059 [00:32\u003c00:00, 97.87it/s]\n"}
+,{"stream_name":"stdout","time":187.667204971,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:32\u003c00:00, 99.82it/s]\n"}
+,{"stream_name":"stdout","time":187.667225234,"data":"Loading weights: 100%|██████████| 1059/1059 [00:32\u003c00:00, 32.34it/s]\n"}
+,{"stream_name":"stdout","time":188.360756107,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":188.360776574,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":188.360781422,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":189.395424139,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 175s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":189.395448575,"data":"\n"}
+,{"stream_name":"stdout","time":189.395453608,"data":"===== stage: ofdev =====\n"}
+,{"stream_name":"stdout","time":195.110805904,"data":"\n"}
+,{"stream_name":"stdout","time":195.242741715,"data":"Generating train split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":195.366068718,"data":"Generating train split: 1734 examples [00:00, 13157.49 examples/s]\n"}
+,{"stream_name":"stdout","time":195.475993555,"data":"Generating train split: 3454 examples [00:00, 13607.63 examples/s]\n"}
+,{"stream_name":"stdout","time":195.587079567,"data":"Generating train split: 5311 examples [00:00, 14992.88 examples/s]\n"}
+,{"stream_name":"stdout","time":195.696492262,"data":"Generating train split: 7134 examples [00:00, 15528.49 examples/s]\n"}
+,{"stream_name":"stdout","time":195.807921527,"data":"Generating train split: 8912 examples [00:00, 15780.80 examples/s]\n"}
+,{"stream_name":"stdout","time":195.922319229,"data":"Generating train split: 10700 examples [00:00, 15869.85 examples/s]\n"}
+,{"stream_name":"stdout","time":196.044207882,"data":"Generating train split: 12481 examples [00:00, 15770.87 examples/s]\n"}
+,{"stream_name":"stdout","time":196.16671846,"data":"Generating train split: 14201 examples [00:00, 15215.83 examples/s]\n"}
+,{"stream_name":"stdout","time":196.27790719,"data":"Generating train split: 15875 examples [00:01, 14714.54 examples/s]\n"}
+,{"stream_name":"stdout","time":196.387669699,"data":"Generating train split: 17544 examples [00:01, 14799.44 examples/s]\n"}
+,{"stream_name":"stdout","time":196.43576396,"data":"Generating train split: 19119 examples [00:01, 14667.83 examples/s]\n"}
+,{"stream_name":"stdout","time":196.435787494,"data":"Generating train split: 19938 examples [00:01, 15049.53 examples/s]\n"}
+,{"stream_name":"stdout","time":196.436203961,"data":"\n"}
+,{"stream_name":"stdout","time":196.549107357,"data":"Generating validation split: 0 examples [00:00, ? examples/s]\n"}
+,{"stream_name":"stdout","time":196.593107994,"data":"Generating validation split: 1712 examples [00:00, 15193.83 examples/s]\n"}
+,{"stream_name":"stdout","time":196.593131543,"data":"Generating validation split: 2417 examples [00:00, 15426.05 examples/s]\n"}
+,{"stream_name":"stdout","time":1139.479708326,"data":"    [1] #530 (3hop) want '11 February 1929' (937s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.50 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1139.479753008,"data":"        oprm_f1k: ' 1991'\n"}
+,{"stream_name":"stdout","time":1139.479760004,"data":"        oprm_f2k: ' 1991'\n"}
+,{"stream_name":"stdout","time":1139.47976463,"data":"        oprm_f3k: ' 1962'\n"}
+,{"stream_name":"stdout","time":1139.479781818,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":1139.479787264,"data":"        gold: ' 1929'\n"}
+,{"stream_name":"stdout","time":1139.479792181,"data":"        qonly: '\\n\\nResponse: The city where the author of Pacem in Terris died became its own country in'\n"}
+,{"stream_name":"stdout","time":1758.398146442,"data":"    [2] #531 (2hop) want 'in Northern Florida' (619s) oprm_f1k=0.50 oprm_f2k=0.50 oprm_f3k=0.50 sb_fill=0.50 gold=0.50 qonly=0.00\n"}
+,{"stream_name":"stdout","time":1758.398182798,"data":"        oprm_f1k: ' Ocala, Florida'\n"}
+,{"stream_name":"stdout","time":1758.398189105,"data":"        oprm_f2k: ' Ocala, Florida'\n"}
+,{"stream_name":"stdout","time":1758.398193817,"data":"        oprm_f3k: ' Ocala, Florida'\n"}
+,{"stream_name":"stdout","time":1758.39819816,"data":"        sb_fill: ' Ocala, Florida'\n"}
+,{"stream_name":"stdout","time":1758.398203107,"data":"        gold: ' Ocala, Florida'\n"}
+,{"stream_name":"stdout","time":1758.398211125,"data":"        qonly: '\\n\\nResponse:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer:\\nAnswer'\n"}
+,{"stream_name":"stdout","time":2451.723808739,"data":"    [3] #532 (2hop) want 'Andrew Scheer' (693s) oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=1.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":2451.723847915,"data":"        oprm_f1k: ' Andrew Scheer'\n"}
+,{"stream_name":"stdout","time":2451.723853739,"data":"        oprm_f2k: ' Stephen Harper'\n"}
+,{"stream_name":"stdout","time":2451.723857916,"data":"        oprm_f3k: ' Stephen Harper'\n"}
+,{"stream_name":"stdout","time":2451.72386215,"data":"        sb_fill: ' Andrew Scheer'\n"}
+,{"stream_name":"stdout","time":2451.723866423,"data":"        gold: ' Andrew Scheer'\n"}
+,{"stream_name":"stdout","time":2451.723870908,"data":"        qonly: \" \u003cthink\u003eOkay, let's see. The question is asking who is the federal leader of the\"\n"}
+,{"stream_name":"stdout","time":3192.868365904,"data":"    [4] #533 (3hop) want 'Tucson Raceway Park' (741s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":3192.868400837,"data":"        oprm_f1k: '\\n\\nResponse:\\nError'\n"}
+,{"stream_name":"stdout","time":3192.868406932,"data":"        oprm_f2k: '\\n\\nResponse: Error'\n"}
+,{"stream_name":"stdout","time":3192.868411129,"data":"        oprm_f3k: '\\n\\nError'\n"}
+,{"stream_name":"stdout","time":3192.8684156,"data":"        sb_fill: '\\n\\nResponse: Error'\n"}
+,{"stream_name":"stdout","time":3192.868419972,"data":"        gold: '\\n\\nResponse: Pima County Natural Resources, Parks and Recreation'\n"}
+,{"stream_name":"stdout","time":3192.868424186,"data":"        qonly: '\\n\\nResponse:\\nError'\n"}
+,{"stream_name":"stdout","time":3775.230395854,"data":"    [5] #534 (2hop) want '30 November 1999' (582s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.50\n"}
+,{"stream_name":"stdout","time":3775.23043357,"data":"        oprm_f1k: ' 1989'\n"}
+,{"stream_name":"stdout","time":3775.230440115,"data":"        oprm_f2k: ' 1989'\n"}
+,{"stream_name":"stdout","time":3775.230444813,"data":"        oprm_f3k: ' 1998'\n"}
+,{"stream_name":"stdout","time":3775.23044942,"data":"        sb_fill: ' 1989'\n"}
+,{"stream_name":"stdout","time":3775.230453547,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":3775.230457954,"data":"        qonly: ' 1999'\n"}
+,{"stream_name":"stdout","time":4393.781669923,"data":"    [6] #535 (3hop) want 'the 2010 election' (619s) oprm_f1k=0.67 oprm_f2k=0.00 oprm_f3k=0.67 sb_fill=0.67 gold=0.67 qonly=0.00\n"}
+,{"stream_name":"stdout","time":4393.781720844,"data":"        oprm_f1k: ' 2010'\n"}
+,{"stream_name":"stdout","time":4393.781727009,"data":"        oprm_f2k: ' 2014'\n"}
+,{"stream_name":"stdout","time":4393.781732333,"data":"        oprm_f3k: ' 2010'\n"}
+,{"stream_name":"stdout","time":4393.78173636,"data":"        sb_fill: ' 2010'\n"}
+,{"stream_name":"stdout","time":4393.781740727,"data":"        gold: ' 2010'\n"}
+,{"stream_name":"stdout","time":4393.781745227,"data":"        qonly: ' The majority party in the body which determines rules of the US House and US Senate gained control of the'\n"}
+,{"stream_name":"stdout","time":5362.842198559,"data":"    [7] #536 (2hop) want 'Lucy Mack Smith' (969s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.15\n"}
+,{"stream_name":"stdout","time":5362.842238152,"data":"        oprm_f1k: ' Minnie Cumnock Blodgett'\n"}
+,{"stream_name":"stdout","time":5362.842243246,"data":"        oprm_f2k: ' Caroline Bright'\n"}
+,{"stream_name":"stdout","time":5362.842268929,"data":"        oprm_f3k: ' Katharine Blodgett Hadley'\n"}
+,{"stream_name":"stdout","time":5362.842274917,"data":"        sb_fill: ' Error'\n"}
+,{"stream_name":"stdout","time":5362.842280354,"data":"        gold: ' Lucy Mack Smith'\n"}
+,{"stream_name":"stdout","time":5362.842285576,"data":"        qonly: \" Katharine Smith Salisbury's brother's mother is Katharine Smith Salisbury's mother.\"\n"}
+,{"stream_name":"stdout","time":6039.724090103,"data":"    [8] #537 (4hop) want 'Mario Andretti' (677s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=1.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":6039.724127561,"data":"        oprm_f1k: ' Logan Gomez'\n"}
+,{"stream_name":"stdout","time":6039.724132807,"data":"        oprm_f2k: \" \u003cthink\u003eOkay, let's tackle this question step by step. The user is asking who won\"\n"}
+,{"stream_name":"stdout","time":6039.724138314,"data":"        oprm_f3k: \" \u003cthink\u003eOkay, let's tackle this question step by step. The user is asking who won\"\n"}
+,{"stream_name":"stdout","time":6039.724160327,"data":"        sb_fill: '\\nLogan Gomez'\n"}
+,{"stream_name":"stdout","time":6039.724164112,"data":"        gold: ' Mario Andretti'\n"}
+,{"stream_name":"stdout","time":6039.724167463,"data":"        qonly: ''\n"}
+,{"stream_name":"stdout","time":6647.757553442,"data":"    [9] #538 (3hop) want '1952' (608s) oprm_f1k=0.00 oprm_f2k=0.00 oprm_f3k=0.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":6647.757645291,"data":"        oprm_f1k: ' 1838'\n"}
+,{"stream_name":"stdout","time":6647.757652389,"data":"        oprm_f2k: ' 1836'\n"}
+,{"stream_name":"stdout","time":6647.757655564,"data":"        oprm_f3k: ' 1836'\n"}
+,{"stream_name":"stdout","time":6647.75767015,"data":"        sb_fill: ' 1811'\n"}
+,{"stream_name":"stdout","time":6647.757675694,"data":"        gold: ' Error'\n"}
+,{"stream_name":"stdout","time":6647.757680465,"data":"        qonly: ' The position of Governor ended in the city that houses the head of Catholicism, and the basilica'\n"}
+,{"stream_name":"stdout","time":7523.706631475,"data":"    [10] #539 (2hop) want 'John D. Loudermilk' (876s) oprm_f1k=1.00 oprm_f2k=0.00 oprm_f3k=1.00 sb_fill=0.00 gold=0.00 qonly=0.00\n"}
+,{"stream_name":"stdout","time":7523.70666791,"data":"        oprm_f1k: ' John D. Loudermilk'\n"}
+,{"stream_name":"stdout","time":7523.70667359,"data":"        oprm_f2k: \"\\n\u003cthink\u003eOkay, let's tackle this question. The user is asking who wrote the song\"\n"}
+,{"stream_name":"stdout","time":7523.706679492,"data":"        oprm_f3k: ' John D. Loudermilk'\n"}
+,{"stream_name":"stdout","time":7523.706683902,"data":"        sb_fill: ' Norah Jones'\n"}
+,{"stream_name":"stdout","time":7523.706688437,"data":"        gold: ' Lee Alexander'\n"}
+,{"stream_name":"stdout","time":7523.706692808,"data":"        qonly: \" \u003cthink\u003eOkay, let's tackle this question. The user wants to know who wrote the song\"\n"}
+,{"stream_name":"stdout","time":7523.70677663,"data":"[ofdev] n=10 (7321s) F1 x100: oprm_f1k:31.67  oprm_f2k:5.00  oprm_f3k:21.67  sb_fill:21.67  gold:46.67  qonly:6.54\n"}
+,{"stream_name":"stdout","time":7523.706784193,"data":"  em: oprm_f1k:0.200  oprm_f2k:0.000  oprm_f3k:0.100  sb_fill:0.100  gold:0.300  qonly:0.000\n"}
+,{"stream_name":"stdout","time":7523.706789196,"data":"  oprm_f1k: Error share 0.06, chosen chunk has a support 0.50, best kept-chunk F1 64.2\n"}
+,{"stream_name":"stdout","time":7523.706793855,"data":"  oprm_f2k: Error share 0.03, chosen chunk has a support 0.30, best kept-chunk F1 50.7\n"}
+,{"stream_name":"stdout","time":7523.706833402,"data":"  oprm_f3k: Error share 0.02, chosen chunk has a support 0.40, best kept-chunk F1 46.7\n"}
+,{"stream_name":"stdout","time":7523.733225599,"data":"\n"}
+,{"stream_name":"stdout","time":7523.733250281,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":7529.239535435,"data":"exit code 0 7521s\n"}
+,{"stream_name":"stderr","time":7531.45642823,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7531.456456866,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7531.715397398,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7531.71542298,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7532.507227745,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7533.503532348,"data":"[NbConvertApp] Writing 845071 bytes to __results__.html\n"}
+]
