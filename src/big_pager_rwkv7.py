@@ -3502,6 +3502,319 @@ def stage_mhqa(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 25 Stage A (2026-12-14): OPRM as published, plan docs/plans/plan_round25.md. Copied from the authors' code:
+# github.com/assafbk/OPRM eval_longbench_oprm.py (RWKV branch: prompt ids, IDK sentence, pad id, 20 new tokens) and
+# transformers_oprm @ 1a3d5995 src/transformers/generation/utils.py (chunk_and_parallelize: the context is cut every
+# L tokens after the prefix, the LAST chunk is padded with pad tokens to L, each chunk gets the prefix before and the
+# query after; IDK filter: drop a chunk whose argmax first token is an "Error" id, keep chunk 0 if all are dropped;
+# selection: lowest log2 entropy of the first-token distribution among kept chunks; greedy decoding from that chunk).
+# Their 120K segment loop gives the same choice as one global pass (an all-Error segment scores 1000 > any entropy).
+# Token ids checked on the G1j tokenizer (identical to the RWKV-6 world ids in their code).
+OF_IDK = (33079, 36638)              # 'Error', ' Error'
+OF_PAD, OF_EOS = 261, 0              # '\n\n' (their RWKV pad), '<|endoftext|>'
+OF_START = [62994, 59, 33]           # 'Instruction: '
+OF_INPUT = [261, 33192, 59, 33]      # '\n\nInput: '
+OF_END = [261, 53671, 59]            # '\n\nResponse:'
+OF_PRE = ("Answer the question based on the given passages. Only give me the answer and do not output any other "
+          "words.\n\nThe following are given passages.\n ")
+OF_Q = ("\n\nAnswer the question based on the given passages. Only give me the answer and do not output any other "
+        "words.{idk}\n\nQuestion: {q}\nAnswer: ")
+OF_IDK_TXT = ' If the answer does not exist in the passages, return "Error".'
+LB_REV = "5e628be450b7e67fb7ae6e201bd6d8f7056f7672"   # zai-org/LongBench (THUDM/LongBench), data.zip, pinned
+
+
+def of_prompt(tok, question, idk):
+    """OPRM's LongBench multi-doc QA prompt for RWKV: (pre, q). idk adds their "Error" sentence (OPRM mode only)."""
+    pre = OF_START + R.enc(tok, OF_PRE) + OF_INPUT
+    return pre, R.enc(tok, OF_Q.format(idk=OF_IDK_TXT if idk else "", q=question)) + OF_END
+
+
+def lb_norm(s):
+    """LongBench normalize_answer (metrics.py @ 2e00731): lower, no punctuation, no articles, single spaces."""
+    import re
+    import string
+    s = "".join(ch for ch in s.lower() if ch not in set(string.punctuation))
+    return " ".join(re.sub(r"\b(a|an|the)\b", " ", s).split())
+
+
+def lb_f1(pred, answers):
+    """LongBench qa_f1_score, max over the gold answers (the musique scorer; no first-line cut for this task)."""
+    from collections import Counter
+    best, p = 0.0, lb_norm(pred).split()
+    for a in answers:
+        g = lb_norm(a).split()
+        same = sum((Counter(p) & Counter(g)).values())
+        if same:
+            pr, rc = same / len(p), same / len(g)
+            best = max(best, 2 * pr * rc / (pr + rc))
+    return best
+
+
+def of_scores(pred, answers):
+    """f1 = LongBench F1 on the raw prediction (OPRM's metric); f1_line = the same on the first non-empty line;
+    em = normalised first line equals an answer (our Round 23 primary)."""
+    line = next((ln.strip() for ln in pred.split("\n") if ln.strip()), "")
+    return {"f1": lb_f1(pred, answers), "f1_line": lb_f1(line, answers),
+            "em": int(bool(lb_norm(line)) and lb_norm(line) in {lb_norm(a) for a in answers})}
+
+
+def of_first(model, q, st):
+    """Read the query from state st; returns h, pkv, the first-token log2 entropy and the argmax first token."""
+    h, pkv, _ = R.run_segment(model, q, st)
+    lg = model.lm_head(h[:, -1]).float()
+    p = torch.softmax(lg, -1)
+    lp = torch.log2(p)
+    ent = float(-(torch.where(p > 0, p * lp, torch.zeros_like(p))).sum())
+    return h, pkv, ent, int(lg.argmax(-1))
+
+
+def of_decode(model, tok, h, pkv, max_new):
+    """Greedy decoding to <|endoftext|> or max_new tokens, as model.generate in their script; returns the text."""
+    toks = []
+    for _ in range(max_new):
+        nxt = model.lm_head(h[:, -1:]).argmax(-1)
+        if int(nxt) == OF_EOS:
+            break
+        toks.append(int(nxt))
+        out = model.model(input_ids=nxt.to("cuda:0"), past_key_values=pkv, use_cache=True)
+        h, pkv = out.last_hidden_state, out.past_key_values
+    return tok.decode(toks)
+
+
+def of_chunks(n, L):
+    """OPRM's cuts of an n-token context: [0, L), [L, 2L), ..., the last one shorter (padded when read)."""
+    cuts = list(range(0, n, L)) + [n]
+    return list(zip(cuts, cuts[1:]))
+
+
+def of_select(firsts, ents, idk=True):
+    """OPRM's choice: among chunks whose argmax first token is not an Error id, the lowest entropy; if none, chunk 0.
+    Returns (chosen index, kept indices)."""
+    kept = [i for i, t in enumerate(firsts) if not (idk and t in OF_IDK)]
+    if not kept:
+        return 0, kept
+    return min(kept, key=lambda i: ents[i]), kept
+
+
+def oprm_f(model, tok, pre, ctx_ids, q, L, idk=True, max_new=20, decode="kept"):
+    """OPRM as published (see the block comment). Every chunk: pre + chunk (+ pad to L for the last) from an empty
+    state, then q. decode = "chosen" (only the answer), "kept" (also every kept chunk, for the any-chunk diagnostic)
+    or "all". Returns (answer text, diagnostics)."""
+    spans = of_chunks(len(ctx_ids), L)
+    firsts, ents, outs = [], [], {}
+    for k, (a, b) in enumerate(spans):
+        ids = pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a))
+        st, _ = prefill(model, ids, len(ids), None)
+        h, pkv, e, f = of_first(model, q, st)
+        firsts.append(f)
+        ents.append(e)
+        if decode == "all" or (decode == "kept" and not (idk and f in OF_IDK)):
+            outs[k] = of_decode(model, tok, h, pkv, max_new)
+        del st, h, pkv
+    best, kept = of_select(firsts, ents, idk)
+    if best not in outs:
+        a, b = spans[best]
+        ids = pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a))
+        st, _ = prefill(model, ids, len(ids), None)
+        h, pkv, _, _ = of_first(model, q, st)
+        outs[best] = of_decode(model, tok, h, pkv, max_new)
+        del st, h, pkv
+    torch.cuda.empty_cache()
+    return outs[best], {"chosen": best, "n_chunks": len(spans), "n_error": len(spans) - len(kept),
+                        "spans": spans, "ents": [round(x, 4) for x in ents], "outs": outs}
+
+
+def of_full(model, tok, pre, ctx_ids, q, max_new=20):
+    """Plain read ("vanilla" in their script): pre + whole context, then q (no Error sentence), greedy."""
+    st, _ = prefill(model, pre + ctx_ids, len(pre) + len(ctx_ids), None)
+    h, pkv, _, _ = of_first(model, q, st)
+    out = of_decode(model, tok, h, pkv, max_new)
+    del st, h, pkv
+    torch.cuda.empty_cache()
+    return out
+
+
+LBM_DEFAULT = {"samples": [0, 200], "sizes": [1000, 2000, 3000], "nf_size": 2000, "max_new": 20, "budget_s": 39000,
+               "conds": ["vanilla", "oprm_f", "oprm_nf"]}
+
+
+@torch.no_grad()
+def stage_lbmus(ctx):
+    """Round 25 Stage A2: does our OPRM reproduce the paper on its own setting? LongBench musique (200 questions,
+    ~11K tokens), OPRM's prompt, LongBench F1. Arms: vanilla (plain read, no Error sentence); oprm_f<L> for L in sizes
+    (published OPRM); oprm_nf (the Error sentence and filter removed, size nf_size: isolates the filter, close to our
+    Round 23 OPRM). PASS (plan_round25.md) if the best oprm_f F1 is above vanilla's."""
+    import hashlib
+    import zipfile
+    from huggingface_hub import hf_hub_download
+    model, tok = ctx.model, ctx.tok
+    T = {**LBM_DEFAULT, **(getattr(ctx, "lbmus", None) or {})}
+    zp = hf_hub_download("zai-org/LongBench", "data.zip", repo_type="dataset", revision=LB_REV)
+    raw = zipfile.ZipFile(zp).read("data/musique.jsonl")
+    data = [json.loads(ln) for ln in raw.decode("utf8").splitlines() if ln.strip()]
+    print(f"[lbmus] LongBench musique: {len(data)} rows, sha16 {hashlib.sha256(raw).hexdigest()[:16]}", flush=True)
+    arms = ((["vanilla"] if "vanilla" in T["conds"] else [])
+            + ([f"oprm_f{L // 1000}k" for L in T["sizes"]] if "oprm_f" in T["conds"] else [])
+            + (["oprm_nf"] if "oprm_nf" in T["conds"] else []))
+    t0, rows = time.perf_counter(), []
+    for i in range(*T["samples"]):
+        if i >= len(data):
+            break
+        if time.perf_counter() - t0 > T["budget_s"]:
+            print(f"[lbmus] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, r0 = time.perf_counter(), data[i]
+        ctx_ids = R.enc(tok, r0["context"])
+        row = {"task": "lbmus", "sample": i, "id": r0["_id"], "answers": r0["answers"], "question": r0["input"],
+               "ctx_tokens": len(ctx_ids)}
+
+        def put(name, out, diag=None, tc=None):
+            sc = of_scores(out, r0["answers"])
+            row[name], row[name + "_em"], row[name + "_f1line"], row[name + "_out"] = sc["f1"], sc["em"], sc["f1_line"], out
+            if diag is not None:
+                row[name + "_n"], row[name + "_err"], row[name + "_chosen"] = diag["n_chunks"], diag["n_error"], diag["chosen"]
+                row[name + "_any"] = max([lb_f1(o, r0["answers"]) for o in diag["outs"].values()] or [0.0])
+            row[name + "_s"] = time.perf_counter() - tc
+
+        if "vanilla" in arms:
+            tc = time.perf_counter()
+            pre, q = of_prompt(tok, r0["input"], idk=False)
+            put("vanilla", of_full(model, tok, pre, ctx_ids, q, T["max_new"]), None, tc)
+        if "oprm_f" in T["conds"]:
+            pre, q = of_prompt(tok, r0["input"], idk=True)
+            for L in T["sizes"]:
+                tc = time.perf_counter()
+                out, dg = oprm_f(model, tok, pre, ctx_ids, q, L, True, T["max_new"], "kept")
+                put(f"oprm_f{L // 1000}k", out, dg, tc)
+        if "oprm_nf" in arms:
+            tc = time.perf_counter()
+            pre, q = of_prompt(tok, r0["input"], idk=False)
+            out, dg = oprm_f(model, tok, pre, ctx_ids, q, T["nf_size"], False, T["max_new"], "chosen")
+            put("oprm_nf", out, dg, tc)
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "lbmus_row", **row)
+        print(f"    [{len(rows)}] #{i} {row['ctx_tokens']} tok want {r0['answers']!r} ({row['wall_s']:.0f}s) "
+              + " ".join(f"{a}={row[a]:.2f}" for a in arms), flush=True)
+        for a in arms:
+            print(f"        {a}: {row[a + '_out']!r}", flush=True)
+    if rows:
+        n = len(rows)
+        f1 = {a: 100 * sum(r[a] for r in rows) / n for a in arms}
+        em = {a: sum(r[a + "_em"] for r in rows) / n for a in arms}
+        print(f"[lbmus] n={n} ({time.perf_counter() - t0:.0f}s) LongBench F1 x100: "
+              + "  ".join(f"{a}:{v:.2f}" for a, v in f1.items()), flush=True)
+        print("  em (first line): " + "  ".join(f"{a}:{v:.3f}" for a, v in em.items()), flush=True)
+        extra = {a: {"err_share": sum(r[a + "_err"] / r[a + "_n"] for r in rows) / n,
+                     "any_f1": 100 * sum(r[a + "_any"] for r in rows) / n} for a in arms if a.startswith("oprm_f")}
+        print("  oprm_f diag: " + "  ".join(f"{a}: Error share {v['err_share']:.2f}, best kept chunk F1 {v['any_f1']:.1f}"
+                                            for a, v in extra.items()), flush=True)
+        fs = [f1[a] for a in arms if a.startswith("oprm_f")]
+        if fs and "vanilla" in f1:
+            print(f"  A2 rule (partial data if n<200): best oprm_f {max(fs):.2f} vs vanilla {f1['vanilla']:.2f} -> "
+                  f"{'PASS' if max(fs) > f1['vanilla'] else 'FAIL'}", flush=True)
+        log(ctx, "lbmus", f1=f1, em=em, diag=extra, n=n, settings=T, wall_s=time.perf_counter() - t0)
+
+
+OFD_DEFAULT = {"samples": [500, 540], "sizes": [1000, 2000, 3000], "max_new": 20, "length": 131072,
+               "conds": ["oprm_f", "sb_fill", "gold", "qonly"], "budget_s": 39000}
+
+
+@torch.no_grad()
+def stage_ofdev(ctx):
+    """Round 25 Stage A3: OPRM as published on MuSiQue at 128K, new dev positions (500-539 of the Round 23
+    permutation), to choose L from sizes by F1 (ties -> 2000), plus the smoke arms of Stage B under the same prompt.
+    Books: the Round 23 manifest (mh_manifest, same seeds) rendered as "Title: text\\n\\n" paragraphs inside OPRM's
+    prompt. Every arm uses OPRM's prompt WITH the Error sentence; an "Error" answer scores 0. Arms: oprm_f<L>;
+    sb_fill (Round 23 sentence BM25+PRF, 800 tokens, read from an empty state); gold; qonly. Diagnostics per OPRM
+    size: Error share, chosen chunk holds a supporting paragraph, best kept-chunk F1."""
+    import hashlib
+    import re
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**OFD_DEFAULT, **(getattr(ctx, "ofdev", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    pool = mh_pool(load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train"))
+    order = mh_split(data, 23)
+    nl = R.enc(tok, "\n")
+    sizes = T["sizes"] if "oprm_f" in T["conds"] else []
+    arms = [f"oprm_f{L // 1000}k" for L in sizes] + [c for c in ("sb_fill", "gold", "qonly") if c in T["conds"]]
+    t0, rows = time.perf_counter(), []
+    for pos in range(*T["samples"]):
+        if time.perf_counter() - t0 > T["budget_s"]:
+            print(f"[ofdev] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = time.perf_counter(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        qs = r0["question"].strip()
+        pre, q = of_prompt(tok, qs, idk=True)
+        gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+        row = {"task": "ofdev", "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+               "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q),
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+
+        def put(name, out, tc):
+            sc = of_scores(out, answers)
+            row[name], row[name + "_em"], row[name + "_f1line"], row[name + "_out"] = sc["f1"], sc["em"], sc["f1_line"], out
+            row[name + "_s"] = time.perf_counter() - tc
+
+        def read(spans, name):
+            tc, ids = time.perf_counter(), []
+            for s_, e_ in sorted(spans):
+                ids += body[s_:e_] + nl
+            st, _ = prefill(model, pre + ids, len(pre) + len(ids), None)
+            h, pkv, _, _ = of_first(model, q, st)
+            put(name, of_decode(model, tok, h, pkv, T["max_new"]), tc)
+            row[name + "_tokens"] = len(ids)
+            del st, h, pkv
+
+        for L in sizes:
+            n, tc = f"oprm_f{L // 1000}k", time.perf_counter()
+            out, dg = oprm_f(model, tok, pre, body, q, L, True, T["max_new"], "kept")
+            put(n, out, tc)
+            a, b = dg["spans"][dg["chosen"]]
+            row[n + "_n"], row[n + "_err"], row[n + "_chosen"] = dg["n_chunks"], dg["n_error"], dg["chosen"]
+            row[n + "_chosen_sup"] = any(a < ge and b > gs for gs, ge in gsp)
+            row[n + "_any"] = max([lb_f1(o, answers) for o in dg["outs"].values()] or [0.0])
+        if "sb_fill" in T["conds"]:
+            mo = re.search(r"the (\w+)", qs)
+            sid, starts, ends = _sentences(tok, body)
+            ss = sent_select(tok, body, starts, ends, qs, mo.group(1).lower() if mo else "", MH_DEFAULT["per_person"],
+                             MH_DEFAULT["graph_cap"], MH_DEFAULT["sg_budget"], MH_DEFAULT["df_max"], len(nl))
+            read(ss["sb_fill"], "sb_fill")
+            row["sb_fill_allsup"] = all(any(s_ < ge and e_ > gs for s_, e_ in ss["sb_fill"]) for gs, ge in gsp)
+            row["sel_sb_fill"] = ss["sb_fill"]
+        if "gold" in T["conds"]:
+            read(gsp, "gold")
+        if "qonly" in T["conds"]:
+            read([], "qonly")
+        torch.cuda.empty_cache()
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "ofdev_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop) want {r0['answer']!r} ({row['wall_s']:.0f}s) "
+              + " ".join(f"{a}={row[a]:.2f}" for a in arms), flush=True)
+        for a in arms:
+            print(f"        {a}: {row[a + '_out']!r}", flush=True)
+    if rows:
+        n = len(rows)
+        f1 = {a: 100 * sum(r[a] for r in rows) / n for a in arms}
+        em = {a: sum(r[a + "_em"] for r in rows) / n for a in arms}
+        dg = {a: {k: sum(r[f"{a}_{k}"] / (r[f"{a}_n"] if k == "err" else 1) for r in rows) / n
+                  for k in ("err", "chosen_sup", "any")} for a in arms if a.startswith("oprm_f")}
+        print(f"[ofdev] n={n} ({time.perf_counter() - t0:.0f}s) F1 x100: "
+              + "  ".join(f"{a}:{v:.2f}" for a, v in f1.items()), flush=True)
+        print("  em: " + "  ".join(f"{a}:{v:.3f}" for a, v in em.items()), flush=True)
+        for a, v in dg.items():
+            print(f"  {a}: Error share {v['err']:.2f}, chosen chunk has a support {v['chosen_sup']:.2f}, "
+                  f"best kept-chunk F1 {100 * v['any']:.1f}", flush=True)
+        log(ctx, "ofdev", f1=f1, em=em, diag=dg, n=n, settings=T, wall_s=time.perf_counter() - t0)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -3631,7 +3944,8 @@ def stage_roleprobe(ctx):
 STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
-          "mhqa": stage_mhqa, "roleprobe": stage_roleprobe}
+          "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev}
 
 
 def main(argv=None):
@@ -3658,6 +3972,8 @@ def main(argv=None):
     ap.add_argument("--cost", help='JSON overrides for cost, e.g. {"config": "128k", "tasks": ["qa2"], "samples": [0, 6]}')
     ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
     ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
+    ap.add_argument("--lbmus", help='JSON overrides for lbmus (Round 25 A2, OPRM on LongBench musique), e.g. {"samples": [0, 100]}')
+    ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
     ap.add_argument("--oprm", help='JSON overrides for oprm, e.g. {"chunks": [8192, 32768]}')
     ap.add_argument("--spacing", type=int, help="anchor spacing for every stage (default 2048)")
@@ -3690,6 +4006,8 @@ def main(argv=None):
     ctx.oprmsweep = json.loads(args.oprmsweep) if args.oprmsweep else None
     ctx.mhqa = json.loads(args.mhqa) if args.mhqa else None
     ctx.roleprobe = json.loads(args.roleprobe) if args.roleprobe else None
+    ctx.lbmus = json.loads(args.lbmus) if args.lbmus else None
+    ctx.ofdev = json.loads(args.ofdev) if args.ofdev else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

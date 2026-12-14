@@ -395,6 +395,11 @@ JOBS = {
     # Round 24 (2026-12-14, user: "Yes, build it"): role-probe feasibility, plan docs/plans/plan_round24.md
     "rprobe": ("Round 24 feasibility: NAME/SUBJ/OBJ/VERB tagging from RWKV-7 token vectors (proto and logreg), MuSiQue dev positions 400-499",
                ["--stages", "roleprobe"]),
+    # Round 25 Stage A2 (2026-12-14, user: "Yes, start Stage A"; plan docs/plans/plan_round25.md): OPRM as published
+    # on its own setting, LongBench musique (200 questions), split over three slots.
+    **{j: (f"Round 25 A2: OPRM as published (L=1K/2K/3K, Error filter) vs plain read vs no-filter OPRM, LongBench musique rows {a}-{b - 1}",
+           ["--stages", "lbmus", "--lbmus", json.dumps({"samples": [a, b], "budget_s": 39000})])
+       for j, a, b in (("lbm1", 0, 67), ("lbm2", 67, 134), ("lbm3", 134, 200))},
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

@@ -103,3 +103,13 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
 
 - n = 200 test questions (recommended) vs 300 (+5-6 GPU-h, more power).
 - Whether to wait for Round 24 before starting Stage A (they are independent; Round 24 is still queued).
+
+## Log
+
+- 2026-12-14 13:05 PKT: Stage A2 pushed (lbm1-3). Read the authors' code (github.com/assafbk/OPRM
+  eval_longbench_oprm.py; transformers_oprm @ 1a3d5995 generation/utils.py): last chunk padded to L with token 261,
+  first-token log2 entropy, Error ids 33079/36638 (same in G1j), their RWKV prompt 'Instruction: ... Input: ...
+  Response:', 20 new tokens. Codex (medium) compared oprm_f with it: chunk choice matches (docs/review/review_r25_oprmf.md).
+- Change before pre-registration: Stage B will use OPRM's own LongBench musique prompt (with the Error sentence) for
+  EVERY arm instead of MH_INSTR + Error sentence, so OPRM runs exactly as published and the arms still differ only
+  in what is read. stage_ofdev (A3) already does this. Not pushed yet: A3 waits for the A2 result.
