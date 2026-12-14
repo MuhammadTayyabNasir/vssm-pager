@@ -400,6 +400,11 @@ JOBS = {
     **{j: (f"Round 25 A2: OPRM as published (L=1K/2K/3K, Error filter) vs plain read vs no-filter OPRM, LongBench musique rows {a}-{b - 1}",
            ["--stages", "lbmus", "--lbmus", json.dumps({"samples": [a, b], "budget_s": 39000})])
        for j, a, b in (("lbm1", 0, 67), ("lbm2", 67, 134), ("lbm3", 134, 200))},
+    # Round 25 Stage A3 (2026-12-14, user: "Yes, push A3"): OPRM as published at 128K on new dev positions 500-539,
+    # chooses L for Stage B (F1, ties -> 2000); smoke arms sb_fill, gold, qonly under the same prompt. Four slots of 10.
+    **{j: (f"Round 25 A3: OPRM as published (L=1K/2K/3K) + sb_fill/gold/qonly at 128K, MuSiQue-Ans dev perm positions {a}-{b - 1}",
+           ["--stages", "ofdev", "--ofdev", json.dumps({"samples": [a, b], "budget_s": 39000})])
+       for j, a, b in (("ofd1", 500, 510), ("ofd2", 510, 520), ("ofd3", 520, 530), ("ofd4", 530, 540))},
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
