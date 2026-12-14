@@ -64,6 +64,16 @@ Working tagline: *Remember the words, not the state: training-free multi-hop mem
 | C21 | Multi-step Entity-centric IR for Multi-Hop QA (Godbole et al.; MRQA 2019) | arXiv 1909.07598 | ok (arXiv API 2026-12-09); bib `godbole2019entity` | String-matched entity chaining across paragraphs |
 | C22 | DeciMamba (Ben-Kish et al.; ICLR 2025) | arXiv 2406.14528 | ok (arXiv API 2026-12-09); bib `benkish2025decimamba` | Training-free Mamba length extrapolation; LongBench HotpotQA/MuSiQue |
 | C23 | LongMamba (Ye et al.; ICLR 2025) | arXiv 2504.16053 | ok (arXiv API 2026-12-09); bib `ye2025longmamba` | Training-free receptive-field enlargement; LongBench multi-hop QA |
+| C24 | BERT Rediscovers the Classical NLP Pipeline (Tenney, Das, Pavlick; ACL 2019) | arXiv 1905.05950 | ok (arXiv API 2026-12-14) | POS/NER/SRL decodable from BERT layers; probing background |
+| C25 | Embedded NER using Probing Classifiers / EMBER (Popovič et al.) | arXiv 2403.11747 | ok (arXiv API 2026-12-14) | NER from decoder-only hidden states with probes |
+| C26 | ToMMeR: entity mention detection from LLMs (Morand et al.) | arXiv 2510.19410 | ok (arXiv API 2026-12-14) | <300K-param probe on early LLM layers, zero-shot mention detection |
+| C27 | Model Internal Sleuthing (Li et al.) | arXiv 2506.02132 | ok (arXiv API 2026-12-14) | Probing 25 modern Transformers for lexical/inflectional features |
+| C28 | Do Large Language Models know who did what to whom? (Denning, Guo, Snefjella) | arXiv 2504.16884 | ok (arXiv API 2026-12-14) | Little thematic-role info in hidden units; some attention heads capture it |
+| C29 | Emergent Semantic Role Understanding in Language Models | arXiv 2605.09187 | ok (arXiv API 2026-12-14) | Role structure emerges from LM pre-training, more distributed at scale |
+| C30 | Probe, Don't Prompt (Poliakov, Shvai) | arXiv 2607.03929 | ok (arXiv API 2026-12-14) | Hidden-state probe replaces GPT-3.5 metadata extractor in multi-hop RAG |
+| C31 | Read the Route / HyperAddress (Liu, Chen, Yuan) | arXiv 2610.35412 | ok (arXiv API 2026-12-14) | LLM addressing heads steer PPR multi-hop retrieval; MuSiQue/2Wiki/HotpotQA; closest prior art to model-internal linking |
+| C32 | Beyond State Capacity: Why Retrieval Breaks in Mamba (Yarden et al.) | arXiv 2610.19709 | ok (arXiv API 2026-12-14) | Linear probes on Mamba recurrent states for retrieval |
+| C33 | Lost in State Space: Probing Frozen Mamba Representations | arXiv 2605.00253 | ok (arXiv API 2026-12-14) | Frozen Mamba token outputs as sentence features |
 
 ## D. Models, benchmarks, tools, statistics
 | # | Paper | ID | Check | Note |
