@@ -405,6 +405,9 @@ JOBS = {
     **{j: (f"Round 25 A3: OPRM as published (L=1K/2K/3K) + sb_fill/gold/qonly at 128K, MuSiQue-Ans dev perm positions {a}-{b - 1}",
            ["--stages", "ofdev", "--ofdev", json.dumps({"samples": [a, b], "budget_s": 39000})])
        for j, a, b in (("ofd1", 500, 510), ("ofd2", 510, 520), ("ofd3", 520, 530), ("ofd4", 530, 540))},
+    # Round 25 Stage B smoke (2026-12-16, user: "yes run the test"): all arms on 3 already-used dev questions, never scored.
+    "oftsmoke": ("Round 25 Stage B smoke: all arms, MuSiQue-Ans dev perm positions 500-502 (not part of the test)",
+                 ["--stages", "oftest", "--oftest", json.dumps({"samples": [500, 503], "any": True, "budget_s": 12000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

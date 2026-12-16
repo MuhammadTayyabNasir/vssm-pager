@@ -10,7 +10,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = open(os.path.join(ROOT, "src", "big_pager_rwkv7.py"), encoding="utf8").read()
 tree = ast.parse(SRC)
-WANT_F = {"of_prompt", "lb_norm", "lb_f1", "of_scores", "of_chunks", "of_select", "oprm_f"}
+WANT_F = {"of_prompt", "lb_norm", "lb_f1", "of_scores", "of_chunks", "of_select", "oprm_f", "ob_fill", "ob_topk"}
 WANT_V = {"OF_IDK", "OF_PAD", "OF_EOS", "OF_START", "OF_INPUT", "OF_END", "OF_PRE", "OF_Q", "OF_IDK_TXT"}
 code = []
 for node in tree.body:
@@ -142,4 +142,11 @@ seen.clear(), decoded.clear()
 out, dg = ns["oprm_f"](None, None, PRE, ctx_ids, Q, 3, False, 20, "chosen")
 assert dg["chosen"] == 1 and out == "ans202" and decoded == [202], (dg, decoded)
 print("oprm_f fake-model test ok")
+# --- Stage B helpers
+sp = [(0, 10), (10, 15), (15, 40), (40, 44)]
+assert ns["ob_fill"]([2, 0, 3, 1], sp, 17, 1) == [(0, 10), (40, 44)]        # 26 does not fit; 11 + 5 = 16 >= 17 - 4
+assert ns["ob_fill"]([1, 0, 2], sp, 100, 1) == [(0, 10), (10, 15), (15, 40)]
+assert ns["ob_topk"]([5, 33079, 7, 8, 9], [3.0, 0.1, 1.0, 2.0, 0.5], 3) == [2, 3, 4]   # Error chunk 1 is skipped
+assert ns["ob_topk"]([33079, 36638], [1.0, 0.5], 3) == [0]
+print("stage B helper tests ok")
 print("ALL OPRM_F TESTS PASSED")

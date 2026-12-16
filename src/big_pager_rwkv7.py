@@ -3621,7 +3621,8 @@ def oprm_f(model, tok, pre, ctx_ids, q, L, idk=True, max_new=20, decode="kept"):
         del st, h, pkv
     torch.cuda.empty_cache()
     return outs[best], {"chosen": best, "n_chunks": len(spans), "n_error": len(spans) - len(kept),
-                        "spans": spans, "ents": [round(x, 4) for x in ents], "outs": outs}
+                        "spans": spans, "ents": [round(x, 4) for x in ents], "outs": outs, "firsts": firsts,
+                        "ents_raw": ents}
 
 
 def of_full(model, tok, pre, ctx_ids, q, max_new=20):
@@ -3815,6 +3816,177 @@ def stage_ofdev(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 25 Stage B (2026-12-16): the scored test's arms. Plan: docs/plans/plan_round25.md.
+# DRAGON+ (Lin et al., 2023; the retriever OPRM's Table 10 compares with) pinned below.
+# --------------------------------------------------------------------------
+DR_Q = ("facebook/dragon-plus-query-encoder", "2d3808c087119b953f8494b7638c216c71712cee")
+DR_C = ("facebook/dragon-plus-context-encoder", "68074e7406bb0061b0d049b58592acafae00e9d4")
+
+
+def ob_fill(order, spans, budget, nl_len):
+    """sent_select's fill rule: take ranked spans while span + separator fits in budget; returned in book order."""
+    p, u = [], 0
+    for i in order:
+        n = spans[i][1] - spans[i][0] + nl_len
+        if u + n > budget:
+            continue
+        p.append(spans[i])
+        u += n
+        if u >= budget - 4:
+            break
+    return sorted(p)
+
+
+def ob_topk(firsts, ents, k):
+    """The k lowest-entropy chunks among those OPRM keeps, in book order; chunk 0 if it keeps none."""
+    best, kept = of_select(firsts, ents, True)
+    return sorted(sorted(kept, key=lambda i: ents[i])[:k]) if kept else [best]
+
+
+def dragon_load():
+    from transformers import AutoModel, AutoTokenizer
+    dev = max(range(torch.cuda.device_count()), key=lambda i: torch.cuda.mem_get_info(i)[0])
+    dt = AutoTokenizer.from_pretrained(DR_Q[0], revision=DR_Q[1])
+    mq, mc = (AutoModel.from_pretrained(n, revision=r, torch_dtype=torch.float16).to(f"cuda:{dev}").eval()
+              for n, r in (DR_Q, DR_C))
+    return dt, mq, mc
+
+
+def dragon_rank(dr, question, texts, bs=128):
+    """Sentence indices by DRAGON+ score ([CLS] dot product, as on the model card), best first; ties: book order."""
+    dt, mq, mc = dr
+
+    def emb(m, ts):
+        b = dt(ts, padding=True, truncation=True, max_length=512, return_tensors="pt").to(m.device)
+        return m(**b).last_hidden_state[:, 0].float().cpu()
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    qv, sc = emb(mq, [question])[0], [0.0] * len(texts)
+    for a in range(0, len(order), bs):
+        ix = order[a:a + bs]
+        for i, v in zip(ix, (emb(mc, [texts[i] for i in ix]) @ qv).tolist()):
+            sc[i] = v
+    return sorted(range(len(texts)), key=lambda i: (-sc[i], i))
+
+
+OFT_DEFAULT = {"samples": [540, 740], "L": 1000, "budget": 800, "topk": 3, "max_new": 20, "length": 131072,
+               "conds": ["oprm", "sb_fill", "sb_L", "dense_fill", "bm25_chunk", "oprm_top3", "gold", "qonly"],
+               "any": False, "budget_s": 39000}
+
+
+@torch.no_grad()
+def stage_oftest(ctx):
+    """Round 25 Stage B. Same books, prompt and scoring as stage_ofdev. Arms: oprm (published OPRM at L; only the
+    chosen chunk is decoded, so the time is OPRM's own; any=True also decodes every kept chunk afterwards, untimed);
+    sb_fill (sentence BM25+PRF, 800 tokens); sb_L (same, L tokens); dense_fill (DRAGON+ sentences, 800 tokens);
+    bm25_chunk (BM25's best L-token chunk); oprm_top3 (OPRM's three lowest-entropy kept chunks read together: OUR
+    variant, 3L tokens, not the paper's CC, which keeps the total at L); gold; qonly. <arm>_s is the arm's full time
+    (selection + read + answer); <arm>_sel_s is the selection part."""
+    import hashlib
+    import re
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**OFT_DEFAULT, **(getattr(ctx, "oftest", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    pool = mh_pool(load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train"))
+    order = mh_split(data, 23)
+    nl, L, arms = R.enc(tok, "\n"), T["L"], T["conds"]
+    dr = dragon_load() if "dense_fill" in arms else None
+    t0, rows, clock = time.perf_counter(), [], time.perf_counter
+    for pos in range(*T["samples"]):
+        if clock() - t0 > T["budget_s"]:
+            print(f"[oftest] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = clock(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        qs = r0["question"].strip()
+        pre, q = of_prompt(tok, qs, idk=True)
+        gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+        row = {"task": "oftest", "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+               "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q), "L": L,
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+
+        def read(name, spans, sel_s):
+            tc, ids = clock(), []
+            for s_, e_ in sorted(spans):
+                ids += body[s_:e_] + nl
+            st, _ = prefill(model, pre + ids, len(pre) + len(ids), None)
+            h, pkv, _, _ = of_first(model, q, st)
+            out = of_decode(model, tok, h, pkv, T["max_new"])
+            put(name, out, sel_s + clock() - tc, sel_s)
+            row[name + "_tokens"] = len(ids)
+            sup(name, spans)
+            del st, h, pkv
+
+        def put(name, out, sec, sel_s):
+            sc = of_scores(out, answers)
+            row[name], row[name + "_em"], row[name + "_f1line"], row[name + "_out"] = sc["f1"], sc["em"], sc["f1_line"], out
+            row[name + "_s"], row[name + "_sel_s"] = sec, sel_s
+
+        def sup(name, spans):
+            row[name + "_nsup"] = sum(any(a < ge and b > gs for a, b in spans) for gs, ge in gsp)
+            txt = lb_norm(" ".join(tok.decode(body[a:b]) for a, b in spans))
+            row[name + "_has"] = any(lb_norm(x) and lb_norm(x) in txt for x in answers)
+        row["n_sup"] = len(gsp)
+        if "oprm" in arms:
+            tc = clock()
+            out, dg = oprm_f(model, tok, pre, body, q, L, True, T["max_new"], "chosen")
+            sec = clock() - tc
+            put("oprm", out, sec, sec)
+            ch = dg["chosen"]
+            sup("oprm", [dg["spans"][ch]])
+            row.update(oprm_tokens=L, oprm_n=dg["n_chunks"], oprm_err=dg["n_error"], oprm_chosen=ch, oprm_ents=dg["ents"])
+            if "oprm_top3" in arms:
+                read("oprm_top3", [dg["spans"][i] for i in ob_topk(dg["firsts"], dg["ents_raw"], T["topk"])], sec)
+            if T["any"]:
+                o2, d2 = oprm_f(model, tok, pre, body, q, L, True, T["max_new"], "kept")
+                row["oprm_any"] = max([lb_f1(o, answers) for o in d2["outs"].values()] or [0.0])
+                row["oprm_same"] = o2 == out and d2["chosen"] == ch
+        mo = re.search(r"the (\w+)", qs)
+
+        def sb(budget):
+            tc = clock()
+            _, starts, ends = _sentences(tok, body)
+            ss = sent_select(tok, body, starts, ends, qs, mo.group(1).lower() if mo else "", MH_DEFAULT["per_person"],
+                             MH_DEFAULT["graph_cap"], budget, MH_DEFAULT["df_max"], len(nl))
+            return ss["sb_fill"], clock() - tc
+        if "sb_fill" in arms:
+            read("sb_fill", *sb(T["budget"]))
+        if "sb_L" in arms:
+            read("sb_L", *sb(L))
+        if "dense_fill" in arms:
+            tc = clock()
+            _, starts, ends = _sentences(tok, body)
+            sp = list(zip(starts, ends))
+            rk = dragon_rank(dr, qs, [tok.decode(body[a:b]).strip() or "." for a, b in sp])
+            read("dense_fill", ob_fill(rk, sp, T["budget"], len(nl)), clock() - tc)
+        if "bm25_chunk" in arms:
+            tc = clock()
+            cs = of_chunks(len(body), L)
+            rk = bm25_rank(bm25_terms(qs), [bm25_terms(tok.decode(body[a:b])) for a, b in cs])
+            read("bm25_chunk", [cs[rk[0]]], clock() - tc)
+        if "gold" in arms:
+            read("gold", gsp, 0.0)
+        if "qonly" in arms:
+            read("qonly", [], 0.0)
+        torch.cuda.empty_cache()
+        row["wall_s"] = clock() - tp
+        rows.append(row)
+        log(ctx, "oftest_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop) ({row['wall_s']:.0f}s) done", flush=True)
+    if rows:
+        n = len(rows)
+        mean = lambda k: sum(r[k] for r in rows) / n
+        print(f"[oftest] n={n} ({clock() - t0:.0f}s)", flush=True)
+        for a in arms:
+            print(f"  {a}: F1 {100 * mean(a):.2f}  em {mean(a + '_em'):.3f}  tokens {mean(a + '_tokens'):.0f}  "
+                  f"total {mean(a + '_s'):.1f}s  select {mean(a + '_sel_s'):.1f}s", flush=True)
+        log(ctx, "oftest", n=n, settings=T, wall_s=clock() - t0)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -3945,7 +4117,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest}
 
 
 def main(argv=None):
@@ -3973,6 +4145,7 @@ def main(argv=None):
     ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
     ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
     ap.add_argument("--lbmus", help='JSON overrides for lbmus (Round 25 A2, OPRM on LongBench musique), e.g. {"samples": [0, 100]}')
+    ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
     ap.add_argument("--oprm", help='JSON overrides for oprm, e.g. {"chunks": [8192, 32768]}')
@@ -4008,6 +4181,7 @@ def main(argv=None):
     ctx.roleprobe = json.loads(args.roleprobe) if args.roleprobe else None
     ctx.lbmus = json.loads(args.lbmus) if args.lbmus else None
     ctx.ofdev = json.loads(args.ofdev) if args.ofdev else None
+    ctx.oftest = json.loads(args.oftest) if args.oftest else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

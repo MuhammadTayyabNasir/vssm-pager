@@ -122,3 +122,15 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   sb_fill 18.92; gold 45.23; qonly 4.01. Rule -> L = 1000 for Stage B (also best in A2). OPRM 1K costs about 335 s
   per question at 128K (sb_fill 2 s), so Stage B's OPRM arm alone is about 19 GPU-h at n=200. Next: write the
   remaining Stage B code (dense_fill, bm25_chunk, oprm_cc, sb_L, manifest, stats), smoke it, pre-register, push.
+- 2026-12-16 14:02 PKT (user: "yes run the test"): Stage B code written (stage_oftest, make_r25_manifest.py,
+  stats_r25.py, stats checked on simulated data) and a 3-question smoke pushed (oftsmoke, positions 500-502, account 1).
+  NOTHING PRE-REGISTERED YET; no test question has been run. Changes before pre-registration, with reasons:
+  1. CORRECTION, timing: the A3 seconds were not comparable. OPRM's 335 s included decoding an answer for every kept
+     chunk (our diagnostic, not part of OPRM), and sb_fill's 2 s left out sentence selection. stage_oftest times
+     selection + read + answer for every arm and decodes only OPRM's chosen chunk. Do not quote the A3 ratio.
+  2. oprm_cc replaced by oprm_top3: the paper's CC uses k smaller chunks with total size L (App. B.4, reread
+     2026-12-16), not three L-token chunks. Our arm reads the three lowest-entropy kept chunks (3L tokens); it is our
+     variant and must not be called CC.
+  3. PROPOSED, needs the user's decision: on dev (n=40) sb_fill - oprm F1 is -0.016, SD 0.30, so the two look tied and
+     a superiority-only test would most likely be inconclusive. Proposed primary sequence: H1 not worse (F1, margin
+     0.05), then H2 better F1, then H3 better em. Power for H1 if truly tied: about 64% at n=200, 91% at n=400.
