@@ -139,3 +139,5 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   Jobs are kept small; whatever does not fit before Saturday runs after the reset. No verdict and no look at the
   oprm-vs-sb_fill comparison until all 400 rows are in (stats_r25.py prints no verdict on partial data). Pre-registration
   (manifest, code hash, DATA.md row) follows once the smoke is checked.
+- 2026-12-16 14:45 PKT: smoke passed (oftsmoke). STAGE B PRE-REGISTERED (DATA.md row; manifest sha 1bef74cbe1c9432e; stats sha 144d982d88b8ec62; n = 400).
+  About 265 s per question for all arms, so about 30 GPU-h: oft1-4 (320 questions) now, oft5-6 (80) after 2026-12-19.
