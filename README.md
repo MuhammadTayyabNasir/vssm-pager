@@ -2,7 +2,7 @@
 
 **Re-reading Selected Sentences Gives Frozen Recurrent LMs Long-Context Multi-Hop Recall**
 
-Dr Ahmed Raza and Muhammad Tayyab, Information Technology University (ITU), Lahore, Pakistan
+Muhammad Tayyab, Information Technology University (ITU), Lahore, Pakistan
 
 Paper draft: [`paper/main.pdf`](paper/main.pdf) (LaTeX source [`paper/main.tex`](paper/main.tex))
 
@@ -146,7 +146,7 @@ The paper is a draft. Still open:
 ```bibtex
 @misc{raza2026rememberwords,
   title  = {Remember the Words, Not the State: Re-reading Selected Sentences Gives Frozen Recurrent LMs Long-Context Multi-Hop Recall},
-  author = {Raza, Ahmed and Tayyab, Muhammad},
+  author = {Tayyab, Muhammad},
   year   = {2026},
   note   = {Draft. Information Technology University (ITU), Lahore},
   url    = {https://github.com/MuhammadTayyabNasir/vssm-pager}
