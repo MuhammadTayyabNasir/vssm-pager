@@ -134,3 +134,8 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   3. PROPOSED, needs the user's decision: on dev (n=40) sb_fill - oprm F1 is -0.016, SD 0.30, so the two look tied and
      a superiority-only test would most likely be inconclusive. Proposed primary sequence: H1 not worse (F1, margin
      0.05), then H2 better F1, then H3 better em. Power for H1 if truly tied: about 64% at n=200, 91% at n=400.
+- 2026-12-16 14:20 PKT: the user offered the remaining Kaggle quota (14 h per account, reset Saturday 2026-12-19) and
+  left its use to us. Decision, before any test row: n = 400 (positions 540-939) with the H1 -> H2 -> H3 order above.
+  Jobs are kept small; whatever does not fit before Saturday runs after the reset. No verdict and no look at the
+  oprm-vs-sb_fill comparison until all 400 rows are in (stats_r25.py prints no verdict on partial data). Pre-registration
+  (manifest, code hash, DATA.md row) follows once the smoke is checked.

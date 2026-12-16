@@ -4,6 +4,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
 \usepackage{longtable}
 \usepackage{xcolor}
 \usepackage{url}
@@ -20,15 +22,14 @@
 \title{Remember the Words, Not the State:\\Re-reading Selected Sentences Gives Frozen Recurrent LMs\\Long-Context Multi-Hop Recall}
 % Muhammad Tayyab: university address used (matches the ITU affiliation); personal alternative
 % muhammadtayyab35201@gmail.com if a permanent contact is preferred.
-\author{Dr Ahmed Raza\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{ahmed.raza@itu.edu.pk}
-\and Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
-\date{Draft, 2026-12-06}
+\author{Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
+\date{Draft, 2026-12-16}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A recurrent language model compresses its whole input into a fixed-size state, and on 128K-token inputs it rarely answers questions about facts read early (0.00--0.05 on BABILong qa1--qa5 from the end state). We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 for qa2, qa3, qa5; 50 for qa1, qa4), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, reading about 0.5\% of OPRM's per-question tokens on qa2 (651 vs 124.7K, measured there; this counts per-question reading only, not the once-per-book write pass, the stored text or retrieval time, which Section~\ref{sec:cost} reports). Re-reading selected \emph{sentences} instead of the model's notes extends the win to all five tasks: on qa1, qa4 and qa5 a sentence selection of 52--93 reader tokens on average scores 0.80/0.66/0.88, against 0.24/0.02/0.11 for NoteBank and 0.46/0.24/0.30 for OPRM with 8K chunks (all $p<0.01$). A pre-registered sweep of OPRM's chunk size (2K--32K) finds smaller chunks better than 8K on three of five tasks (qa3--qa5; a tie on qa2, worse on qa1); sentence selection scores higher than OPRM at its best size on every task, with the size chosen on the same questions, and beats it pooled over 100 questions (\mcn{40}{7}, $p\approx10^{-6}$). A pre-registered test on held-out questions not used to tune OPRM, with its chunk size frozen from that sweep, confirms the pooled result (\mcn{67}{13}, n=191, $p<10^{-9}$). A pre-registered replication on real multi-hop text, MuSiQue at 128K tokens (330 questions), does not carry the name-link result over: sentence keyword search beats the name-link rule (0.10 vs 0.02 exact match, \mcn{31}{4}, $p<10^{-5}$), and the name-link rule and OPRM are both at the floor (0.02 vs 0.00, n=100), so our claims about name links and about beating OPRM are limited to BABILong-style text.
+A recurrent language model compresses its whole input into a fixed-size state, and on 128K-token inputs it rarely answers questions about facts read early (0.00--0.05 on BABILong qa1--qa5 from the end state). We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the \emph{text} of a small number of spans, pick a few of them when the question arrives, and re-read them from an empty state in book order. On BABILong at 128K tokens (n=100 for qa2, qa3, qa5; 50 for qa1, qa4), this re-read beats the model reading the whole input, NoteBank-style notes replayed into the end state, and OPRM chunked prefill on the two bridge tasks (qa2, qa3) and on qa5, reading about 0.5\% of OPRM's per-question tokens on qa2 (651 vs 124.7K, measured there; this counts per-question reading only, not the once-per-book write pass, the stored text or retrieval time, which Section~\ref{sec:cost} reports). Re-reading selected \emph{sentences} instead of the model's notes extends the win to all five tasks: on qa1, qa4 and qa5 a sentence selection of 52--93 reader tokens on average scores 0.80/0.66/0.88, against 0.24/0.02/0.11 for NoteBank and 0.46/0.24/0.30 for OPRM with 8K chunks (all $p<0.01$). A pre-registered sweep of OPRM's chunk size (2K--32K) finds smaller chunks better than 8K on three of five tasks (qa3--qa5; a tie on qa2, worse on qa1); sentence selection scores higher than OPRM at its best size on every task, with the size chosen on the same questions, and beats it pooled over 100 questions (\mcn{40}{7}, $p\approx10^{-6}$). A pre-registered test on held-out questions not used to tune OPRM, with its chunk size frozen from that sweep, confirms the pooled result (\mcn{67}{13}, n=191, $p<10^{-9}$). A pre-registered replication on real multi-hop text, MuSiQue at 128K tokens (330 questions), does not carry the name-link result over: sentence keyword search beats the name-link rule (0.10 vs 0.02 exact match, \mcn{31}{4}, $p<10^{-5}$), and the name-link rule and our 8K-chunk OPRM, which lacks OPRM's error filter, are both at the floor (0.02 vs 0.00, n=100), so our claims about name links and about beating OPRM are limited to BABILong-style text.
 
 We then ask which part of the system does the work, using controls fixed before the runs. The answer is less flattering to our original design than we expected. (i) Holding the four retrieved notes fixed, resetting the reader's state before reading them raises accuracy from 0.11 to 0.40 on qa5 and from 0.02 to 0.22 on qa4 (NoteBank already uses such a reset for Mamba-2). On the bridge tasks the reset helps on qa3 (0.00 to 0.16, \mcn{8}{0}, n=50) but not on qa2 (0.04 to 0.06), where the full selector over the same note bank (name links plus a different number of notes) adds the gain (0.06 to 0.24, \mcn{9}{0}). (ii) The model's own note writer is a bottleneck: the whole native note bank holds the complete supporting chain for only 16\% (qa3) and 22\% (qa2) of questions, so most chains are lost when the notes are written and selection loses only 8 more points. Sentence-level BM25 with pseudo-relevance feedback (no writer) beats our entity graph over native notes at matched reader tokens (qa3 \mcn{24}{11}, $p=0.041$; qa2 \mcn{36}{10}, $p=0.0002$). (iii) The native routing seed adds nothing measurable, and the native writer beats a model-free writer on qa2 only. (iv) When the same name-link rule is run over sentences instead of notes, it selects the complete chain far more often than sentence BM25 at equal tokens and answers 0.47/0.50 vs 0.14/0.19 (qa3/qa2) with about 50--75 reader tokens. This last result was found after seeing the controls; a pre-registered test on 100 held-out questions per task confirms it (0.41 vs 0.09 on qa3, \mcn{36}{4}; 0.57 vs 0.19 on qa2, \mcn{48}{10}; both $p<10^{-6}$), but it vanishes when names are lower-cased (0.11/0.05), while 800-token sentence BM25 changes little (0.37 to 0.34 on qa3, 0.40 to 0.40 on qa2). On qa1, qa4 and qa5, where the answer needs no hop, the name links do not beat sentence BM25 at equal tokens (pre-registered; qa1 0.80 vs 0.94, qa4 0.66 vs 0.64, qa5 0.88 vs 0.82). The link rule depends on capitalised names: lower-casing names drops the note-level graph from 0.22 to 0.06. All code and raw outputs are at \url{https://github.com/MuhammadTayyabNasir/vssm-pager}. We report every negative result (Appendix~\ref{app:log} lists every experiment), including tasks where keyword search wins (qa1) and a benchmark where all methods are at the floor.
 \end{abstract}
@@ -48,6 +49,13 @@ Our first system (\texttt{graph\_auto}) selected NoteBank-style native notes wit
 \item \textbf{A name-link rule over sentences selects multi-hop chains better than keyword search at equal tokens} on BABILong qa2 and qa3. Exploratory on the original questions; confirmed by a pre-registered test on held-out questions (Section~\ref{sec:sentgraph}). It requires capitalised names (Section~\ref{sec:perturb}), and no gain over keyword search was detected on qa1, qa4 and qa5, where no hop is needed (pre-registered; Section~\ref{sec:sentother}). On real Wikipedia text (MuSiQue, pre-registered) it does not hold: keyword search beats it (Section~\ref{sec:musique}). The claim is limited to bAbI-style text.
 \end{enumerate}
 We do \emph{not} claim: that the model's own features select better spans than lexical rules (they do not; Section~\ref{sec:controls}); that name links help where no hop is needed (on qa1, qa4 and qa5 no significant sg16 advantage over sentence BM25 was detected); that it transfers beyond bAbI-style text (on MuSiQue it loses to keyword search; on RULER it adds nothing over BM25); or that it is competitive on MemoryAgentBench (all methods are at the floor on multi-hop).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_idea}
+\caption{Two training-free ways to answer a question about a long input with a recurrent model. Both read from an empty state; they differ in how much is read for each question.}
+\label{fig:idea}
+\end{figure}
 
 % =====================================================================
 \section{Related work}
@@ -90,6 +98,22 @@ For BABILong qa2/qa3 we recover the gold chain by simulating the bAbI facts (mov
 
 % =====================================================================
 \section{Results}
+Figure~\ref{fig:tasks} compares the main methods on BABILong, and Figure~\ref{fig:forest} collects the paired contrasts of the frozen sentence rule from Rounds 17e, 20, 22 and 23, including those that went against it (the Round 21 sweep is in Table~\ref{tab:oprmsweep}). The sections below give the details.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_tasks}
+\caption{BABILong at 128K, RWKV-7 G1j 7.2B (n=50 for qa1 and qa4, 100 for the others; the same questions for every method within a task). Bars: accuracy; lines: 95\% Wilson intervals. The qa2 and qa3 sentence results are exploratory here (Round 17d); their held-out test is in Figure~\ref{fig:forest}. Numbers from Tables~\ref{tab:main}, \ref{tab:sent} and~\ref{tab:sentother}.}
+\label{fig:tasks}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_forest}
+\caption{The name-link rule (sg16) against keyword search at equal tokens (Rounds 17e, 20, 23) and against OPRM (Rounds 22, 23). Points: paired accuracy difference with a Wald 95\% interval; $+w/-l$: questions only one method got right. Filled points have an unadjusted exact McNemar $p<0.05$ (blue: name links ahead; orange: keyword search ahead); hollow points do not, even where the approximate interval excludes zero. The rule wins on the bridge tasks and loses on real text.}
+\label{fig:forest}
+\end{figure}
+
 \subsection{Fresh-state re-read beats in-state memory and chunked prefill}
 \label{sec:main}
 
@@ -280,6 +304,17 @@ question only & 0.00 & 0.01 & -- & -- & 0 \\
 
 \textbf{Why.} The link rule rarely finds the evidence: its selection contains the answer for 9\% of questions and touches every supporting paragraph for 3\%, against 40\% and 31\% for keyword search at the same tokens. Our hypothesis, not checked by a fact-level audit, is that on Wikipedia nearly every sentence carries capitalised names, so links fan out to unrelated sentences. The failure is not one heuristic: without the ``the X'' object word (sg16\_noobj, \mcn{31}{3} for keyword search) or without name expansion (sg16\_noexp, \mcn{30}{6}) the rule still loses. With the selector run on lower-cased text, the rule and keyword search select nothing for 82 of 330 questions, and keyword search still wins (\mcn{14}{2}). Removing the first-hop paragraph reduced gold-context exact match from 0.32 to 0.25 (\mcn{44}{21}), and the question alone scores 0.00. The padding is not answer-free: on average 13.65 padding paragraphs per book contain an answer string (counted, not filtered, as registered). On the 100 P1 questions, no 8K chunk of OPRM gave the right answer for any question, and some chunk contained every supporting paragraph for only 2. \textbf{Secondary (no claim).} Re-reading 800 tokens of keyword-selected sentences beats OPRM 8K on the P1 questions (0.13 vs 0.00, \mcn{13}{0}, unadjusted $p=2\times10^{-4}$; Table~\ref{tab:musique} gives sb\_fill's score over all 330). Even the gold reader answers only a third of the questions, so MuSiQue at 128K is near the limit of this 7B reader.
 
+\subsection{OPRM as published}
+\label{sec:oprmpub}
+The OPRM baseline in the sections above differs from the published method: it has no error filter (OPRM asks the model to answer ``Error'' when a chunk lacks the answer, and drops such chunks), uses our prompt, and on MuSiQue used 8K chunks, whereas OPRM uses 1K--3K. After Round 23 we therefore re-implemented OPRM from the authors' released code, with their prompt, filter, padding and chunk sizes, and first checked it on their own setting (Round 25A; pass rule fixed in advance: its best size must beat the plain read). It passes (Figure~\ref{fig:oprm}, left): on the 200 LongBench MuSiQue questions, token F1 ($\times100$) rises from 11.0 for a plain read to 25.2 with 1K chunks, similar to the gain OPRM reports for Falcon-Mamba on this task (8.5 to 20.5). On 40 development questions at 128K (right), OPRM with 1K chunks scores 20.5 and 800 tokens of keyword-selected sentences 18.9, against 45.2 for the gold paragraphs. The floor score of OPRM in Table~\ref{tab:musique} thus reflects our 8K, unfiltered variant and should not be read as a result about OPRM as published. These 40 questions only chose the chunk size and cannot separate the two methods; a larger test on unused questions is planned.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_oprm}
+\caption{OPRM re-implemented from the authors' code (Round 25A). Left: its own setting, LongBench MuSiQue. Right: our 128K books, development questions only. Bars: mean token F1 ($\times100$); lines: 95\% bootstrap intervals.}
+\label{fig:oprm}
+\end{figure}
+
 \subsection{Perturbations: what the rule depends on}
 \label{sec:perturb}
 
@@ -348,7 +383,7 @@ Before the text memory, we stored recurrent \emph{states}: snapshots taken durin
 \item \textbf{Exploratory design of the sentence rule}, confirmed on one held-out set of 100 questions per task from the same generator; it fails when names are lower-cased.
 \item \textbf{Task scope.} The graph helps on bridge tasks (qa2, qa3); on single-fact (qa1) and relation lookups (qa4, qa5) no significant advantage of the graph over keyword search on the same units was detected (keyword search is ahead on qa1).
 \item \textbf{Reader limits.} Weaker readers fail: DeltaNet 1.3B does not use selected notes, and Codestral on qa2 mostly answers with the holder (no gold-chain read was run for it). Distractors cut even the gold reader's accuracy by half. On MuSiQue the reader answers only 32\% of questions even from the gold paragraphs.
-\item \textbf{Baselines.} OPRM is run with 8K chunks and no cache in all main results; a pre-registered sweep over 2K--32K chunks (Round 21, Table~\ref{tab:oprmsweep}) finds better sizes than 8K on three tasks, and sentence selection still wins pooled against best-size OPRM, but it uses only 20 questions per task, the best size is chosen on the test questions, and the sentence rule was developed on the bridge-task samples; a pre-registered test on fresh questions with OPRM's size frozen confirms the pooled result (Round 22, Table~\ref{tab:fresh}), but with 16--50 questions per task it is significant alone on three of the five tasks; NoteBank is our port. NB-clean on qa2/qa3 at 128K covers samples 0--49 only.
+\item \textbf{Baselines.} OPRM is run without its error filter, with our prompt and with no cache in all BABILong results and in Round 23 (Section~\ref{sec:oprmpub} checks the published version, on MuSiQue only), and with 8K chunks in the main tables; a pre-registered sweep over 2K--32K chunks (Round 21, Table~\ref{tab:oprmsweep}) finds better sizes than 8K on three tasks, and sentence selection still wins pooled against best-size OPRM, but it uses only 20 questions per task, the best size is chosen on the test questions, and the sentence rule was developed on the bridge-task samples; a pre-registered test on fresh questions with OPRM's size frozen confirms the pooled result (Round 22, Table~\ref{tab:fresh}), but with 16--50 questions per task it is significant alone on three of the five tasks; NoteBank is our port. NB-clean on qa2/qa3 at 128K covers samples 0--49 only.
 \item \textbf{Statistics.} Many contrasts were run over the project; only those marked pre-specified support confirmatory claims. Single seed (greedy decoding); GPU non-determinism changed a few answers between reruns of the same questions.
 \item \textbf{Final partial chunk.} The native writer skips the last incomplete 512-token chunk; supports there would be lost to note-based arms (not to sentence arms). On qa2/qa3 128K (samples 0--49) none of the 250 gold supports falls in the skipped tail, so this does not affect our results there.
 \end{itemize}
@@ -359,7 +394,7 @@ For a frozen RWKV-7 (7.2B) facing a 128K-token input, keeping the words and re-r
 \appendix
 \section{Complete experiment log}
 \label{app:log}
-Every experiment of the project, in order, including the ones that failed: 53 individual tests on the state family before the text design (Rounds 1--6, one row per group below) and 60 since (Rounds 7--23, one row per round; smoke tests and pilots not counted). ``Expl.'' = exploratory, ``Pre.'' = contrast fixed before the run. Raw outputs, code hashes and exact code for each are in the repository (\texttt{DATA.md}, \texttt{results/summaries/rwkv7\_main.md}, \texttt{tools/code\_history/}).
+Every experiment of the project, in order, including the ones that failed: 53 individual tests on the state family before the text design (Rounds 1--6, one row per group below) and 60 in Rounds 7--23, plus Rounds 24 and 25A (one row per round; smoke tests and pilots not counted). ``Expl.'' = exploratory, ``Pre.'' = contrast fixed before the run. Raw outputs, code hashes and exact code for each are in the repository (\texttt{DATA.md}, \texttt{results/summaries/rwkv7\_main.md}, \texttt{tools/code\_history/}).
 
 {\footnotesize
 \begin{longtable}{p{0.12\linewidth}p{0.34\linewidth}p{0.46\linewidth}}
@@ -398,6 +433,8 @@ Round 20 & Frozen sentence rule on qa1, qa4, qa5 128K & Primary (sg16 vs sb\_m16
 Round 21 & OPRM chunk-size sweep (2K--32K), qa1--qa5 128K, n=20 each & Best size 2K on qa3--qa5, 8K on qa1, floor on qa2; sg16 vs best-size OPRM pooled \mcn{40}{7}, $p\approx10^{-6}$; 8K path check 20/20. Pre.; claim kept. \\
 Round 22 & Fresh questions (BABILong-1k 500--549, 128K), OPRM at the Round 21 size per task vs frozen sg16 & Pooled \mcn{67}{13} (n=191, $p=6\times10^{-10}$); Holm: qa1, qa2, qa5 significant, qa3, qa4 not. Pre.; confirmed. \\
 Round 23 & MuSiQue-Ans at 128K (Wikipedia), 330 test questions; OPRM size from 20 dev questions & P2 reversed: sb\_m16 beats sg16 (0.10 vs 0.02, \mcn{31}{4}); P1 n.s.: sg16 0.02 vs OPRM 8K 0.00 (\mcn{2}{0}); gold 0.32. Pre.; claims limited to BABILong. \\
+Round 24 & Can the model's own token vectors tag names, subjects and objects without training? (MuSiQue paragraphs, silver parser labels) & No: lower-cased F1 0.78 (name), 0.37 (subject), 0.52 (object) against fixed bars of 0.80/0.70/0.70. Pre.; negative. \\
+Round 25A & OPRM re-implemented from the authors' code; LongBench MuSiQue (n=200) and 128K development questions (n=40) & F1 25.2 (1K) vs 11.0 plain read: reproduced. At 128K: 20.5 (1K), 10.0 (2K), 15.6 (3K); keyword sentences 18.9. Pass rule fixed before the run; development only at 128K. \\
 \bottomrule
 \end{longtable}
 }
