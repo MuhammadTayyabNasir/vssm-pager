@@ -3987,6 +3987,114 @@ def stage_oftest(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 26 (2026-12-16): one sub-question at a time. Plan and rules: docs/plans/plan_round26.md (fixed before code).
+# --------------------------------------------------------------------------
+STEP_DEFAULT = {"samples": [400, 500], "budget": 800, "max_new": 20, "length": 131072, "budget_s": 20000}
+
+
+def st_clean(out):
+    """First non-empty line without an answer prefix or outer punctuation; a reasoning or chat opening gives ''."""
+    import re
+    if re.match(r"\s*(<think|okay\b|assistant:|user:)", out, re.I):
+        return ""
+    for ln in out.split("\n"):
+        ln = re.sub(r"^\s*(answer|response)\s*:\s*", "", ln, flags=re.I).strip().strip("\"'").strip().rstrip(".").strip()
+        if ln:
+            return "" if re.match(r"(<think|okay\b|assistant:|user:)", ln, re.I) else ln
+    return ""
+
+
+def st_question(sub, answers):
+    """The sub-question with #k replaced by answers[k-1]; "E >> r" becomes "What is the r of E?"."""
+    import re
+    fill = lambda t: re.sub(r"#(\d+)", lambda m: (answers[int(m.group(1)) - 1] or "unknown")
+                            if 0 < int(m.group(1)) <= len(answers) else m.group(0), t)
+    if ">>" in sub:
+        e, r = (x.strip() for x in sub.split(">>", 1))
+        return f"What is the {fill(r)} of {fill(e)}?"
+    return fill(sub).strip()
+
+
+@torch.no_grad()
+def stage_steps(ctx):
+    """Round 26: whole question vs the dataset's sub-questions in turn, on gold paragraphs and on searched sentences."""
+    import hashlib
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**STEP_DEFAULT, **(getattr(ctx, "steps", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    pool = mh_pool(load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train"))
+    order, nl = mh_split(data, 23), R.enc(tok, "\n")
+    arms = ["gold_once", "gold_steps", "gold_easy", "sb_once", "sb_steps"]
+    t0, rows = time.perf_counter(), []
+    for pos in range(*T["samples"]):
+        if time.perf_counter() - t0 > T["budget_s"]:
+            print(f"[steps] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = time.perf_counter(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        _, starts, ends = _sentences(tok, body)
+        dec = r0["question_decomposition"]
+        gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+        own = []
+        for d in dec:                                   # the paragraph of each step
+            own.append(next((p["s"], p["e"]) for p in para if p["src"] == "own" and p["idx"] == d["paragraph_support_idx"]))
+            assert own[-1] in gsp
+        row = {"task": "steps", "sample": pos, "id": r0["id"], "hops": len(dec), "answers": answers,
+               "question": r0["question"], "true_steps": [d["answer"] for d in dec],
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+
+        def ask(question, spans):
+            pre, q = of_prompt(tok, question, idk=False)
+            ids = [t for s_, e_ in sorted(spans) for t in body[s_:e_] + nl]
+            st, _ = prefill(model, pre + ids, len(pre) + len(ids), None)
+            h, pkv, _, _ = of_first(model, q, st)
+            return of_decode(model, tok, h, pkv, T["max_new"])
+
+        def search(question):
+            ss = sent_select(tok, body, starts, ends, question, "", MH_DEFAULT["per_person"], MH_DEFAULT["graph_cap"],
+                             T["budget"], MH_DEFAULT["df_max"], len(nl))
+            return ss["sb_fill"]
+
+        def once(name, spans):
+            row[name + "_raw"] = [ask(r0["question"].strip(), spans)]
+            row[name + "_got"] = [st_clean(row[name + "_raw"][0])]
+
+        def steps(name, spans_of, true_prev):
+            got, raw, qsx, sup = [], [], [], []
+            for k, d in enumerate(dec):
+                qk = st_question(d["question"], [x["answer"] for x in dec[:k]] if true_prev else got)
+                sp = spans_of(k, qk)
+                sup.append(any(a < own[k][1] and b > own[k][0] for a, b in sp))
+                raw.append(ask(qk, sp))
+                got.append(st_clean(raw[-1]))
+                qsx.append(qk)
+            row[name + "_raw"], row[name + "_got"], row[name + "_q"], row[name + "_sup"] = raw, got, qsx, sup
+            row[name + "_step_f1"] = [lb_f1(g, [d["answer"]]) for g, d in zip(got, dec)]
+        once("gold_once", gsp)
+        steps("gold_steps", lambda k, q_: gsp, False)
+        steps("gold_easy", lambda k, q_: [own[k]], True)
+        once("sb_once", search(r0["question"].strip()))
+        steps("sb_steps", lambda k, q_: search(q_), False)
+        for a in arms:
+            sc = of_scores(row[a + "_got"][-1], answers)
+            row[a], row[a + "_em"] = sc["f1"], sc["em"]
+        torch.cuda.empty_cache()
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "steps_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {row['wall_s']:.0f}s) " + " ".join(f"{a}={row[a]:.2f}" for a in arms), flush=True)
+    if rows:
+        n = len(rows)
+        print(f"[steps] n={n} ({time.perf_counter() - t0:.0f}s) F1 x100: "
+              + "  ".join(f"{a}:{100 * sum(r[a] for r in rows) / n:.1f}" for a in arms), flush=True)
+        log(ctx, "steps", n=n, settings=T)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -4117,7 +4225,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps}
 
 
 def main(argv=None):
@@ -4145,6 +4253,7 @@ def main(argv=None):
     ap.add_argument("--oprmsweep", help='JSON overrides for oprmsweep (Round 21), e.g. {"tasks": ["qa3"], "chunks": [2048, 32768]}')
     ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
     ap.add_argument("--lbmus", help='JSON overrides for lbmus (Round 25 A2, OPRM on LongBench musique), e.g. {"samples": [0, 100]}')
+    ap.add_argument("--steps", help='JSON overrides for steps (Round 26), e.g. {"samples": [400, 402]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4182,6 +4291,7 @@ def main(argv=None):
     ctx.lbmus = json.loads(args.lbmus) if args.lbmus else None
     ctx.ofdev = json.loads(args.ofdev) if args.ofdev else None
     ctx.oftest = json.loads(args.oftest) if args.oftest else None
+    ctx.steps = json.loads(args.steps) if args.steps else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

@@ -413,6 +413,9 @@ JOBS = {
     **{j: (f"Round 25 Stage B (pre-registered): keyword sentences vs OPRM as published, MuSiQue-Ans at 128K, perm positions {a}-{b - 1}",
            ["--stages", "oftest", "--oftest", json.dumps({"samples": [a, b], "budget_s": 39000})])
        for j, a, b in (("oft1", 540, 620), ("oft2", 620, 700), ("oft3", 700, 780), ("oft4", 780, 860), ("oft5", 860, 900), ("oft6", 900, 940))},
+    # Round 26 (2026-12-16, user: "yes we can divide questions and ask him to solve one by one"): plan docs/plans/plan_round26.md
+    "steps1": ("Round 26 diagnostic: whole question vs sub-questions in turn, MuSiQue-Ans dev perm positions 400-499 at 128K",
+               ["--stages", "steps", "--steps", json.dumps({"samples": [400, 500], "budget_s": 20000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
