@@ -26,7 +26,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "flash-linear-atte
 subprocess.run(["nvidia-smi", "-L"])
 OUT = "/kaggle/working"
 t0 = time.time()
-cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'steps', '--steps', '{"samples": [400, 500], "budget_s": 20000}']
+cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'steps', '--steps', '{"samples": [400, 500], "budget_s": 7200}']
 with open(f"{OUT}/pager_rwkv7_r4steps1.log", "w") as log:
     proc = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     out = []

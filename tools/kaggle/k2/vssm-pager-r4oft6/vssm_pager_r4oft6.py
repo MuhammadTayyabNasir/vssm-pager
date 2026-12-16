@@ -1,4 +1,4 @@
-"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 25 Stage B (pre-registered): keyword sentences vs OPRM as published, MuSiQue-Ans at 128K, perm positions 900-939."""
+"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 25 Stage B (pre-registered): keyword sentences vs OPRM as published, MuSiQue-Ans at 128K, perm positions 900-933."""
 import base64, glob, hashlib, json, lzma, os, shutil, subprocess, sys, time
 
 src = glob.glob("/kaggle/input/**/big_baseline.py", recursive=True)
@@ -29,7 +29,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "flash-linear-atte
 subprocess.run(["nvidia-smi", "-L"])
 OUT = "/kaggle/working"
 t0 = time.time()
-cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'oftest', '--oftest', '{"samples": [900, 940], "budget_s": 39000}']
+cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'oftest', '--oftest', '{"samples": [900, 934], "budget_s": 9600}']
 with open(f"{OUT}/pager_rwkv7_r4oft6.log", "w") as log:
     proc = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     out = []

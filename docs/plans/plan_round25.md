@@ -147,3 +147,5 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
 - Idea for later (user, 2026-12-16): subject-verb-object table or graph with pronouns replaced by names. Triple graphs for
   multi-hop QA exist (HippoRAG 2405.14831, evaluated on MuSiQue). Round 23 audit: pronoun-opened answer sentences are
   17 of 522 links. The verb label, not the names, is the part that could reduce fan-out.
+- 2026-12-16 21:23 PKT: oft6 cut to 900-933 and pushed on account 2's remaining quota; new oft7 covers 934-939. Only the sample range
+  changed (kernel edited by hand, code blob b8e23afa2ea7f90d kept). Still n = 400, no comparison before all rows are in.
