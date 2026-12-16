@@ -15,7 +15,7 @@ while [ ${#done[@]} -lt $# ]; do
     case "$s" in COMPLETE|ERROR|CANCEL*)
       done[$j]=$s; O=results/raw/round25/$j; mkdir -p $O
       k $a kernels output $ref -p "$(cygpath -w $O)" -o > /dev/null 2>&1
-      echo "$j $s"; grep -hE "\[oftest\]|: F1 |failed stages|Traceback|Error" $O/*.log | grep -v stream_name | head -20;;
+      echo "$j $s"; grep -hE "\[oftest\] (n=|time budget)|failed stages|Traceback" $O/*.log | grep -v stream_name | head -20;;
     esac
   done
   [ ${#done[@]} -lt $# ] && sleep 300

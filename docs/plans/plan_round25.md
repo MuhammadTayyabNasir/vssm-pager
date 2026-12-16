@@ -141,3 +141,9 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   (manifest, code hash, DATA.md row) follows once the smoke is checked.
 - 2026-12-16 14:45 PKT: smoke passed (oftsmoke). STAGE B PRE-REGISTERED (DATA.md row; manifest sha 1bef74cbe1c9432e; stats sha 144d982d88b8ec62; n = 400).
   About 265 s per question for all arms, so about 30 GPU-h: oft1-4 (320 questions) now, oft5-6 (80) after 2026-12-19.
+- 2026-12-16 14:47 PKT: oft1-4 pushed (positions 540-859), after the pre-registration commit 654fc54. The watcher prints
+  only job status, not scores. Disclosure: 96 of the 400 test questions share a single-hop component with dev 500-539
+  (manifest audit); dev only chose L.
+- Idea for later (user, 2026-12-16): subject-verb-object table or graph with pronouns replaced by names. Triple graphs for
+  multi-hop QA exist (HippoRAG 2405.14831, evaluated on MuSiQue). Round 23 audit: pronoun-opened answer sentences are
+  17 of 522 links. The verb label, not the names, is the part that could reduce fan-out.
