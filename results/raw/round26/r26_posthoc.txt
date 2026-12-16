@@ -1,0 +1,11 @@
+gold_once   strict em 0.34  lenient 0.41
+gold_steps  strict em 0.43  lenient 0.56
+gold_easy   strict em 0.48  lenient 0.68
+sb_once     strict em 0.10  lenient 0.17
+sb_steps    strict em 0.19  lenient 0.27
+gold_steps vs gold_once, lenient: +22/-7, p=0.008
+sb_steps vs sb_once, lenient: +18/-8, p=0.076
+gold_easy: steps right, lenient 0.72; answers longer than 8 words 0.13
+gold_steps: steps right, lenient 0.64; answers longer than 8 words 0.13
+sb_steps: steps right, lenient 0.40; answers longer than 8 words 0.13
+sb_steps: right but longer than 8 words 5; next step that uses one right 0/5
