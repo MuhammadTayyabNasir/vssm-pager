@@ -138,13 +138,13 @@ python tools/stats/stats_r21.py      # OPRM chunk-size sweep (Round 21)
 ## Status
 
 The paper is a draft. Still open:
-- **OPRM chunk-size sweep (Round 21).** Chunks of 2K–32K on all five tasks are running. The rule was fixed in advance: the claim against OPRM stays only if sentence selection beats OPRM at its best chunk size per task.
-- **No other data yet.** All multi-hop results are on bAbI-style text (BABILong). RULER and MemoryAgentBench results are in the paper. A non-bAbI multi-hop dataset is future work.
+- **Real text (Round 23, MuSiQue at 128K).** The name-link rule does not carry over: keyword search over sentences beats it (0.10 vs 0.02 exact match, n=330). The name-link claims are limited to BABILong-style text.
+- **OPRM as published (Round 25).** Earlier OPRM runs here lack its error filter. A re-implementation from the authors' code reproduces its gain on LongBench MuSiQue. A 400-question comparison with keyword-selected sentences at 128K is being prepared.
 
 ## Citation
 
 ```bibtex
-@misc{raza2026rememberwords,
+@misc{tayyab2026rememberwords,
   title  = {Remember the Words, Not the State: Re-reading Selected Sentences Gives Frozen Recurrent LMs Long-Context Multi-Hop Recall},
   author = {Tayyab, Muhammad},
   year   = {2026},
