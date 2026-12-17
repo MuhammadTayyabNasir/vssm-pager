@@ -1,0 +1,10 @@
+steps vs once, sentences, Round 26: n=100 +0.065 [-0.028, +0.158] p=0.1739
+steps vs once, sentences, Round 27 (fresh): n=150 +0.087 [+0.025, +0.151] p=0.0081
+steps vs once, sentences, both: n=250 +0.078 [+0.026, +0.132] p=0.0041
+steps vs once, paragraphs, Round 27: n=150 +0.090 [+0.016, +0.165] p=0.0187
+paragraph steps vs sentence once (two changes): n=150 +0.134 [+0.061, +0.208] p=0.0006
+sb_steps: every needed fact read 0.45; final F1 then 0.45, else 0.09; step 1 F1 when its fact was read 0.67 (n=121)
+tb_steps: every needed fact read 0.43; final F1 then 0.38, else 0.09; step 1 F1 when its fact was read 0.62 (n=120)
+pb_steps: every needed fact read 0.55; final F1 then 0.46, else 0.11; step 1 F1 when its fact was read 0.63 (n=133)
+step 1, fact read in all three arms: n=109 F1 sentences 0.67 titled 0.64 paragraphs 0.63
+  paragraphs - sentences on those: n=109 -0.047 [-0.112, +0.016] p=0.1502

@@ -49,3 +49,12 @@ About 70 min including loading on account 1; the stage stops cleanly after 4,500
   finding more as well as from easier reading; stats_r27.py splits step F1 by whether the fact was in the text.
 - tools/tests/test_para.py: all passed (the sentence arm equals sent_select's sb_fill token for token).
 - Stage stop 4,500 s; no verdict before all 150 rows.
+
+## Result (2026-12-17, n=150)
+P1 fails: whole paragraphs +0.048 F1 over loose sentences, 95% [-0.025, +0.119], p=0.19. P2 not tested. Titles did not help
+(-0.041, p=0.14). The hypothesis "loose sentences are harder to read" is NOT supported: when the fact was in the text,
+step F1 was 0.57 (sentences), 0.50 (with titles), 0.53 (paragraphs). Round 26's hand reading is corrected accordingly.
+Losses split in two: every needed fact is read for only 0.45-0.55 of questions, and even then the final F1 is about 0.45.
+Post hoc: small steps beat the whole question on fresh questions (sentences +0.087, p=0.008; pooled with Round 26 +0.078,
+p=0.004). Not pre-registered as a test, and the steps are human-written. Next candidate: an automatic splitter, with
+a novelty check, its own pre-registered test and fresh questions (positions 1090+).

@@ -1,0 +1,14 @@
+n=150/150
+  sb_once   F1  16.8  em 0.09  contains 0.09  needed fact in the text 0.47  2-hop 19.5  3-hop 15.4  4-hop 10.9
+  pb_once   F1  21.2  em 0.13  contains 0.16  needed fact in the text 0.47  2-hop 21.1  3-hop 22.8  4-hop 17.8
+  sb_steps  F1  25.5  em 0.16  contains 0.25  needed fact in the text 0.69  2-hop 27.6  3-hop 28.7  4-hop 10.4
+  tb_steps  F1  21.3  em 0.16  contains 0.23  needed fact in the text 0.69  2-hop 26.2  3-hop 22.7  4-hop 1.1
+  pb_steps  F1  30.2  em 0.21  contains 0.28  needed fact in the text 0.77  2-hop 30.4  3-hop 40.9  4-hop 4.5
+  sb_steps: step F1 when the fact is in the text 0.57, when not 0.09
+  tb_steps: step F1 when the fact is in the text 0.50, when not 0.10
+  pb_steps: step F1 when the fact is in the text 0.53, when not 0.13
+  pb_steps - sb_steps: +0.048  95% [-0.025, +0.119]  p=0.1914
+  pb_once - sb_once: +0.044  95% [-0.012, +0.102]  p=0.1370
+  tb_steps - sb_steps: -0.041  95% [-0.096, +0.012]  p=0.1364
+P1 whole paragraphs better, step by step: False 
+P2 whole paragraphs better, whole question: not tested (P1 failed)
