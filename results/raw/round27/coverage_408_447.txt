@@ -1,0 +1,26 @@
+-- once (whole question)
+sent800         touched 0.56  full 0.00  ans 0.50  last-step ans 0.35  all steps ans 0.25  tokens 798
+title800        touched 0.56  full 0.00  ans 0.50  last-step ans 0.33  all steps ans 0.23  tokens 732
+para_bm800      touched 0.42  full 0.42  ans 0.42  last-step ans 0.23  all steps ans 0.07  tokens 788
+para_prf800     touched 0.44  full 0.44  ans 0.44  last-step ans 0.38  all steps ans 0.12  tokens 790
+parent_bm800    touched 0.42  full 0.42  ans 0.42  last-step ans 0.28  all steps ans 0.07  tokens 787
+parent_prf800   touched 0.42  full 0.42  ans 0.42  last-step ans 0.33  all steps ans 0.15  tokens 790
+sent1600        touched 0.68  full 0.00  ans 0.56  last-step ans 0.40  all steps ans 0.28  tokens 1599
+title1600       touched 0.64  full 0.00  ans 0.55  last-step ans 0.40  all steps ans 0.25  tokens 1460
+para_bm1600     touched 0.50  full 0.50  ans 0.50  last-step ans 0.30  all steps ans 0.12  tokens 1589
+para_prf1600    touched 0.56  full 0.56  ans 0.56  last-step ans 0.53  all steps ans 0.28  tokens 1588
+parent_bm1600   touched 0.54  full 0.54  ans 0.54  last-step ans 0.35  all steps ans 0.17  tokens 1590
+parent_prf1600  touched 0.54  full 0.54  ans 0.54  last-step ans 0.40  all steps ans 0.30  tokens 1592
+-- steps (true earlier answers filled in)
+sent800         touched 0.94  full 0.01  ans 0.85  last-step ans 0.88  all steps ans 0.62  tokens 798
+title800        touched 0.94  full 0.01  ans 0.84  last-step ans 0.88  all steps ans 0.62  tokens 726
+para_bm800      touched 0.93  full 0.93  ans 0.93  last-step ans 0.97  all steps ans 0.82  tokens 789
+para_prf800     touched 0.92  full 0.92  ans 0.92  last-step ans 0.97  all steps ans 0.78  tokens 789
+parent_bm800    touched 0.88  full 0.88  ans 0.88  last-step ans 0.88  all steps ans 0.72  tokens 791
+parent_prf800   touched 0.89  full 0.89  ans 0.89  last-step ans 0.90  all steps ans 0.70  tokens 790
+sent1600        touched 0.96  full 0.01  ans 0.88  last-step ans 0.88  all steps ans 0.68  tokens 1598
+title1600       touched 0.96  full 0.01  ans 0.88  last-step ans 0.88  all steps ans 0.68  tokens 1449
+para_bm1600     touched 0.96  full 0.96  ans 0.96  last-step ans 0.97  all steps ans 0.88  tokens 1590
+para_prf1600    touched 0.92  full 0.92  ans 0.92  last-step ans 0.97  all steps ans 0.78  tokens 1590
+parent_bm1600   touched 0.92  full 0.92  ans 0.92  last-step ans 0.93  all steps ans 0.80  tokens 1590
+parent_prf1600  touched 0.91  full 0.91  ans 0.91  last-step ans 0.95  all steps ans 0.78  tokens 1590

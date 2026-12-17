@@ -4095,6 +4095,126 @@ def stage_steps(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 27 (2026-12-17): whole paragraphs vs loose sentences at equal tokens. Plan: docs/plans/plan_round27.md (fixed before code).
+# --------------------------------------------------------------------------
+PARA_DEFAULT = {"samples": [940, 1090], "budget": 800, "max_new": 20, "length": 131072, "prf": False, "budget_s": 4500}
+
+
+def pa_prf(qt, docs, prf=True):
+    """BM25 order, optionally with the top 3 documents' words added to the query (sent_select's sb_fill ranking)."""
+    o = bm25_rank(qt, docs)
+    return bm25_rank(qt + [w for i in o[:3] for w in docs[i]], docs) if prf else o
+
+
+def pa_titled(order, sp, owner, pstart, title, budget, nl_len):
+    """Fill with ranked sentences; a paragraph's title (token list) is charged once, when its first sentence is not the
+    paragraph's own start. Returns [(title ids or [], span)] in book order, the title on the first span of a paragraph."""
+    used, need, keep = 0, {}, []
+    for i in order:
+        k = owner[i]
+        c = sp[i][1] - sp[i][0] + nl_len + (0 if k in need else len(title[k]))
+        if used + c > budget:
+            continue
+        need[k] = title[k]
+        keep.append(i)
+        used += c
+        if used >= budget - 4:
+            break
+    out, seen = [], set()
+    for i in sorted(keep):
+        k = owner[i]
+        first = k not in seen
+        seen.add(k)
+        out.append((title[k] if first and sp[i][0] != pstart[k] else [], sp[i]))
+    return out
+
+
+@torch.no_grad()
+def stage_para(ctx):
+    """Round 27: sentence BM25+PRF (sb), the same sentences with page titles (tb), whole paragraphs by BM25 (pb)."""
+    import hashlib
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**PARA_DEFAULT, **(getattr(ctx, "para", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    pool = mh_pool(load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train"))
+    order, nl = mh_split(data, 23), R.enc(tok, "\n")
+    arms = ["sb_once", "pb_once", "sb_steps", "tb_steps", "pb_steps"]
+    t0, rows = time.perf_counter(), []
+    for pos in range(*T["samples"]):
+        if time.perf_counter() - t0 > T["budget_s"]:
+            print(f"[para] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = time.perf_counter(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        _, starts, ends = _sentences(tok, body)
+        sp = list(zip(starts, ends))
+        owner, k = [], 0
+        for a, _b in sp:
+            while a >= para[k]["e"]:
+                k += 1
+            owner.append(k)
+        psp, pstart = [(p["s"], p["e"]) for p in para], [p["s"] for p in para]
+        title = [R.enc(tok, p["title"] + ": ") for p in para]
+        sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+        pdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in psp]
+        dec = r0["question_decomposition"]
+        own = [next((p["s"], p["e"]) for p in para if p["src"] == "own" and p["idx"] == d["paragraph_support_idx"]) for d in dec]
+        row = {"task": "para", "sample": pos, "id": r0["id"], "hops": len(dec), "answers": answers,
+               "question": r0["question"], "true_steps": [d["answer"] for d in dec],
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+
+        def search(kind, question):
+            qt = bm25_terms(question)
+            if kind == "pb":
+                return [([], x) for x in ob_fill(pa_prf(qt, pdoc, T["prf"]), psp, T["budget"], len(nl))]
+            o = pa_prf(qt, sdoc)
+            if kind == "tb":
+                return pa_titled(o, sp, owner, pstart, title, T["budget"], len(nl))
+            return [([], x) for x in ob_fill(o, sp, T["budget"], len(nl))]
+
+        def ask(question, sel):
+            pre, q = of_prompt(tok, question, idk=False)
+            ids = [t for h_, (a, b) in sel for t in h_ + body[a:b] + nl]
+            assert len(ids) <= T["budget"]
+            st, _ = prefill(model, pre + ids, len(pre) + len(ids), None)
+            h, pkv, _, _ = of_first(model, q, st)
+            return of_decode(model, tok, h, pkv, T["max_new"]), len(ids)
+
+        for a in arms:
+            kind, mode = a.split("_")
+            out = {x: [] for x in ("raw", "got", "q", "sup", "has", "tokens", "step_f1")}
+            for k, d in enumerate(dec if mode == "steps" else [None]):
+                qk = st_question(d["question"], out["got"]) if d else r0["question"].strip()
+                sel = search(kind, qk)
+                raw, n = ask(qk, sel)
+                out["raw"].append(raw)
+                out["got"].append(st_clean(raw))
+                out["q"].append(qk)
+                out["tokens"].append(n)
+                for (s_, e_), x in ([(own[k], d)] if d else zip(own, dec)):     # needed page touched; its part holds the answer
+                    cut = [(max(s_, u), min(e_, v)) for _h, (u, v) in sel if u < e_ and v > s_]
+                    out["sup"].append(bool(cut))
+                    out["has"].append(any(lb_norm(x["answer"]) in lb_norm(tok.decode(body[u:v])) for u, v in cut))
+                if d:
+                    out["step_f1"].append(lb_f1(out["got"][-1], [d["answer"]]))
+            row.update({f"{a}_{x}": v for x, v in out.items()})
+            sc = of_scores(out["got"][-1], answers)
+            row[a], row[a + "_em"] = sc["f1"], sc["em"]
+        torch.cuda.empty_cache()
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "para_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {row['wall_s']:.0f}s) done", flush=True)
+    if rows:
+        print(f"[para] n={len(rows)} ({time.perf_counter() - t0:.0f}s)", flush=True)
+        log(ctx, "para", n=len(rows), settings=T)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -4225,7 +4345,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para}
 
 
 def main(argv=None):
@@ -4254,6 +4374,7 @@ def main(argv=None):
     ap.add_argument("--mhqa", help='JSON overrides for mhqa (Round 23, MuSiQue at 128K), e.g. {"samples": [0, 3], "lower": true}')
     ap.add_argument("--lbmus", help='JSON overrides for lbmus (Round 25 A2, OPRM on LongBench musique), e.g. {"samples": [0, 100]}')
     ap.add_argument("--steps", help='JSON overrides for steps (Round 26), e.g. {"samples": [400, 402]}')
+    ap.add_argument("--para", help='JSON overrides for para (Round 27), e.g. {"samples": [940, 942]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4292,6 +4413,7 @@ def main(argv=None):
     ctx.ofdev = json.loads(args.ofdev) if args.ofdev else None
     ctx.oftest = json.loads(args.oftest) if args.oftest else None
     ctx.steps = json.loads(args.steps) if args.steps else None
+    ctx.para = json.loads(args.para) if args.para else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

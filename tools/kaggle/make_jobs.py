@@ -417,6 +417,9 @@ JOBS = {
     # Round 26 (2026-12-16, user: "yes we can divide questions and ask him to solve one by one"): plan docs/plans/plan_round26.md
     "steps1": ("Round 26 diagnostic: whole question vs sub-questions in turn, MuSiQue-Ans dev perm positions 400-499 at 128K",
                ["--stages", "steps", "--steps", json.dumps({"samples": [400, 500], "budget_s": 7200})]),
+    # Round 27 (2026-12-17, user: "yes test it"): plan docs/plans/plan_round27.md
+    "para1": ("Round 27: whole paragraphs vs loose sentences at 800 tokens, MuSiQue-Ans dev perm positions 940-1089 at 128K",
+              ["--stages", "para", "--para", json.dumps({"samples": [940, 1090], "prf": False, "budget_s": 4500})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
