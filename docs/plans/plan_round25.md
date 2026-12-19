@@ -149,3 +149,7 @@ chunk wins: that alone can explain 0.00. A reviewer will call the Round 23 basel
   17 of 522 links. The verb label, not the names, is the part that could reduce fan-out.
 - 2026-12-16 21:23 PKT: oft6 cut to 900-933 and pushed on account 2's remaining quota; new oft7 covers 934-939. Only the sample range
   changed (kernel edited by hand, code blob b8e23afa2ea7f90d kept). Still n = 400, no comparison before all rows are in.
+- 2026-12-19 13:56 PKT: STAGE B RESULT, 400/400 rows (oft5, oft7 done, failed stages none, frozen blob). sb_fill - oprm F1 -0.030,
+  95% [-0.070, +0.011], sign-flip p=0.15; em +27/-32, p=0.60. H1 FAILED (lower end below -0.05); per the plan we stop
+  there: not shown non-inferior, not shown worse. OPRM 20.9 F1 vs sb_fill 18.0; dense_fill 20.2 (exploratory). Cost: median
+  230 s vs 4 s per question. Exploratory split: tie on 2-hop, sb_fill behind on 3-4-hop (-0.061). Paper must report H1 as failed.

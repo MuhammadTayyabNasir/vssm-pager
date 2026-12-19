@@ -1,0 +1,119 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<1:50:54,  6.29s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:06<00:29, 31.44it/s]
+Loading weights:  19%|█▉        | 205/1059 [00:07<00:20, 42.59it/s]
+Loading weights:  23%|██▎       | 243/1059 [00:07<00:15, 53.36it/s]
+Loading weights:  26%|██▌       | 275/1059 [00:07<00:13, 59.77it/s]
+Loading weights:  28%|██▊       | 299/1059 [00:07<00:10, 69.20it/s]
+Loading weights:  30%|███       | 322/1059 [00:07<00:09, 79.95it/s]
+Loading weights:  32%|███▏      | 343/1059 [00:07<00:08, 85.02it/s]
+Loading weights:  34%|███▍      | 361/1059 [00:10<00:23, 29.72it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:11<00:26, 24.86it/s]
+Loading weights:  40%|████      | 426/1059 [00:13<00:27, 23.26it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:27, 21.96it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:16<00:25, 21.85it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:24, 21.41it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:19<00:23, 21.18it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:21<00:22, 20.80it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:22<00:20, 20.85it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:23<00:16, 23.75it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:24<00:13, 27.66it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:25<00:11, 28.35it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:27<00:11, 26.37it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:28<00:11, 23.60it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:30<00:09, 25.04it/s]
+Loading weights:  81%|████████  | 855/1059 [00:31<00:07, 26.64it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:31<00:04, 34.83it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:31<00:03, 41.38it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:32<00:01, 54.33it/s]
+Loading weights:  92%|█████████▏| 975/1059 [00:32<00:01, 63.29it/s]
+Loading weights:  93%|█████████▎| 988/1059 [00:32<00:01, 59.16it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:32<00:00, 64.34it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:33<00:00, 84.65it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:33<00:00, 32.07it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 182s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: oftest =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 12538.83 examples/s]
+Generating train split: 3454 examples [00:00, 13176.37 examples/s]
+Generating train split: 5311 examples [00:00, 14627.17 examples/s]
+Generating train split: 7134 examples [00:00, 15558.18 examples/s]
+Generating train split: 8912 examples [00:00, 15931.82 examples/s]
+Generating train split: 10700 examples [00:00, 16137.01 examples/s]
+Generating train split: 12481 examples [00:00, 16117.10 examples/s]
+Generating train split: 14201 examples [00:00, 15682.05 examples/s]
+Generating train split: 15875 examples [00:01, 15292.86 examples/s]
+Generating train split: 17544 examples [00:01, 15542.80 examples/s]
+Generating train split: 19119 examples [00:01, 15217.60 examples/s]
+Generating train split: 19938 examples [00:01, 15358.19 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 15231.96 examples/s]
+Generating validation split: 2417 examples [00:00, 15456.44 examples/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2361.65it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2314.46it/s]
+    [1] #860 (2hop) (602s) done
+    [2] #861 (2hop) (263s) done
+    [3] #862 (3hop) (259s) done
+    [4] #863 (2hop) (245s) done
+    [5] #864 (2hop) (252s) done
+    [6] #865 (3hop) (254s) done
+    [7] #866 (2hop) (253s) done
+    [8] #867 (3hop) (255s) done
+    [9] #868 (2hop) (259s) done
+    [10] #869 (3hop) (260s) done
+    [11] #870 (3hop) (258s) done
+    [12] #871 (2hop) (248s) done
+    [13] #872 (2hop) (252s) done
+    [14] #873 (3hop) (254s) done
+    [15] #874 (3hop) (249s) done
+    [16] #875 (3hop) (250s) done
+    [17] #876 (2hop) (252s) done
+    [18] #877 (3hop) (257s) done
+    [19] #878 (2hop) (254s) done
+    [20] #879 (2hop) (257s) done
+    [21] #880 (3hop) (253s) done
+    [22] #881 (2hop) (246s) done
+    [23] #882 (2hop) (254s) done
+    [24] #883 (3hop) (254s) done
+    [25] #884 (2hop) (256s) done
+    [26] #885 (2hop) (251s) done
+    [27] #886 (2hop) (249s) done
+    [28] #887 (2hop) (244s) done
+    [29] #888 (2hop) (253s) done
+    [30] #889 (2hop) (252s) done
+    [31] #890 (4hop) (252s) done
+    [32] #891 (2hop) (248s) done
+    [33] #892 (2hop) (251s) done
+    [34] #893 (3hop) (260s) done
+    [35] #894 (4hop) (254s) done
+    [36] #895 (2hop) (244s) done
+    [37] #896 (2hop) (247s) done
+    [38] #897 (2hop) (246s) done
+    [39] #898 (3hop) (251s) done
+    [40] #899 (2hop) (255s) done
+[oftest] n=40 (10451s)
+  oprm: F1 28.75  em 0.250  tokens 1000  total 232.2s  select 232.2s
+  sb_fill: F1 22.22  em 0.125  tokens 798  total 4.1s  select 2.2s
+  sb_L: F1 25.39  em 0.175  tokens 998  total 4.4s  select 2.2s
+  dense_fill: F1 13.75  em 0.075  tokens 799  total 7.0s  select 5.1s
+  bm25_chunk: F1 14.42  em 0.075  tokens 1001  total 2.3s  select 0.1s
+  oprm_top3: F1 13.39  em 0.100  tokens 3003  total 236.2s  select 232.2s
+  gold: F1 64.17  em 0.550  tokens 304  total 2.6s  select 0.0s
+  qonly: F1 4.22  em 0.000  tokens 0  total 2.3s  select 0.0s
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl
