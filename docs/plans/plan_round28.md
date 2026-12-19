@@ -40,3 +40,7 @@ Power: SD about 0.47 per pair -> 300 questions detect about 0.077 F1 with 80% po
 - 2026-12-19 10:20 PKT: smoke autosmoke (400-405, account 2): 6/6 rows, failed stages none; the model wrote 2-4 numbered
   steps every time, parsed as intended (no fallback). About 12 s per split, 31-46 s per question after the first
   (first includes kernel compile). No parse change. Rules above unchanged.
+- 2026-12-19 RESULT, 300/300 rows (auto1, auto2; failed stages none). F1 x100 sb_once 21.2, auto_sb 26.8, auto_pb 26.2,
+  human_sb 26.3. A1 PASSED (+0.055, 95% [+0.012, +0.099], p=0.014); A2 PASSED (+0.050 [+0.005, +0.094], p=0.029).
+  Exploratory: the model's own split is as good as MuSiQue's human split (-0.005, p=0.84); the gain is on 2- and 3-hop
+  questions, none on 4-hop (17.9 vs 18.0). Still far below gold (Round 26: about 47-66).

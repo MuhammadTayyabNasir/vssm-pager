@@ -1,0 +1,11 @@
+n=300/300
+  sb_once   F1  21.2  em 0.12  contains 0.15  2-hop 23.7  3-hop 19.2  4-hop 18.0
+  auto_sb   F1  26.8  em 0.19  contains 0.23  2-hop 28.0  3-hop 30.9  4-hop 17.9
+  auto_pb   F1  26.2  em 0.18  contains 0.23  2-hop 28.7  3-hop 28.8  4-hop 16.2
+  human_sb  F1  26.3  em 0.20  contains 0.24  2-hop 24.5  3-hop 35.5  4-hop 17.7
+  auto steps: mean 2.75 (true 2.69); same count 0.62; one step (fallback or single) 0.00
+  auto_sb - sb_once: +0.055  95% [+0.012, +0.099]  p=0.0144
+  auto_pb - sb_once: +0.050  95% [+0.005, +0.094]  p=0.0292
+  human_sb - auto_sb: -0.005  95% [-0.051, +0.042]  p=0.8408
+A1 own split beats one go: True 
+A2 own split + paragraphs beats one go: True
