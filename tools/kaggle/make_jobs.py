@@ -420,6 +420,13 @@ JOBS = {
     # Round 27 (2026-12-17, user: "yes test it"): plan docs/plans/plan_round27.md
     "para1": ("Round 27: whole paragraphs vs loose sentences at 800 tokens, MuSiQue-Ans dev perm positions 940-1089 at 128K",
               ["--stages", "para", "--para", json.dumps({"samples": [940, 1090], "prf": False, "budget_s": 4500})]),
+    # Round 28 (2026-12-19, user: "push what ever you want to on kaggle"): plan docs/plans/plan_round28.md
+    "autosmoke": ("Round 28 smoke: the reader splits the question itself, dev perm positions 400-405 (already used, no claim)",
+                  ["--stages", "auto", "--auto", json.dumps({"samples": [400, 406]})]),
+    "auto1": ("Round 28 (pre-registered): the reader splits the question itself, MuSiQue-Ans dev perm positions 1090-1239 at 128K",
+              ["--stages", "auto", "--auto", json.dumps({"samples": [1090, 1240], "budget_s": 30000})]),
+    "auto2": ("Round 28 (pre-registered): the reader splits the question itself, MuSiQue-Ans dev perm positions 1240-1389 at 128K",
+              ["--stages", "auto", "--auto", json.dumps({"samples": [1240, 1390], "budget_s": 30000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account

@@ -4215,6 +4215,130 @@ def stage_para(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 28 (2026-12-19): the reader splits the question itself. Plan: docs/plans/plan_round28.md (fixed before code).
+# --------------------------------------------------------------------------
+AUTO_DEFAULT = {"samples": [1090, 1240], "budget": 800, "max_new": 20, "plan_new": 90, "max_steps": 5, "length": 131072,
+                "budget_s": 20000}
+AUTO_SHOTS = (0, 13900, 14547, 18123)      # MuSiQue TRAIN rows (first answerable 2hop, 3hop2, 3hop1, 4hop1 in train order)
+AUTO_HEAD = ("Instruction: Break the question into simple questions that can be answered one after another. Write one "
+             "question per line. Write #1, #2, ... for the answer of simple question 1, 2, ...\n\n")
+
+
+def au_prompt(shots, question):
+    """Few-shot splitting prompt; shots: [(question, [sub-questions])]. Ends with '1.' for the model to continue."""
+    t = AUTO_HEAD
+    for q, subs in shots:
+        t += f"Question: {q.strip()}\nSimple questions:\n" + "".join(f"{k + 1}. {x}\n" for k, x in enumerate(subs)) + "\n"
+    return t + f"Question: {question.strip()}\nSimple questions:\n1."
+
+
+def au_parse(out, question, max_steps):
+    """Numbered lines continuing '1.'; stops at the first other line. Empty or reasoning output -> [question]."""
+    import re
+    subs, lines = [], ("1." + out).split("\n")
+    for k, ln in enumerate(lines):
+        m = re.match(r"\s*(\d+)\.\s*(.+)", ln)
+        if not m or int(m.group(1)) != len(subs) + 1 or re.match(r"\s*(<think|okay\b)", m.group(2), re.I):
+            break
+        subs.append(m.group(2).strip())
+        if len(subs) == max_steps:
+            break
+    return subs or [question.strip()]
+
+
+def au_fill(sub, answers):
+    """#k -> answers[k-1] ('unknown' if empty or out of range)."""
+    import re
+    return re.sub(r"#(\d+)", lambda m: (answers[int(m.group(1)) - 1] or "unknown") if 0 < int(m.group(1)) <= len(answers)
+                  else "unknown", sub).strip()
+
+
+@torch.no_grad()
+def stage_auto(ctx):
+    """Round 28: sb_once (our method), auto_sb / auto_pb (the reader's own split, sentence / paragraph search per step),
+    human_sb (MuSiQue's split, reference)."""
+    import hashlib
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**AUTO_DEFAULT, **(getattr(ctx, "auto", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    train = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train")
+    pool = mh_pool(train)
+    shots = []
+    for i in AUTO_SHOTS:
+        dd = train[i]["question_decomposition"]
+        shots.append((train[i]["question"], [st_question(d["question"], [f"#{k + 1}" for k in range(len(dd))]) for d in dd]))
+    order, nl = mh_split(data, 23), R.enc(tok, "\n")
+    arms = ["sb_once", "auto_sb", "auto_pb", "human_sb"]
+    t0, rows = time.perf_counter(), []
+    for pos in range(*T["samples"]):
+        if time.perf_counter() - t0 > T["budget_s"]:
+            print(f"[auto] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = time.perf_counter(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        _, starts, ends = _sentences(tok, body)
+        sp, psp = list(zip(starts, ends)), [(p["s"], p["e"]) for p in para]
+        sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+        pdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in psp]
+        dec = r0["question_decomposition"]
+        gold = [(p["s"], p["e"]) for p in para if p["gold"]]
+        row = {"task": "auto", "sample": pos, "id": r0["id"], "hops": len(dec), "answers": answers,
+               "question": r0["question"], "true_steps": [d["answer"] for d in dec],
+               "human_subs": [d["question"] for d in dec],
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+        tq = time.perf_counter()
+        ids = R.enc(tok, au_prompt(shots, r0["question"]))
+        st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+        h, pkv, _, _ = of_first(model, ids[-1:], st)
+        row["plan_raw"] = of_decode(model, tok, h, pkv, T["plan_new"])
+        row["auto_subs"] = au_parse(row["plan_raw"], r0["question"], T["max_steps"])
+        row["plan_s"] = time.perf_counter() - tq
+
+        def search(kind, question):
+            qt = bm25_terms(question)
+            if kind == "pb":
+                return ob_fill(bm25_rank(qt, pdoc), psp, T["budget"], len(nl))
+            return ob_fill(pa_prf(qt, sdoc), sp, T["budget"], len(nl))
+
+        def ask(question, sel):
+            pre, q = of_prompt(tok, question, idk=False)
+            x = [t for a, b in sel for t in body[a:b] + nl]
+            assert len(x) <= T["budget"]
+            st_, _ = prefill(model, pre + x, len(pre) + len(x), None)
+            h_, pkv_, _, _ = of_first(model, q, st_)
+            return of_decode(model, tok, h_, pkv_, T["max_new"])
+
+        def run(a, subs, fill):
+            got, qs, touch = [], [], []
+            for k, sub in enumerate(subs):
+                qk = fill(sub, got)
+                sel = search(a.split("_")[1], qk)
+                got.append(st_clean(ask(qk, sel)))
+                qs.append(qk)
+                touch.append([any(u < e_ and v > s_ for u, v in sel) for s_, e_ in gold])
+            row[a + "_got"], row[a + "_q"], row[a + "_touch"] = got, qs, touch
+        run("sb_once", [r0["question"].strip()], lambda s_, g_: s_)
+        run("auto_sb", row["auto_subs"], au_fill)
+        run("auto_pb", row["auto_subs"], au_fill)
+        run("human_sb", [d["question"] for d in dec], st_question)
+        for a in arms:
+            sc = of_scores(row[a + "_got"][-1], answers)
+            row[a], row[a + "_em"] = sc["f1"], sc["em"]
+        torch.cuda.empty_cache()
+        row["wall_s"] = time.perf_counter() - tp
+        rows.append(row)
+        log(ctx, "auto_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {len(row['auto_subs'])} auto steps, {row['wall_s']:.0f}s) done", flush=True)
+    if rows:
+        print(f"[auto] n={len(rows)} ({time.perf_counter() - t0:.0f}s)", flush=True)
+        log(ctx, "auto", n=len(rows), settings=T)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -4345,7 +4469,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto}
 
 
 def main(argv=None):
@@ -4375,6 +4499,7 @@ def main(argv=None):
     ap.add_argument("--lbmus", help='JSON overrides for lbmus (Round 25 A2, OPRM on LongBench musique), e.g. {"samples": [0, 100]}')
     ap.add_argument("--steps", help='JSON overrides for steps (Round 26), e.g. {"samples": [400, 402]}')
     ap.add_argument("--para", help='JSON overrides for para (Round 27), e.g. {"samples": [940, 942]}')
+    ap.add_argument("--auto", help='JSON overrides for auto (Round 28), e.g. {"samples": [400, 403]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4414,6 +4539,7 @@ def main(argv=None):
     ctx.oftest = json.loads(args.oftest) if args.oftest else None
     ctx.steps = json.loads(args.steps) if args.steps else None
     ctx.para = json.loads(args.para) if args.para else None
+    ctx.auto = json.loads(args.auto) if args.auto else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []
