@@ -41,15 +41,22 @@ def test(a, b, level):
 
 print("PRIMARY")
 dA, _, pA = test("auto_sb", "sb_matched", 0.975)
-print("  A1 splitting beats one search of equal tokens:", dA > 0 and pA < 0.025)
-dB, ciB, pB = test("auto_sb", "oprm", 0.975)
+print("  A1 splitting beats one search of equal context budget:", dA > 0 and pA < 0.025)
+d = col["auto_sb"] - col["oprm"]
+ciB = np.quantile(d[np.random.default_rng(29).integers(0, len(d), (10000, len(d)))].mean(1), [0.0125, 0.9875])
 b1 = ciB[0] > -0.05
+print(f"  auto_sb - oprm: {d.mean():+.4f}  97.5% [{ciB[0]:+.4f}, {ciB[1]:+.4f}]")
 print("  B1 split re-read not worse than OPRM by 0.05:", b1)
-print("  B2 split re-read better than OPRM:", (dB > 0 and pB < 0.025) if b1 else "not tested (B1 failed)")
+if b1:
+    dB, _, pB = test("auto_sb", "oprm", 0.975)
+    print("  B2 split re-read better than OPRM:", dB > 0 and pB < 0.025)
+else:
+    print("  B2 split re-read better than OPRM: not tested (B1 failed)")
 if ciB[1] < 0:
-    print("  whole B interval below 0: reported as worse than OPRM")
+    print("  (descriptive, not a registered rule) whole 97.5% interval below 0")
 print("SECONDARY (exploratory, unadjusted, 95%)")
 for a, b in (("sb_matched", "sb_once"), ("auto_sb", "sb_once"), ("sb_once", "oprm"), ("sb_matched", "oprm")):
     test(a, b, 0.95)
 w = sum(R[p]["auto_sb_em"] > R[p]["oprm_em"] for p in P); l = sum(R[p]["auto_sb_em"] < R[p]["oprm_em"] for p in P)
 print(f"  em auto_sb vs oprm +{w}/-{l}")
+print(f"  median s, sb_matched including the split that sets its budget: {np.median([R[p]['sb_matched_s'] + R[p]['plan_s'] for p in P]):.1f}")

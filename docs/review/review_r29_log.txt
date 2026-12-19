@@ -1,0 +1,730 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: C:\Users\dell\Downloads\research_paper\vssm_pager
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a28f38-6667-7c50-bbcf-eaf3644c5bb8
+--------
+user
+You are reviewing a pre-registered experiment BEFORE it runs. Read docs/plans/plan_round29.md, tools/stats/stats_r29.py and tools/tests/test_fair.py. In src/big_pager_rwkv7.py (very large; do NOT read it whole) use rg to find and read only: stage_fair, stage_auto, stage_oftest, oprm_f, of_prompt, of_scores, st_clean, au_parse, au_fill, ob_fill, pa_prf. Report, as a short numbered list with file:line, only real problems: (1) bugs where stage_fair does not do what the plan says (OPRM as in stage_oftest; auto_sb as in stage_auto; sb_matched = one search with budget 800 x k; sb_once 800); (2) unfair differences between arms (prompts, scoring, token counts, timing); (3) errors in stats_r29.py vs the plan's rules (A1 alpha 0.025 sign-flip; B1 lower end of 97.5% bootstrap > -0.05, then B2 p<0.025). Say 'no problem found' for any area that is fine. Do not suggest new experiments. Keep it under 400 words.
+codex
+I’ll check the four arms against the plan and reference stages, then verify the statistical decision rules. I’ll use `rg` to locate the requested definitions and read only those in the large source file.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content tools/stats/stats_r29.py' in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content docs/plans/plan_round29.md' in C:\Users\dell\Downloads\research_paper\vssm_pager
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n '"'^def (stage_fair|stage_auto|stage_oftest|oprm_f|of_prompt|of_scores|st_clean|au_parse|au_fill|ob_fill|pa_prf)'"\\(' src/big_pager_rwkv7.py" in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1940ms:
+# Round 29 plan: is the split re-read fair? Against OPRM and against reading more (written 2026-12-19, before code)
+
+User: "Yes, plan it" (2026-12-19), after Round 28. User go-ahead 2026-12-19: "yes, go ahread". Not pre-registered until the smoke passes.
+
+## Why
+Round 28 (pre-registered, n=300) showed the model's own split (auto_sb) beats one search (sb_once): 26.8 vs 21.2 F1,
+p=0.014. Two questions stay open, both written as caveats in the paper (Section "Splitting the question"):
+1. **Is it the splitting or just reading more?** auto_sb reads 800 tokens per step, about 2.75 steps, so about 2,200
+   reader tokens; sb_once reads 800.
+2. **Does it close the gap to OPRM as published?** Round 25B: sb_fill 18.0 vs OPRM 20.9 (H1 failed). Round 28 had no
+   OPRM arm and used other questions.
+
+## Novelty
+Nothing new in the method; this is a fairness test of Round 28. Decomposition with per-step retrieval is known
+(self-ask 2210.03350, least-to-most 2205.10625, IRCoT 2212.10509, EfficientRAG 2408.04259; docs/references.md R28-*).
+The comparison with OPRM (chunked prefill from an empty state, arXiv 2505.07793) for a
+frozen recurrent reader at 128K is, as far as our Round 28 search found, not reported elsewhere. No new search planned
+unless the design changes.
+
+## Data
+MuSiQue-Ans dev, same pinned revision and permutation (seed 23), positions 1390-1789: 400 questions no method has
+answered. Same 128K books (training-split padding). n fixed at 400.
+
+## Arms (one row per question)
+- **oprm**: OPRM as published, frozen from Round 25B (L=1000, Error filter, entropy choice, its LongBench prompt with
+  the Error sentence, 20 new tokens). Reuse oprm_f / of_* code unchanged.
+- **auto_sb**: Round 28 unchanged (4-shot split, rows 0/13900/14547/18123, greedy 90 tokens, <=5 steps, fallback whole
+  question; per step sentence BM25+PRF 800 tokens, empty-state read; OPRM prompt without the Error sentence).
+- **sb_matched** (new): ONE sentence BM25+PRF search for the whole question with budget 800 x k, where k is the number
+  of steps auto_sb wrote for that question (k=1 -> 800). Read once, same prompt as auto_sb. This holds total reader
+  tokens equal per question.
+- **sb_once**: Round 28 unchanged (800 tokens), kept for continuity with Round 28.
+Each method keeps the prompt it was validated with (OPRM: with Error sentence, as in Round 25B; ours: as in Round 28).
+This is disclosed; it is the fair "each at its own best" comparison.
+
+## Score
+Token F1 of the cleaned answer, Round 28's cleaner for our arms, Round 25B's scorer for oprm (both use of_scores;
+check they agree on a shared fixture before pre-registration). Exact match secondary.
+
+## Rules (to be frozen before any test row)
+Overall alpha 0.05 split in two families, 0.025 each:
+- **Family A, splitting vs reading more.** A1: auto_sb - sb_matched > 0, sign-flip p < 0.025 (100,000 flips, seed 29).
+- **Family B, against OPRM, fixed order, stop at first failure.** B1 not worse: auto_sb - oprm, lower end of the
+  97.5% paired bootstrap interval > -0.05 (same margin as Round 25B). B2 better: sign-flip p < 0.025.
+Exploratory (unadjusted): sb_matched - sb_once (does reading more help at all), F1 by 2/3/4 hops, per-question time,
+answer-in-text rates.
+No score comparison before 400/400 rows; missing positions are rerun with the same code before any verdict.
+
+## Power (from our own data, before any Round 29 row)
+Paired SD of F1 differences: 0.39 (Round 28, auto_sb - sb_once), 0.41 (Round 25B, sb_fill - oprm).
+Guess for auto_sb - oprm: Round 28 gain +0.055 minus Round 25B gap -0.03 = about +0.025.
+- B1 (not worse by 0.05) if the true difference is +0.025: about 0.9 at n=400.
+- B2 (better) if +0.025: about 0.2, so B2 will most likely be inconclusive; we say so now.
+- A1 at alpha 0.025, n=400: power 0.47 / 0.68 / 0.84 for a true +0.04 / +0.05 / +0.06 (SD 0.37). Reading more may
+  explain part of Round 28's gain, so A1 may well fail; that is an answer too.
+
+## Cost (from Rounds 25B and 28 timings, T4)
+About 230 s per question for oprm plus about 30 s for the other three arms: about 260 s per question, about 29 GPU-h
+for 400. Account use this week so far about 5 h (justtayyab) and about 2 h (muhammadmobeennasir) of about 30 h each,
+so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a time. Wall time about 8 hours.
+
+## Steps
+1. Code: stage_fair in src/big_pager_rwkv7.py reusing oprm_f and stage_auto's pieces (no change to either); sb_matched
+   via sent_select with budget 800 x k. Unit test with the fake model (tools/tests/test_fair.py): oprm and auto_sb
+   reproduce Round 25B / Round 28 outputs on cached fixtures; sb_matched budget = 800 x k.
+2. Smoke on dev positions 400-402 (never scored): every arm runs, oprm answers match Round 25B's smoke style, timings.
+3. Pre-register: DATA.md row, this plan's rules frozen, stats_r29.py (refuses scores before 400/400), commit hash.
+4. Push 8 jobs (fair1-8), watcher with RD=round29.
+5. At 400/400: stats_r29.py, DATA.md, paper section "Splitting the question" and its caveats, report.
+
+## Risks
+- OPRM is the long pole (about 90% of GPU time). A dropped job means rerunning only its positions.
+- sb_matched at 2,200-4,000 tokens: the reader may do worse with more text (Round 25B sb_L at 1,000 tokens was no better
+  than sb_fill at 800). That would favour auto_sb for a reason worth reporting, not hiding.
+- Prompts differ between oprm and our arms (disclosed above).
+
+## Log
+- 2026-12-19: plan written. Waiting for the user's go-ahead to write code and spend about 29 GPU-h.
+- 2026-12-19 21:50 PKT (user: "yes, go ahread"): stage_fair written (src/big_pager_rwkv7.py), jobs fairsmoke + fair1-8 in
+  make_jobs.py, tools/tests/test_fair.py PASSED (auto_sb and sb_once identical to Round 28's stage_auto on 3 real
+  questions; sb_matched budget 800 x k, tokens <= budget; OPRM called with L=1000, Error filter, 20 tokens, chosen-only),
+  tools/stats/stats_r29.py checked on simulated data and refuses scores before 400/400. Decision fixed here: ONE scorer
+  for every arm, of_scores(st_clean(raw)) (Round 25B scored OPRM on its raw output; raw-output F1 is logged as
+  <arm>_rawf1 and reported as secondary). Smoke fairsmoke (dev 400-402) pushed on account 1.
+
+ succeeded in 1939ms:
+"""Round 29 rules (written 2026-12-19 before any test row; docs/plans/plan_round29.md). Usage: python tools/stats/stats_r29.py
+Family A (alpha 0.025): A1 auto_sb - sb_matched > 0, sign-flip p < 0.025.
+Family B (alpha 0.025, fixed order): B1 auto_sb - oprm, lower end of the 97.5% paired bootstrap interval > -0.05;
+then B2 auto_sb - oprm > 0, sign-flip p < 0.025. Seed 29, 100,000 flips, 10,000 bootstrap draws. F1 = row[arm]."""
+import glob, json
+import numpy as np
+ARMS = ("oprm", "auto_sb", "sb_matched", "sb_once")
+LO, HI, N = 1390, 1790, 400
+R = {}
+for f in glob.glob("results/raw/round29/fair[0-9]*/screen/pager_rwkv7_out/pager_rwkv7.jsonl"):
+    for ln in open(f, encoding="utf-8"):
+        r = json.loads(ln)
+        if r.get("event") == "fair_row" and LO <= r["sample"] < HI:
+            R[r["sample"]] = r
+P = [p for p in range(LO, HI) if p in R]
+print(f"n={len(P)}/{N}")
+if len(P) < N:
+    print("missing positions:", [p for p in range(LO, HI) if p not in R][:60])
+    raise SystemExit("not all rows are in: no scores shown (plan: no verdict before 400)")
+col = {a: np.array([R[p][a] for p in P]) for a in ARMS}
+med = lambda a: np.median([R[p][a + "_s"] for p in P])
+for a in ARMS:
+    print(f"  {a:10s} F1 {100 * col[a].mean():5.1f}  em {np.mean([R[p][a + '_em'] for p in P]):.3f}  raw-F1 {100 * np.mean([R[p][a + '_rawf1'] for p in P]):5.1f}  "
+          f"tokens {np.mean([R[p][a + '_tokens'] for p in P]):6.0f}  median s {med(a):6.1f}  answer in text {np.mean([R[p][a + '_has'] for p in P]):.2f}  "
+          + "  ".join(f"{h}-hop {100 * np.mean([R[p][a] for p in P if R[p]['hops'] == h]):.1f}" for h in (2, 3, 4)))
+n = np.array([len(R[p]["auto_subs"]) for p in P]); h = np.array([R[p]["hops"] for p in P])
+print(f"  auto steps: mean {n.mean():.2f} (true {h.mean():.2f}); same count {np.mean(n == h):.2f}; one step {np.mean(n == 1):.2f}")
+print(f"  hops: " + ", ".join(f"{k}-hop {int((h == k).sum())}" for k in (2, 3, 4)))
+
+
+def test(a, b, level):
+    d, g, c = col[a] - col[b], np.random.default_rng(29), 0
+    for _ in range(100):
+        c += int((np.abs((g.integers(0, 2, (1000, len(d))) * 2 - 1) @ d) >= abs(d.sum()) - 1e-9).sum())
+    q = (1 - level) / 2
+    ci = np.quantile(d[np.random.default_rng(29).integers(0, len(d), (10000, len(d)))].mean(1), [q, 1 - q])
+    p = (c + 1) / 100001
+    print(f"  {a} - {b}: {d.mean():+.4f}  {100 * level:.1f}% [{ci[0]:+.4f}, {ci[1]:+.4f}]  p={p:.4f}")
+    return d.mean(), ci, p
+
+
+print("PRIMARY")
+dA, _, pA = test("auto_sb", "sb_matched", 0.975)
+print("  A1 splitting beats one search of equal tokens:", dA > 0 and pA < 0.025)
+dB, ciB, pB = test("auto_sb", "oprm", 0.975)
+b1 = ciB[0] > -0.05
+print("  B1 split re-read not worse than OPRM by 0.05:", b1)
+print("  B2 split re-read better than OPRM:", (dB > 0 and pB < 0.025) if b1 else "not tested (B1 failed)")
+if ciB[1] < 0:
+    print("  whole B interval below 0: reported as worse than OPRM")
+print("SECONDARY (exploratory, unadjusted, 95%)")
+for a, b in (("sb_matched", "sb_once"), ("auto_sb", "sb_once"), ("sb_once", "oprm"), ("sb_matched", "oprm")):
+    test(a, b, 0.95)
+w = sum(R[p]["auto_sb_em"] > R[p]["oprm_em"] for p in P); l = sum(R[p]["auto_sb_em"] < R[p]["oprm_em"] for p in P)
+print(f"  em auto_sb vs oprm +{w}/-{l}")
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content tools/tests/test_fair.py' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 778ms:
+"""CPU test for Round 29 (stage_fair): on 3 real questions with a fake reader, auto_sb and sb_once give the same
+questions, selections and answers as Round 28's stage_auto; sb_matched reads 800 x k tokens at most; OPRM is called as
+in Round 25B. Run: HF_HUB_OFFLINE=1 python tools/tests/test_fair.py"""
+import ast, contextlib, json, os, random, time, types
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "big_pager_rwkv7.py"), encoding="utf8").read()
+F = {"st_clean", "st_question", "stage_auto", "stage_fair", "au_prompt", "au_parse", "au_fill", "pa_prf", "ob_fill", "mh_pool", "mh_split", "mh_manifest",
+     "mh_render", "_sentences", "sent_select", "auto_ents", "ga_rule", "bm25_terms", "bm25_rank", "lb_norm", "lb_f1", "of_scores"}
+tc = types.SimpleNamespace(no_grad=contextlib.nullcontext, cuda=types.SimpleNamespace(empty_cache=lambda: None))
+ns = {"torch": tc, "json": json, "random": random, "time": time,
+      "R": types.SimpleNamespace(enc=lambda tok, t: tok(t, add_special_tokens=False)["input_ids"], prefix=lambda tok: [])}
+for node in ast.parse(SRC).body:
+    if isinstance(node, ast.FunctionDef) and node.name in F:
+        node.decorator_list = []
+        exec(ast.unparse(node), ns)
+    elif isinstance(node, ast.Assign):
+        with contextlib.suppress(Exception):
+            exec(ast.unparse(node), ns)
+P, Fi = ns["au_parse"], ns["au_fill"]
+assert P(" Who is X?\n2. Where was #1 born?\n\nQuestion: z", "Q", 5) == ["Who is X?", "Where was #1 born?"]
+assert P(" <think>hmm", "Q?", 5) == ["Q?"] and P("", " Q? ", 5) == ["Q?"]
+assert P(" a\n3. b", "Q", 5) == ["a"] and len(P("".join(f" s\n{k}." for k in range(2, 9)) + " s", "Q", 5)) == 5
+assert Fi("Where was #1 born in #3?", ["Ali", "B"]) == "Where was Ali born in unknown?" and Fi("#1", [""]) == "unknown"
+from transformers import AutoTokenizer
+from datasets import load_dataset
+tok = AutoTokenizer.from_pretrained("fla-hub/RWKV7-G1j-7.2B-20260831", trust_remote_code=True)
+d = load_dataset("dgslibisey/MuSiQue", revision=ns["MH_REV"], split="validation")
+tr = load_dataset("dgslibisey/MuSiQue", revision=ns["MH_REV"], split="train")
+o = ns["mh_split"](d, 23)
+shot = [(tr[i]["question"], [ns["st_question"](x["question"], [f"#{k + 1}" for k in range(4)]) for x in tr[i]["question_decomposition"]]) for i in ns["AUTO_SHOTS"]]
+assert [tr[i]["id"].split("__")[0] for i in ns["AUTO_SHOTS"]] == ["2hop", "3hop2", "3hop1", "4hop1"]
+assert all(tr[i]["answerable"] for i in ns["AUTO_SHOTS"])
+print(ns["au_prompt"](shot, "Who is the child of the actor in Love in Pawn?"))
+truth, plan, rows = {}, {}, []
+for p in range(400, 403):
+    r = d[o[p]]; dd = r["question_decomposition"]
+    plan[r["question"].strip()] = " " + "\n".join(f"{k + 1}. " * (k > 0) + ns["st_question"](x["question"], [f"#{m + 1}" for m in range(4)]) for k, x in enumerate(dd)) + "\n\nQuestion:"
+    for k, x in enumerate(dd):
+        truth[ns["st_question"](x["question"], [y["answer"] for y in dd[:k]])] = x["answer"]
+    truth[r["question"].strip()] = "nope"
+def fake_first(m, q, st):
+    return (tok.decode(q), st), None, 0, 0
+def fake_decode(m, t, h, p, n):
+    q, st = h
+    if st and "Simple questions:" in tok.decode(st):        # the splitting call: find the question in the prompt
+        k = tok.decode(st).rsplit("Question: ", 1)[1].split("\nSimple questions:")[0]
+        return plan[k]
+    return " " + truth.get(q.split("Question: ")[-1].split("\nAnswer:")[0].strip(), "Wrong") + "\n"
+ns.update(prefill=lambda m, ids, n, r: (ids[:n], None), of_first=fake_first, of_decode=fake_decode,
+          of_prompt=lambda t, q, idk: ([], ns["R"].enc(t, f"Question: {q}\nAnswer:")), log=lambda c, ev, **r: rows.append((ev, r)))
+calls = []
+def fake_oprm(m, t, pre, body, q, L, idk, mx, dec):
+    calls.append((L, idk, mx, dec, len(body)))
+    return " Paris\n", {"chosen": 1, "spans": [(0, L), (L, 2 * L)], "n_error": 3}
+ns["oprm_f"] = fake_oprm
+for p in range(400, 403):                                 # a 3-step question needs 2,400 tokens: let fake 'nope' for whole q
+    pass
+ns["stage_auto"](types.SimpleNamespace(model=None, tok=tok, auto={"samples": [400, 403], "length": 30000}))
+ns["stage_fair"](types.SimpleNamespace(model=None, tok=tok, fair={"samples": [400, 403], "length": 30000}))
+A = {r["sample"]: r for e, r in rows if e == "auto_row"}
+B = [r for e, r in rows if e == "fair_row"]
+assert len(A) == 3 and len(B) == 3
+assert all(c == (1000, True, 20, "chosen", c[4]) for c in calls) and len(calls) == 3
+for r in B:
+    a = A[r["sample"]]
+    print(r["sample"], r["auto_subs"], {k: r[k] for k in ("oprm", "auto_sb", "sb_matched", "sb_once")},
+          r["sb_matched_budget"], r["sb_matched_tokens"], r["auto_sb_tokens"])
+    assert r["auto_subs"] == a["auto_subs"] and r["auto_sb_q"] == a["auto_sb_q"] and r["auto_sb_got"] == a["auto_sb_got"]
+    assert r["auto_sb"] == a["auto_sb"] == 1.0 and r["sb_once"] == a["sb_once"] == 0
+    assert r["auto_sb_touch"] == [any(x) for x in zip(*a["auto_sb_touch"])]
+    assert r["sb_once_touch"] == a["sb_once_touch"][0]
+    k = len(r["auto_subs"])
+    assert r["sb_matched_budget"] == 800 * k and r["sb_matched_tokens"] <= 800 * k and r["sb_matched_tokens"] > 800 * (k - 1)
+    assert r["sb_once_tokens"] <= 800 and r["auto_sb_tokens"] <= 800 * k
+    assert r["oprm_out"] == " Paris\n" and r["oprm_chosen"] == 1 and r["oprm_tokens"] == 1000
+print("ALL FAIR TESTS PASSED")
+
+ exited 1 in 14661ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n '^def (stage_fair|stage_auto|stage_oftest|oprm_f|of_prompt|of_s ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$n=0
+$show=$false
+switch -File src/big_pager_rwkv7.py { default { $n++; if ($_ -match '"'"'^'"\\S') {"'$show=$_ -match '"'"'^def (stage_fair|stage_auto|stage_oftest|oprm_f|of_prompt|of_scores|st_clean|au_parse|au_fill|ob_fill|pa_prf)'"\\('}; if ("'$show) {"$n $_"} } }' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 660ms:
+3526 def of_prompt(tok, question, idk):
+3527     """OPRM's LongBench multi-doc QA prompt for RWKV: (pre, q). idk adds their "Error" sentence (OPRM mode only)."""
+3528     pre = OF_START + R.enc(tok, OF_PRE) + OF_INPUT
+3529     return pre, R.enc(tok, OF_Q.format(idk=OF_IDK_TXT if idk else "", q=question)) + OF_END
+3530 
+3531 
+3553 def of_scores(pred, answers):
+3554     """f1 = LongBench F1 on the raw prediction (OPRM's metric); f1_line = the same on the first non-empty line;
+3555     em = normalised first line equals an answer (our Round 23 primary)."""
+3556     line = next((ln.strip() for ln in pred.split("\n") if ln.strip()), "")
+3557     return {"f1": lb_f1(pred, answers), "f1_line": lb_f1(line, answers),
+3558             "em": int(bool(lb_norm(line)) and lb_norm(line) in {lb_norm(a) for a in answers})}
+3559 
+3560 
+3599 def oprm_f(model, tok, pre, ctx_ids, q, L, idk=True, max_new=20, decode="kept"):
+3600     """OPRM as published (see the block comment). Every chunk: pre + chunk (+ pad to L for the last) from an empty
+3601     state, then q. decode = "chosen" (only the answer), "kept" (also every kept chunk, for the any-chunk diagnostic)
+3602     or "all". Returns (answer text, diagnostics)."""
+3603     spans = of_chunks(len(ctx_ids), L)
+3604     firsts, ents, outs = [], [], {}
+3605     for k, (a, b) in enumerate(spans):
+3606         ids = pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a))
+3607         st, _ = prefill(model, ids, len(ids), None)
+3608         h, pkv, e, f = of_first(model, q, st)
+3609         firsts.append(f)
+3610         ents.append(e)
+3611         if decode == "all" or (decode == "kept" and not (idk and f in OF_IDK)):
+3612             outs[k] = of_decode(model, tok, h, pkv, max_new)
+3613         del st, h, pkv
+3614     best, kept = of_select(firsts, ents, idk)
+3615     if best not in outs:
+3616         a, b = spans[best]
+3617         ids = pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a))
+3618         st, _ = prefill(model, ids, len(ids), None)
+3619         h, pkv, _, _ = of_first(model, q, st)
+3620         outs[best] = of_decode(model, tok, h, pkv, max_new)
+3621         del st, h, pkv
+3622     torch.cuda.empty_cache()
+3623     return outs[best], {"chosen": best, "n_chunks": len(spans), "n_error": len(spans) - len(kept),
+3624                         "spans": spans, "ents": [round(x, 4) for x in ents], "outs": outs, "firsts": firsts,
+3625                         "ents_raw": ents}
+3626 
+3627 
+3826 def ob_fill(order, spans, budget, nl_len):
+3827     """sent_select's fill rule: take ranked spans while span + separator fits in budget; returned in book order."""
+3828     p, u = [], 0
+3829     for i in order:
+3830         n = spans[i][1] - spans[i][0] + nl_len
+3831         if u + n > budget:
+3832             continue
+3833         p.append(spans[i])
+3834         u += n
+3835         if u >= budget - 4:
+3836             break
+3837     return sorted(p)
+3838 
+3839 
+3877 def stage_oftest(ctx):
+3878     """Round 25 Stage B. Same books, prompt and scoring as stage_ofdev. Arms: oprm (published OPRM at L; only the
+3879     chosen chunk is decoded, so the time is OPRM's own; any=True also decodes every kept chunk afterwards, untimed);
+3880     sb_fill (sentence BM25+PRF, 800 tokens); sb_L (same, L tokens); dense_fill (DRAGON+ sentences, 800 tokens);
+3881     bm25_chunk (BM25's best L-token chunk); oprm_top3 (OPRM's three lowest-entropy kept chunks read together: OUR
+3882     variant, 3L tokens, not the paper's CC, which keeps the total at L); gold; qonly. <arm>_s is the arm's full time
+3883     (selection + read + answer); <arm>_sel_s is the selection part."""
+3884     import hashlib
+3885     import re
+3886     from datasets import load_dataset
+3887     model, tok = ctx.model, ctx.tok
+3888     T = {**OFT_DEFAULT, **(getattr(ctx, "oftest", None) or {})}
+3889     data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+3890     pool = mh_pool(load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train"))
+3891     order = mh_split(data, 23)
+3892     nl, L, arms = R.enc(tok, "\n"), T["L"], T["conds"]
+3893     dr = dragon_load() if "dense_fill" in arms else None
+3894     t0, rows, clock = time.perf_counter(), [], time.perf_counter
+3895     for pos in range(*T["samples"]):
+3896         if clock() - t0 > T["budget_s"]:
+3897             print(f"[oftest] time budget reached after {len(rows)} samples", flush=True)
+3898             break
+3899         tp, j = clock(), order[pos]
+3900         r0 = data[j]
+3901         answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+3902         man = mh_manifest(tok, r0, pool, T["length"], j)
+3903         _, body, _, para = mh_render(tok, r0, man, False)
+3904         qs = r0["question"].strip()
+3905         pre, q = of_prompt(tok, qs, idk=True)
+3906         gsp = [(p["s"], p["e"]) for p in para if p["gold"]]
+3907         row = {"task": "oftest", "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+3908                "answers": answers, "question": qs, "length": len(pre) + len(body) + len(q), "L": L,
+3909                "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+3910 
+3911         def read(name, spans, sel_s):
+3912             tc, ids = clock(), []
+3913             for s_, e_ in sorted(spans):
+3914                 ids += body[s_:e_] + nl
+3915             st, _ = prefill(model, pre + ids, len(pre) + len(ids), None)
+3916             h, pkv, _, _ = of_first(model, q, st)
+3917             out = of_decode(model, tok, h, pkv, T["max_new"])
+3918             put(name, out, sel_s + clock() - tc, sel_s)
+3919             row[name + "_tokens"] = len(ids)
+3920             sup(name, spans)
+3921             del st, h, pkv
+3922 
+3923         def put(name, out, sec, sel_s):
+3924             sc = of_scores(out, answers)
+3925             row[name], row[name + "_em"], row[name + "_f1line"], row[name + "_out"] = sc["f1"], sc["em"], sc["f1_line"], out
+3926             row[name + "_s"], row[name + "_sel_s"] = sec, sel_s
+3927 
+3928         def sup(name, spans):
+3929             row[name + "_nsup"] = sum(any(a < ge and b > gs for a, b in spans) for gs, ge in gsp)
+3930             txt = lb_norm(" ".join(tok.decode(body[a:b]) for a, b in spans))
+3931             row[name + "_has"] = any(lb_norm(x) and lb_norm(x) in txt for x in answers)
+3932         row["n_sup"] = len(gsp)
+3933         if "oprm" in arms:
+3934             tc = clock()
+3935             out, dg = oprm_f(model, tok, pre, body, q, L, True, T["max_new"], "chosen")
+3936             sec = clock() - tc
+3937             put("oprm", out, sec, sec)
+3938             ch = dg["chosen"]
+3939             sup("oprm", [dg["spans"][ch]])
+3940             row.update(oprm_tokens=L, oprm_n=dg["n_chunks"], oprm_err=dg["n_error"], oprm_chosen=ch, oprm_ents=dg["ents"])
+3941             if "oprm_top3" in arms:
+3942                 read("oprm_top3", [dg["spans"][i] for i in ob_topk(dg["firsts"], dg["ents_raw"], T["topk"])], sec)
+3943             if T["any"]:
+3944                 o2, d2 = oprm_f(model, tok, pre, body, q, L, True, T["max_new"], "kept")
+3945                 row["oprm_any"] = max([lb_f1(o, answers) for o in d2["outs"].values()] or [0.0])
+3946                 row["oprm_same"] = o2 == out and d2["chosen"] == ch
+3947         mo = re.search(r"the (\w+)", qs)
+3948 
+3949         def sb(budget):
+3950             tc = clock()
+3951             _, starts, ends = _sentences(tok, body)
+3952             ss = sent_select(tok, body, starts, ends, qs, mo.group(1).lower() if mo else "", MH_DEFAULT["per_person"],
+3953                              MH_DEFAULT["graph_cap"], budget, MH_DEFAULT["df_max"], len(nl))
+3954             return ss["sb_fill"], clock() - tc
+3955         if "sb_fill" in arms:
+3956             read("sb_fill", *sb(T["budget"]))
+3957         if "sb_L" in arms:
+3958             read("sb_L", *sb(L))
+3959         if "dense_fill" in arms:
+3960             tc = clock()
+3961             _, starts, ends = _sentences(tok, body)
+3962             sp = list(zip(starts, ends))
+3963             rk = dragon_rank(dr, qs, [tok.decode(body[a:b]).strip() or "." for a, b in sp])
+3964             read("dense_fill", ob_fill(rk, sp, T["budget"], len(nl)), clock() - tc)
+3965         if "bm25_chunk" in arms:
+3966             tc = clock()
+3967             cs = of_chunks(len(body), L)
+3968             rk = bm25_rank(bm25_terms(qs), [bm25_terms(tok.decode(body[a:b])) for a, b in cs])
+3969             read("bm25_chunk", [cs[rk[0]]], clock() - tc)
+3970         if "gold" in arms:
+3971             read("gold", gsp, 0.0)
+3972         if "qonly" in arms:
+3973             read("qonly", [], 0.0)
+3974         torch.cuda.empty_cache()
+3975         row["wall_s"] = clock() - tp
+3976         rows.append(row)
+3977         log(ctx, "oftest_row", **row)
+3978         print(f"    [{len(rows)}] #{pos} ({row['hops']}hop) ({row['wall_s']:.0f}s) done", flush=True)
+3979     if rows:
+3980         n = len(rows)
+3981         mean = lambda k: sum(r[k] for r in rows) / n
+3982         print(f"[oftest] n={n} ({clock() - t0:.0f}s)", flush=True)
+3983         for a in arms:
+3984             print(f"  {a}: F1 {100 * mean(a):.2f}  em {mean(a + '_em'):.3f}  tokens {mean(a + '_tokens'):.0f}  "
+3985                   f"total {mean(a + '_s'):.1f}s  select {mean(a + '_sel_s'):.1f}s", flush=True)
+3986         log(ctx, "oftest", n=n, settings=T, wall_s=clock() - t0)
+3987 
+3988 
+3995 def st_clean(out):
+3996     """First non-empty line without an answer prefix or outer punctuation; a reasoning or chat opening gives ''."""
+3997     import re
+3998     if re.match(r"\s*(<think|okay\b|assistant:|user:)", out, re.I):
+3999         return ""
+4000     for ln in out.split("\n"):
+4001         ln = re.sub(r"^\s*(answer|response)\s*:\s*", "", ln, flags=re.I).strip().strip("\"'").strip().rstrip(".").strip()
+4002         if ln:
+4003             return "" if re.match(r"(<think|okay\b|assistant:|user:)", ln, re.I) else ln
+4004     return ""
+4005 
+4006 
+4103 def pa_prf(qt, docs, prf=True):
+4104     """BM25 order, optionally with the top 3 documents' words added to the query (sent_select's sb_fill ranking)."""
+4105     o = bm25_rank(qt, docs)
+4106     return bm25_rank(qt + [w for i in o[:3] for w in docs[i]], docs) if prf else o
+4107 
+4108 
+4235 def au_parse(out, question, max_steps):
+4236     """Numbered lines continuing '1.'; stops at the first other line. Empty or reasoning output -> [question]."""
+4237     import re
+4238     subs, lines = [], ("1." + out).split("\n")
+4239     for k, ln in enumerate(lines):
+4240         m = re.match(r"\s*(\d+)\.\s*(.+)", ln)
+4241         if not m or int(m.group(1)) != len(subs) + 1 or re.match(r"\s*(<think|okay\b)", m.group(2), re.I):
+4242             break
+4243         subs.append(m.group(2).strip())
+4244         if len(subs) == max_steps:
+4245             break
+4246     return subs or [question.strip()]
+4247 
+4248 
+4249 def au_fill(sub, answers):
+4250     """#k -> answers[k-1] ('unknown' if empty or out of range)."""
+4251     import re
+4252     return re.sub(r"#(\d+)", lambda m: (answers[int(m.group(1)) - 1] or "unknown") if 0 < int(m.group(1)) <= len(answers)
+4253                   else "unknown", sub).strip()
+4254 
+4255 
+4257 def stage_auto(ctx):
+4258     """Round 28: sb_once (our method), auto_sb / auto_pb (the reader's own split, sentence / paragraph search per step),
+4259     human_sb (MuSiQue's split, reference)."""
+4260     import hashlib
+4261     from datasets import load_dataset
+4262     model, tok = ctx.model, ctx.tok
+4263     T = {**AUTO_DEFAULT, **(getattr(ctx, "auto", None) or {})}
+4264     data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+4265     train = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train")
+4266     pool = mh_pool(train)
+4267     shots = []
+4268     for i in AUTO_SHOTS:
+4269         dd = train[i]["question_decomposition"]
+4270         shots.append((train[i]["question"], [st_question(d["question"], [f"#{k + 1}" for k in range(len(dd))]) for d in dd]))
+4271     order, nl = mh_split(data, 23), R.enc(tok, "\n")
+4272     arms = ["sb_once", "auto_sb", "auto_pb", "human_sb"]
+4273     t0, rows = time.perf_counter(), []
+4274     for pos in range(*T["samples"]):
+4275         if time.perf_counter() - t0 > T["budget_s"]:
+4276             print(f"[auto] time budget reached after {len(rows)} samples", flush=True)
+4277             break
+4278         tp, j = time.perf_counter(), order[pos]
+4279         r0 = data[j]
+4280         answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+4281         man = mh_manifest(tok, r0, pool, T["length"], j)
+4282         _, body, _, para = mh_render(tok, r0, man, False)
+4283         _, starts, ends = _sentences(tok, body)
+4284         sp, psp = list(zip(starts, ends)), [(p["s"], p["e"]) for p in para]
+4285         sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+4286         pdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in psp]
+4287         dec = r0["question_decomposition"]
+4288         gold = [(p["s"], p["e"]) for p in para if p["gold"]]
+4289         row = {"task": "auto", "sample": pos, "id": r0["id"], "hops": len(dec), "answers": answers,
+4290                "question": r0["question"], "true_steps": [d["answer"] for d in dec],
+4291                "human_subs": [d["question"] for d in dec],
+4292                "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+4293         tq = time.perf_counter()
+4294         ids = R.enc(tok, au_prompt(shots, r0["question"]))
+4295         st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+4296         h, pkv, _, _ = of_first(model, ids[-1:], st)
+4297         row["plan_raw"] = of_decode(model, tok, h, pkv, T["plan_new"])
+4298         row["auto_subs"] = au_parse(row["plan_raw"], r0["question"], T["max_steps"])
+4299         row["plan_s"] = time.perf_counter() - tq
+4300 
+4301         def search(kind, question):
+4302             qt = bm25_terms(question)
+4303             if kind == "pb":
+4304                 return ob_fill(bm25_rank(qt, pdoc), psp, T["budget"], len(nl))
+4305             return ob_fill(pa_prf(qt, sdoc), sp, T["budget"], len(nl))
+4306 
+4307         def ask(question, sel):
+4308             pre, q = of_prompt(tok, question, idk=False)
+4309             x = [t for a, b in sel for t in body[a:b] + nl]
+4310             assert len(x) <= T["budget"]
+4311             st_, _ = prefill(model, pre + x, len(pre) + len(x), None)
+4312             h_, pkv_, _, _ = of_first(model, q, st_)
+4313             return of_decode(model, tok, h_, pkv_, T["max_new"])
+4314 
+4315         def run(a, subs, fill):
+4316             got, qs, touch = [], [], []
+4317             for k, sub in enumerate(subs):
+4318                 qk = fill(sub, got)
+4319                 sel = search(a.split("_")[1], qk)
+4320                 got.append(st_clean(ask(qk, sel)))
+4321                 qs.append(qk)
+4322                 touch.append([any(u < e_ and v > s_ for u, v in sel) for s_, e_ in gold])
+4323             row[a + "_got"], row[a + "_q"], row[a + "_touch"] = got, qs, touch
+4324         run("sb_once", [r0["question"].strip()], lambda s_, g_: s_)
+4325         run("auto_sb", row["auto_subs"], au_fill)
+4326         run("auto_pb", row["auto_subs"], au_fill)
+4327         run("human_sb", [d["question"] for d in dec], st_question)
+4328         for a in arms:
+4329             sc = of_scores(row[a + "_got"][-1], answers)
+4330             row[a], row[a + "_em"] = sc["f1"], sc["em"]
+4331         torch.cuda.empty_cache()
+4332         row["wall_s"] = time.perf_counter() - tp
+4333         rows.append(row)
+4334         log(ctx, "auto_row", **row)
+4335         print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {len(row['auto_subs'])} auto steps, {row['wall_s']:.0f}s) done", flush=True)
+4336     if rows:
+4337         print(f"[auto] n={len(rows)} ({time.perf_counter() - t0:.0f}s)", flush=True)
+4338         log(ctx, "auto", n=len(rows), settings=T)
+4339 
+4340 
+4350 def stage_fair(ctx):
+4351     """Round 29: oprm (published OPRM, L=1000, Error filter, its prompt; Round 25B code), auto_sb (Round 28 code path),
+4352     sb_matched (ONE sentence BM25+PRF search for the whole question with budget 800 x k, k = auto_sb's step count),
+4353     sb_once (800 tokens). Primary score: of_scores(st_clean(raw)) for every arm; <arm>_rawf1 = F1 on the raw output.
+4354     <arm>_s = selection + read + answer seconds (auto_sb includes the split)."""
+4355     import hashlib
+4356     from datasets import load_dataset
+4357     model, tok = ctx.model, ctx.tok
+4358     T = {**FAIR_DEFAULT, **(getattr(ctx, "fair", None) or {})}
+4359     data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+4360     train = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train")
+4361     pool = mh_pool(train)
+4362     shots = []
+4363     for i in AUTO_SHOTS:
+4364         dd = train[i]["question_decomposition"]
+4365         shots.append((train[i]["question"], [st_question(d["question"], [f"#{k + 1}" for k in range(len(dd))]) for d in dd]))
+4366     order, nl, clock = mh_split(data, 23), R.enc(tok, "\n"), time.perf_counter
+4367     arms = ["oprm", "auto_sb", "sb_matched", "sb_once"]
+4368     t0, rows = clock(), []
+4369     for pos in range(*T["samples"]):
+4370         if clock() - t0 > T["budget_s"]:
+4371             print(f"[fair] time budget reached after {len(rows)} samples", flush=True)
+4372             break
+4373         tp, j = clock(), order[pos]
+4374         r0 = data[j]
+4375         answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+4376         man = mh_manifest(tok, r0, pool, T["length"], j)
+4377         _, body, _, para = mh_render(tok, r0, man, False)
+4378         qs = r0["question"].strip()
+4379         dec = r0["question_decomposition"]
+4380         gold = [(p["s"], p["e"]) for p in para if p["gold"]]
+4381         row = {"task": "fair", "sample": pos, "index": j, "id": r0["id"], "hops": len(dec), "answers": answers,
+4382                "question": qs, "true_steps": [d["answer"] for d in dec],
+4383                "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+4384 
+4385         def put(a, raw, sec, ntok, spans):
+4386             sc = of_scores(st_clean(raw), answers)
+4387             row[a], row[a + "_em"], row[a + "_rawf1"] = sc["f1"], sc["em"], of_scores(raw, answers)["f1"]
+4388             row[a + "_s"], row[a + "_tokens"] = sec, ntok
+4389             row[a + "_touch"] = [any(u < e_ and v > s_ for u, v in spans) for s_, e_ in gold]
+4390             txt = lb_norm(" ".join(tok.decode(body[u:v]) for u, v in spans))
+4391             row[a + "_has"] = any(lb_norm(x) and lb_norm(x) in txt for x in answers)
+4392 
+4393         # OPRM as published (Round 25B call, only the chosen chunk decoded)
+4394         tc = clock()
+4395         pre_i, q_i = of_prompt(tok, qs, idk=True)
+4396         out, dg = oprm_f(model, tok, pre_i, body, q_i, T["L"], True, T["max_new"], "chosen")
+4397         put("oprm", out, clock() - tc, T["L"], [dg["spans"][dg["chosen"]]])
+4398         row["oprm_out"], row["oprm_chosen"], row["oprm_err"] = out, dg["chosen"], dg["n_error"]
+4399         del out, dg
+4400         torch.cuda.empty_cache()
+4401 
+4402         tc = clock()
+4403         _, starts, ends = _sentences(tok, body)
+4404         sp = list(zip(starts, ends))
+4405         sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+4406         idx_s = clock() - tc
+4407 
+4408         def ask(question, sel):
+4409             pre, q = of_prompt(tok, question, idk=False)
+4410             x = [t for a, b in sel for t in body[a:b] + nl]
+4411             st_, _ = prefill(model, pre + x, len(pre) + len(x), None)
+4412             h_, pkv_, _, _ = of_first(model, q, st_)
+4413             return of_decode(model, tok, h_, pkv_, T["max_new"]), len(x)
+4414 
+4415         # auto_sb: Round 28 path (split, then per step a fresh 800-token search and an empty-state read)
+4416         tc = clock()
+4417         ids = R.enc(tok, au_prompt(shots, qs))
+4418         st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+4419         h, pkv, _, _ = of_first(model, ids[-1:], st)
+4420         row["plan_raw"] = of_decode(model, tok, h, pkv, T["plan_new"])
+4421         del st, h, pkv
+4422         row["auto_subs"] = au_parse(row["plan_raw"], qs, T["max_steps"])
+4423         row["plan_s"] = clock() - tc
+4424         got, qq, raws, ntok, allsel = [], [], [], 0, []
+4425         for sub in row["auto_subs"]:
+4426             qk = au_fill(sub, got)
+4427             sel = ob_fill(pa_prf(bm25_terms(qk), sdoc), sp, T["budget"], len(nl))
+4428             assert sum(b - a + len(nl) for a, b in sel) <= T["budget"]
+4429             raw, n = ask(qk, sel)
+4430             raws.append(raw)
+4431             got.append(st_clean(raw))
+4432             qq.append(qk)
+4433             ntok += n
+4434             allsel += sel
+4435         row["auto_sb_got"], row["auto_sb_q"], row["auto_sb_out"] = got, qq, raws
+4436         put("auto_sb", raws[-1], idx_s + clock() - tc, ntok, allsel)
+4437 
+4438         k = len(row["auto_subs"])
+4439         for a, bud in (("sb_matched", T["budget"] * k), ("sb_once", T["budget"])):
+4440             tc = clock()
+4441             sel = ob_fill(pa_prf(bm25_terms(qs), sdoc), sp, bud, len(nl))
+4442             assert sum(b - a_ + len(nl) for a_, b in sel) <= bud
+4443             raw, n = ask(qs, sel)
+4444             put(a, raw, idx_s + clock() - tc, n, sel)
+4445             row[a + "_out"], row[a + "_budget"] = raw, bud
+4446         torch.cuda.empty_cache()
+4447         row["wall_s"] = clock() - tp
+4448         rows.append(row)
+4449         log(ctx, "fair_row", **row)
+4450         print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {k} auto steps, oprm {row['oprm_s']:.0f}s, "
+4451               f"{row['wall_s']:.0f}s) done", flush=True)
+4452     if rows:
+4453         print(f"[fair] n={len(rows)} ({clock() - t0:.0f}s)", flush=True)
+4454         log(ctx, "fair", n=len(rows), settings=T)
+4455 
+4456 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$n=0; Get-Content tools/stats/stats_r29.py | ForEach-Object {$n++; if ($n -ge 30) {"$n $_"}}
+$n=0; Get-Content tools/tests/test_fair.py | ForEach-Object {$n++; if ($n -ge 50 -and $n -lt 73) {"$n $_"}}' in C:\Users\dell\Downloads\research_paper\vssm_pager
+ succeeded in 1311ms:
+30 
+31 def test(a, b, level):
+32     d, g, c = col[a] - col[b], np.random.default_rng(29), 0
+33     for _ in range(100):
+34         c += int((np.abs((g.integers(0, 2, (1000, len(d))) * 2 - 1) @ d) >= abs(d.sum()) - 1e-9).sum())
+35     q = (1 - level) / 2
+36     ci = np.quantile(d[np.random.default_rng(29).integers(0, len(d), (10000, len(d)))].mean(1), [q, 1 - q])
+37     p = (c + 1) / 100001
+38     print(f"  {a} - {b}: {d.mean():+.4f}  {100 * level:.1f}% [{ci[0]:+.4f}, {ci[1]:+.4f}]  p={p:.4f}")
+39     return d.mean(), ci, p
+40 
+41 
+42 print("PRIMARY")
+43 dA, _, pA = test("auto_sb", "sb_matched", 0.975)
+44 print("  A1 splitting beats one search of equal tokens:", dA > 0 and pA < 0.025)
+45 dB, ciB, pB = test("auto_sb", "oprm", 0.975)
+46 b1 = ciB[0] > -0.05
+47 print("  B1 split re-read not worse than OPRM by 0.05:", b1)
+48 print("  B2 split re-read better than OPRM:", (dB > 0 and pB < 0.025) if b1 else "not tested (B1 failed)")
+49 if ciB[1] < 0:
+50     print("  whole B interval below 0: reported as worse than OPRM")
+51 print("SECONDARY (exploratory, unadjusted, 95%)")
+52 for a, b in (("sb_matched", "sb_once"), ("auto_sb", "sb_once"), ("sb_once", "oprm"), ("sb_matched", "oprm")):
+53     test(a, b, 0.95)
+54 w = sum(R[p]["auto_sb_em"] > R[p]["oprm_em"] for p in P); l = sum(R[p]["auto_sb_em"] < R[p]["oprm_em"] for p in P)
+55 print(f"  em auto_sb vs oprm +{w}/-{l}")
+50 calls = []
+51 def fake_oprm(m, t, pre, body, q, L, idk, mx, dec):
+52     calls.append((L, idk, mx, dec, len(body)))
+53     return " Paris\n", {"chosen": 1, "spans": [(0, L), (L, 2 * L)], "n_error": 3}
+54 ns["oprm_f"] = fake_oprm
+55 for p in range(400, 403):                                 # a 3-step question needs 2,400 tokens: let fake 'nope' for whole q
+56     pass
+57 ns["stage_auto"](types.SimpleNamespace(model=None, tok=tok, auto={"samples": [400, 403], "length": 30000}))
+58 ns["stage_fair"](types.SimpleNamespace(model=None, tok=tok, fair={"samples": [400, 403], "length": 30000}))
+59 A = {r["sample"]: r for e, r in rows if e == "auto_row"}
+60 B = [r for e, r in rows if e == "fair_row"]
+61 assert len(A) == 3 and len(B) == 3
+62 assert all(c == (1000, True, 20, "chosen", c[4]) for c in calls) and len(calls) == 3
+63 for r in B:
+64     a = A[r["sample"]]
+65     print(r["sample"], r["auto_subs"], {k: r[k] for k in ("oprm", "auto_sb", "sb_matched", "sb_once")},
+66           r["sb_matched_budget"], r["sb_matched_tokens"], r["auto_sb_tokens"])
+67     assert r["auto_subs"] == a["auto_subs"] and r["auto_sb_q"] == a["auto_sb_q"] and r["auto_sb_got"] == a["auto_sb_got"]
+68     assert r["auto_sb"] == a["auto_sb"] == 1.0 and r["sb_once"] == a["sb_once"] == 0
+69     assert r["auto_sb_touch"] == [any(x) for x in zip(*a["auto_sb_touch"])]
+70     assert r["sb_once_touch"] == a["sb_once_touch"][0]
+71     k = len(r["auto_subs"])
+72     assert r["sb_matched_budget"] == 800 * k and r["sb_matched_tokens"] <= 800 * k and r["sb_matched_tokens"] > 800 * (k - 1)
+
+codex
+1. **Arm behavior, prompts, and scoring — no problem found.** OPRM uses the Round 25B chosen-chunk call with the Error prompt. `auto_sb` follows Round 28. `sb_matched` and `sb_once` each search the whole question once, with budgets of `800 × k` and `800`. All four arms use the plan’s amended primary scorer. The promised OPRM fixture comparison is missing, though. The test returns a fixed `" Paris\n"` and checks call arguments without comparing answers against `stage_oftest`. (`src/big_pager_rwkv7.py:3935, 4386, 4395, 4425, 4439`; `tools/tests/test_fair.py:51–62`)
+
+2. **Token counts.** A1’s output says “equal tokens,” but only the retrieved-context **budgets** match. Whole-sentence packing can leave different amounts unused. `auto_sb` also processes a prompt and generates an answer per step, both excluded from the count. Across arms, `oprm_tokens` records only the chosen chunk’s 1,000 tokens even though OPRM prefills every chunk and rereads the winner. (`src/big_pager_rwkv7.py:3605, 3615, 3829, 4397, 4413, 4433`; `tools/stats/stats_r29.py:44`)
+
+3. **Timing.** `auto_sb_s` includes generating the split. `sb_matched_s` starts after the code obtains `k` from that split, so its time assumes the step count is already available. The reported medians therefore understate `sb_matched`’s standalone latency relative to `auto_sb`. (`src/big_pager_rwkv7.py:4416, 4436–4444`)
+
+4. **Statistical rules.** No problem found with A1’s sign-flip threshold, B1’s lower endpoint and strict margin, or the gated B2 **verdict**. Two reporting errors remain. The script computes and prints B2’s p-value before checking B1, even when it subsequently says “not tested.” It also prints an unregistered primary “worse than OPRM” verdict whenever the interval’s upper endpoint is below zero. (`tools/stats/stats_r29.py:34–38, 43–50`)
+tokens used
+24,030
+1. **Arm behavior, prompts, and scoring — no problem found.** OPRM uses the Round 25B chosen-chunk call with the Error prompt. `auto_sb` follows Round 28. `sb_matched` and `sb_once` each search the whole question once, with budgets of `800 × k` and `800`. All four arms use the plan’s amended primary scorer. The promised OPRM fixture comparison is missing, though. The test returns a fixed `" Paris\n"` and checks call arguments without comparing answers against `stage_oftest`. (`src/big_pager_rwkv7.py:3935, 4386, 4395, 4425, 4439`; `tools/tests/test_fair.py:51–62`)
+
+2. **Token counts.** A1’s output says “equal tokens,” but only the retrieved-context **budgets** match. Whole-sentence packing can leave different amounts unused. `auto_sb` also processes a prompt and generates an answer per step, both excluded from the count. Across arms, `oprm_tokens` records only the chosen chunk’s 1,000 tokens even though OPRM prefills every chunk and rereads the winner. (`src/big_pager_rwkv7.py:3605, 3615, 3829, 4397, 4413, 4433`; `tools/stats/stats_r29.py:44`)
+
+3. **Timing.** `auto_sb_s` includes generating the split. `sb_matched_s` starts after the code obtains `k` from that split, so its time assumes the step count is already available. The reported medians therefore understate `sb_matched`’s standalone latency relative to `auto_sb`. (`src/big_pager_rwkv7.py:4416, 4436–4444`)
+
+4. **Statistical rules.** No problem found with A1’s sign-flip threshold, B1’s lower endpoint and strict margin, or the gated B2 **verdict**. Two reporting errors remain. The script computes and prints B2’s p-value before checking B1, even when it subsequently says “not tested.” It also prints an unregistered primary “worse than OPRM” verdict whenever the interval’s upper endpoint is below zero. (`tools/stats/stats_r29.py:34–38, 43–50`)

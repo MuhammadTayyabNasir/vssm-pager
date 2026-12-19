@@ -82,3 +82,13 @@ so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a t
   tools/stats/stats_r29.py checked on simulated data and refuses scores before 400/400. Decision fixed here: ONE scorer
   for every arm, of_scores(st_clean(raw)) (Round 25B scored OPRM on its raw output; raw-output F1 is logged as
   <arm>_rawf1 and reported as secondary). Smoke fairsmoke (dev 400-402) pushed on account 1.
+- 2026-12-19 (before pre-registration): Codex review (medium, docs/review/review_r29_log.txt). Arms, prompts and scorer:
+  no problem found. Accepted and fixed: (a) stats_r29.py computed B2's p before B1 and printed an unregistered
+  'worse' verdict; now B2 is computed only if B1 passes and the 'interval below 0' line is labelled descriptive.
+  (b) Wording: sb_matched equals auto_sb's context BUDGET (800 x k), not its exact tokens (whole-sentence packing
+  leaves different slack; auto_sb also reads k prompts); reported as 'equal context budget'. OPRM prefills every
+  1,000-token chunk (about 131 per book) plus the winner; oprm_tokens logs only the chosen chunk, so the paper
+  states OPRM's per-question read as about 132K tokens. (c) Timing: sb_matched needs k from the split; stats also
+  print sb_matched_s + plan_s. Not changed: the plan's 'fixture comparison' for OPRM is replaced by the fact that
+  stage_fair makes the same oprm_f call as stage_oftest (L=1000, idk=True, 20 tokens, 'chosen'; checked by test
+  and by Codex), whose chosen-only path matched full decoding 3/3 in the Round 25B smoke. Code (src) unchanged.
