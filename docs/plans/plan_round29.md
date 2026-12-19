@@ -1,6 +1,6 @@
 # Round 29 plan: is the split re-read fair? Against OPRM and against reading more (written 2026-12-19, before code)
 
-User: "Yes, plan it" (2026-12-19), after Round 28. PLAN ONLY: no code written, nothing pushed, not pre-registered yet.
+User: "Yes, plan it" (2026-12-19), after Round 28. User go-ahead 2026-12-19: "yes, go ahread". Not pre-registered until the smoke passes.
 
 ## Why
 Round 28 (pre-registered, n=300) showed the model's own split (auto_sb) beats one search (sb_once): 26.8 vs 21.2 F1,
@@ -76,3 +76,9 @@ so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a t
 
 ## Log
 - 2026-12-19: plan written. Waiting for the user's go-ahead to write code and spend about 29 GPU-h.
+- 2026-12-19 21:50 PKT (user: "yes, go ahread"): stage_fair written (src/big_pager_rwkv7.py), jobs fairsmoke + fair1-8 in
+  make_jobs.py, tools/tests/test_fair.py PASSED (auto_sb and sb_once identical to Round 28's stage_auto on 3 real
+  questions; sb_matched budget 800 x k, tokens <= budget; OPRM called with L=1000, Error filter, 20 tokens, chosen-only),
+  tools/stats/stats_r29.py checked on simulated data and refuses scores before 400/400. Decision fixed here: ONE scorer
+  for every arm, of_scores(st_clean(raw)) (Round 25B scored OPRM on its raw output; raw-output F1 is logged as
+  <arm>_rawf1 and reported as secondary). Smoke fairsmoke (dev 400-402) pushed on account 1.

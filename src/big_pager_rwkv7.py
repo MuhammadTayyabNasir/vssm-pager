@@ -4339,6 +4339,122 @@ def stage_auto(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 29 (2026-12-19): the split re-read against OPRM as published and against one search of equal tokens.
+# Plan and rules: docs/plans/plan_round29.md (fixed before any test row).
+# --------------------------------------------------------------------------
+FAIR_DEFAULT = {"samples": [1390, 1440], "L": 1000, "budget": 800, "max_new": 20, "plan_new": 90, "max_steps": 5,
+                "length": 131072, "budget_s": 15000}
+
+
+@torch.no_grad()
+def stage_fair(ctx):
+    """Round 29: oprm (published OPRM, L=1000, Error filter, its prompt; Round 25B code), auto_sb (Round 28 code path),
+    sb_matched (ONE sentence BM25+PRF search for the whole question with budget 800 x k, k = auto_sb's step count),
+    sb_once (800 tokens). Primary score: of_scores(st_clean(raw)) for every arm; <arm>_rawf1 = F1 on the raw output.
+    <arm>_s = selection + read + answer seconds (auto_sb includes the split)."""
+    import hashlib
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**FAIR_DEFAULT, **(getattr(ctx, "fair", None) or {})}
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    train = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train")
+    pool = mh_pool(train)
+    shots = []
+    for i in AUTO_SHOTS:
+        dd = train[i]["question_decomposition"]
+        shots.append((train[i]["question"], [st_question(d["question"], [f"#{k + 1}" for k in range(len(dd))]) for d in dd]))
+    order, nl, clock = mh_split(data, 23), R.enc(tok, "\n"), time.perf_counter
+    arms = ["oprm", "auto_sb", "sb_matched", "sb_once"]
+    t0, rows = clock(), []
+    for pos in range(*T["samples"]):
+        if clock() - t0 > T["budget_s"]:
+            print(f"[fair] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = clock(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, para = mh_render(tok, r0, man, False)
+        qs = r0["question"].strip()
+        dec = r0["question_decomposition"]
+        gold = [(p["s"], p["e"]) for p in para if p["gold"]]
+        row = {"task": "fair", "sample": pos, "index": j, "id": r0["id"], "hops": len(dec), "answers": answers,
+               "question": qs, "true_steps": [d["answer"] for d in dec],
+               "book_sha": hashlib.sha1(json.dumps([[m[0], m[1]] for m in man]).encode()).hexdigest()[:16]}
+
+        def put(a, raw, sec, ntok, spans):
+            sc = of_scores(st_clean(raw), answers)
+            row[a], row[a + "_em"], row[a + "_rawf1"] = sc["f1"], sc["em"], of_scores(raw, answers)["f1"]
+            row[a + "_s"], row[a + "_tokens"] = sec, ntok
+            row[a + "_touch"] = [any(u < e_ and v > s_ for u, v in spans) for s_, e_ in gold]
+            txt = lb_norm(" ".join(tok.decode(body[u:v]) for u, v in spans))
+            row[a + "_has"] = any(lb_norm(x) and lb_norm(x) in txt for x in answers)
+
+        # OPRM as published (Round 25B call, only the chosen chunk decoded)
+        tc = clock()
+        pre_i, q_i = of_prompt(tok, qs, idk=True)
+        out, dg = oprm_f(model, tok, pre_i, body, q_i, T["L"], True, T["max_new"], "chosen")
+        put("oprm", out, clock() - tc, T["L"], [dg["spans"][dg["chosen"]]])
+        row["oprm_out"], row["oprm_chosen"], row["oprm_err"] = out, dg["chosen"], dg["n_error"]
+        del out, dg
+        torch.cuda.empty_cache()
+
+        tc = clock()
+        _, starts, ends = _sentences(tok, body)
+        sp = list(zip(starts, ends))
+        sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+        idx_s = clock() - tc
+
+        def ask(question, sel):
+            pre, q = of_prompt(tok, question, idk=False)
+            x = [t for a, b in sel for t in body[a:b] + nl]
+            st_, _ = prefill(model, pre + x, len(pre) + len(x), None)
+            h_, pkv_, _, _ = of_first(model, q, st_)
+            return of_decode(model, tok, h_, pkv_, T["max_new"]), len(x)
+
+        # auto_sb: Round 28 path (split, then per step a fresh 800-token search and an empty-state read)
+        tc = clock()
+        ids = R.enc(tok, au_prompt(shots, qs))
+        st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+        h, pkv, _, _ = of_first(model, ids[-1:], st)
+        row["plan_raw"] = of_decode(model, tok, h, pkv, T["plan_new"])
+        del st, h, pkv
+        row["auto_subs"] = au_parse(row["plan_raw"], qs, T["max_steps"])
+        row["plan_s"] = clock() - tc
+        got, qq, raws, ntok, allsel = [], [], [], 0, []
+        for sub in row["auto_subs"]:
+            qk = au_fill(sub, got)
+            sel = ob_fill(pa_prf(bm25_terms(qk), sdoc), sp, T["budget"], len(nl))
+            assert sum(b - a + len(nl) for a, b in sel) <= T["budget"]
+            raw, n = ask(qk, sel)
+            raws.append(raw)
+            got.append(st_clean(raw))
+            qq.append(qk)
+            ntok += n
+            allsel += sel
+        row["auto_sb_got"], row["auto_sb_q"], row["auto_sb_out"] = got, qq, raws
+        put("auto_sb", raws[-1], idx_s + clock() - tc, ntok, allsel)
+
+        k = len(row["auto_subs"])
+        for a, bud in (("sb_matched", T["budget"] * k), ("sb_once", T["budget"])):
+            tc = clock()
+            sel = ob_fill(pa_prf(bm25_terms(qs), sdoc), sp, bud, len(nl))
+            assert sum(b - a_ + len(nl) for a_, b in sel) <= bud
+            raw, n = ask(qs, sel)
+            put(a, raw, idx_s + clock() - tc, n, sel)
+            row[a + "_out"], row[a + "_budget"] = raw, bud
+        torch.cuda.empty_cache()
+        row["wall_s"] = clock() - tp
+        rows.append(row)
+        log(ctx, "fair_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, {k} auto steps, oprm {row['oprm_s']:.0f}s, "
+              f"{row['wall_s']:.0f}s) done", flush=True)
+    if rows:
+        print(f"[fair] n={len(rows)} ({clock() - t0:.0f}s)", flush=True)
+        log(ctx, "fair", n=len(rows), settings=T)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -4469,7 +4585,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair}
 
 
 def main(argv=None):
@@ -4500,6 +4616,7 @@ def main(argv=None):
     ap.add_argument("--steps", help='JSON overrides for steps (Round 26), e.g. {"samples": [400, 402]}')
     ap.add_argument("--para", help='JSON overrides for para (Round 27), e.g. {"samples": [940, 942]}')
     ap.add_argument("--auto", help='JSON overrides for auto (Round 28), e.g. {"samples": [400, 403]}')
+    ap.add_argument("--fair", help='JSON overrides for fair (Round 29), e.g. {"samples": [400, 403]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4540,6 +4657,7 @@ def main(argv=None):
     ctx.steps = json.loads(args.steps) if args.steps else None
     ctx.para = json.loads(args.para) if args.para else None
     ctx.auto = json.loads(args.auto) if args.auto else None
+    ctx.fair = json.loads(args.fair) if args.fair else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []
