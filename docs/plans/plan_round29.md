@@ -1,0 +1,78 @@
+# Round 29 plan: is the split re-read fair? Against OPRM and against reading more (written 2026-12-19, before code)
+
+User: "Yes, plan it" (2026-12-19), after Round 28. PLAN ONLY: no code written, nothing pushed, not pre-registered yet.
+
+## Why
+Round 28 (pre-registered, n=300) showed the model's own split (auto_sb) beats one search (sb_once): 26.8 vs 21.2 F1,
+p=0.014. Two questions stay open, both written as caveats in the paper (Section "Splitting the question"):
+1. **Is it the splitting or just reading more?** auto_sb reads 800 tokens per step, about 2.75 steps, so about 2,200
+   reader tokens; sb_once reads 800.
+2. **Does it close the gap to OPRM as published?** Round 25B: sb_fill 18.0 vs OPRM 20.9 (H1 failed). Round 28 had no
+   OPRM arm and used other questions.
+
+## Novelty
+Nothing new in the method; this is a fairness test of Round 28. Decomposition with per-step retrieval is known
+(self-ask 2210.03350, least-to-most 2205.10625, IRCoT 2212.10509, EfficientRAG 2408.04259; docs/references.md R28-*).
+The comparison with OPRM (chunked prefill from an empty state, arXiv 2505.07793) for a
+frozen recurrent reader at 128K is, as far as our Round 28 search found, not reported elsewhere. No new search planned
+unless the design changes.
+
+## Data
+MuSiQue-Ans dev, same pinned revision and permutation (seed 23), positions 1390-1789: 400 questions no method has
+answered. Same 128K books (training-split padding). n fixed at 400.
+
+## Arms (one row per question)
+- **oprm**: OPRM as published, frozen from Round 25B (L=1000, Error filter, entropy choice, its LongBench prompt with
+  the Error sentence, 20 new tokens). Reuse oprm_f / of_* code unchanged.
+- **auto_sb**: Round 28 unchanged (4-shot split, rows 0/13900/14547/18123, greedy 90 tokens, <=5 steps, fallback whole
+  question; per step sentence BM25+PRF 800 tokens, empty-state read; OPRM prompt without the Error sentence).
+- **sb_matched** (new): ONE sentence BM25+PRF search for the whole question with budget 800 x k, where k is the number
+  of steps auto_sb wrote for that question (k=1 -> 800). Read once, same prompt as auto_sb. This holds total reader
+  tokens equal per question.
+- **sb_once**: Round 28 unchanged (800 tokens), kept for continuity with Round 28.
+Each method keeps the prompt it was validated with (OPRM: with Error sentence, as in Round 25B; ours: as in Round 28).
+This is disclosed; it is the fair "each at its own best" comparison.
+
+## Score
+Token F1 of the cleaned answer, Round 28's cleaner for our arms, Round 25B's scorer for oprm (both use of_scores;
+check they agree on a shared fixture before pre-registration). Exact match secondary.
+
+## Rules (to be frozen before any test row)
+Overall alpha 0.05 split in two families, 0.025 each:
+- **Family A, splitting vs reading more.** A1: auto_sb - sb_matched > 0, sign-flip p < 0.025 (100,000 flips, seed 29).
+- **Family B, against OPRM, fixed order, stop at first failure.** B1 not worse: auto_sb - oprm, lower end of the
+  97.5% paired bootstrap interval > -0.05 (same margin as Round 25B). B2 better: sign-flip p < 0.025.
+Exploratory (unadjusted): sb_matched - sb_once (does reading more help at all), F1 by 2/3/4 hops, per-question time,
+answer-in-text rates.
+No score comparison before 400/400 rows; missing positions are rerun with the same code before any verdict.
+
+## Power (from our own data, before any Round 29 row)
+Paired SD of F1 differences: 0.39 (Round 28, auto_sb - sb_once), 0.41 (Round 25B, sb_fill - oprm).
+Guess for auto_sb - oprm: Round 28 gain +0.055 minus Round 25B gap -0.03 = about +0.025.
+- B1 (not worse by 0.05) if the true difference is +0.025: about 0.9 at n=400.
+- B2 (better) if +0.025: about 0.2, so B2 will most likely be inconclusive; we say so now.
+- A1 at alpha 0.025, n=400: power 0.47 / 0.68 / 0.84 for a true +0.04 / +0.05 / +0.06 (SD 0.37). Reading more may
+  explain part of Round 28's gain, so A1 may well fail; that is an answer too.
+
+## Cost (from Rounds 25B and 28 timings, T4)
+About 230 s per question for oprm plus about 30 s for the other three arms: about 260 s per question, about 29 GPU-h
+for 400. Account use this week so far about 5 h (justtayyab) and about 2 h (muhammadmobeennasir) of about 30 h each,
+so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a time. Wall time about 8 hours.
+
+## Steps
+1. Code: stage_fair in src/big_pager_rwkv7.py reusing oprm_f and stage_auto's pieces (no change to either); sb_matched
+   via sent_select with budget 800 x k. Unit test with the fake model (tools/tests/test_fair.py): oprm and auto_sb
+   reproduce Round 25B / Round 28 outputs on cached fixtures; sb_matched budget = 800 x k.
+2. Smoke on dev positions 400-402 (never scored): every arm runs, oprm answers match Round 25B's smoke style, timings.
+3. Pre-register: DATA.md row, this plan's rules frozen, stats_r29.py (refuses scores before 400/400), commit hash.
+4. Push 8 jobs (fair1-8), watcher with RD=round29.
+5. At 400/400: stats_r29.py, DATA.md, paper section "Splitting the question" and its caveats, report.
+
+## Risks
+- OPRM is the long pole (about 90% of GPU time). A dropped job means rerunning only its positions.
+- sb_matched at 2,200-4,000 tokens: the reader may do worse with more text (Round 25B sb_L at 1,000 tokens was no better
+  than sb_fill at 800). That would favour auto_sb for a reason worth reporting, not hiding.
+- Prompts differ between oprm and our arms (disclosed above).
+
+## Log
+- 2026-12-19: plan written. Waiting for the user's go-ahead to write code and spend about 29 GPU-h.
