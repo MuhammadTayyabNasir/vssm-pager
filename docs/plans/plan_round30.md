@@ -1,0 +1,84 @@
+# Round 30 plan: OPRM as published on BABILong (written 2026-12-20, before code)
+
+User: "Yes, plan it" (2026-12-20), after the fresh Claude review (docs/review/review_fresh_2026_12_20.md, score 3/10).
+PLAN ONLY: no code, nothing pushed, not pre-registered.
+
+## Why
+The review's first major point: every BABILong "beats OPRM" result (Rounds 11-22) uses OUR OPRM: no Error filter, our
+BABILong prompt, and chunks of 2K-32K. OPRM run as published (Round 25: their LongBench prompt, Error filter, 1K chunks,
+reproduced on LongBench MuSiQue 11.0 -> 25.2 F1) was only ever run on MuSiQue, where our method was not shown
+non-inferior (Round 25B: 18.0 vs 20.9 F1). In Round 21, OPRM got better as chunks shrank (qa4 0.10 at 32K -> 0.45 at 2K),
+and the sweep stopped at 2K. So the BABILong headline may be a weak-baseline effect. This round tests it.
+
+## What OPRM's authors did (checked 2026-12-20, arXiv 2505.07793 v2, HTML read in full by a fetch agent)
+- They never evaluate on BABILong (benchmarks: associative recall, LongBench / LongBench-E, LongBench v2, InfiniteBench,
+  NIAH, SQuAD-based document retrieval). So "as published" on BABILong can only mean: their method and their QA prompt.
+- Chunk size L is tuned per model from {1000, 2000, 3000} on LongBench; no experiment uses L < 1000.
+- The Error filter is used for their document-QA tasks (single- and multi-document QA), not for summarisation or code.
+  BABILong is document QA, so the filter applies.
+Our choice, fixed now: L = 1000 (their smallest setting; best in our Round 25 A2 on LongBench and A3 at 128K), the
+Error filter on, their LongBench multi-document QA prompt (of_prompt with idk=True), 20 new tokens, chosen chunk only
+decoded. This is the exact Round 25B call (oprm_f), only the text changes. No dev tuning of L: 1K was already chosen twice
+on other data, and tuning on BABILong would need about 8 extra GPU-h.
+
+## Novelty
+Not a method round; it is a baseline-strength check that a reviewer asked for. No new literature search needed.
+
+## Data
+RMT-team/babilong-1k-samples, config 128k, tasks qa1-qa5, samples 600-649 (n = 50 per task, 250 in all). The highest
+sample used before is 599 (Round 17e used 500-599 for qa2/qa3; Round 22 used 500-549 for all tasks), so 600-649 is
+fresh for every method. n is fixed.
+
+## Arms
+- **oprm_pub**: OPRM as published (above). An "Error" answer counts as wrong.
+- **sg16**: the sentence name-link rule, frozen since Round 17e, run through stage_mfgold unchanged (the Round 22 path,
+  with conds sg16, sb_fill, qonly), our BABILong prompt.
+- **sb_fill**: sentence BM25+PRF, 800 tokens, same stage (secondary).
+- **qonly**: question only (floor check).
+Each method uses the prompt it was built for (as in Round 22 and Round 29); disclosed.
+
+## Score
+babi_ok (the target word in the answer), the BABILong scorer used for every BABILong result in the paper, for every arm.
+
+## Rules (to be frozen before any test row)
+- **PRIMARY P1:** sg16 vs oprm_pub pooled over the 250 questions, exact two-sided McNemar, p < 0.05; the direction is
+  read after the test. If sg16 wins: the BABILong claim survives OPRM as published. If OPRM wins: the paper says the
+  BABILong advantage was a weak-baseline effect and drops it from the abstract. If neither: say so.
+- Secondary (Holm over the 5 tasks): sg16 vs oprm_pub per task. Exploratory: sb_fill vs oprm_pub pooled; oprm_pub vs
+  Round 22's OPRM on different questions (descriptive only); share of questions where every chunk said Error.
+- No comparison before 250/250 rows; missing rows are rerun with the same code.
+
+## Power
+Round 22 (same tasks, our OPRM): sg16 +0.28 pooled, wins/losses 67/13 of 191. If the published OPRM halves that gap
+(+0.14) with about 25% discordant pairs, P1 has power above 0.95 at n = 250. If the two are truly tied, P1 will be
+inconclusive, which is itself the answer to the reviewer.
+
+## Cost (from Round 25B timings, T4)
+oprm_pub about 230 s per 128K question (131 chunks of 1K + the chosen one): about 16 GPU-h for 250. The sentence arms
+cost about 40 s per question including the index (Round 22: 6,000 s cap for 150): about 3 GPU-h. Total about 19 GPU-h,
+in 6 jobs (one per task for OPRM, qa1-qa5 50 questions each at about 3.2 h; one job for all sentence arms).
+Kaggle allows 2 GPU jobs at a time per account.
+
+Quota: after Round 29 (8 x about 3.7 h) this week's use will be about 20 h (justtayyab) and 17 h (muhammadmobeennasir)
+of about 30 h each, so about 23 h left in total. Rule fixed now: start Round 30 this week only if Round 29 needs no
+reruns and at least 20 GPU-h remain across both accounts; otherwise after the reset on Saturday 2026-12-26.
+
+## Steps
+1. Code: a small stage `oprmbabi` that loads BABILong-1k like stage_oprmsweep, builds OPRM's prompt from the BABILong
+   context and question (of_prompt idk=True), calls oprm_f(L=1000, idk=True, 20 tokens, "chosen") and scores with
+   babi_ok; logs the chosen chunk, the Error count and seconds. No change to oprm_f, stage_mfgold or babi_ok.
+2. Test on CPU with a fake model (tools/tests/test_oprmbabi.py): prompt text, chunk cuts, Error handling, scoring.
+3. Smoke on already-used samples (qa1 and qa3 128K, samples 0-1): every arm runs; OPRM time per question.
+4. Fresh Claude review (no Codex; memory rule) of the code and the stats script, then pre-register (DATA.md row,
+   code blob, stats_r30.py hash).
+5. Push, watch, analyse at 250/250, write into the paper (abstract, claims, Section on OPRM, Limitations).
+
+## Risks
+- OPRM's LongBench prompt calls the context "passages"; BABILong's book is one story with facts inside. That is how a
+  user of OPRM would run it on new data; we keep it and say so.
+- If many chunks answer something other than Error (the facts are short and the filler is a novel), the entropy choice
+  may pick a wrong chunk: that is the method, not a bug.
+- The quota is tight this week; the start rule above handles it.
+
+## Log
+- 2026-12-20: plan written. Waiting for the user's go-ahead to build it and spend about 19 GPU-h.
