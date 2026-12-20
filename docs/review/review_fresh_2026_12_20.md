@@ -112,3 +112,17 @@ A frozen RWKV-7 7.2B model mostly cannot answer BABILong questions about facts f
 **Score: 3 / 10 (reject in current form).**
 
 Verdict: a careful, honest measurement study whose clear wins are limited to synthetic bAbI text against a not-fully-tuned OPRM. On real multi-hop text it is inconclusive or confounded, it omits a contradicting Mamba-2 result, and it is still a draft with TODOs, at twice the page limit. Reframing it as a diagnostic or negative-results paper, running OPRM-as-published (1K) on BABILong, and completing Round 29 would make it a credible workshop or findings-track submission.
+
+## 6. Response log (author side)
+
+2026-12-20, writing fixes that need no new run (paper/main.tex, PDF rebuilt, no overfull boxes, no TODO boxes):
+- M4 fixed: Table 10 has an NB-clean column (Codestral qa3 0.04 vs NoteBank 0.13, qa2 0.02; RULER 0.71/0.62/0.68; 2.9B not run); Section 5.11 says the reset alone hurts on Mamba-2 and does not carry over.
+- M5 fixed: Claim 1 no longer says "largest single effect"; it gives qa1 (storage unit matters more), qa2 (no reset effect) and Mamba-2 (reset hurts). Section 5.2 ends "the storage unit and, on RWKV-7, the empty-state re-read". The RULER NB-clean numbers are now in Table 10.
+- M6 fixed: the 2.9B sentence now says graph_auto is n.s.; the significant contrast is the word-list graph (0.26 vs 0.08, +11/-2, p=0.023), with the word list disclosed.
+- M7 fixed: the introduction says state fusion did not help on the one BABILong task tried (qa1).
+- M8 fixed: the qa3 graph_auto vs OPRM contrast is marked fragile (0.25 in the rerun).
+- M9 fixed: "remaining loss is largely the entropy rule" replaced by the chance caveat; no chance baseline measured.
+- M11 partly fixed: both TODO boxes removed (Related-work items kept as a LaTeX comment for before submission); date 2026-12-20; abstract 824 -> 274 words. Length (23 pages) not yet cut.
+- Minors fixed: 2 (Section 5.1 retitled: "our OPRM"), 5 (pre-specification statement lists 25B, 28, 29; 26/27 rules fixed), 6 (appendix count to Round 28), 10 (sentence rule needs no model read), 13 (distractors: a third to more than half), 16 (overfull boxes).
+- Claim 1 and the abstract now say the BABILong OPRM is our variant (no Error filter, our prompt, 2K-32K); Claim 4 says "no difference detected, no equivalence margin" instead of "as much as human splits".
+- Still open: M1 (Round 30: OPRM as published on BABILong, built, waiting for quota), M2 (title and framing, after Rounds 29/30), M3 (Round 29 running), M10 (NoteBank port not validated; no standard RAG baseline), M11 length, minors 1, 3, 4, 7, 8, 9, 11, 12, 14, 15, 17, 18, 19.
