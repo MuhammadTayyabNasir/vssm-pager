@@ -92,3 +92,6 @@ so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a t
   print sb_matched_s + plan_s. Not changed: the plan's 'fixture comparison' for OPRM is replaced by the fact that
   stage_fair makes the same oprm_f call as stage_oftest (L=1000, idk=True, 20 tokens, 'chosen'; checked by test
   and by Codex), whose chosen-only path matched full decoding 3/3 in the Round 25B smoke. Code (src) unchanged.
+- 2026-12-20: smoke passed (3/3, failed stages none; auto_sb/sb_once answers identical to Round 28 autosmoke on 400-402;
+  OPRM 538 s first question (warm-up), then 230 s). PRE-REGISTERED: DATA.md row; code blob 6dcf136c5584f84a; stats sha256
+  e39f3995130f04d7; n = 400 fixed. fair1-8 pushed after this commit.
