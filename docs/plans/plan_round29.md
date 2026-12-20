@@ -95,3 +95,7 @@ so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a t
 - 2026-12-20: smoke passed (3/3, failed stages none; auto_sb/sb_once answers identical to Round 28 autosmoke on 400-402;
   OPRM 538 s first question (warm-up), then 230 s). PRE-REGISTERED: DATA.md row; code blob 6dcf136c5584f84a; stats sha256
   e39f3995130f04d7; n = 400 fixed. fair1-8 pushed after this commit.
+- 2026-12-20 16:53 PKT (user: "update"): fair1, fair2, fair5, fair6 COMPLETE, 50/50 rows each, failed stages none
+  (12,459 / 13,285 / 14,606 / 12,464 s); 200/400 in, scores not looked at. fair3, fair4 (account 1) and fair7, fair8
+  (account 2) pushed 16:55-17:00 PKT (two pushes retried after a connection reset; one version each). No background
+  watcher (user rule): statuses are checked when the user asks.
