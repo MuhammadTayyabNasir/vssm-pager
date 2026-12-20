@@ -91,3 +91,10 @@ reruns and at least 20 GPU-h remain across both accounts; otherwise after the re
      stage_oprmbabi on the same 50 questions; smoke obsmoke on qa1/qa3 samples 0-1.
   3. stats_r30.py: Holm step-down fixed (after the first non-significant task the rest are n.s.), found on simulated data.
   tools/tests/test_oprmbabi.py PASSED. Fresh Claude review of code and stats running (Codex no longer used).
+- 2026-12-20: fresh Claude review of code and stats (docs/review/review_r30_fresh.md): code matches the plan, McNemar and
+  Holm correct, no crash risk. ONE real unfairness, fixed before any row: the 6-word scorer cut off OPRM's natural qa4
+  sentence ('The kitchen is east of the bedroom', target at word 7) and gave a 20-token list credit for any item.
+  New PRIMARY scorer for every arm (stats_r30.py fw): the FIRST word of the first non-empty line that is a possible
+  answer of the task (all targets of its 50 test rows) and not a word of the question; correct if it equals the
+  target. s6 and babi_ok are secondary. Checked on hand cases (qa1/qa4/qa5 sentences, lists, Error). The smoke will be
+  read for OPRM's real answer styles before pre-registration; any further scorer change must come before then.
