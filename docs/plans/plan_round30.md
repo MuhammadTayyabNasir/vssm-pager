@@ -1,7 +1,7 @@
 # Round 30 plan: OPRM as published on BABILong (written 2026-12-20, before code)
 
 User: "Yes, plan it" (2026-12-20), after the fresh Claude review (docs/review/review_fresh_2026_12_20.md, score 3/10).
-PLAN ONLY: no code, nothing pushed, not pre-registered.
+User go-ahead to build: "Yes, build it" (2026-12-20). Not pre-registered; nothing pushed.
 
 ## Why
 The review's first major point: every BABILong "beats OPRM" result (Rounds 11-22) uses OUR OPRM: no Error filter, our
@@ -82,3 +82,12 @@ reruns and at least 20 GPU-h remain across both accounts; otherwise after the re
 
 ## Log
 - 2026-12-20: plan written. Waiting for the user's go-ahead to build it and spend about 19 GPU-h.
+- 2026-12-20 (user: "Yes, build it"): built, nothing pushed. Changes before any row, with reasons:
+  1. SCORER: babi_ok reads only the first 3 words, but OPRM's prompt invites full sentences ('Mary is in the bathroom'),
+     which babi_ok would mark wrong. Primary scorer for EVERY arm is now ob_score6 (target among the first 6 words of
+     the first non-empty line, 'Answer:' removed), recomputed in stats_r30.py from the logged raw outputs; babi_ok is
+     reported as secondary. Our sentence arms decode at most 5 tokens (stage_mfgold max_new), OPRM 20, as published.
+  2. JOBS: one job per task (ob1-ob5), each running stage_mfgold (sg16, sb_fill, qonly; Round 22 path unchanged) then
+     stage_oprmbabi on the same 50 questions; smoke obsmoke on qa1/qa3 samples 0-1.
+  3. stats_r30.py: Holm step-down fixed (after the first non-significant task the rest are n.s.), found on simulated data.
+  tools/tests/test_oprmbabi.py PASSED. Fresh Claude review of code and stats running (Codex no longer used).

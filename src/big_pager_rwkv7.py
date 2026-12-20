@@ -4455,6 +4455,56 @@ def stage_fair(ctx):
 
 
 # --------------------------------------------------------------------------
+# Round 30 (2026-12-20): OPRM as published on BABILong. Plan and rules: docs/plans/plan_round30.md (fixed before code).
+# --------------------------------------------------------------------------
+OB_DEFAULT = {"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1"], "samples": [600, 650],
+              "L": 1000, "max_new": 20, "budget_s": 40000}
+
+
+def ob_score6(out, target):
+    """Round 30 primary scorer for EVERY arm: the target among the first 6 words of the first non-empty line, after an
+    'Answer:'/'Response:' prefix is removed (OPRM's prompt invites 'Mary is in the bathroom'; babi_ok reads 3 words)."""
+    import re
+    line = next((ln for ln in out.split("\n") if ln.strip()), "")
+    line = re.sub(r"^\s*(answer|response)\s*:\s*", "", line, flags=re.I)
+    return int(target.lower() in re.findall(r"[a-z]+", line.lower())[:6])
+
+
+@torch.no_grad()
+def stage_oprmbabi(ctx):
+    """Round 30: OPRM as published (Round 25B call: their LongBench QA prompt with the Error sentence, L=1000 chunks
+    padded, first-token entropy over non-Error chunks, only the chosen chunk decoded, 20 tokens) on BABILong-1k.
+    Logs oprm_pub (ob_score6), oprm_pub_ok3 (babi_ok), the raw output, chosen chunk, Error count, seconds."""
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**OB_DEFAULT, **(getattr(ctx, "oprmbabi", None) or {})}
+    t_start = time.perf_counter()
+    for task in T["tasks"]:
+        data = load_dataset(T["dataset"], T["config"], split=task)
+        rows = []
+        for j in range(*T["samples"]):
+            if time.perf_counter() - t_start > T["budget_s"]:
+                print(f"[oprmbabi] time budget reached after {len(rows)} samples", flush=True)
+                break
+            tp, r0 = time.perf_counter(), data[j]
+            body = R.enc(tok, r0["input"].strip())
+            pre, q = of_prompt(tok, r0["question"].strip(), idk=True)
+            out, dg = oprm_f(model, tok, pre, body, q, T["L"], True, T["max_new"], "chosen")
+            row = {"task": task, "sample": j, "target": r0["target"], "question": r0["question"], "length": len(body),
+                   "oprm_pub": ob_score6(out, r0["target"]), "oprm_pub_ok3": babi_ok(out, r0["target"]),
+                   "oprm_pub_out": out, "oprm_pub_chosen": dg["chosen"], "oprm_pub_n": dg["n_chunks"],
+                   "oprm_pub_err": dg["n_error"], "oprm_pub_s": time.perf_counter() - tp}
+            rows.append(row)
+            log(ctx, "oprmbabi_row", **row)
+            print(f"    [{len(rows)}] {task} #{j} want {r0['target']!r} got {out.strip()[:40]!r} -> {row['oprm_pub']} "
+                  f"(err {dg['n_error']}/{dg['n_chunks']}, {row['oprm_pub_s']:.0f}s)", flush=True)
+            torch.cuda.empty_cache()
+        if rows:
+            print(f"[oprmbabi] {task} n={len(rows)} acc {sum(r['oprm_pub'] for r in rows) / len(rows):.2f}", flush=True)
+            log(ctx, "oprmbabi", task=task, n=len(rows), settings=T)
+
+
+# --------------------------------------------------------------------------
 # Round 24 (2026-12-14): role-probe feasibility. Plan and go/stop rule: docs/plans/plan_round24.md (fixed before code).
 # --------------------------------------------------------------------------
 RP_LAYERS = (4, 8, 12, 16, 20, 24, 28, 31)
@@ -4585,7 +4635,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair, "oprmbabi": stage_oprmbabi}
 
 
 def main(argv=None):
@@ -4617,6 +4667,7 @@ def main(argv=None):
     ap.add_argument("--para", help='JSON overrides for para (Round 27), e.g. {"samples": [940, 942]}')
     ap.add_argument("--auto", help='JSON overrides for auto (Round 28), e.g. {"samples": [400, 403]}')
     ap.add_argument("--fair", help='JSON overrides for fair (Round 29), e.g. {"samples": [400, 403]}')
+    ap.add_argument("--oprmbabi", help='JSON overrides for oprmbabi (Round 30), e.g. {"tasks": ["qa1"], "samples": [0, 2]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4658,6 +4709,7 @@ def main(argv=None):
     ctx.para = json.loads(args.para) if args.para else None
     ctx.auto = json.loads(args.auto) if args.auto else None
     ctx.fair = json.loads(args.fair) if args.fair else None
+    ctx.oprmbabi = json.loads(args.oprmbabi) if args.oprmbabi else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

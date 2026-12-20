@@ -445,6 +445,25 @@ JOBS = {
               ["--stages", "fair", "--fair", json.dumps({"samples": [1690, 1740], "budget_s": 30000})]),
     "fair8": ("Round 29 (pre-registered): split re-read vs OPRM vs matched tokens, MuSiQue-Ans dev perm positions 1740-1789 at 128K",
               ["--stages", "fair", "--fair", json.dumps({"samples": [1740, 1790], "budget_s": 30000})]),
+    # Round 30 (2026-12-20): OPRM as published on BABILong-1k 128k samples 600-649 vs the frozen sentence arms (plan_round30.md)
+    "obsmoke": ("Round 30 smoke: sentence arms + OPRM as published, BABILong-1k qa1/qa3 128k samples 0-1 (already used, no claim)",
+                ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa3"], "samples": [0, 2], "budget_s": 3000, "conds": ["sg16", "sb_fill", "qonly"]}),
+                 "--oprmbabi", json.dumps({"tasks": ["qa1", "qa3"], "samples": [0, 2], "budget_s": 6000})]),
+    "ob1": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa1 128k samples 600-649",
+            ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
+             "--oprmbabi", json.dumps({"tasks": ["qa1"], "samples": [600, 650], "budget_s": 30000})]),
+    "ob2": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa2 128k samples 600-649",
+            ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa2"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
+             "--oprmbabi", json.dumps({"tasks": ["qa2"], "samples": [600, 650], "budget_s": 30000})]),
+    "ob3": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa3 128k samples 600-649",
+            ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa3"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
+             "--oprmbabi", json.dumps({"tasks": ["qa3"], "samples": [600, 650], "budget_s": 30000})]),
+    "ob4": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa4 128k samples 600-649",
+            ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa4"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
+             "--oprmbabi", json.dumps({"tasks": ["qa4"], "samples": [600, 650], "budget_s": 30000})]),
+    "ob5": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa5 128k samples 600-649",
+            ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa5"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
+             "--oprmbabi", json.dumps({"tasks": ["qa5"], "samples": [600, 650], "budget_s": 30000})]),
 }
 OWNER = os.environ.get("OWNER", "justtayyab")
 EXTRA = ["big_baseline.py", "big_pager.py", "big_probe.py", "logger.py"]  # the code dataset's files, embedded for the 2nd account
