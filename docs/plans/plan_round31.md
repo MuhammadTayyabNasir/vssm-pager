@@ -58,3 +58,4 @@ Round 30 (19 GPU-h) then waits for the reset on 2026-12-26.
   build + query, per question; (2) stored states are also queried in batches of 32, 64 and 131, fastest counts, so that
   cached OPRM is timed at its best; (3) sweep: sizes 4/8/16 on 2 questions. Part A and rule C unchanged.
 - 2026-12-21 PRE-REGISTERED: code blob 7887684bdd294755, stats_r31.py sha f291d9be07ba260f, rule C as written above, DATA.md row added. Jobs sh1 (account 1), sh2 and optime (account 2) pushed after this commit.
+- 2026-12-21 09:23 PKT: sh1, sh2, optime v1 pushed, all RUNNING. Expected end about 11:45-12:00 PKT.
