@@ -98,3 +98,4 @@ reruns and at least 20 GPU-h remain across both accounts; otherwise after the re
   answer of the task (all targets of its 50 test rows) and not a word of the question; correct if it equals the
   target. s6 and babi_ok are secondary. Checked on hand cases (qa1/qa4/qa5 sentences, lists, Error). The smoke will be
   read for OPRM's real answer styles before pre-registration; any further scorer change must come before then.
+- 2026-12-21 08:2x PKT: smoke obsmoke v1 pushed on account 1 (justtayyab), RUNNING. Code blob c5437fc69dbac1ce; test_oprmbabi passed. Quota reported by the user before the smoke: 10 h 29 min (account 1), 12 h (account 2). Not pre-registered yet. Planned split: 2 of ob1-ob5 on account 1, 3 on account 2 (about 3.8 h each), so account 2 is tight.
