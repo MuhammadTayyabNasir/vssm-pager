@@ -100,3 +100,8 @@ reruns and at least 20 GPU-h remain across both accounts; otherwise after the re
   read for OPRM's real answer styles before pre-registration; any further scorer change must come before then.
 - 2026-12-21 08:2x PKT: smoke obsmoke v1 pushed on account 1 (justtayyab), RUNNING. Code blob c5437fc69dbac1ce; test_oprmbabi passed. Quota reported by the user before the smoke: 10 h 29 min (account 1), 12 h (account 2). Not pre-registered yet. Planned split: 2 of ob1-ob5 on account 1, 3 on account 2 (about 3.8 h each), so account 2 is tight.
 - 2026-12-21: smoke obsmoke v1 COMPLETE, downloaded to results/raw/round30/obsmoke. Full run waits for the quota reset (2026-12-26); Round 31 goes first (user decision).
+- 2026-12-21 smoke check: sg16 0/4, sb_fill 1/4, OPRM 0/4 under the target-word reading (n=4, no claim). Checked for a bug:
+  the only shared function changed since Round 22 (cf1x8k) that these arms use is sent_select, and only by options that are off by
+  default. Both qa1 questions have large sg16 selections (181, 233 tokens); in earlier runs such questions score
+  0.29-0.36 against 0.93-0.97 when the selection is under 150 tokens. With qa3 near 0.45, 0/4 is unlucky, not a fault.
+  OPRM answers in sentences, places or a repeated "Response:"; about 200 s per question.
