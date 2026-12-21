@@ -4631,11 +4631,323 @@ def stage_roleprobe(ctx):
     log(ctx, "roleprobe", **res, wall_s=time.perf_counter() - t0)
 
 
+# --------------------------------------------------------------------------
+# Round 31 (2026-12-21): short reads without splitting, and OPRM's clock batched / with stored states.
+# Plan and rules: docs/plans/plan_round31.md (fixed before code).
+# --------------------------------------------------------------------------
+SH_DEFAULT = {"samples": [1790, 1990], "budget": 800, "max_new": 20, "plan_new": 90, "max_steps": 5,
+              "length": 131072, "budget_s": 36000}
+
+
+def sh_groups(order, spans, budget, nl_len, k):
+    """k disjoint selections along one ranking: group 1 = ob_fill(order), group 2 = ob_fill(rest), ... (book order)."""
+    left, out = list(order), []
+    for _ in range(k):
+        sel = ob_fill(left, spans, budget, nl_len)
+        used = set(sel)
+        left = [i for i in left if spans[i] not in used]
+        out.append(sel)
+    return out
+
+
+def mu_setup(tok):
+    """MuSiQue dev/train as in stage_fair: (data, order, pool, 4-shot examples)."""
+    from datasets import load_dataset
+    data = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="validation")
+    train = load_dataset(MH_DEFAULT["dataset"], revision=MH_REV, split="train")
+    shots = []
+    for i in AUTO_SHOTS:
+        dd = train[i]["question_decomposition"]
+        shots.append((train[i]["question"], [st_question(d["question"], [f"#{k + 1}" for k in range(len(dd))]) for d in dd]))
+    return data, mh_split(data, 23), mh_pool(train), shots
+
+
+@torch.no_grad()
+def stage_short(ctx):
+    """Round 31 A: auto_sb (Rounds 28/29) vs k separate 800-token reads of the WHOLE question (sb_multi: our prompt,
+    lowest entropy; sb_multi_err: OPRM's prompt, Error filter and entropy). sb_once = read 1 of sb_multi."""
+    model, tok = ctx.model, ctx.tok
+    T = {**SH_DEFAULT, **(getattr(ctx, "short", None) or {})}
+    data, order, pool, shots = mu_setup(tok)
+    nl, clock = R.enc(tok, "\n"), time.perf_counter
+    t0, rows = clock(), []
+    for pos in range(*T["samples"]):
+        if clock() - t0 > T["budget_s"]:
+            print(f"[short] time budget reached after {len(rows)} samples", flush=True)
+            break
+        tp, j = clock(), order[pos]
+        r0 = data[j]
+        answers = [r0["answer"]] + list(r0.get("answer_aliases") or [])
+        man = mh_manifest(tok, r0, pool, T["length"], j)
+        _, body, _, _ = mh_render(tok, r0, man, False)
+        qs = r0["question"].strip()
+        row = {"task": "short", "sample": pos, "index": j, "id": r0["id"], "hops": len(r0["question_decomposition"]),
+               "answers": answers, "question": qs}
+        tc = clock()
+        _, starts, ends = _sentences(tok, body)
+        sp = list(zip(starts, ends))
+        sdoc = [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+        row["idx_s"] = clock() - tc
+
+        def ask(question, sel, idk):
+            pre, q = of_prompt(tok, question, idk=idk)
+            x = [t for a, b in sel for t in body[a:b] + nl]
+            st_, _ = prefill(model, pre + x, len(pre) + len(x), None)
+            h_, pkv_, e_, f_ = of_first(model, q, st_)
+            return of_decode(model, tok, h_, pkv_, T["max_new"]), e_, f_, len(x)
+
+        def put(a, raw, sec, n):
+            sc = of_scores(st_clean(raw), answers)
+            row[a], row[a + "_em"], row[a + "_out"], row[a + "_s"], row[a + "_tokens"] = sc["f1"], sc["em"], raw, sec, n
+
+        # auto_sb: stage_fair's path
+        tc = clock()
+        ids = R.enc(tok, au_prompt(shots, qs))
+        st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+        h, pkv, _, _ = of_first(model, ids[-1:], st)
+        row["plan_raw"] = of_decode(model, tok, h, pkv, T["plan_new"])
+        del st, h, pkv
+        subs = row["auto_subs"] = au_parse(row["plan_raw"], qs, T["max_steps"])
+        row["plan_s"] = clock() - tc
+        got, raws, n = [], [], 0
+        for sub in subs:
+            qk = au_fill(sub, got)
+            raw, _, _, m = ask(qk, ob_fill(pa_prf(bm25_terms(qk), sdoc), sp, T["budget"], len(nl)), False)
+            raws.append(raw)
+            got.append(st_clean(raw))
+            n += m
+        row["auto_sb_raws"] = raws
+        put("auto_sb", raws[-1], clock() - tc, n)
+
+        k = len(subs)
+        tc = clock()
+        groups = sh_groups(pa_prf(bm25_terms(qs), sdoc), sp, T["budget"], len(nl), k)
+        assert all(sum(b - a + len(nl) for a, b in g) <= T["budget"] for g in groups)
+        for a, idk in (("sb_multi", False), ("sb_multi_err", True)):
+            tc = clock()
+            reads = [ask(qs, g, idk) for g in groups]
+            best, kept = of_select([r[2] for r in reads], [r[1] for r in reads], idk)
+            put(a, reads[best][0], clock() - tc, sum(r[3] for r in reads))
+            row[a + "_best"], row[a + "_kept"] = best, len(kept)
+            row[a + "_raws"], row[a + "_ents"] = [r[0] for r in reads], [round(r[1], 4) for r in reads]
+            row[a + "_oracle"] = max(of_scores(st_clean(r[0]), answers)["f1"] for r in reads)
+            if not idk:
+                put("sb_once", reads[0][0], 0.0, reads[0][3])
+        torch.cuda.empty_cache()
+        row["wall_s"] = clock() - tp
+        rows.append(row)
+        log(ctx, "short_row", **row)
+        print(f"    [{len(rows)}] #{pos} ({row['hops']}hop, k={k}, {row['wall_s']:.0f}s) done", flush=True)
+    print(f"[short] n={len(rows)} ({clock() - t0:.0f}s)", flush=True)
+    log(ctx, "short", n=len(rows), settings=T)
+
+
+OT_DEFAULT = {"sweep": [1390, 1393], "samples": [1393, 1403], "sizes": [4, 8, 16, 32], "L": 1000, "budget": 800,
+              "max_new": 20, "plan_new": 90, "max_steps": 5, "length": 131072, "budget_s": 20000}
+
+
+def ot_sync():
+    for d in range(torch.cuda.device_count()):
+        torch.cuda.synchronize(d)
+
+
+def ot_run(model, batch, init=None):
+    """R.run_segment for a batch of equal-length id lists; init states carry the batch in dimension 0."""
+    P.states, P.init = {}, dict(init or {})
+    out = model.model(input_ids=torch.tensor(batch, device="cuda:0"), use_cache=True)
+    P.init = {}
+    st = dict(P.states)
+    assert all(v.shape[0] == len(batch) for v in st.values())
+    return out.last_hidden_state, st
+
+
+def ot_first(model, q, st, n):
+    """of_first for a batch of n states: (first-token log2 entropies, argmax first tokens)."""
+    h, _ = ot_run(model, [q] * n, st)
+    lg = model.lm_head(h[:, -1]).float()
+    p = torch.softmax(lg, -1)
+    e = -(torch.where(p > 0, p * torch.log2(p), torch.zeros_like(p))).sum(-1)
+    return e.tolist(), lg.argmax(-1).tolist()
+
+
+def ot_decode(model, tok, h, pkv, max_new, stop):
+    """of_decode that also ends once stop(text so far) is true."""
+    toks = []
+    for _ in range(max_new):
+        nxt = model.lm_head(h[:, -1:]).argmax(-1)
+        if int(nxt) == OF_EOS:
+            break
+        toks.append(int(nxt))
+        if stop(tok.decode(toks)):
+            break
+        out = model.model(input_ids=nxt.to("cuda:0"), past_key_values=pkv, use_cache=True)
+        h, pkv = out.last_hidden_state, out.past_key_values
+    return tok.decode(toks)
+
+
+def ot_line_done(t):
+    """A non-empty line has ended: st_clean reads no further."""
+    return "\n" in t and bool(st_clean(t.rsplit("\n", 1)[0]))
+
+
+def ot_plan_done(max_steps):
+    """The numbered list has ended (a complete line that is not the next number) or max_steps lines are complete."""
+    def f(t):
+        lines = ("1." + t).split("\n")[:-1]
+        if not lines:
+            return False
+        subs = au_parse("\n".join(lines)[2:], "", max_steps)
+        return len(subs) == max_steps or len(subs) < len(lines)
+    return f
+
+
+def ot_oprm(model, tok, pre, ctx_ids, q, L, B, max_new, cache=None):
+    """OPRM as published with chunks read in batches of B. cache: list of (n, states) from ot_build, then only the query
+    is read. The chosen chunk's state is kept and only the query is repeated for decoding. Returns (text, diag)."""
+    spans = of_chunks(len(ctx_ids), L)
+    firsts, ents, best, zero = [], [], None, None
+    for s in range(0, len(spans), B):
+        if cache is None:
+            part = spans[s:s + B]
+            _, st = ot_run(model, [pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a)) for a, b in part])
+            n = len(part)
+        else:
+            n, st = cache[s // B]
+        e, f = ot_first(model, q, st, n)
+        for i in range(n):
+            k = s + i
+            if k == 0:
+                zero = {x: v[:1].clone() for x, v in st.items()}
+            if f[i] not in OF_IDK and (best is None or e[i] < best[0]):
+                best = (e[i], k, {x: v[i:i + 1].clone() for x, v in st.items()})
+        firsts += f
+        ents += e
+        del st
+    ch, kept = of_select(firsts, ents, True)
+    assert ch == (best[1] if best else 0)
+    h, pkv, _, _ = of_first(model, q, best[2] if best else zero)
+    return ot_decode(model, tok, h, pkv, max_new, ot_line_done), {"chosen": ch, "ents": ents, "firsts": firsts, "n": len(spans)}
+
+
+def ot_build(model, pre, ctx_ids, L, B):
+    """States after every chunk, kept on the GPUs in batches of B."""
+    spans, out = of_chunks(len(ctx_ids), L), []
+    for s in range(0, len(spans), B):
+        part = spans[s:s + B]
+        _, st = ot_run(model, [pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a)) for a, b in part])
+        out.append((len(part), st))
+    return out
+
+
+@torch.no_grad()
+def stage_optime(ctx):
+    """Round 31 B: seconds for OPRM sequential / batched / with stored states and for the split re-read (plain and
+    with early stop). No scores are printed; outputs are logged."""
+    model, tok = ctx.model, ctx.tok
+    T = {**OT_DEFAULT, **(getattr(ctx, "optime", None) or {})}
+    data, order, pool, shots = mu_setup(tok)
+    nl, clock, t0 = R.enc(tok, "\n"), time.perf_counter, time.perf_counter()
+
+    def timed(fn):
+        torch.cuda.empty_cache()
+        ot_sync()
+        t = clock()
+        out = fn()
+        ot_sync()
+        return out, clock() - t
+
+    def book(pos):
+        j = order[pos]
+        r0 = data[j]
+        _, body, _, _ = mh_render(tok, r0, mh_manifest(tok, r0, pool, T["length"], j), False)
+        return r0["question"].strip(), body
+
+    log(ctx, "optime_env", gpus=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+        devices={k: str(v) for k, v in (getattr(model, "hf_device_map", None) or {}).items()})
+    w = [OF_PAD] * (T["L"] + 40)
+    ot_run(model, [w])                                       # warm-up, not timed
+    sec = {}
+    for pos in range(*T["sweep"]):
+        qs, body = book(pos)
+        pre, q = of_prompt(tok, qs, idk=True)
+        for B in list(T["sizes"]):
+            for d in range(torch.cuda.device_count()):
+                torch.cuda.reset_peak_memory_stats(d)
+            try:
+                (_, dg), s = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"]))
+            except torch.cuda.OutOfMemoryError:
+                T["sizes"] = [x for x in T["sizes"] if x < B]
+                P.init = {}
+                print(f"[optime] batch {B}: out of memory", flush=True)
+                log(ctx, "optime_oom", sample=pos, batch=B)
+                break
+            gb = [round(torch.cuda.max_memory_allocated(d) / 2 ** 30, 2) for d in range(torch.cuda.device_count())]
+            sec.setdefault(B, []).append(s)
+            log(ctx, "optime_sweep", sample=pos, batch=B, s=s, chosen=dg["chosen"], n=dg["n"], peak_gb=gb)
+            print(f"[optime] #{pos} batch {B}: {s:.1f}s, peak GB {gb}", flush=True)
+    B = min((b for b in sec if b in T["sizes"]), key=lambda b: sum(sec[b]) / len(sec[b]))
+    print(f"[optime] fastest batch size: {B}", flush=True)
+    n = 0
+    for pos in range(*T["samples"]):
+        if clock() - t0 > T["budget_s"]:
+            print(f"[optime] time budget reached after {n} samples", flush=True)
+            break
+        qs, body = book(pos)
+        pre, q = of_prompt(tok, qs, idk=True)
+        row = {"sample": pos, "batch": B, "question": qs, "q_tokens": len(q), "pre_tokens": len(pre), "body_tokens": len(body)}
+        (o1, d1), row["seq_s"] = timed(lambda: oprm_f(model, tok, pre, body, q, T["L"], True, T["max_new"], "chosen"))
+        (o2, d2), row["batch_s"] = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"]))
+        cache, row["build_s"] = timed(lambda: ot_build(model, pre, body, T["L"], B))
+        row["cache_gb"] = sum(v.numel() * v.element_size() for _, st in cache for v in st.values()) / 2 ** 30
+        (o3, d3), row["query_s"] = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"], cache))
+        del cache
+        row["ent_diff"] = max(abs(a - b) for a, b in zip(d1["ents_raw"], d2["ents"]))
+        row["chosen"] = [d1["chosen"], d2["chosen"], d3["chosen"]]
+        row["oprm_out"] = [o1, o2, o3]
+
+        def index():
+            _, starts, ends = _sentences(tok, body)
+            sp = list(zip(starts, ends))
+            return sp, [bm25_terms(tok.decode(body[a:b])) for a, b in sp]
+
+        (sp, sdoc), row["index_s"] = timed(index)
+
+        def split(early):
+            tc = clock()
+            ids = R.enc(tok, au_prompt(shots, qs))
+            st, _ = prefill(model, ids[:-1], len(ids) - 1, None)
+            h, pkv, _, _ = of_first(model, ids[-1:], st)
+            stop = ot_plan_done(T["max_steps"]) if early else (lambda t: False)
+            plan = ot_decode(model, tok, h, pkv, T["plan_new"], stop)
+            subs = au_parse(plan, qs, T["max_steps"])
+            ps, got, ntok = clock() - tc, [], len(ids)
+            for sub in subs:
+                qk = au_fill(sub, got)
+                pr, qq = of_prompt(tok, qk, idk=False)
+                x = [t for a, b in ob_fill(pa_prf(bm25_terms(qk), sdoc), sp, T["budget"], len(nl)) for t in body[a:b] + nl]
+                st, _ = prefill(model, pr + x, len(pr) + len(x), None)
+                h, pkv, _, _ = of_first(model, qq, st)
+                got.append(st_clean(ot_decode(model, tok, h, pkv, T["max_new"], ot_line_done if early else (lambda t: False))))
+                ntok += len(pr) + len(x) + len(qq)
+            return subs, got, ps, ntok
+
+        (s1, g1, p1, nt), row["split_s"] = timed(lambda: split(False))
+        (s2, g2, p2, _), row["split_es_s"] = timed(lambda: split(True))
+        row.update(plan_s=p1, plan_es_s=p2, steps=len(s1), prefill_tokens=nt, same_steps=s1 == s2, same_answers=g1 == g2,
+                   got=g1, got_es=g2)
+        n += 1
+        log(ctx, "optime_row", **row)
+        print(f"    [{n}] #{pos} " + " ".join(f"{k} {row[k]:.1f}" for k in ("seq_s", "batch_s", "build_s", "query_s", "index_s",
+              "split_s", "split_es_s")) + f" chosen {row['chosen']} same {row['same_steps']},{row['same_answers']}", flush=True)
+    log(ctx, "optime", n=n, batch=B, settings=T)
+
+
 STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib": stage_gate_calib, "recall": stage_recall, "diag": stage_diag,
           "ppl": stage_ppl, "throughput": stage_throughput, "babi": stage_babi, "oprm": stage_oprm, "teamup": stage_teamup, "split": stage_split, "notes": stage_notes,
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
-          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair, "oprmbabi": stage_oprmbabi}
+          "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair, "oprmbabi": stage_oprmbabi,
+          "short": stage_short, "optime": stage_optime}
 
 
 def main(argv=None):
@@ -4668,6 +4980,8 @@ def main(argv=None):
     ap.add_argument("--auto", help='JSON overrides for auto (Round 28), e.g. {"samples": [400, 403]}')
     ap.add_argument("--fair", help='JSON overrides for fair (Round 29), e.g. {"samples": [400, 403]}')
     ap.add_argument("--oprmbabi", help='JSON overrides for oprmbabi (Round 30), e.g. {"tasks": ["qa1"], "samples": [0, 2]}')
+    ap.add_argument("--short", help='JSON overrides for short (Round 31 A), e.g. {"samples": [400, 403]}')
+    ap.add_argument("--optime", help='JSON overrides for optime (Round 31 B), e.g. {"samples": [401, 402]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
     ap.add_argument("--ofdev", help='JSON overrides for ofdev (Round 25 A3, OPRM as published at 128K), e.g. {"samples": [500, 510]}')
     ap.add_argument("--roleprobe", help='JSON overrides for roleprobe (Round 24 feasibility), e.g. {"quick": 4}')
@@ -4710,6 +5024,8 @@ def main(argv=None):
     ctx.auto = json.loads(args.auto) if args.auto else None
     ctx.fair = json.loads(args.fair) if args.fair else None
     ctx.oprmbabi = json.loads(args.oprmbabi) if args.oprmbabi else None
+    ctx.short = json.loads(args.short) if args.short else None
+    ctx.optime = json.loads(args.optime) if args.optime else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
     failed = []

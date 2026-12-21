@@ -7,6 +7,10 @@ Nasreen Abdul-Jaleel, James Allan, W.~Bruce Croft, Fernando Diaz, Leah Larkey,
 \newblock In {\em Proceedings of the Thirteenth Text REtrieval Conference (TREC
   2004)}, 2004.
 
+\bibitem{ammann2025decomposition}
+Paul J.~L. Ammann, Jonas Golde, and Alan Akbik.
+\newblock {Question Decomposition for Retrieval-Augmented Generation}, 2025.
+
 \bibitem{arora2024jrt}
 Simran Arora, Aman Timalsina, Aaryan Singhal, Benjamin Spector, Sabri Eyuboglu,
   Xinyi Zhao, Ashish Rao, Atri Rudra, and Christopher Ré.
@@ -41,6 +45,11 @@ Gianluca Bonifazi, Christopher Buratti, Michele Marchetti, Federica Parlapiano,
   Giulia Quaglieri, Davide Traini, Domenico Ursino, and Luca Virgili.
 \newblock {Efficient Retrieval-Augmented Generation via Token Co-occurrence
   Graphs}, 2026.
+
+\bibitem{chen2023densex}
+Tong Chen, Hongwei Wang, Sihao Chen, Wenhao Yu, Kaixin Ma, Xinran Zhao,
+  Hongming Zhang, and Dong Yu.
+\newblock {Dense X Retrieval: What Retrieval Granularity Should We Use?}, 2023.
 
 \bibitem{dao2024mamba2}
 Tri Dao and Albert Gu.
@@ -87,6 +96,12 @@ Tushar Khot, Peter Clark, Michal Guerquin, Peter Jansen, and Ashish Sabharwal.
 \newblock {QASC}: A dataset for question answering via sentence composition.
 \newblock In {\em AAAI}, 2020.
 
+\bibitem{khot2022decomposed}
+Tushar Khot, Harsh Trivedi, Matthew Finlayson, Yao Fu, Kyle Richardson, Peter
+  Clark, and Ashish Sabharwal.
+\newblock {Decomposed Prompting: A Modular Approach for Solving Complex Tasks},
+  2022.
+
 \bibitem{kuratov2024babilong}
 Yuri Kuratov, Aydar Bulatov, Petr Anokhin, Ivan Rodkin, Dmitry Sorokin, Artyom
   Sorokin, and Mikhail Burtsev.
@@ -100,6 +115,12 @@ Victor Lavrenko and W.~Bruce Croft.
 \newblock In {\em Proceedings of the 24th Annual International ACM SIGIR
   Conference on Research and Development in Information Retrieval}, pages
   120--127, 2001.
+
+\bibitem{lin2023dragon}
+Sheng-Chieh Lin, Akari Asai, Minghan Li, Barlas Oguz, Jimmy Lin, Yashar Mehdad,
+  Wen tau Yih, and Xilun Chen.
+\newblock {How to Train Your DRAGON: Diverse Augmentation Towards Generalizable
+  Dense Retrieval}, 2023.
 
 \bibitem{maharana2024locomo}
 Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco
