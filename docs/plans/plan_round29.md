@@ -99,3 +99,10 @@ so it fits: 8 jobs of 50 questions (about 3.6 h each), 4 per account, two at a t
   (12,459 / 13,285 / 14,606 / 12,464 s); 200/400 in, scores not looked at. fair3, fair4 (account 1) and fair7, fair8
   (account 2) pushed 16:55-17:00 PKT (two pushes retried after a connection reset; one version each). No background
   watcher (user rule): statuses are checked when the user asks.
+- 2026-12-21 RESULT, 400/400 rows (fair3/4/7/8 downloaded 08:08 PKT; 12,531-13,635 s each; failed stages none). Registered
+  stats script unchanged. ALL THREE RULES PASSED: A1 splitting beats one search of equal context budget (+0.087 F1,
+  p=0.0001); B1 not worse than OPRM as published (97.5% lower end +0.004 > -0.05); B2 better than OPRM (+0.057,
+  p=0.0136 < 0.025). F1 x100: auto_sb 27.3, oprm 21.6, sb_once 21.9, sb_matched 18.6. One bigger search does not help
+  (it scores below one 800-token search, n.s.), so Round 28's gain comes from splitting, not from reading more.
+  Cost: median 19 s per question (including the split) vs 230 s for OPRM. Caveats: MuSiQue only, one model, one
+  prompt per method, padded books; 4-hop questions stay low for every method (16.1 at best).

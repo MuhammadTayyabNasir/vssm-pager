@@ -192,4 +192,17 @@ Ming Zhang, Kaisen Yang, Shu Yu, Ermo Hua, Ning Ding, Xia Hu, Bowen Zhou,
 \newblock {MARCH: Scaling Recurrent Memory with Content-Routed State Anchors},
   2026.
 
+\bibitem{zhou2023leasttomost}
+Denny Zhou, Nathanael Sch{\"a}rli, Le~Hou, Jason Wei, Nathan Scales, Xuezhi
+  Wang, Dale Schuurmans, Claire Cui, Olivier Bousquet, Quoc Le, and Ed~Chi.
+\newblock {Least-to-Most Prompting Enables Complex Reasoning in Large Language
+  Models}, 2022.
+\newblock Published at ICLR 2023.
+
+\bibitem{zhuang2024efficientrag}
+Ziyuan Zhuang, Zhiyang Zhang, Sitao Cheng, Fangkai Yang, Jia Liu, Shujian
+  Huang, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang, and Qi~Zhang.
+\newblock {EfficientRAG: Efficient Retriever for Multi-Hop Question Answering},
+  2024.
+
 \end{thebibliography}
