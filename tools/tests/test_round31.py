@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 SRC = open(os.path.join(ROOT, "src", "big_pager_rwkv7.py"), encoding="utf8").read()
 F = {"st_clean", "st_question", "stage_fair", "stage_short", "mu_setup", "sh_groups", "au_prompt", "au_parse", "au_fill", "pa_prf", "ob_fill",
      "mh_pool", "mh_split", "mh_manifest", "mh_render", "_sentences", "sent_select", "auto_ents", "ga_rule", "bm25_terms", "bm25_rank",
-     "lb_norm", "lb_f1", "of_scores", "of_select", "of_chunks", "ot_line_done", "ot_plan_done", "ot_oprm", "ot_build", "oprm_f"}
+     "lb_norm", "lb_f1", "of_scores", "of_select", "of_chunks", "ot_line_done", "ot_plan_done", "ot_oprm", "ot_build", "ot_merge", "oprm_f"}
 tc = types.SimpleNamespace(no_grad=contextlib.nullcontext, cuda=types.SimpleNamespace(empty_cache=lambda: None))
 ns = {"torch": tc, "json": json, "random": random, "time": time,
       "R": types.SimpleNamespace(enc=lambda tok, t: tok(t, add_special_tokens=False)["input_ids"], prefix=lambda tok: [])}
@@ -50,7 +50,12 @@ for seed in range(300):
               ot_run=lambda m, b, init=None: (None, {0: V([x[1] for x in b])}), ot_first=lambda m, q, st, k: ([E[c] for c in st[0].x], [Fi[c] for c in st[0].x]))
     a, da = ns["oprm_f"](None, None, [-1], ctx, [], 10, True, 20, "chosen")
     B = g.choice([1, 4, 8, 32])
-    for cache in (None, ns["ot_build"](None, [-1], ctx, 10, B)):
+    ns["ot_sync"] = lambda: None
+    tc.cat = lambda vs: V([y for v in vs for y in v.x])
+    build = lambda: ns["ot_build"](None, [-1], ctx, 10, B)
+    caches = [None, build()] + [ns["ot_merge"](build(), q) for q in (32, 131)] + [ns["ot_merge"](ns["ot_merge"](build(), 32), 131)]
+    assert len(caches[-1]) == 1 and caches[-1][0][0] == n
+    for cache in caches:
         b, db = ns["ot_oprm"](None, None, [-1], ctx, [], 10, B, 20, cache)
         assert a == b and da["chosen"] == db["chosen"], (seed, a, b)
 print("batched and cached OPRM choose like oprm_f on 300 random cases")

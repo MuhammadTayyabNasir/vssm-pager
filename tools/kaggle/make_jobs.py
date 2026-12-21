@@ -454,7 +454,7 @@ JOBS = {
     "sh2": ("Round 31 A (pre-registered): split vs k short reads of the whole question, MuSiQue-Ans dev perm positions 1990-2189 at 128K",
             ["--stages", "short", "--short", json.dumps({"samples": [1990, 2190]})]),
     "optime": ("Round 31 B: seconds for OPRM sequential / batched / stored states and the split re-read, MuSiQue positions 1390-1402, no scores",
-               ["--stages", "optime", "--optime", json.dumps({"sweep": [1390, 1393], "samples": [1393, 1403]})]),
+               ["--stages", "optime", "--optime", json.dumps({"sweep": [1390, 1392], "sizes": [4, 8, 16], "samples": [1393, 1403]})]),
     # Round 30 (2026-12-20): OPRM as published on BABILong-1k 128k samples 600-649 vs the frozen sentence arms (plan_round30.md)
     "obsmoke": ("Round 30 smoke: sentence arms + OPRM as published, BABILong-1k qa1/qa3 128k samples 0-1 (already used, no claim)",
                 ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa1", "qa3"], "samples": [0, 2], "budget_s": 3000, "conds": ["sg16", "sb_fill", "qonly"]}),

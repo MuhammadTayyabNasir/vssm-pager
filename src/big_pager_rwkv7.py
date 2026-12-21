@@ -4743,7 +4743,7 @@ def stage_short(ctx):
 
 
 OT_DEFAULT = {"sweep": [1390, 1393], "samples": [1393, 1403], "sizes": [4, 8, 16, 32], "L": 1000, "budget": 800,
-              "max_new": 20, "plan_new": 90, "max_steps": 5, "length": 131072, "budget_s": 20000}
+              "max_new": 20, "plan_new": 90, "max_steps": 5, "length": 131072, "budget_s": 20000, "query_sizes": [32, 64, 131]}
 
 
 def ot_sync():
@@ -4805,15 +4805,20 @@ def ot_oprm(model, tok, pre, ctx_ids, q, L, B, max_new, cache=None):
     """OPRM as published with chunks read in batches of B. cache: list of (n, states) from ot_build, then only the query
     is read. The chosen chunk's state is kept and only the query is repeated for decoding. Returns (text, diag)."""
     spans = of_chunks(len(ctx_ids), L)
-    firsts, ents, best, zero = [], [], None, None
-    for s in range(0, len(spans), B):
+    firsts, ents, best, zero, s, c = [], [], None, None, 0, 0
+    ph = {"prefill": 0.0, "query": 0.0}
+    while s < len(spans):
+        t = time.perf_counter()
         if cache is None:
             part = spans[s:s + B]
             _, st = ot_run(model, [pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a)) for a, b in part])
             n = len(part)
+            ot_sync()
         else:
-            n, st = cache[s // B]
+            n, st = cache[c]
+        t, ph["prefill"] = time.perf_counter(), ph["prefill"] + time.perf_counter() - t
         e, f = ot_first(model, q, st, n)
+        ph["query"] += time.perf_counter() - t
         for i in range(n):
             k = s + i
             if k == 0:
@@ -4822,11 +4827,13 @@ def ot_oprm(model, tok, pre, ctx_ids, q, L, B, max_new, cache=None):
                 best = (e[i], k, {x: v[i:i + 1].clone() for x, v in st.items()})
         firsts += f
         ents += e
+        s, c = s + n, c + 1
         del st
     ch, kept = of_select(firsts, ents, True)
     assert ch == (best[1] if best else 0)
     h, pkv, _, _ = of_first(model, q, best[2] if best else zero)
-    return ot_decode(model, tok, h, pkv, max_new, ot_line_done), {"chosen": ch, "ents": ents, "firsts": firsts, "n": len(spans)}
+    return ot_decode(model, tok, h, pkv, max_new, ot_line_done), {"chosen": ch, "ents": ents, "firsts": firsts, "n": len(spans),
+                                                                      "phases": ph}
 
 
 def ot_build(model, pre, ctx_ids, L, B):
@@ -4836,6 +4843,19 @@ def ot_build(model, pre, ctx_ids, L, B):
         part = spans[s:s + B]
         _, st = ot_run(model, [pre + ctx_ids[a:b] + [OF_PAD] * (L - (b - a)) for a, b in part])
         out.append((len(part), st))
+    return out
+
+
+def ot_merge(cache, B):
+    """Regroup stored states into batches of about B chunks (whole build batches are joined; the input list is emptied)."""
+    out = []
+    while cache:
+        part, n = [], 0
+        while cache and (not part or n + cache[0][0] <= B):
+            part.append(cache.pop(0))
+            n += part[-1][0]
+        out.append((n, {k: torch.cat([st[k] for _, st in part]) for k in part[0][1]} if len(part) > 1 else part[0][1]))
+        del part
     return out
 
 
@@ -4899,10 +4919,23 @@ def stage_optime(ctx):
         (o2, d2), row["batch_s"] = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"]))
         cache, row["build_s"] = timed(lambda: ot_build(model, pre, body, T["L"], B))
         row["cache_gb"] = sum(v.numel() * v.element_size() for _, st in cache for v in st.values()) / 2 ** 30
-        (o3, d3), row["query_s"] = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"], cache))
-        del cache
+        row["phases"], row["query"] = d2["phases"], {}
+        for qb in [B] + [x for x in T["query_sizes"] if x > B]:   # stored states read in larger and larger batches
+            try:
+                if qb > B:
+                    cache = ot_merge(cache, qb)
+                timed(lambda: ot_first(model, q, cache[0][1], cache[0][0]))     # this shape once untimed (kernel tuning)
+                (o3, d3), s = timed(lambda: ot_oprm(model, tok, pre, body, q, T["L"], B, T["max_new"], cache))
+            except torch.cuda.OutOfMemoryError:
+                P.init = {}
+                log(ctx, "optime_oom", sample=pos, query_batch=qb)
+                break
+            row["query"][str(qb)] = s
+            row.setdefault("query_chosen", []).append(d3["chosen"])
+        cache = None
+        row["query_s"] = min(row["query"].values())
         row["ent_diff"] = max(abs(a - b) for a, b in zip(d1["ents_raw"], d2["ents"]))
-        row["chosen"] = [d1["chosen"], d2["chosen"], d3["chosen"]]
+        row["chosen"] = [d1["chosen"], d2["chosen"]] + row.pop("query_chosen")
         row["oprm_out"] = [o1, o2, o3]
 
         def index():

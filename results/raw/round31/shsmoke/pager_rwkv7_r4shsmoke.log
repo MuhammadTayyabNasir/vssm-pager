@@ -1,0 +1,72 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:07<2:11:00,  7.43s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:34, 26.86it/s]
+Loading weights:  21%|██        | 219/1059 [00:08<00:20, 41.36it/s]
+Loading weights:  25%|██▌       | 267/1059 [00:08<00:16, 49.09it/s]
+Loading weights:  28%|██▊       | 300/1059 [00:08<00:12, 58.53it/s]
+Loading weights:  31%|███       | 328/1059 [00:08<00:11, 65.99it/s]
+Loading weights:  33%|███▎      | 351/1059 [00:09<00:11, 60.93it/s]
+Loading weights:  35%|███▍      | 368/1059 [00:11<00:21, 32.49it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:26, 25.29it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:27, 22.65it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:26, 22.66it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:26, 21.11it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:19<00:25, 21.04it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:21<00:24, 20.57it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 20.63it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 20.05it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:25<00:19, 20.51it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:27<00:18, 19.94it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:29<00:16, 20.13it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:30<00:15, 19.97it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:32<00:13, 20.21it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:33<00:11, 20.90it/s]
+Loading weights:  81%|████████  | 855/1059 [00:35<00:09, 22.48it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:35<00:06, 27.66it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:36<00:04, 32.97it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:37<00:03, 33.04it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:38<00:02, 35.55it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:38<00:00, 40.09it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:38<00:00, 50.44it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:38<00:00, 27.20it/s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 183s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: short =====
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 1734 examples [00:00, 14126.32 examples/s]
+Generating train split: 3454 examples [00:00, 14239.66 examples/s]
+Generating train split: 5311 examples [00:00, 15522.96 examples/s]
+Generating train split: 8006 examples [00:00, 16360.19 examples/s]
+Generating train split: 9797 examples [00:00, 16690.90 examples/s]
+Generating train split: 11616 examples [00:00, 16798.78 examples/s]
+Generating train split: 13376 examples [00:00, 16693.59 examples/s]
+Generating train split: 15875 examples [00:00, 15646.35 examples/s]
+Generating train split: 17544 examples [00:01, 15609.15 examples/s]
+Generating train split: 19938 examples [00:01, 15650.56 examples/s]
+Generating train split: 19938 examples [00:01, 15838.20 examples/s]
+
+Generating validation split: 0 examples [00:00, ? examples/s]
+Generating validation split: 1712 examples [00:00, 16244.93 examples/s]
+Generating validation split: 2417 examples [00:00, 16336.48 examples/s]
+    [1] #400 (3hop, k=4, 347s) done
+    [2] #401 (3hop, k=3, 32s) done
+    [3] #402 (4hop, k=3, 46s) done
+[short] n=3 (424s)
+
+===== stage: optime =====
+[optime] #1390 batch 4: 242.1s, peak GB [8.17, 8.17]
+[optime] #1390 batch 8: 225.8s, peak GB [9.59, 9.59]
+[optime] #1390 batch 16: 233.2s, peak GB [12.45, 12.45]
+[optime] batch 32: out of memory
+[optime] fastest batch size: 8
+    [1] #1393 seq_s 226.1 batch_s 213.8 build_s 109.3 query_s 12.8 index_s 1.9 split_s 14.9 split_es_s 7.5 chosen [56, 56, 56] same True,True
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

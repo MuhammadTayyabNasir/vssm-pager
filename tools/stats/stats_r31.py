@@ -21,8 +21,15 @@ T = rows("optime", "optime_row")
 if T:
     m = {k: np.median([r[k] for r in T]) for k in ("seq_s", "batch_s", "build_s", "query_s", "index_s", "split_s", "split_es_s", "plan_s", "plan_es_s")}
     print(f"  n={len(T)}, batch {T[0]['batch']}; medians " + ", ".join(f"{k} {v:.1f}" for k, v in m.items()))
-    print(f"  same chunk as sequential: batched {sum(r['chosen'][0] == r['chosen'][1] for r in T)}, cached {sum(r['chosen'][0] == r['chosen'][2] for r in T)}"
+    print(f"  same chunk as sequential: batched {sum(r['chosen'][0] == r['chosen'][1] for r in T)}, cached {sum(len(set(r['chosen'][2:]) | {r['chosen'][0]}) == 1 for r in T)}"
           f"; largest entropy difference {max(r['ent_diff'] for r in T):.3f}; early stop same steps {sum(r['same_steps'] for r in T)}, same answers {sum(r['same_answers'] for r in T)}")
+    qs = sorted({int(k) for r in T for k in r["query"]})
+    print("  stored states, query batch: " + ", ".join(f"{k}: {np.median([r['query'][str(k)] for r in T if str(k) in r['query']]):.1f} s (n={sum(str(k) in r['query'] for r in T)})" for k in qs)
+          + f"; cache {np.median([r['cache_gb'] for r in T]):.1f} GB; batched phases prefill {np.median([r['phases']['prefill'] for r in T]):.1f}, query {np.median([r['phases']['query'] for r in T]):.1f}")
+    best = np.array([min(r["seq_s"], r["batch_s"], r["build_s"] + r["query_s"]) for r in T])
+    for k in ("split_s", "split_es_s"):
+        x = best / np.array([r["index_s"] + r[k] for r in T])
+        print(f"  one question, fastest OPRM / (index + {k}): median {np.median(x):.1f}, min {x.min():.1f}, max {x.max():.1f}")
     print("  questions per book:   " + "  ".join(f"{q:>7d}" for q in (1, 2, 5, 10, 50)))
     for name, a, b in (("OPRM sequential", 0, m["seq_s"]), ("OPRM batched", 0, m["batch_s"]), ("OPRM stored states", m["build_s"], m["query_s"]),
                        ("split", m["index_s"], m["split_s"]), ("split, early stop", m["index_s"], m["split_es_s"])):
