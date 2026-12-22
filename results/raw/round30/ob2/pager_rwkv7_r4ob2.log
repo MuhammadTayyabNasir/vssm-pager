@@ -1,0 +1,175 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/usr/local/lib/python3.13/dist-packages/fla/layers/rwkv7.py:151: UserWarning: According to Bo, you are using a potentially buggy FLA implementation of RWKV. If you plan to report any numbers based on this implementation, we strongly recommend cross-checking with the official repo: https://github.com/BlinkDL/RWKV-LM. Bo may disagree with results reported from this version.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/1059 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1059 [00:06<2:01:24,  6.88s/it]
+Loading weights:  14%|█▎        | 143/1059 [00:07<00:31, 28.76it/s]
+Loading weights:  19%|█▉        | 202/1059 [00:07<00:21, 40.31it/s]
+Loading weights:  23%|██▎       | 240/1059 [00:07<00:16, 49.00it/s]
+Loading weights:  25%|██▌       | 269/1059 [00:08<00:14, 54.06it/s]
+Loading weights:  28%|██▊       | 294/1059 [00:08<00:11, 63.93it/s]
+Loading weights:  31%|███       | 327/1059 [00:08<00:09, 74.23it/s]
+Loading weights:  33%|███▎      | 346/1059 [00:08<00:11, 64.18it/s]
+Loading weights:  34%|███▍      | 360/1059 [00:10<00:23, 29.73it/s]
+Loading weights:  37%|███▋      | 393/1059 [00:12<00:25, 26.10it/s]
+Loading weights:  40%|████      | 426/1059 [00:14<00:27, 22.72it/s]
+Loading weights:  43%|████▎     | 459/1059 [00:15<00:26, 22.75it/s]
+Loading weights:  46%|████▋     | 492/1059 [00:17<00:27, 20.64it/s]
+Loading weights:  50%|████▉     | 525/1059 [00:18<00:24, 21.42it/s]
+Loading weights:  53%|█████▎    | 558/1059 [00:20<00:25, 19.88it/s]
+Loading weights:  56%|█████▌    | 591/1059 [00:22<00:22, 21.08it/s]
+Loading weights:  59%|█████▉    | 624/1059 [00:24<00:21, 19.83it/s]
+Loading weights:  62%|██████▏   | 657/1059 [00:24<00:17, 22.78it/s]
+Loading weights:  65%|██████▌   | 690/1059 [00:25<00:13, 27.62it/s]
+Loading weights:  68%|██████▊   | 723/1059 [00:25<00:09, 35.40it/s]
+Loading weights:  71%|███████▏  | 756/1059 [00:26<00:07, 41.52it/s]
+Loading weights:  75%|███████▍  | 789/1059 [00:26<00:05, 53.68it/s]
+Loading weights:  78%|███████▊  | 822/1059 [00:26<00:03, 60.36it/s]
+Loading weights:  81%|████████  | 855/1059 [00:27<00:02, 70.56it/s]
+Loading weights:  84%|████████▍ | 888/1059 [00:27<00:02, 69.33it/s]
+Loading weights:  87%|████████▋ | 921/1059 [00:27<00:01, 86.48it/s]
+Loading weights:  90%|█████████ | 954/1059 [00:28<00:01, 93.26it/s]
+Loading weights:  93%|█████████▎| 987/1059 [00:28<00:00, 100.46it/s]
+Loading weights:  96%|█████████▋| 1020/1059 [00:28<00:00, 107.58it/s]
+Loading weights:  99%|█████████▉| 1053/1059 [00:28<00:00, 116.74it/s]
+Loading weights: 100%|██████████| 1059/1059 [00:28<00:00, 36.59it/s] 
+[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:
+- tokenization_rwkv7.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 173s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+===== stage: mfgold =====
+
+Generating qa1 split:   0%|          | 0/1000 [00:00<?, ? examples/s]
+Generating qa1 split:  50%|█████     | 500/1000 [00:01<00:01, 292.30 examples/s]
+Generating qa1 split: 100%|██████████| 1000/1000 [00:03<00:00, 301.31 examples/s]
+Generating qa1 split: 100%|██████████| 1000/1000 [00:03<00:00, 297.34 examples/s]
+
+Generating qa2 split:   0%|          | 0/999 [00:00<?, ? examples/s]
+Generating qa2 split:  50%|█████     | 500/999 [00:01<00:01, 320.85 examples/s]
+Generating qa2 split: 100%|██████████| 999/999 [00:03<00:00, 315.78 examples/s]
+Generating qa2 split: 100%|██████████| 999/999 [00:03<00:00, 313.53 examples/s]
+
+Generating qa3 split:   0%|          | 0/999 [00:00<?, ? examples/s]
+Generating qa3 split:  50%|█████     | 500/999 [00:01<00:01, 288.59 examples/s]
+Generating qa3 split: 100%|██████████| 999/999 [00:03<00:00, 296.76 examples/s]
+Generating qa3 split: 100%|██████████| 999/999 [00:03<00:00, 292.87 examples/s]
+
+Generating qa4 split:   0%|          | 0/999 [00:00<?, ? examples/s]
+Generating qa4 split:  50%|█████     | 500/999 [00:01<00:01, 304.93 examples/s]
+Generating qa4 split: 100%|██████████| 999/999 [00:03<00:00, 298.30 examples/s]
+Generating qa4 split: 100%|██████████| 999/999 [00:03<00:00, 296.19 examples/s]
+
+Generating qa5 split:   0%|          | 0/999 [00:00<?, ? examples/s]
+Generating qa5 split:  50%|█████     | 500/999 [00:01<00:01, 314.64 examples/s]
+Generating qa5 split: 100%|██████████| 999/999 [00:03<00:00, 298.40 examples/s]
+Generating qa5 split: 100%|██████████| 999/999 [00:03<00:00, 297.74 examples/s]
+    [1] qa2 #600 want 'kitchen' (340s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [2] qa2 #601 want 'kitchen' (12s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [3] qa2 #602 want 'hallway' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [4] qa2 #603 want 'garden' (11s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [5] qa2 #604 want 'hallway' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [6] qa2 #605 want 'bedroom' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [7] qa2 #606 want 'bedroom' (8s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [8] qa2 #607 want 'bedroom' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [9] qa2 #608 want 'bathroom' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [10] qa2 #609 want 'hallway' (8s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [11] qa2 #610 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [12] qa2 #611 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [13] qa2 #612 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [14] qa2 #613 want 'garden' (8s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [15] qa2 #614 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [16] qa2 #615 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [17] qa2 #616 want 'hallway' (8s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [18] qa2 #617 want 'hallway' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [19] qa2 #618 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [20] qa2 #619 want 'kitchen' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [21] qa2 #620 want 'bedroom' (8s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [22] qa2 #621 want 'bedroom' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [23] qa2 #622 want 'bedroom' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [24] qa2 #623 want 'bathroom' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [25] qa2 #624 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [26] qa2 #625 want 'kitchen' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [27] qa2 #626 want 'kitchen' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [28] qa2 #627 want 'kitchen' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [29] qa2 #628 want 'bathroom' (11s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [30] qa2 #629 want 'bathroom' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [31] qa2 #630 want 'bathroom' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [32] qa2 #631 want 'kitchen' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [33] qa2 #632 want 'kitchen' (8s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [34] qa2 #633 want 'kitchen' (7s) chain_ok=True sg16=0 sb_fill=1 qonly=0
+    [35] qa2 #634 want 'office' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [36] qa2 #635 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [37] qa2 #636 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [38] qa2 #637 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [39] qa2 #638 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [40] qa2 #639 want 'garden' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [41] qa2 #640 want 'office' (8s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [42] qa2 #641 want 'office' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [43] qa2 #642 want 'bathroom' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [44] qa2 #643 want 'bathroom' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [45] qa2 #644 want 'office' (12s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [46] qa2 #645 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+    [47] qa2 #646 want 'office' (7s) chain_ok=True sg16=0 sb_fill=0 qonly=0
+    [48] qa2 #647 want 'office' (7s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [49] qa2 #648 want 'garden' (8s) chain_ok=True sg16=1 sb_fill=0 qonly=0
+    [50] qa2 #649 want 'garden' (7s) chain_ok=True sg16=1 sb_fill=1 qonly=0
+[mfgold] qa2 128k n=50 (715s): sg16:0.50(n=50)  sb_fill:0.46(n=50)  qonly:0.00(n=50)
+  diag: chain_ok:1.00  sg16_tokens:48.00  sg16_has:0.60  sb_fill_tokens:798.30  sb_fill_has:0.96  chain_sg16:0.58  chain_sb_fill:0.90
+  pairs: 
+
+===== stage: oprmbabi =====
+    [1] qa2 #600 want 'kitchen' got 'Error\n\nQuestion: Where is the apple?\nAns' -> 0 (err 113/123, 232s)
+    [2] qa2 #601 want 'kitchen' got 'The apple is in the kitchen.' -> 1 (err 123/127, 235s)
+    [3] qa2 #602 want 'hallway' got 'Error' -> 0 (err 112/127, 234s)
+    [4] qa2 #603 want 'garden' got 'Error' -> 0 (err 121/127, 234s)
+    [5] qa2 #604 want 'hallway' got 'Sandra put down the football.' -> 0 (err 109/125, 231s)
+    [6] qa2 #605 want 'bedroom' got 'John got the football there.' -> 0 (err 105/124, 229s)
+    [7] qa2 #606 want 'bedroom' got 'Response: Error' -> 0 (err 103/126, 232s)
+    [8] qa2 #607 want 'bedroom' got 'Response:\n\nResponse:\n\nResponse:\n\nRespons' -> 0 (err 102/126, 234s)
+    [9] qa2 #608 want 'bathroom' got 'Response: Error' -> 0 (err 96/125, 231s)
+    [10] qa2 #609 want 'hallway' got 'Error' -> 0 (err 119/124, 229s)
+    [11] qa2 #610 want 'garden' got 'Adams Centre' -> 0 (err 108/120, 221s)
+    [12] qa2 #611 want 'garden' got 'Response: Error' -> 0 (err 113/126, 233s)
+    [13] qa2 #612 want 'garden' got 'Response: The apple is not mentioned in ' -> 0 (err 124/129, 238s)
+    [14] qa2 #613 want 'garden' got '' -> 0 (err 124/129, 238s)
+    [15] qa2 #614 want 'garden' got 'Response:' -> 0 (err 118/127, 234s)
+    [16] qa2 #615 want 'garden' got 'Error' -> 0 (err 124/129, 238s)
+    [17] qa2 #616 want 'hallway' got 'The apple is in the basket.' -> 0 (err 126/130, 240s)
+    [18] qa2 #617 want 'hallway' got 'Response: Error' -> 0 (err 119/128, 236s)
+    [19] qa2 #618 want 'garden' got 'The football is on the settee.' -> 0 (err 119/127, 235s)
+    [20] qa2 #619 want 'kitchen' got 'The milk is not mentioned in the passage' -> 0 (err 113/124, 229s)
+    [21] qa2 #620 want 'bedroom' got 'Response: The football is in the living ' -> 0 (err 109/124, 229s)
+    [22] qa2 #621 want 'bedroom' got 'Error' -> 0 (err 104/125, 230s)
+    [23] qa2 #622 want 'bedroom' got 'Response: The football is in the passage' -> 0 (err 107/117, 218s)
+    [24] qa2 #623 want 'bathroom' got 'Response:\nError' -> 0 (err 112/122, 225s)
+    [25] qa2 #624 want 'garden' got 'Error' -> 0 (err 110/120, 221s)
+    [26] qa2 #625 want 'kitchen' got 'Error' -> 0 (err 118/125, 230s)
+    [27] qa2 #626 want 'kitchen' got 'Error' -> 0 (err 81/127, 234s)
+    [28] qa2 #627 want 'kitchen' got 'Error' -> 0 (err 111/123, 226s)
+    [29] qa2 #628 want 'bathroom' got '' -> 0 (err 103/123, 227s)
+    [30] qa2 #629 want 'bathroom' got 'Response: Error' -> 0 (err 90/120, 222s)
+    [31] qa2 #630 want 'bathroom' got 'Response: Error' -> 0 (err 102/116, 214s)
+    [32] qa2 #631 want 'kitchen' got 'Error' -> 0 (err 108/121, 223s)
+    [33] qa2 #632 want 'kitchen' got 'Response:' -> 0 (err 125/127, 234s)
+    [34] qa2 #633 want 'kitchen' got 'The apple is in the Temple.' -> 0 (err 125/129, 238s)
+    [35] qa2 #634 want 'office' got 'The milk is in the cottage.' -> 0 (err 123/129, 238s)
+    [36] qa2 #635 want 'garden' got 'Error' -> 0 (err 111/124, 229s)
+    [37] qa2 #636 want 'garden' got '' -> 0 (err 109/120, 221s)
+    [38] qa2 #637 want 'garden' got 'Error' -> 0 (err 94/123, 226s)
+    [39] qa2 #638 want 'garden' got '' -> 0 (err 100/127, 234s)
+    [40] qa2 #639 want 'garden' got 'Response:' -> 0 (err 92/127, 234s)
+    [41] qa2 #640 want 'office' got 'Error' -> 0 (err 105/127, 233s)
+    [42] qa2 #641 want 'office' got '' -> 0 (err 112/123, 226s)
+    [43] qa2 #642 want 'bathroom' got 'The milk is in the kingdom of heaven.' -> 0 (err 111/126, 233s)
+    [44] qa2 #643 want 'bathroom' got 'Response: The milk is on the table.' -> 0 (err 112/130, 240s)
+    [45] qa2 #644 want 'office' got 'Error' -> 0 (err 119/129, 237s)
+    [46] qa2 #645 want 'garden' got 'The football is in the small rent in the' -> 0 (err 121/129, 239s)
+    [47] qa2 #646 want 'office' got 'Response: Error' -> 0 (err 114/128, 236s)
+    [48] qa2 #647 want 'office' got 'Error' -> 0 (err 117/128, 235s)
+    [49] qa2 #648 want 'garden' got 'Response: The football is in the hands o' -> 0 (err 118/128, 237s)
+    [50] qa2 #649 want 'garden' got 'Response: Error' -> 0 (err 118/128, 236s)
+[oprmbabi] qa2 n=50 acc 0.02
+
+[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl

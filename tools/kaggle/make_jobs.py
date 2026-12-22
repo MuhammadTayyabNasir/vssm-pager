@@ -471,6 +471,8 @@ JOBS = {
     "ob4": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa4 128k samples 600-649",
             ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa4"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
              "--oprmbabi", json.dumps({"tasks": ["qa4"], "samples": [600, 650], "budget_s": 9000})]),
+    "ob4b": ("Round 30 (pre-registered): the 4 qa4 positions ob4 did not reach (time cap), same code, OPRM only",
+             ["--stages", "oprmbabi", "--oprmbabi", json.dumps({"tasks": ["qa4"], "samples": [646, 650], "budget_s": 6000})]),
     "ob5": ("Round 30 (pre-registered): sentence arms then OPRM as published (L=1000, Error filter), BABILong-1k qa5 128k samples 600-649",
             ["--stages", "mfgold,oprmbabi", "--mfgold", json.dumps({"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa5"], "samples": [600, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}),
              "--oprmbabi", json.dumps({"tasks": ["qa5"], "samples": [600, 650], "budget_s": 30000})]),
