@@ -105,3 +105,4 @@ reruns and at least 20 GPU-h remain across both accounts; otherwise after the re
   default. Both qa1 questions have large sg16 selections (181, 233 tokens); in earlier runs such questions score
   0.29-0.36 against 0.93-0.97 when the selection is under 150 tokens. With qa3 near 0.45, 0/4 is unlucky, not a fault.
   OPRM answers in sentences, places or a repeated "Response:"; about 200 s per question.
+- 2026-12-22 PRE-REGISTERED (user asked to use the 8 h + 7 h left): rules and fw scorer as above, blob 7887684bdd294755, stats_r30.py sha 22d020f684f2addd. ob1, ob2 (account 1) and ob3, ob4 (account 2) pushed; ob4 has a 9,000 s OPRM time cap to stay inside the quota, so its last positions and ob5 run after the reset.
