@@ -1,0 +1,87 @@
+[{"stream_name":"stdout","time":1.800575518,"data":"big_baseline.py 42353612761a8e0d\n"}
+,{"stream_name":"stdout","time":1.80103231,"data":"big_pager.py 261ef7585c6ef96d\n"}
+,{"stream_name":"stdout","time":1.802310509,"data":"big_pager_rwkv7.py 7887684bdd294755\n"}
+,{"stream_name":"stdout","time":1.802552968,"data":"big_probe.py ee2551a4fdfff51f\n"}
+,{"stream_name":"stdout","time":1.8027935940000002,"data":"big_rwkv7.py 248391b02eea488d\n"}
+,{"stream_name":"stdout","time":1.8028909880000001,"data":"logger.py 4ee19872acdc4a21\n"}
+,{"stream_name":"stdout","time":1.803099848,"data":"notes_fla.py 0d92c87b43a0be5d\n"}
+,{"stream_name":"stdout","time":8.566301186,"data":"GPU 0: Tesla T4 (UUID: GPU-e24647d3-cd0b-b0cb-665e-cab711dc5690)\n"}
+,{"stream_name":"stdout","time":8.56633609,"data":"GPU 1: Tesla T4 (UUID: GPU-9d3e3119-db95-4d5c-1e4b-c90d9139e1e8)\n"}
+,{"stream_name":"stdout","time":118.089724381,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":157.20032418,"data":"\n"}
+,{"stream_name":"stdout","time":164.824725462,"data":"Loading weights:   0%|          | 0/1059 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":164.926530758,"data":"Loading weights:   0%|          | 1/1059 [00:07\u003c2:14:24,  7.62s/it]\n"}
+,{"stream_name":"stdout","time":165.500011112,"data":"Loading weights:  14%|█▎        | 143/1059 [00:07\u003c00:34, 26.24it/s]\n"}
+,{"stream_name":"stdout","time":166.004931469,"data":"Loading weights:  21%|██        | 224/1059 [00:08\u003c00:20, 41.29it/s]\n"}
+,{"stream_name":"stdout","time":166.349977913,"data":"Loading weights:  26%|██▌       | 275/1059 [00:08\u003c00:15, 49.74it/s]\n"}
+,{"stream_name":"stdout","time":166.475247424,"data":"Loading weights:  29%|██▉       | 310/1059 [00:09\u003c00:13, 55.99it/s]\n"}
+,{"stream_name":"stdout","time":169.022711374,"data":"Loading weights:  32%|███▏      | 336/1059 [00:09\u003c00:11, 64.97it/s]\n"}
+,{"stream_name":"stdout","time":170.23094211,"data":"Loading weights:  34%|███▍      | 361/1059 [00:11\u003c00:23, 30.10it/s]\n"}
+,{"stream_name":"stdout","time":172.300699559,"data":"Loading weights:  37%|███▋      | 393/1059 [00:13\u003c00:22, 29.03it/s]\n"}
+,{"stream_name":"stdout","time":173.572360647,"data":"Loading weights:  40%|████      | 426/1059 [00:15\u003c00:26, 23.48it/s]\n"}
+,{"stream_name":"stdout","time":175.610082901,"data":"Loading weights:  43%|████▎     | 459/1059 [00:16\u003c00:24, 24.15it/s]\n"}
+,{"stream_name":"stdout","time":176.805645909,"data":"Loading weights:  46%|████▋     | 492/1059 [00:18\u003c00:26, 21.10it/s]\n"}
+,{"stream_name":"stdout","time":178.932509502,"data":"Loading weights:  50%|████▉     | 525/1059 [00:19\u003c00:23, 22.68it/s]\n"}
+,{"stream_name":"stdout","time":180.105322759,"data":"Loading weights:  53%|█████▎    | 558/1059 [00:21\u003c00:25, 19.95it/s]\n"}
+,{"stream_name":"stdout","time":182.205701868,"data":"Loading weights:  56%|█████▌    | 591/1059 [00:22\u003c00:21, 21.84it/s]\n"}
+,{"stream_name":"stdout","time":183.488726736,"data":"Loading weights:  59%|█████▉    | 624/1059 [00:25\u003c00:22, 19.56it/s]\n"}
+,{"stream_name":"stdout","time":185.506188756,"data":"Loading weights:  62%|██████▏   | 657/1059 [00:26\u003c00:19, 21.07it/s]\n"}
+,{"stream_name":"stdout","time":186.750743902,"data":"Loading weights:  65%|██████▌   | 690/1059 [00:28\u003c00:19, 19.40it/s]\n"}
+,{"stream_name":"stdout","time":188.860562489,"data":"Loading weights:  68%|██████▊   | 723/1059 [00:29\u003c00:15, 21.09it/s]\n"}
+,{"stream_name":"stdout","time":190.105668933,"data":"Loading weights:  71%|███████▏  | 756/1059 [00:31\u003c00:15, 19.10it/s]\n"}
+,{"stream_name":"stdout","time":191.82428995,"data":"Loading weights:  75%|███████▍  | 789/1059 [00:32\u003c00:12, 20.84it/s]\n"}
+,{"stream_name":"stdout","time":193.070918053,"data":"Loading weights:  78%|███████▊  | 822/1059 [00:34\u003c00:11, 20.32it/s]\n"}
+,{"stream_name":"stdout","time":195.185003044,"data":"Loading weights:  81%|████████  | 855/1059 [00:35\u003c00:09, 21.84it/s]\n"}
+,{"stream_name":"stdout","time":196.289309802,"data":"Loading weights:  84%|████████▍ | 888/1059 [00:37\u003c00:08, 19.51it/s]\n"}
+,{"stream_name":"stdout","time":198.407932407,"data":"Loading weights:  87%|████████▋ | 921/1059 [00:39\u003c00:06, 21.78it/s]\n"}
+,{"stream_name":"stdout","time":199.659654204,"data":"Loading weights:  90%|█████████ | 954/1059 [00:41\u003c00:05, 19.45it/s]\n"}
+,{"stream_name":"stdout","time":201.728966535,"data":"Loading weights:  93%|█████████▎| 987/1059 [00:42\u003c00:03, 21.11it/s]\n"}
+,{"stream_name":"stdout","time":202.392899437,"data":"Loading weights:  96%|█████████▋| 1020/1059 [00:44\u003c00:02, 19.24it/s]\n"}
+,{"stream_name":"stdout","time":202.417608201,"data":"Loading weights:  99%|█████████▉| 1053/1059 [00:45\u003c00:00, 23.58it/s]\n"}
+,{"stream_name":"stdout","time":202.41762429,"data":"Loading weights: 100%|██████████| 1059/1059 [00:45\u003c00:00, 23.42it/s]\n"}
+,{"stream_name":"stdout","time":203.12477145,"data":"[transformers] A new version of the following files was downloaded from https://huggingface.co/fla-hub/RWKV7-G1j-7.2B-20260831:\n"}
+,{"stream_name":"stdout","time":203.124803137,"data":"- tokenization_rwkv7.py\n"}
+,{"stream_name":"stdout","time":203.124808984,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stdout","time":204.243226286,"data":"[load] fla-hub/RWKV7-G1j-7.2B-20260831: 32 RWKV-7 layers wrapped, 188s; paged layers [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]\n"}
+,{"stream_name":"stdout","time":204.243250549,"data":"\n"}
+,{"stream_name":"stdout","time":204.243255163,"data":"===== stage: oprmbabi =====\n"}
+,{"stream_name":"stdout","time":228.381439731,"data":"\n"}
+,{"stream_name":"stdout","time":230.052865985,"data":"Generating qa1 split:   0%|          | 0/1000 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":231.64655614,"data":"Generating qa1 split:  50%|█████     | 500/1000 [00:01\u003c00:01, 299.17 examples/s]\n"}
+,{"stream_name":"stdout","time":231.680106556,"data":"Generating qa1 split: 100%|██████████| 1000/1000 [00:03\u003c00:00, 307.57 examples/s]\n"}
+,{"stream_name":"stdout","time":231.680132108,"data":"Generating qa1 split: 100%|██████████| 1000/1000 [00:03\u003c00:00, 303.17 examples/s]\n"}
+,{"stream_name":"stdout","time":231.68052639,"data":"\n"}
+,{"stream_name":"stdout","time":233.201265435,"data":"Generating qa2 split:   0%|          | 0/999 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":234.793230083,"data":"Generating qa2 split:  50%|█████     | 500/999 [00:01\u003c00:01, 328.86 examples/s]\n"}
+,{"stream_name":"stdout","time":234.816784262,"data":"Generating qa2 split: 100%|██████████| 999/999 [00:03\u003c00:00, 319.62 examples/s]\n"}
+,{"stream_name":"stdout","time":234.816804878,"data":"Generating qa2 split: 100%|██████████| 999/999 [00:03\u003c00:00, 318.55 examples/s]\n"}
+,{"stream_name":"stdout","time":234.817203413,"data":"\n"}
+,{"stream_name":"stdout","time":236.501989305,"data":"Generating qa3 split:   0%|          | 0/999 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":238.091087705,"data":"Generating qa3 split:  50%|█████     | 500/999 [00:01\u003c00:01, 296.84 examples/s]\n"}
+,{"stream_name":"stdout","time":238.121988456,"data":"Generating qa3 split: 100%|██████████| 999/999 [00:03\u003c00:00, 306.70 examples/s]\n"}
+,{"stream_name":"stdout","time":238.12201144,"data":"Generating qa3 split: 100%|██████████| 999/999 [00:03\u003c00:00, 302.31 examples/s]\n"}
+,{"stream_name":"stdout","time":238.122556538,"data":"\n"}
+,{"stream_name":"stdout","time":239.659103353,"data":"Generating qa4 split:   0%|          | 0/999 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":241.337782314,"data":"Generating qa4 split:  50%|█████     | 500/999 [00:01\u003c00:01, 325.54 examples/s]\n"}
+,{"stream_name":"stdout","time":241.373083258,"data":"Generating qa4 split: 100%|██████████| 999/999 [00:03\u003c00:00, 308.25 examples/s]\n"}
+,{"stream_name":"stdout","time":241.373103485,"data":"Generating qa4 split: 100%|██████████| 999/999 [00:03\u003c00:00, 307.34 examples/s]\n"}
+,{"stream_name":"stdout","time":241.373598578,"data":"\n"}
+,{"stream_name":"stdout","time":242.960060144,"data":"Generating qa5 split:   0%|          | 0/999 [00:00\u003c?, ? examples/s]\n"}
+,{"stream_name":"stdout","time":244.493297813,"data":"Generating qa5 split:  50%|█████     | 500/999 [00:01\u003c00:01, 315.22 examples/s]\n"}
+,{"stream_name":"stdout","time":244.524401432,"data":"Generating qa5 split: 100%|██████████| 999/999 [00:03\u003c00:00, 321.15 examples/s]\n"}
+,{"stream_name":"stdout","time":244.524422431,"data":"Generating qa5 split: 100%|██████████| 999/999 [00:03\u003c00:00, 317.08 examples/s]\n"}
+,{"stream_name":"stdout","time":762.934806926,"data":"    [1] qa4 #646 want 'bedroom' got \"\u003cthink\u003eOkay, let's see. The user is aski\" -\u003e 0 (err 29/120, 518s)\n"}
+,{"stream_name":"stdout","time":970.771379763,"data":"    [2] qa4 #647 want 'bathroom' got 'bathroom' -\u003e 1 (err 74/124, 208s)\n"}
+,{"stream_name":"stdout","time":1184.750740828,"data":"    [3] qa4 #648 want 'garden' got 'The garden.' -\u003e 1 (err 105/127, 214s)\n"}
+,{"stream_name":"stdout","time":1391.993644596,"data":"    [4] qa4 #649 want 'hallway' got 'The hallway' -\u003e 1 (err 93/123, 207s)\n"}
+,{"stream_name":"stdout","time":1391.993683128,"data":"[oprmbabi] qa4 n=4 acc 0.75\n"}
+,{"stream_name":"stdout","time":1391.994842688,"data":"\n"}
+,{"stream_name":"stdout","time":1391.994871156,"data":"[main] done. failed stages: none. log: pager_rwkv7_out/pager_rwkv7.jsonl\n"}
+,{"stream_name":"stdout","time":1398.002785531,"data":"exit code 0 1389s\n"}
+,{"stream_name":"stderr","time":1400.256112366,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1400.256140499,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1400.546794346,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1400.546821569,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1401.407888383,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1402.477238285,"data":"[NbConvertApp] Writing 803995 bytes to __results__.html\n"}
+]
