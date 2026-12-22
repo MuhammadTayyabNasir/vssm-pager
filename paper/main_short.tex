@@ -1,0 +1,167 @@
+% Short version of main.tex (2026-12-22). main.tex stays the full record; every number here comes from it
+% (means over tasks are simple unweighted means of its per-task table values).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\mcn}[2]{+#1/$-$#2}
+
+\title{Remember the Words, Not the State:\\Step-by-Step Re-reading of Selected Text with a Frozen Recurrent Language Model}
+\author{Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
+\date{Draft, 2026-12-22 (short version)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recurrent language model keeps its input in a fixed-size state and rarely answers questions about facts read 100K tokens earlier. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the input as text, select a little of it when the question arrives, and re-read only that from an empty state. For multi-hop questions, the model itself splits the question into single-hop steps and searches and re-reads once per step. On real multi-hop text (MuSiQue padded to 128K tokens), in a pre-registered test on 400 questions, this scores 27.3 token F1 against 21.6 for OPRM as published (chunked prefill with its error filter; $p=0.014$) at 19\,s instead of 230\,s per question. A second pre-registered test on 400 further questions shows that the gain needs the split and not only several short reads (25.9 against 20.2 and 18.3). On synthetic bAbI-style tasks (BABILong), re-reading selected sentences scores higher than in-state note replay and our variant of OPRM. The gains are modest in absolute terms, rest on one main model, and several of our earlier ideas failed; the full version reports every experiment. Code and raw outputs: \url{https://github.com/MuhammadTayyabNasir/vssm-pager}.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Linear-recurrent language models (RWKV-7~\cite{peng2025rwkv7}, Mamba-2~\cite{dao2024mamba2}, Gated DeltaNet~\cite{yang2025gdn}) process a sequence with constant memory, at the price of a lossy state: on BABILong~\cite{kuratov2024babilong} at 128K tokens, RWKV-7 G1j 7.2B answers 2--5\% of the two-hop and three-hop questions from its end state. One training-free remedy keeps more \emph{state} (snapshots or caches fused back later~\cite{march2026,behrouz2026memcaching}); another changes \emph{how the input is read}: OPRM~\cite{benkish2025oprm} prefills each chunk from an empty state and keeps the most confident answer, and NoteBank~\cite{notebank2026} stores raw-text notes and replays the routed ones. We began with stored states, which helped single-needle retrieval but not multi-fact questions, and moved to the text: \emph{remember the words, not the state}. Keep sentences, select a few per question, and re-read only those from an empty state (Figure~\ref{fig:idea}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_idea}
+\caption{Two training-free ways to answer a question about a long input with a recurrent model. Both read from an empty state; they differ in how much is read for each question.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A frozen recurrent reader that writes its own question split and re-reads each step's evidence from an empty state beats OPRM as published on MuSiQue at 128K, and is faster per question (Section~\ref{sec:split}).
+\item Controls fixed before the runs show that the gain is not explained by reading more in one pass, or by several short reads without the split.
+\item On BABILong, controls locate what matters for re-reading: sentences as the storage unit rather than the model's own notes, and, on RWKV-7, the empty state. A simple name-link rule helps only on bAbI-style bridge tasks (Section~\ref{sec:babi}).
+\end{enumerate}
+Question decomposition with per-step retrieval is known for Transformer readers, and resetting the state before re-reading is used by NoteBank and OPRM. We claim the combination and its measurement with a frozen recurrent reader at 128K, not the parts.
+
+% =====================================================================
+\section{Related work}
+\textbf{Long context in recurrent models.} OPRM~\cite{benkish2025oprm} reads chunks from an empty state; its appendices also compare with retrieval baselines and propose storing chunk states. MARCH~\cite{march2026} and Memory Caching~\cite{behrouz2026memcaching} reuse recurrent states; JRT~\cite{arora2024jrt} re-reads the prompt; DeciMamba~\cite{benkish2025decimamba} and LongMamba~\cite{ye2025longmamba} change how tokens enter the state. \textbf{Text memories.} NoteBank~\cite{notebank2026} selects raw-text notes with the model's own features, can reset the state before replay, and reports that BM25 selects better than its native routing on RULER. \textbf{Decomposition.} Self-ask~\cite{press2023selfask}, least-to-most prompting~\cite{zhou2023leasttomost}, IRCoT~\cite{trivedi2023ircot}, decomposed prompting~\cite{khot2022decomposed}, EfficientRAG~\cite{zhuang2024efficientrag} and question decomposition for retrieval~\cite{ammann2025decomposition} answer multi-hop questions in steps with Transformer readers. \textbf{Lexical chaining and retrieval units.} Linking text by shared words for multi-hop retrieval is long known~\cite{khot2020qasc,godbole2019entity,yadav2019rocc,song2026cmc}, as is the effect of the retrieval unit~\cite{chen2023densex}.
+
+% =====================================================================
+\section{Method}
+\textbf{Index.} The book is split into sentences; no model pass is needed. \textbf{Selection.} BM25~\cite{robertson2009bm25} with pseudo-relevance feedback~\cite{lavrenko2001relevance} ranks sentences for a query, and the best ones are taken up to a budget of 800 reader tokens. \textbf{Read.} The selected sentences, in book order, are read from an empty state with the question; decoding is greedy. \textbf{Split.} A 4-shot prompt with four MuSiQue training questions asks the model for single-hop sub-questions (at most five; the whole question if none can be parsed). Each step runs its own search and read, and ``\#$k$'' in a later step is replaced by the model's answer to step $k$. The last answer is the answer.
+
+\textbf{Name-link rule (BABILong only).} Sentences are reduced to capitalised words and ``the~X'' nouns. Sentences that share the question's noun are direct hits; every name in a hit is followed to its latest three sentences; the latest 16 sentences of the union are read (\texttt{sg16}).
+
+\textbf{Baselines.} \emph{OPRM as published}: 1K-token chunks, the authors' prompt and error filter, lowest-entropy answer~\cite{benkish2025oprm}. \emph{OPRM 8K} (BABILong): our variant without the filter. \emph{NoteBank} and \emph{NB-clean}: our port, replaying four notes into the end state or reading them from an empty state.
+
+\textbf{Setup.} RWKV-7 G1j 7.2B via flash-linear-attention~\cite{fla2024} on two T4 GPUs with the layers split over them. BABILong qa1--qa5 and MuSiQue-Ans~\cite{trivedi2022musique} at 128K; each MuSiQue book holds the question's 20 paragraphs padded with training-split paragraphs. Paired tests: exact McNemar~\cite{mcnemar1947} for accuracy, sign-flip and bootstrap for token F1; \mcn{w}{l} counts questions only one method answered. ``Pre-registered'' means that questions, code, analysis and decision rules were fixed before any test row.
+
+% =====================================================================
+\section{Real multi-hop text: splitting the question}
+\label{sec:split}
+\begin{table}[t]
+\centering\small
+\caption{MuSiQue at 128K, pre-registered tests on unused questions. Token F1 ($\times100$) and exact match (em). Each block has its own 300--400 questions, so compare within a block only. Context is what the final reader reads; OPRM also prefills the whole book to choose a chunk. $k$: number of steps the split wrote.}
+\label{tab:main}
+\begin{tabular}{llcccc}
+\toprule
+test & arm & context & F1 & em & s/question \\
+\midrule
+own split, n=300 & one search (800) & 800 & 21.2 & 0.12 & -- \\
+ & \textbf{own split} & 800 per step & \textbf{26.8} & 0.19 & -- \\
+ & MuSiQue's human split & 800 per step & 26.3 & 0.20 & -- \\
+\midrule
+against OPRM, n=400 & OPRM as published & 1{,}000 & 21.6 & 0.145 & 230 \\
+ & one search (800) & 798 & 21.9 & 0.150 & 3.9 \\
+ & one search ($800\times k$) & 2{,}198 & 18.6 & 0.113 & 5.2 \\
+ & \textbf{own split} & 2{,}195 & \textbf{27.3} & \textbf{0.170} & 19.4 \\
+\midrule
+short reads, n=400 & one read (800) & 798 & 18.6 & 0.100 & -- \\
+ & $k$ reads, no split, our prompt & 2{,}249 & 20.2 & 0.120 & -- \\
+ & $k$ reads, no split, OPRM's filter & 2{,}249 & 18.3 & 0.105 & -- \\
+ & \textbf{own split} & 2{,}249 & \textbf{25.9} & \textbf{0.168} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One search for the whole question does not reach the second and third hop: in an earlier pre-registered test it could not be shown to match OPRM as published (18.0 against 20.9 F1 on 400 questions; not within the 0.05 margin fixed in advance). Splitting changes this (Table~\ref{tab:main}).
+\begin{itemize}
+\item \textbf{The model's own split helps} ($+0.055$ F1, $p=0.014$) and does about as well as the dataset's human-written split.
+\item \textbf{It beats OPRM as published} by $+0.057$ (97.5\% interval [$+0.004$, $+0.108$], as registered; $p=0.014$). On exact match the lead is small and not significant (\mcn{45}{35}, $p=0.31$), so the claim is about token F1.
+\item \textbf{Reading more does not explain it}: one search with the split's total budget scores below the split ($+0.087$, $p=0.0001$).
+\item \textbf{Short reads do not explain it}: the same number of 800-token reads without splitting, keeping the most confident answer, stays below the split under both prompts ($+0.057$, $p=0.011$; $+0.076$, $p=0.0005$).
+\end{itemize}
+The gain is on 2- and 3-hop questions; on 4-hop questions every method stays low (16.1 F1 at best in the OPRM test), and all methods are far below reading the gold paragraphs (52.9, measured on other questions).
+
+\subsection{Cost}
+On all 400 questions of the OPRM test the split was faster than OPRM with chunks read one at a time (median ratio 11.8). Because OPRM can batch chunks or store their states, we timed both on 10 questions (Table~\ref{tab:clock}). Batching did not speed it up in this implementation. Stored states help when many questions are asked about one book: they overtake the split without early stop at about 60 questions, but not the split with early stop (decoding ends once the parsed text cannot change; same steps and answers on all 10).
+
+\begin{table}[t]
+\centering\small
+\caption{Median seconds on 10 MuSiQue questions, two T4s. The split's times include indexing the book (1.9\,s).}
+\label{tab:clock}
+\begin{tabular}{lcc}
+\toprule
+method & once per book & per question \\
+\midrule
+OPRM, chunks one at a time & -- & 229 \\
+OPRM, batches of 8 chunks & -- & 225 \\
+OPRM, stored chunk states (4.2\,GB) & 112 & 15 \\
+own split & 1.9 & 17 \\
+own split, early stop & 1.9 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Synthetic bridge and lookup tasks (BABILong)}
+\label{sec:babi}
+\begin{table}[t]
+\centering\small
+\caption{BABILong at 128K, accuracy averaged over tasks (unweighted). Bridge tasks: qa2, qa3 (n=100 each); lookup tasks: qa1, qa4 (n=50), qa5 (n=100). $^\dagger$qa2/qa3 on 50 questions. Note arms read at most 16 notes. The name-link rule was designed after seeing controls on qa2/qa3; its held-out test is given in the text.}
+\label{tab:babi}
+\begin{tabular}{lcc}
+\toprule
+reader input & bridge & lookup \\
+\midrule
+end state (whole book) & 0.04 & 0.03 \\
+NoteBank notes, in-state replay & 0.03 & 0.12 \\
+NoteBank notes, empty state & 0.11$^\dagger$ & 0.33 \\
+OPRM 8K (our variant) & 0.10 & 0.33 \\
+keyword search over notes & 0.13 & 0.51 \\
+keyword search over sentences, 800 tokens & 0.39 & 0.66 \\
+keyword search over sentences, sg16's tokens & 0.17 & 0.80 \\
+name links over sentences (\texttt{sg16}, 49--93 tokens) & 0.49 & 0.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:babi} compresses the BABILong results; per-task tables are in the full version.
+\begin{itemize}
+\item \textbf{Sentences beat the model's own notes.} The model-written note bank holds the complete supporting chain for only 16\% (qa3) and 22\% (qa2) of questions, so most chains are lost before retrieval.
+\item \textbf{The empty state matters on RWKV-7}: the same four notes score 0.40 against 0.11 on qa5 and 0.22 against 0.02 on qa4. On Mamba-2 (Codestral) this gain was not reproduced.
+\item \textbf{Name links win on bridge tasks only.} At equal tokens on 100 held-out questions per task (pre-registered), sg16 beats keyword search on qa3 (\mcn{36}{4}) and qa2 (\mcn{48}{10}), both $p<10^{-6}$. On qa1, qa4 and qa5 no advantage was detected.
+\item \textbf{Against our OPRM variant.} On questions not used to tune its chunk size (pre-registered), sg16 beats it pooled over five tasks (\mcn{67}{13}, $n=191$, $p<10^{-9}$). This variant has no error filter and uses chunks of 2K--8K; OPRM as published has not yet been compared on BABILong.
+\end{itemize}
+
+% =====================================================================
+\section{What did not work}
+\begin{itemize}
+\item \textbf{Stored states.} Fusing state snapshots raised single-needle passkey retrieval at 128K from 0.175 to 0.775, but OPRM reaches 1.00 there and fusion did not help on BABILong qa1.
+\item \textbf{Name links on real text.} On MuSiQue the rule loses to keyword search (0.02 against 0.10 exact match, \mcn{31}{4}; pre-registered), and it fails on BABILong when names are lower-cased (0.47 to 0.11 on qa3).
+\item \textbf{The model's own routing and note writer.} No gain was detected from native routing; the native writer beat a model-free one on qa2 only.
+\item \textbf{Other settings.} At 2.9B the selector was not significantly better than any baseline at n=50; MemoryAgentBench multi-hop was at the floor for every method; a 1.3B reader could not use the selected text.
+\end{itemize}
+
+% =====================================================================
+\section{Limitations}
+One main model; one real multi-hop benchmark, built by padding and shuffling Wikipedia paragraphs, which favours keyword search; one 4-shot splitting prompt. Each method keeps its own prompt. The margin over OPRM is small relative to the distance to the gold-paragraph score. Timings come from one implementation on T4 GPUs. Many contrasts were run over the project; only the pre-registered ones support confirmatory claims. The sentence-level name-link rule was designed after seeing controls and then confirmed on held-out questions from the same generator.
+
+\section{Conclusion}
+For a frozen recurrent reader facing 128K tokens, keeping the words and re-reading a few from an empty state works better than the state-based configuration we tried, and on real multi-hop questions letting the model search and re-read one step at a time beats both a single search and OPRM as published, in less time per question. The next steps are a second model, a second real benchmark, and evidence selection for the longer chains that every method still misses.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

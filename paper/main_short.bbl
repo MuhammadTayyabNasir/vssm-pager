@@ -1,0 +1,168 @@
+\begin{thebibliography}{10}
+
+\bibitem{ammann2025decomposition}
+Paul J.~L. Ammann, Jonas Golde, and Alan Akbik.
+\newblock {Question Decomposition for Retrieval-Augmented Generation}, 2025.
+
+\bibitem{arora2024jrt}
+Simran Arora, Aman Timalsina, Aaryan Singhal, Benjamin Spector, Sabri Eyuboglu,
+  Xinyi Zhao, Ashish Rao, Atri Rudra, and Christopher Ré.
+\newblock {Just read twice: closing the recall gap for recurrent language
+  models}, 2024.
+\newblock Published at ICML 2024.
+
+\bibitem{behrouz2026memcaching}
+Ali Behrouz, Zeman Li, Yuan Deng, Peilin Zhong, Meisam Razaviyayn, and Vahab
+  Mirrokni.
+\newblock {Memory Caching: RNNs with Growing Memory}, 2026.
+
+\bibitem{benkish2025decimamba}
+Assaf Ben-Kish, Itamar Zimerman, Shady Abu-Hussein, Nadav Cohen, Amir
+  Globerson, Lior Wolf, and Raja Giryes.
+\newblock {DeciMamba: Exploring the Length Extrapolation Potential of Mamba}.
+\newblock In {\em International Conference on Learning Representations}, 2025.
+
+\bibitem{benkish2025oprm}
+Assaf Ben-Kish, Itamar Zimerman, M.~Jehanzeb Mirza, Lior Wolf, James Glass,
+  Leonid Karlinsky, and Raja Giryes.
+\newblock {Overflow Prevention Enhances Long-Context Recurrent LLMs}, 2025.
+\newblock Published at COLM 2025.
+
+\bibitem{chen2023densex}
+Tong Chen, Hongwei Wang, Sihao Chen, Wenhao Yu, Kaixin Ma, Xinran Zhao,
+  Hongming Zhang, and Dong Yu.
+\newblock {Dense X Retrieval: What Retrieval Granularity Should We Use?}, 2023.
+
+\bibitem{dao2024mamba2}
+Tri Dao and Albert Gu.
+\newblock {Transformers are SSMs: Generalized Models and Efficient Algorithms
+  Through Structured State Space Duality}, 2024.
+\newblock Published at ICML 2024.
+
+\bibitem{godbole2019entity}
+Ameya Godbole, Dilip Kavarthapu, Rajarshi Das, Zhiyu Gong, Abhishek Singhal,
+  Hamed Zamani, Mo~Yu, Tian Gao, Xiaoxiao Guo, Manzil Zaheer, and Andrew
+  McCallum.
+\newblock {Multi-step Entity-centric Information Retrieval for Multi-Hop
+  Question Answering}.
+\newblock In {\em Proceedings of the 2nd Workshop on Machine Reading for
+  Question Answering}, 2019.
+
+\bibitem{khot2020qasc}
+Tushar Khot, Peter Clark, Michal Guerquin, Peter Jansen, and Ashish Sabharwal.
+\newblock {QASC}: A dataset for question answering via sentence composition.
+\newblock In {\em AAAI}, 2020.
+
+\bibitem{khot2022decomposed}
+Tushar Khot, Harsh Trivedi, Matthew Finlayson, Yao Fu, Kyle Richardson, Peter
+  Clark, and Ashish Sabharwal.
+\newblock {Decomposed Prompting: A Modular Approach for Solving Complex Tasks},
+  2022.
+
+\bibitem{kuratov2024babilong}
+Yuri Kuratov, Aydar Bulatov, Petr Anokhin, Ivan Rodkin, Dmitry Sorokin, Artyom
+  Sorokin, and Mikhail Burtsev.
+\newblock {BABILong: Testing the Limits of LLMs with Long Context
+  Reasoning-in-a-Haystack}, 2024.
+\newblock Published at NeurIPS 2024 Datasets and Benchmarks Track.
+
+\bibitem{lavrenko2001relevance}
+Victor Lavrenko and W.~Bruce Croft.
+\newblock Relevance-based language models.
+\newblock In {\em Proceedings of the 24th Annual International ACM SIGIR
+  Conference on Research and Development in Information Retrieval}, pages
+  120--127, 2001.
+
+\bibitem{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock {\em Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{notebank2026}
+Li~Nanbo, Firas Laakom, Yilan Zhang, Piotr Piękos, Yimeng Chen, Liangyu Wang,
+  Yifan Xu, Mateusz Ostaszewski, Dandan Guo, Wenyi Wang, Yanning Dai, Yuhui
+  Wang, and Jürgen Schmidhuber.
+\newblock {History Replays Itself: Unleashing Long-Context Capability in Linear
+  Attention}, 2026.
+
+\bibitem{peng2025rwkv7}
+Bo~Peng, Ruichong Zhang, Daniel Goldstein, Eric Alcaide, Xingjian Du, Haowen
+  Hou, Jiaju Lin, Jiaxing Liu, Janna Lu, William Merrill, Guangyu Song, Kaifeng
+  Tan, Saiteja Utpala, Nathan Wilce, Johan~S. Wind, et~al.
+\newblock {RWKV-7 "Goose" with Expressive Dynamic State Evolution}, 2025.
+
+\bibitem{press2023selfask}
+Ofir Press, Muru Zhang, Sewon Min, Ludwig Schmidt, Noah~A. Smith, and Mike
+  Lewis.
+\newblock {Measuring and Narrowing the Compositionality Gap in Language
+  Models}, 2022.
+\newblock Published at Findings of EMNLP 2023.
+
+\bibitem{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock {\em Foundations and Trends in Information Retrieval}, 3(4):333--389,
+  2009.
+
+\bibitem{song2026cmc}
+Zhi Song, XiMing Xing, Chunhan Li, Weian Mao, Zhenchao Tang, Hanbo Huang, Fan
+  Xu, Jiale Zhou, Jiahui Guan, Zejian Ding, Chen Ma, and Lusheng Wang.
+\newblock {Contract Memory Compiler: Resolve, Then Traverse}, 2026.
+
+\bibitem{trivedi2023ircot}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {Interleaving Retrieval with Chain-of-Thought Reasoning for
+  Knowledge-Intensive Multi-Step Questions}, 2022.
+\newblock Published at ACL 2023.
+
+\bibitem{trivedi2022musique}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock {MuSiQue: Multihop Questions via Single-hop Question Composition}.
+\newblock {\em Transactions of the Association for Computational Linguistics},
+  10, 2022.
+
+\bibitem{yadav2019rocc}
+Vikas Yadav, Steven Bethard, and Mihai Surdeanu.
+\newblock {Quick and (not so) Dirty: Unsupervised Selection of Justification
+  Sentences for Multi-hop Question Answering}.
+\newblock In {\em Proceedings of EMNLP-IJCNLP}, 2019.
+
+\bibitem{yang2025gdn}
+Songlin Yang, Jan Kautz, and Ali Hatamizadeh.
+\newblock {Gated Delta Networks: Improving Mamba2 with Delta Rule}, 2024.
+\newblock Published at ICLR 2025.
+
+\bibitem{fla2024}
+Songlin Yang and Yu~Zhang.
+\newblock {FLA}: A {Triton}-based library for hardware-efficient
+  implementations of linear attention mechanism.
+\newblock \url{https://github.com/fla-org/flash-linear-attention}, 2024.
+
+\bibitem{ye2025longmamba}
+Zhifan Ye, Kejing Xia, Yonggan Fu, Xin Dong, Jihoon Hong, Xiangchi Yuan, Shizhe
+  Diao, Jan Kautz, Pavlo Molchanov, and Yingyan~Celine Lin.
+\newblock {LongMamba: Enhancing Mamba's Long Context Capabilities via
+  Training-Free Receptive Field Enlargement}.
+\newblock In {\em International Conference on Learning Representations}, 2025.
+
+\bibitem{march2026}
+Ming Zhang, Kaisen Yang, Shu Yu, Ermo Hua, Ning Ding, Xia Hu, Bowen Zhou,
+  Chaochao Lu, and Youbang Sun.
+\newblock {MARCH: Scaling Recurrent Memory with Content-Routed State Anchors},
+  2026.
+
+\bibitem{zhou2023leasttomost}
+Denny Zhou, Nathanael Sch{\"a}rli, Le~Hou, Jason Wei, Nathan Scales, Xuezhi
+  Wang, Dale Schuurmans, Claire Cui, Olivier Bousquet, Quoc Le, and Ed~Chi.
+\newblock {Least-to-Most Prompting Enables Complex Reasoning in Large Language
+  Models}, 2022.
+\newblock Published at ICLR 2023.
+
+\bibitem{zhuang2024efficientrag}
+Ziyuan Zhuang, Zhiyang Zhang, Sitao Cheng, Fangkai Yang, Jia Liu, Shujian
+  Huang, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang, and Qi~Zhang.
+\newblock {EfficientRAG: Efficient Retriever for Multi-Hop Question Answering},
+  2024.
+
+\end{thebibliography}
