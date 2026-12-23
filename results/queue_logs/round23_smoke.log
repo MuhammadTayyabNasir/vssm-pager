@@ -17,3 +17,18 @@
 10:57 QUEUED
 11:01 QUEUED
 11:05 QUEUED
+11:10 RUNNING
+11:14 RUNNING
+11:18 RUNNING
+11:22 RUNNING
+11:26 CANCEL_ACKNOWLEDGED
+[mhqa] 2417 questions, 2417 answerable
+    [1] mhqa #200 (3hop) want 'January 2015' (727s) sg16=0 sgfill=0 sb_m16=0 sb_fill=0 gold=0 qonly=0 oprm2k=0 oprm8k=0
+        sg16: '\n\n<context>\nThe 1954 elections were'
+        sgfill: '\n\n<context>\nThe United States House of'
+        sb_m16: '\n\n<answer>\n1954\n</answer'
+        sb_fill: '\n\n<answer>\n1954\n</answer'
+        gold: '\n\n<answer>\nThe party with majorities'
+        qonly: '\n\nAssistant: <think>Okay, let'
+        oprm2k: '\n\nPlease answer the question by rephrasing it'
+        oprm8k: '\n<tool_output>\n</tool_'
