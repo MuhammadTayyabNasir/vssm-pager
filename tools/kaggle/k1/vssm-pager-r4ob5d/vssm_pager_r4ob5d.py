@@ -1,4 +1,4 @@
-"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 30 (pre-registered): the rest of ob5, qa5 positions 622-649; same code."""
+"""vSSM-Pager on RWKV-7 G1j 7.2B, round 4: Round 30 (pre-registered): the rest of ob5, qa5 positions 622-635; same code."""
 import base64, glob, hashlib, json, lzma, os, shutil, subprocess, sys, time
 
 src = glob.glob("/kaggle/input/**/big_baseline.py", recursive=True)
@@ -26,7 +26,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "flash-linear-atte
 subprocess.run(["nvidia-smi", "-L"])
 OUT = "/kaggle/working"
 t0 = time.time()
-cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'mfgold,oprmbabi', '--mfgold', '{"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa5"], "samples": [622, 650], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}', '--oprmbabi', '{"tasks": ["qa5"], "samples": [622, 650], "budget_s": 30000}']
+cmd = [sys.executable] + ['-u', 'big_pager_rwkv7.py', '--thresholds', 'thresholds_step3e.json', '--stages', 'mfgold,oprmbabi', '--mfgold', '{"dataset": "RMT-team/babilong-1k-samples", "config": "128k", "tasks": ["qa5"], "samples": [622, 636], "budget_s": 6000, "conds": ["sg16", "sb_fill", "qonly"]}', '--oprmbabi', '{"tasks": ["qa5"], "samples": [622, 636], "budget_s": 30000}']
 with open(f"{OUT}/pager_rwkv7_r4ob5d.log", "w") as log:
     proc = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     out = []
