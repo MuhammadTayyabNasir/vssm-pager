@@ -4650,6 +4650,132 @@ def sh_groups(order, spans, budget, nl_len, k):
     return out
 
 
+# ---------------------------------------------------------------- sentence-vector links (Round 32, dev, 2026-12-26)
+# The user's idea: no capital letters. Every sentence gets a vector from this same frozen model (read alone, lower-cased,
+# mean of the last hidden states); sentences are linked by cosine similarity and followed in book order.
+VL_DEFAULT = {"dataset": "RMT-team/babilong", "config": "128k", "tasks": ["qa1", "qa2", "qa3", "qa4", "qa5"],
+              "samples": [0, 10], "bs": 64, "max_len": 96, "H": 8, "K": 32, "last": 3, "cap": 16, "max_new": 5,
+              "budget_s": 9000, "grid": {"H": [4, 8, 16], "K": [8, 32, 128]}}
+
+
+def vl_vectors(model, tok, texts, pre, bs, max_len):
+    """One vector per text (rows, on CPU): lower-cased, read from an empty state after the prefix ids, right-padded in
+    length-sorted batches (the model is causal, so padding cannot change earlier outputs), mean over the text's own
+    positions. Equal texts are read once. Centred on the mean vector and L2-normalised."""
+    keys = [t.lower().strip() for t in texts]
+    uniq = sorted(set(keys), key=len)
+    ids = {k: (R.enc(tok, k) or [0])[:max_len] for k in uniq}
+    uniq.sort(key=lambda k: len(ids[k]))
+    vec = {}
+    for a in range(0, len(uniq), bs):
+        part = uniq[a:a + bs]
+        n = max(len(ids[k]) for k in part)
+        h, _ = ot_run(model, [pre + ids[k] + [0] * (n - len(ids[k])) for k in part])
+        for r, k in enumerate(part):
+            vec[k] = h[r, len(pre):len(pre) + len(ids[k])].float().mean(0).cpu()
+    v = torch.stack([vec[k] for k in keys])
+    v = v - v.mean(0)
+    return v / v.norm(dim=-1, keepdim=True).clamp_min(1e-9)
+
+
+def vl_link(v, qv, H, K, last, cap, forward):
+    """Sentence indices (book order). Hits: the H sentences closest to the question. From every hit, among its K closest
+    sentences (forward: only later ones), keep the `last` latest in the book. Return the latest `cap` of hits + links."""
+    n = v.shape[0]
+    hits = torch.topk(v @ qv, min(H, n)).indices.tolist()
+    pick = set(hits)
+    for i in hits:
+        s = v @ v[i]
+        s[i] = -2.0
+        if forward:
+            s[:i + 1] = -2.0
+        tk = torch.topk(s, min(K, n))
+        near = [j for j, x in zip(tk.indices.tolist(), tk.values.tolist()) if x > -2.0]
+        pick.update(sorted(near)[-last:])
+    return sorted(pick)[-cap:]
+
+
+def vl_selfcheck(model, tok):
+    """Stops the job before any question if the linking rule or the batched vectors are wrong."""
+    v = torch.tensor([[0., 1, 0], [1, 0, 0], [0, 0, 1], [0, 1, .1], [.9, .1, 0], [.8, .2, 0]])
+    v = v / v.norm(dim=-1, keepdim=True)
+    qv = torch.tensor([1., 0, 0])
+    assert vl_link(v, qv, 1, 2, 3, 16, False) == [1, 4, 5]
+    assert vl_link(v, qv, 1, 2, 1, 16, False) == [1, 5]
+    assert vl_link(v, qv, 1, 2, 3, 2, False) == [4, 5]
+    assert min(vl_link(v.flip(0), qv, 1, 2, 3, 16, True)) >= int(torch.argmax(v.flip(0) @ qv))
+    t = ["Mary went to the garden.", "The sea was grey and the wind rose over the long pier that night.", "ok."]
+    one, many = [vl_vectors(model, tok, t, R.prefix(tok), bs, 96) for bs in (1, 3)]
+    cos = (one * many).sum(-1)
+    print(f"[vlink] selfcheck: batched vs single cosine {[round(float(c), 4) for c in cos]}", flush=True)
+    assert float(cos.min()) > 0.99
+
+
+def stage_vlink(ctx):
+    """Round 32 (development, samples already used): accuracy of sentence-vector selection with and without links,
+    against keyword search taking the same number of sentences; chain recall for a grid of link settings (no reads)."""
+    import re
+    from datasets import load_dataset
+    model, tok = ctx.model, ctx.tok
+    T = {**VL_DEFAULT, **(getattr(ctx, "vlink", None) or {})}
+    names_re = re.compile(r"\b(" + "|".join(NAMES) + r")\b")
+    vl_selfcheck(model, tok)
+    nl, t_start = R.enc(tok, "\n"), time.perf_counter()
+    rows = []
+    for j in range(*T["samples"]):                        # tasks interleaved: a time cap keeps them balanced
+        if time.perf_counter() - t_start > T["budget_s"]:
+            break
+        for task in T["tasks"]:
+            r0 = load_dataset(T["dataset"], T["config"], split=task)[j]
+            tp = time.perf_counter()
+            pre, body, q = babi_prompt(tok, r0)
+            qs = r0["question"].strip()
+            sid, starts, ends = _sentences(tok, body)
+            texts = [tok.decode(body[s:e]) for s, e in zip(starts, ends)]
+            v = vl_vectors(model, tok, texts + [qs], R.prefix(tok), T["bs"], T["max_len"])
+            v, qv = v[:-1], v[-1]
+            t_vec = time.perf_counter() - tp
+            docs = [bm25_terms(t) for t in texts]
+            qt = bm25_terms(qs)
+            o1 = bm25_rank(qt, docs)
+            o2 = bm25_rank(qt + [w for i in o1[:3] for w in docs[i]], docs)
+            sel = {"kw": sorted(o2[:T["cap"]]),
+                   "vec": sorted(torch.topk(v @ qv, min(T["cap"], len(texts))).indices.tolist()),
+                   "vlink": vl_link(v, qv, T["H"], T["K"], T["last"], T["cap"], False),
+                   "vfwd": vl_link(v, qv, T["H"], T["K"], T["last"], T["cap"], True)}
+            row = {"task": task, "sample": j, "target": r0["target"], "question": qs, "n_sent": len(texts),
+                   "vec_s": t_vec}
+            named = [(k, t) for k, t in enumerate(texts) if names_re.search(t)]
+            ch = babi_chain(named, qs, r0["target"])
+            row["chain_ok"] = ch is not None
+            if ch is not None:
+                need = set(ch[0])
+                order = torch.argsort(v @ qv, descending=True).tolist()
+                row["chain_rank_vec"] = [order.index(k) for k in sorted(need)]
+                row["chain_rank_kw"] = [o2.index(k) if k in o2 else len(texts) for k in sorted(need)]
+                row["grid"] = {f"H{h}_K{k}_{'fwd' if f else 'any'}":
+                               need <= set(vl_link(v, qv, h, k, T["last"], T["cap"], f))
+                               for h in T["grid"]["H"] for k in T["grid"]["K"] for f in (False, True)}
+            for c, ks in sel.items():
+                ids = []
+                for k in ks:
+                    ids += body[starts[k]:ends[k]] + nl
+                _, _, cs = R.run_segment(model, pre + ids, {})
+                _, t = qa_ent(model, q, cs, T["max_new"])
+                row[c + "_out"] = tok.decode(t)
+                row[c] = babi_ok(row[c + "_out"], r0["target"])
+                row["chain_" + c] = bool(ch is not None and set(ch[0]) <= set(ks))
+                row[c + "_tokens"] = len(ids)
+            row["sel"], row["wall_s"] = sel, time.perf_counter() - tp
+            rows.append(row)
+            log(ctx, "vlink_row", **row)
+            torch.cuda.empty_cache()
+            print(f"    [{len(rows)}] {task} #{j} want {r0['target']!r} ({row['wall_s']:.0f}s, vectors {t_vec:.0f}s) "
+                  + " ".join(f"{c}={row[c]}/{int(row['chain_' + c])}" for c in sel), flush=True)
+        for c in ("kw", "vec", "vlink", "vfwd"):
+            print(f"[vlink] so far n={len(rows)} {c}: acc {sum(r[c] for r in rows) / len(rows):.2f}", flush=True)
+
+
 def mu_setup(tok):
     """MuSiQue dev/train as in stage_fair: (data, order, pool, 4-shot examples)."""
     from datasets import load_dataset
@@ -4980,7 +5106,7 @@ STAGES = {"win_calib": stage_win_calib, "selftest": stage_selftest, "gate_calib"
           "mab": stage_mab, "ruler": stage_ruler, "cost": stage_cost, "mfgold": stage_mfgold, "oprmsweep": stage_oprmsweep,
           "mhqa": stage_mhqa, "roleprobe": stage_roleprobe,
           "lbmus": stage_lbmus, "ofdev": stage_ofdev, "oftest": stage_oftest, "steps": stage_steps, "para": stage_para, "auto": stage_auto, "fair": stage_fair, "oprmbabi": stage_oprmbabi,
-          "short": stage_short, "optime": stage_optime}
+          "short": stage_short, "optime": stage_optime, "vlink": stage_vlink}
 
 
 def main(argv=None):
@@ -5013,6 +5139,7 @@ def main(argv=None):
     ap.add_argument("--auto", help='JSON overrides for auto (Round 28), e.g. {"samples": [400, 403]}')
     ap.add_argument("--fair", help='JSON overrides for fair (Round 29), e.g. {"samples": [400, 403]}')
     ap.add_argument("--oprmbabi", help='JSON overrides for oprmbabi (Round 30), e.g. {"tasks": ["qa1"], "samples": [0, 2]}')
+    ap.add_argument("--vlink", help='JSON overrides for vlink (Round 32), e.g. {"samples": [0, 2]}')
     ap.add_argument("--short", help='JSON overrides for short (Round 31 A), e.g. {"samples": [400, 403]}')
     ap.add_argument("--optime", help='JSON overrides for optime (Round 31 B), e.g. {"samples": [401, 402]}')
     ap.add_argument("--oftest", help='JSON overrides for oftest (Round 25 Stage B), e.g. {"samples": [540, 590]}')
@@ -5058,6 +5185,7 @@ def main(argv=None):
     ctx.fair = json.loads(args.fair) if args.fair else None
     ctx.oprmbabi = json.loads(args.oprmbabi) if args.oprmbabi else None
     ctx.short = json.loads(args.short) if args.short else None
+    ctx.vlink = json.loads(args.vlink) if args.vlink else None
     ctx.optime = json.loads(args.optime) if args.optime else None
     print(f"[load] {args.model}: {ctx.n_layers} RWKV-7 layers wrapped, {time.perf_counter() - t0:.0f}s; paged layers "
           f"{LAYERS}", flush=True)
