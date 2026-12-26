@@ -1,0 +1,18 @@
+n=250/250 (sentence rows 250, oprm rows 250)
+accuracy (fw, first possible answer word), per task and pooled; [babi_ok 3-word as logged]
+  oprm_pub  qa1 0.08  qa2 0.02  qa3 0.04  qa4 0.42  qa5 0.70  pooled 0.252  [0.236]
+  sg16      qa1 0.80  qa2 0.50  qa3 0.46  qa4 0.60  qa5 0.92  pooled 0.656  [0.656]
+  sb_fill   qa1 0.62  qa2 0.46  qa3 0.30  qa4 0.56  qa5 0.72  pooled 0.532  [0.532]
+  qonly     qa1 0.14  qa2 0.00  qa3 0.02  qa4 0.00  qa5 0.00  pooled 0.032  [0.032]
+PRIMARY P1 sg16 vs oprm_pub pooled: +107/-6, p=5.15e-25, diff +0.404
+  verdict: sg16 better
+SECONDARY: per task, Holm over 5
+  qa1: +36/-0  p=2.91e-11  Holm threshold 0.0100  sig
+  qa2: +24/-0  p=1.19e-07  Holm threshold 0.0125  sig
+  qa3: +22/-1  p=5.72e-06  Holm threshold 0.0167  sig
+  qa5: +12/-1  p=0.00342  Holm threshold 0.0250  sig
+  qa4: +13/-4  p=0.049  Holm threshold 0.0500  sig
+EXPLORATORY sb_fill vs oprm_pub pooled: +83/-13, p=1.2e-13
+  same contrast with s6 (target in first 6 words): +109/-6, p=1.43e-25
+  same contrast with babi_ok (3 words): +111/-6, p=3.98e-26
+  OPRM: every chunk said Error on 0/250; answer 'Error' on 53/250; median s 223

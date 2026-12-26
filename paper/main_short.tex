@@ -16,13 +16,13 @@
 
 \title{Remember the Words, Not the State:\\Step-by-Step Re-reading of Selected Text with a Frozen Recurrent Language Model}
 \author{Muhammad Tayyab\\Information Technology University (ITU), Lahore, Pakistan\\\texttt{bsse23018@itu.edu.pk}}
-\date{Draft, 2026-12-22 (short version)}
+\date{Draft, 2026-12-26 (short version)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A recurrent language model keeps its input in a fixed-size state and rarely answers questions about facts read 100K tokens earlier. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the input as text, select a little of it when the question arrives, and re-read only that from an empty state. For multi-hop questions, the model itself splits the question into single-hop steps and searches and re-reads once per step. On real multi-hop text (MuSiQue padded to 128K tokens), in a pre-registered test on 400 questions, this scores 27.3 token F1 against 21.6 for OPRM as published (chunked prefill with its error filter; $p=0.014$) at 19\,s instead of 230\,s per question. A second pre-registered test on 400 further questions shows that the gain needs the split and not only several short reads (25.9 against 20.2 and 18.3). On synthetic bAbI-style tasks (BABILong), re-reading selected sentences scores higher than in-state note replay and our variant of OPRM. The gains are modest in absolute terms, rest on one main model, and several of our earlier ideas failed; the full version reports every experiment. Code and raw outputs: \url{https://github.com/MuhammadTayyabNasir/vssm-pager}.
+A recurrent language model keeps its input in a fixed-size state and rarely answers questions about facts read 100K tokens earlier. We study a training-free alternative for a frozen RWKV-7 (7.2B): keep the input as text, select a little of it when the question arrives, and re-read only that from an empty state. For multi-hop questions, the model itself splits the question into single-hop steps and searches and re-reads once per step. On real multi-hop text (MuSiQue padded to 128K tokens), in a pre-registered test on 400 questions, this scores 27.3 token F1 against 21.6 for OPRM as published (chunked prefill with its error filter; $p=0.014$) at 19\,s instead of 230\,s per question. A second pre-registered test on 400 further questions shows that the gain needs the split and not only several short reads (25.9 against 20.2 and 18.3). On synthetic bAbI-style tasks (BABILong), re-reading sentences chosen by a name-link rule scores 0.66 against 0.25 for OPRM as published (pre-registered, 250 questions). The gains are modest in absolute terms, rest on one main model, and several of our earlier ideas failed; the full version reports every experiment. Code and raw outputs: \url{https://github.com/MuhammadTayyabNasir/vssm-pager}.
 \end{abstract}
 
 % =====================================================================
@@ -143,8 +143,27 @@ Table~\ref{tab:babi} compresses the BABILong results; per-task tables are in the
 \item \textbf{Sentences beat the model's own notes.} The model-written note bank holds the complete supporting chain for only 16\% (qa3) and 22\% (qa2) of questions, so most chains are lost before retrieval.
 \item \textbf{The empty state matters on RWKV-7}: the same four notes score 0.40 against 0.11 on qa5 and 0.22 against 0.02 on qa4. On Mamba-2 (Codestral) this gain was not reproduced.
 \item \textbf{Name links win on bridge tasks only.} At equal tokens on 100 held-out questions per task (pre-registered), sg16 beats keyword search on qa3 (\mcn{36}{4}) and qa2 (\mcn{48}{10}), both $p<10^{-6}$. On qa1, qa4 and qa5 no advantage was detected.
-\item \textbf{Against our OPRM variant.} On questions not used to tune its chunk size (pre-registered), sg16 beats it pooled over five tasks (\mcn{67}{13}, $n=191$, $p<10^{-9}$). This variant has no error filter and uses chunks of 2K--8K; OPRM as published has not yet been compared on BABILong.
+\item \textbf{Against OPRM as published.} On 250 unused questions (pre-registered), with 1K chunks, its authors' prompt and error filter, sg16 wins on every task (Table~\ref{tab:oprm}; pooled \mcn{107}{6}, $p=5\times10^{-25}$; qa4 only narrowly, $p=0.049$). Counting the target anywhere in OPRM's output (a check added afterwards) still gives only 63 of 250. OPRM's chunk size was not tuned on BABILong, which its authors do not use.
+\item \textbf{Against our OPRM variant} (chunks of 2K--8K, no filter), on an earlier set of unused questions: \mcn{67}{13}, $n=191$, $p<10^{-9}$.
 \end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{OPRM as published against the sentence arms on the same 250 unused BABILong-1k 128K questions (pre-registered), 50 per task. Accuracy. Wins/losses are sg16 against OPRM.}
+\label{tab:oprm}
+\begin{tabular}{lcccccc}
+\toprule
+ & qa1 & qa2 & qa3 & qa4 & qa5 & all \\
+\midrule
+OPRM as published (1K) & 0.08 & 0.02 & 0.04 & 0.42 & 0.70 & 0.25 \\
+sg16 (name links) & 0.80 & 0.50 & 0.46 & 0.60 & 0.92 & 0.66 \\
+sb\_fill (keyword, 800 tokens) & 0.62 & 0.46 & 0.30 & 0.56 & 0.72 & 0.53 \\
+question only & 0.14 & 0.00 & 0.02 & 0.00 & 0.00 & 0.03 \\
+\midrule
+sg16 wins/losses & \mcn{36}{0} & \mcn{24}{0} & \mcn{22}{1} & \mcn{13}{4} & \mcn{12}{1} & \mcn{107}{6} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =====================================================================
 \section{What did not work}
